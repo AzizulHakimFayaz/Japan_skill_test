@@ -194,11 +194,11 @@ export default function HeroBannerCarousel() {
   const latestNotice = notices[0] || null;
 
   // Reusable circular avatar on the RIGHT side
-  const renderRoundAvatar = (sizeClass = 'w-12 h-12') => (
+  const renderRoundAvatar = (sizeClass = 'w-20 h-20 text-xl') => (
     <Link
       href={isSensei ? `/partner/${encodeURIComponent(ownedSchool.slug)}` : '/student-portal?tab=profile'}
       title="View profile"
-      className={`${sizeClass} rounded-full ring-2 ring-[#CBE5E3] dark:ring-slate-700 bg-gradient-to-tr from-[#2C687B] to-japan-red text-white font-black text-sm flex items-center justify-center overflow-hidden shrink-0 shadow-sm hover:scale-105 transition-transform`}
+      className={`${sizeClass} rounded-full ring-2 ring-[#CBE5E3] dark:ring-slate-700 bg-gradient-to-tr from-[#2C687B] to-japan-red text-white font-black flex items-center justify-center overflow-hidden shrink-0 shadow-md hover:scale-105 transition-transform`}
     >
       {avatarUrl ? (
         /* eslint-disable-next-line @next/next/no-img-element */
@@ -370,11 +370,11 @@ export default function HeroBannerCarousel() {
             Zero duplication with the Exam/Lessons/Game cards below!
            ------------------------------------------------------------------- */}
         <div className="hidden lg:flex lg:col-span-5 flex-col justify-between rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 shadow-md shadow-slate-200/40 dark:shadow-none">
-          {/* Top Personalized Header — Round Profile Picture on the RIGHT */}
+          {/* Top Personalized Header — Short Left CTA + Large Round Picture on the RIGHT */}
           {isSensei ? (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
+            <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0 flex-1 space-y-2.5">
+                <div>
                   <span className="text-[10px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
                     Sensei LMS Quick Launch
                   </span>
@@ -382,24 +382,21 @@ export default function HeroBannerCarousel() {
                     {ownedSchool.name || `Welcome, ${displayName}`}
                   </h2>
                 </div>
-                {renderRoundAvatar('w-12 h-12')}
+                <Link
+                  href={`/partner/${encodeURIComponent(ownedSchool.slug)}`}
+                  className="inline-flex items-center gap-2 py-2 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 text-white font-extrabold text-xs transition shadow-sm"
+                >
+                  <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
+                  <span>Open Sensei Dashboard</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
               </div>
-
-              <Link
-                href={`/partner/${encodeURIComponent(ownedSchool.slug)}`}
-                className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 text-white font-extrabold text-xs flex items-center justify-between transition shadow-sm"
-              >
-                <span className="flex items-center gap-2">
-                  <LayoutDashboard className="w-4 h-4" />
-                  <span>Open Sensei Academy Dashboard</span>
-                </span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              {renderRoundAvatar('w-20 h-20 text-xl')}
             </div>
           ) : isAuthenticated && user ? (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
+            <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0 flex-1 space-y-2.5">
+                <div>
                   <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                     Welcome back,
                   </p>
@@ -422,26 +419,21 @@ export default function HeroBannerCarousel() {
                     )}
                   </div>
                 </div>
-                {renderRoundAvatar('w-12 h-12')}
-              </div>
-
-              <Link
-                href="/student-portal"
-                className="w-full py-2.5 px-4 rounded-xl bg-japan-red hover:bg-japan-redhover text-white font-extrabold text-xs flex items-center justify-between transition shadow-sm shadow-red-500/20"
-              >
-                <span className="flex items-center gap-2">
-                  <LayoutDashboard className="w-4 h-4" />
+                <Link
+                  href="/student-portal"
+                  className="inline-flex items-center gap-2 py-2 px-4 rounded-xl bg-japan-red hover:bg-japan-redhover text-white font-extrabold text-xs transition shadow-sm shadow-red-500/20"
+                >
+                  <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
                   <span>Open Student Portal</span>
-                </span>
-                <span className="text-[10px] font-bold opacity-90 truncate max-w-[150px]">
-                  {targetExamDisplay} →
-                </span>
-              </Link>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
+              </div>
+              {renderRoundAvatar('w-20 h-20 text-xl')}
             </div>
           ) : (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
+            <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0 flex-1 space-y-2.5">
+                <div>
                   <span className="text-[10px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
                     100% Free CBT Portal
                   </span>
@@ -449,26 +441,25 @@ export default function HeroBannerCarousel() {
                     Start Free CBT Practice
                   </h2>
                 </div>
-                <div className="w-11 h-11 rounded-full bg-[#F4FAFA] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center shrink-0 p-1.5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/img/logo.png" alt="Gakkou No Shiken" className="w-full h-full object-contain" />
+                <div className="flex items-center gap-2 flex-wrap">
+                  <Link
+                    href="/accounts/signup"
+                    className="inline-flex items-center gap-1.5 py-2 px-4 rounded-xl bg-japan-red hover:bg-japan-redhover text-white font-extrabold text-xs transition shadow-sm shadow-red-500/20"
+                  >
+                    <UserPlus className="w-3.5 h-3.5" />
+                    <span>Create Free Account</span>
+                  </Link>
+                  <Link
+                    href="/accounts/login"
+                    className="py-2 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-extrabold text-xs transition"
+                  >
+                    Sign In
+                  </Link>
                 </div>
               </div>
-
-              <div className="flex items-center gap-2">
-                <Link
-                  href="/accounts/signup"
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-japan-red hover:bg-japan-redhover text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition shadow-sm shadow-red-500/20"
-                >
-                  <UserPlus className="w-3.5 h-3.5" />
-                  <span>Create Free Account</span>
-                </Link>
-                <Link
-                  href="/accounts/login"
-                  className="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-extrabold text-xs transition"
-                >
-                  Sign In
-                </Link>
+              <div className="w-16 h-16 rounded-full bg-[#F4FAFA] dark:bg-slate-800 border-2 border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center shrink-0 p-2 shadow-sm">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/img/logo.png" alt="Gakkou No Shiken" className="w-full h-full object-contain" />
               </div>
             </div>
           )}
@@ -609,9 +600,9 @@ export default function HeroBannerCarousel() {
 
           {/* Circular Avatar on the RIGHT */}
           {isAuthenticated ? (
-            renderRoundAvatar('w-10 h-10')
+            renderRoundAvatar('w-12 h-12 text-base')
           ) : (
-            <div className="w-10 h-10 rounded-full bg-[#F4FAFA] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center shrink-0 p-1.5">
+            <div className="w-12 h-12 rounded-full bg-[#F4FAFA] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center shrink-0 p-1.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/img/logo.png" alt="Gakkou No Shiken" className="w-full h-full object-contain" />
             </div>
