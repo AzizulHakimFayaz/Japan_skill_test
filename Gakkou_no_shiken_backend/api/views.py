@@ -513,6 +513,19 @@ class AttemptResultsAPIView(APIView):
 
         scaled_score_percent = min(100, max(0, ((scaled_score - 10) / 240.0) * 100))
 
+        candidate_payload = None
+        if attempt.user:
+            c_user = attempt.user
+            c_prof = getattr(c_user, 'profile', None)
+            c_full = f"{c_user.first_name} {c_user.last_name}".strip() or c_user.username
+            candidate_payload = {
+                'full_name': c_full,
+                'username': c_user.username,
+                'avatar_url': get_absolute_media_url(c_prof.avatar, request) if (c_prof and c_prof.avatar) else None,
+                'country': (c_prof.country or '').strip() if c_prof else '',
+                'location': (c_prof.location or '').strip() if c_prof else '',
+            }
+
         return Response({
             'attempt': {
                 'id': attempt.id,
@@ -527,6 +540,7 @@ class AttemptResultsAPIView(APIView):
                 'scaled_score_percent': scaled_score_percent,
                 'is_preview': is_preview_attempt,
             },
+            'candidate': candidate_payload,
             'test': TestDetailSerializer(test, context={'request': request}).data,
             'section_breakdown': section_breakdown,
             'questions': questions_data,

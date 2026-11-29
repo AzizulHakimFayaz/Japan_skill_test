@@ -119,10 +119,11 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
     );
   }
 
-  const { attempt, test, section_breakdown, questions } = data;
+  const { attempt, test, section_breakdown, questions, candidate } = data;
 
-  const formattedDate = attempt.completed_at
-    ? new Date(attempt.completed_at).toLocaleDateString('en-US', {
+  const completedDateObj = attempt.completed_at ? new Date(attempt.completed_at) : null;
+  const formattedDate = completedDateObj
+    ? completedDateObj.toLocaleDateString('en-US', {
         month: 'long',
         day: 'numeric',
         year: 'numeric',
@@ -130,8 +131,19 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
         minute: 'numeric',
       })
     : '';
+  const ymdDate = completedDateObj
+    ? `${completedDateObj.getFullYear()}/${String(completedDateObj.getMonth() + 1).padStart(2, '0')}/${String(
+        completedDateObj.getDate()
+      ).padStart(2, '0')}`
+    : '—';
 
-  const candidateDisplayName = user?.full_name || (user?.username ? `@${user.username}` : `Candidate #${attempt.id}`);
+  const candidateDisplayName =
+    candidate?.full_name ||
+    user?.full_name ||
+    (user?.username ? `@${user.username}` : `Candidate #${attempt.id}`);
+  const candidateAvatarUrl = candidate?.avatar_url || user?.profile?.avatar_url || null;
+  const candidateCountry = candidate?.country || user?.profile?.country || 'Global / Online';
+  const mockRefCode = `GNS-CBT-${String(attempt.id).padStart(6, '0')}`;
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-fade-in pb-12">
@@ -251,307 +263,326 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
         </div>
       </div>
 
-      {/* OFFICIAL JAPAN FOUNDATION JFT-BASIC / SSW TEST RESULT SCORE CARD REPORT */}
+      {/* GNS VERIFIED MOCK TEST ASSESSMENT RESULT REPORT (Formal Bilingual Certificate Layout) */}
       <div
         id="official-score-certificate"
-        className="bg-white text-slate-900 border-2 border-slate-800 rounded-3xl p-4 sm:p-10 shadow-2xl font-sans space-y-6 sm:space-y-7 relative overflow-hidden"
+        className="bg-white text-slate-900 border border-slate-300 rounded-2xl sm:rounded-3xl p-5 sm:p-10 shadow-2xl font-sans space-y-6 relative overflow-hidden"
       >
-        {/* Certificate Header (Bilingual Official Standard) */}
-        <div className="border-b-2 border-slate-800 pb-4 sm:pb-5 space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-            <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/img/logo.png"
-                alt="Gakkou No Shiken Logo"
-                className="h-10 sm:h-12 w-auto object-contain shrink-0 filter drop-shadow-xs"
-              />
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-slate-600 block leading-tight">
-                    GAKKOU NO SHIKEN • 学校の試験
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-japan-red font-mono">
-                    • www.gakkounoshiken.site
-                  </span>
-                </div>
-                <h2 className="text-sm sm:text-xl font-black text-slate-950 tracking-tight leading-snug break-keep whitespace-normal mt-0.5">
-                  {test.category === 'skill' ? '特定技能評価試験 模擬結果通知書' : '日本語基礎テスト 模擬試験 結果通知書'}
-                </h2>
-                <span className="text-[9px] sm:text-xs font-bold text-slate-600 block leading-tight mt-0.5">
-                  {test.category === 'skill' ? 'SSW Skill Evaluation CBT Practice Score Report' : 'JFT-Basic CBT Practice Mock Test Score Report'}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between sm:justify-end sm:flex-col sm:items-end gap-1.5 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100 shrink-0">
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-slate-800 text-[10px] sm:text-xs font-mono font-bold">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Ref: GNS-CBT-{String(attempt.id).padStart(6, '0')}</span>
-              </div>
-              {formattedDate && <p className="text-[9px] sm:text-[10px] text-slate-500 font-mono">Issue Date: {formattedDate}</p>}
+        {/* Top Brand Strip */}
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
+          <div className="flex items-center gap-2 min-w-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/logo.png"
+              alt="Gakkou No Shiken Logo"
+              className="h-8 sm:h-9 w-auto object-contain shrink-0"
+            />
+            <div className="min-w-0">
+              <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-800 block leading-tight">
+                GAKKOU NO SHIKEN • 学校の試験
+              </span>
+              <span className="text-[9px] sm:text-[10px] font-bold text-japan-red font-mono block">
+                www.gakkounoshiken.site
+              </span>
             </div>
           </div>
 
-          {/* Candidate & Test Metadata Ribbon */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 sm:p-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div>
-              <span className="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400 block leading-none mb-1">Candidate Name</span>
-              <strong className="text-xs sm:text-sm font-black text-slate-900 truncate block">{candidateDisplayName}</strong>
-            </div>
-            <div>
-              <span className="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400 block leading-none mb-1">Exam Name</span>
-              <strong className="text-xs sm:text-sm font-extrabold text-slate-900 truncate block">{test.title}</strong>
-            </div>
-            <div>
-              <span className="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400 block leading-none mb-1">Test Format</span>
-              <strong className="text-xs sm:text-sm font-bold text-slate-900 truncate block">Prometric CBT Standard</strong>
-            </div>
-            <div>
-              <span className="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400 block leading-none mb-1">Overall Status</span>
-              {attempt.passed ? (
-                <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-black text-emerald-700">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>合格 (PASSED)</span>
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-black text-rose-700">
-                  <XCircle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-                  <span>不合格 (DID NOT PASS)</span>
-                </span>
-              )}
-            </div>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-800 text-[10px] sm:text-xs font-mono font-bold shrink-0">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <span>{mockRefCode}</span>
           </div>
         </div>
 
-        {/* Top Summary Block: Total Score & Assessment Results */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start pb-4 border-b border-slate-200">
-          {/* Left: Total Score & Assessment Result */}
-          <div className="space-y-4">
-            <div className="flex items-baseline gap-6">
-              <div className="text-base sm:text-lg font-bold text-slate-900 leading-tight">
-                総合得点 :<br />
-                <span className="text-xs text-slate-500 font-normal">Total Score</span>
-              </div>
-              <div className="text-3xl sm:text-4xl font-black font-mono text-slate-900">
-                {test.category === 'skill' ? (
-                  <>
-                    {attempt.score}
-                    <span className="text-sm font-normal text-slate-400 font-sans ml-1.5">/ {attempt.total_questions} ({attempt.percentage}%)</span>
-                  </>
-                ) : (
-                  <>
-                    {attempt.scaled_score}
-                    <span className="text-sm font-normal text-slate-400 font-sans ml-1.5">/ 250</span>
-                  </>
-                )}
-              </div>
-            </div>
+        {/* Centered Bilingual Certificate Title */}
+        <div className="text-center space-y-1 pt-1">
+          <h2 className="text-lg sm:text-2xl font-black text-slate-950 tracking-wide">
+            {test.category === 'skill'
+              ? '特定技能評価試験 模擬試験 判定結果通知書'
+              : '日本語基礎テスト 模擬試験 判定結果通知書'}
+          </h2>
+          <p className="text-xs sm:text-sm font-semibold text-slate-700">
+            {test.category === 'skill'
+              ? 'Gakkou No Shiken SSW Mock Test — Notification of Assessment Results'
+              : 'Gakkou No Shiken JFT-Basic Mock Test — Notification of Assessment Results'}
+          </p>
+        </div>
 
-            <div className="flex items-baseline gap-6">
-              <div className="text-base sm:text-lg font-bold text-slate-900 leading-tight">
-                判定結果 :<br />
-                <span className="text-xs text-slate-500 font-normal">Assessment Results</span>
-              </div>
-              <div className="text-2xl sm:text-3xl font-black font-sans text-slate-900 flex items-center gap-2">
-                <span>{attempt.assessment_level}</span>
-                {attempt.passed && (
-                  <span className="text-xs font-extrabold px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full">
-                    {test.category === 'skill' ? '60% Standard Met' : 'A2 Standard Met'}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Range of Scores & Passing Score Criteria */}
-          <div className="text-xs sm:text-sm space-y-2 text-slate-900 font-sans md:text-right">
-            {test.category === 'skill' ? (
-              <>
-                <div>
-                  <span className="font-bold text-xs sm:text-sm">得点範囲 : 0 - 100%</span>
-                  <br />
-                  <span className="text-slate-500 text-[11px] sm:text-xs">Percentage Score Range</span>
-                </div>
-                <div>
-                  <span className="font-bold text-xs sm:text-sm leading-snug block">
-                    判定基準点 : 正答率 60% 以上で合格
-                  </span>
-                  <span className="text-slate-500 text-[11px] sm:text-xs">Passing Standard: 60% or higher</span>
-                </div>
-              </>
+        {/* Candidate Photo + Formal Bilingual Key-Value Details */}
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-8 pt-2 px-1 sm:px-4">
+          {/* Left: Candidate Portrait Photo */}
+          <div className="w-28 h-32 sm:w-32 sm:h-36 rounded-lg overflow-hidden border border-slate-300 bg-slate-100 shadow-xs shrink-0 flex items-center justify-center">
+            {candidateAvatarUrl ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={candidateAvatarUrl}
+                alt={candidateDisplayName}
+                className="w-full h-full object-cover"
+              />
             ) : (
-              <>
-                <div>
-                  <span className="font-bold text-xs sm:text-sm">得点範囲 : 10-250</span>
-                  <br />
-                  <span className="text-slate-500 text-[11px] sm:text-xs">Range of Scores</span>
+              <div className="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 flex flex-col items-center justify-center text-slate-500 p-2 text-center">
+                <div className="w-12 h-12 rounded-full bg-[#2C687B] text-white font-black text-xl flex items-center justify-center mb-1.5">
+                  {candidateDisplayName.replace(/^@/, '').slice(0, 1).toUpperCase()}
                 </div>
-                <div>
-                  <span className="font-bold text-xs sm:text-sm leading-snug block">
-                    判定基準点 A1 : 145, A2.1 : 175, A2.2（A2）:200
-                  </span>
-                  <span className="text-slate-500 text-[11px] sm:text-xs">Passing Score Thresholds</span>
-                </div>
-              </>
+                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                  No Photo Set
+                </span>
+              </div>
             )}
           </div>
-        </div>
 
-        {/* Total Score Gauge / Scale Slider Bar */}
-        <div className="space-y-1 pt-1 pb-4">
-          {test.category === 'skill' ? (
-            /* SSW Percentage Gauge (0% - 100% with 60% Pass Threshold Marker) */
-            <div className="space-y-1">
-              <div className="relative w-full h-8">
+          {/* Right: Bilingual Metadata Rows */}
+          <div className="flex-1 w-full space-y-2 text-xs sm:text-sm">
+            {[
+              { ja: '受験番号', en: 'Mock Attempt ID', val: mockRefCode, mono: true },
+              { ja: '氏名', en: 'Name', val: candidateDisplayName.toUpperCase(), bold: true },
+              { ja: '国籍・地域', en: 'Country / Region', val: candidateCountry },
+              { ja: '模擬試験名', en: 'Mock Exam', val: test.title },
+              { ja: '受験地', en: 'Test Location', val: 'Online CBT (Gakkou No Shiken)' },
+              { ja: '受験日', en: 'Test Date', val: `${ymdDate} (yyyy/mm/dd)`, mono: true },
+            ].map((row) => (
+              <div key={row.en} className="grid grid-cols-12 items-baseline gap-2 border-b border-slate-100 pb-1.5 last:border-b-0">
+                <div className="col-span-5 sm:col-span-4 leading-tight">
+                  <span className="font-bold text-slate-900 block text-xs sm:text-sm">{row.ja}</span>
+                  <span className="text-[10px] font-semibold text-slate-500 block">{row.en}</span>
+                </div>
                 <div
-                  className="absolute transform -translate-x-1/2 flex flex-col items-center"
-                  style={{ left: `${Math.min(100, Math.max(0, attempt.percentage))}%` }}
+                  className={`col-span-7 sm:col-span-8 text-slate-900 flex items-baseline gap-2 ${
+                    row.bold ? 'font-black tracking-wide' : 'font-semibold'
+                  } ${row.mono ? 'font-mono' : ''}`}
                 >
-                  <span className="text-xs sm:text-sm font-black font-mono text-slate-900">{attempt.percentage}%</span>
-                  <div className="w-4 h-4 rounded-full border-2 border-emerald-600 bg-white flex items-center justify-center shadow-2xs mt-0.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-600"></div>
-                  </div>
-                </div>
-              </div>
-
-              {/* SSW 0 - 100% Scale Bar with 60% Passing Line */}
-              <div className="w-full h-3 bg-slate-200 flex rounded-none relative overflow-hidden border border-slate-900">
-                <div className="h-full bg-rose-400" style={{ width: '60%' }}></div>
-                <div className="h-full bg-emerald-500" style={{ width: '40%' }}></div>
-              </div>
-
-              <div className="relative w-full text-xs font-sans text-slate-900 pt-1">
-                <div className="absolute left-0 top-0 w-0.5 h-3 bg-black"></div>
-                <div className="absolute left-[60%] top-0 w-0.5 h-3 bg-black"></div>
-                <div className="absolute right-0 top-0 w-0.5 h-3 bg-black"></div>
-
-                <div className="flex justify-between items-start pt-3">
-                  <span className="text-[10px] sm:text-xs font-semibold">0%</span>
-                  <div className="absolute left-[60%] transform -translate-x-1/2 text-center">
-                    <span className="font-bold text-[10px] sm:text-sm block">60%</span>
-                    <span className="font-black text-xs sm:text-sm text-emerald-700">合格ライン (Pass Line)</span>
-                  </div>
-                  <span className="text-[10px] sm:text-xs font-semibold">100%</span>
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* JFT 10 - 250 IRT Scaled Score Gauge */
-            <div className="space-y-1">
-              <div className="relative w-full h-8">
-                <div
-                  className="absolute transform -translate-x-1/2 flex flex-col items-center"
-                  style={{ left: `${attempt.scaled_score_percent}%` }}
-                >
-                  <span className="text-xs sm:text-sm font-black font-mono text-slate-900">{attempt.scaled_score}</span>
-                  <div className="w-4 h-4 rounded-full border-2 border-amber-600 bg-white flex items-center justify-center shadow-2xs mt-0.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-amber-600"></div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Multi-color Gradient Scale Bar */}
-              <div className="w-full h-3 bg-slate-200 flex rounded-none relative overflow-hidden border border-slate-900">
-                <div className="h-full bg-gradient-to-r from-pink-200 via-pink-400 to-pink-600" style={{ width: '56.25%' }}></div>
-                <div className="h-full bg-gradient-to-r from-amber-500 to-amber-400" style={{ width: '12.5%' }}></div>
-                <div className="h-full bg-gradient-to-r from-yellow-300 to-lime-400" style={{ width: '10.41%' }}></div>
-                <div className="h-full bg-gradient-to-r from-lime-400 to-emerald-600" style={{ width: '20.84%' }}></div>
-              </div>
-
-              {/* Scale Ticks and Labels */}
-              <div className="relative w-full text-xs font-sans text-slate-900 pt-1">
-                <div className="absolute left-0 top-0 w-0.5 h-3 bg-black"></div>
-                <div className="absolute left-[56.25%] top-0 w-0.5 h-3 bg-black"></div>
-                <div className="absolute left-[68.75%] top-0 w-0.5 h-3 bg-black"></div>
-                <div className="absolute left-[79.16%] top-0 w-0.5 h-3 bg-black"></div>
-                <div className="absolute right-0 top-0 w-0.5 h-3 bg-black"></div>
-
-                <div className="flex justify-between items-start pt-3">
-                  <span className="text-[10px] sm:text-xs font-semibold">10</span>
-
-                  <div className="absolute left-[56.25%] transform -translate-x-1/2 text-center">
-                    <span className="font-bold text-[10px] sm:text-sm block">145</span>
-                    <span className="font-black text-xs sm:text-base">A1</span>
-                  </div>
-
-                  <div className="absolute left-[68.75%] transform -translate-x-1/2 text-center">
-                    <span className="font-bold text-[10px] sm:text-sm block">175</span>
-                    <span className="font-black text-xs sm:text-base">A2.1</span>
-                  </div>
-
-                  <div className="absolute left-[79.16%] transform -translate-x-1/2 text-center">
-                    <span className="font-bold text-[10px] sm:text-sm block">200</span>
-                    <span className="font-black text-xs sm:text-base">
-                      <span className="sm:hidden">A2.2</span>
-                      <span className="hidden sm:inline">A2.2（A2）</span>
-                    </span>
-                  </div>
-
-                  <span className="text-[10px] sm:text-xs font-semibold">250</span>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Section Performance Percentages */}
-        <div className="space-y-5 pt-6 border-t border-slate-300">
-          <div>
-            <h3 className="text-sm sm:text-base font-bold text-slate-900">セクション毎の正答率：</h3>
-            <p className="text-xs text-slate-600 font-normal">The percentage of correct answers for each section</p>
-          </div>
-
-          <div className="space-y-4">
-            {Object.entries(section_breakdown).map(([secKey, secData]) => (
-              <div key={secKey} className="grid grid-cols-1 sm:grid-cols-3 items-center gap-1 sm:gap-6">
-                <div className="text-xs sm:text-sm leading-snug">
-                  <div className="font-bold text-slate-900">{secData.name_ja}</div>
-                  <div className="text-slate-600 text-xs">{secData.name_en}</div>
-                </div>
-                <div className="sm:col-span-2 relative py-2.5 px-2 sm:px-0">
-                  <div className="w-full h-3 bg-[#E5E7EB] rounded-none"></div>
-                  <div
-                    className="absolute top-0 transform -translate-x-1/2 flex flex-col items-center"
-                    style={{ left: `calc(0.75rem + (100% - 1.5rem) * (${secData.pct} / 100))` }}
-                  >
-                    <span className="text-xs font-bold text-slate-900 mb-0.5">{secData.pct}%</span>
-                    <div className="w-3.5 h-3.5 rounded-full border-2 border-amber-600 bg-white flex items-center justify-center shadow-2xs">
-                      <div className="w-1.5 h-1.5 rounded-full bg-amber-600"></div>
-                    </div>
-                  </div>
+                  <span className="text-slate-400">:</span>
+                  <span className="break-words">{row.val}</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Official Security Stamp & Verification Footer */}
-        <div className="pt-6 border-t-2 border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        {/* Intro Line */}
+        <div className="pt-1 text-xs sm:text-sm text-slate-800 leading-snug">
+          <p className="font-bold">模擬試験の結果をお知らせします。</p>
+          <p className="text-slate-600">Your mock test results are as follows.</p>
+        </div>
+
+        {/* Formal Bordered Assessment Result Box */}
+        <div className="border border-slate-400 rounded-md p-4 sm:p-6 space-y-6 bg-white">
+          {/* Score Header Row */}
+          <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+            <div className="flex items-baseline gap-3">
+              <div className="leading-tight">
+                <span className="text-sm sm:text-base font-black text-slate-900 block">総合得点 :</span>
+                <span className="text-[10px] sm:text-xs font-bold text-slate-500 block">Total Score</span>
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-2xl sm:text-3xl font-black font-mono text-slate-950">
+                  {test.category === 'skill' ? `${attempt.percentage}%` : attempt.scaled_score}
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-slate-700 leading-tight">
+                  {test.category === 'skill' ? `(${attempt.score}/${attempt.total_questions})` : '点'}
+                  <span className="block text-[10px] font-semibold text-slate-500">
+                    {test.category === 'skill' ? 'correct' : 'points'}
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-baseline gap-4 sm:gap-6 text-xs text-slate-700">
+              {test.category === 'skill' ? (
+                <>
+                  <div className="leading-tight">
+                    <span className="font-bold">(得点範囲 : 0 - 100%</span>
+                    <span className="block text-[10px] text-slate-500">Range of Scores</span>
+                  </div>
+                  <div className="leading-tight">
+                    <span className="font-bold">判定基準点 : 60% 以上)</span>
+                    <span className="block text-[10px] text-slate-500">Passing Score</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="leading-tight">
+                    <span className="font-bold">(得点範囲 : 10 - 250 点</span>
+                    <span className="block text-[10px] text-slate-500">Range of Scores &nbsp; points</span>
+                  </div>
+                  <div className="leading-tight">
+                    <span className="font-bold">判定基準点 : 200 点)</span>
+                    <span className="block text-[10px] text-slate-500">Passing Score &nbsp; points</span>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Warm Orange -> Yellow -> Green Gradient Score Scale Bar (Exact Reference Style) */}
+          <div className="pt-4 pb-2">
+            {test.category === 'skill' ? (
+              <div className="space-y-1.5">
+                <div className="relative w-full py-2">
+                  <div
+                    className="w-full h-3 rounded-full shadow-inner"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, #ea8c2e 0%, #f5b942 40%, #d6d94c 60%, #7ac143 82%, #4caf50 100%)',
+                    }}
+                  />
+                  {/* 60% Passing Tick */}
+                  <div className="absolute left-[60%] top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
+                  <div className="absolute left-0 top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
+                  <div className="absolute right-0 top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
+                  {/* Score Marker Circle */}
+                  <div
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center"
+                    style={{ left: `${Math.min(100, Math.max(0, attempt.percentage))}%` }}
+                  >
+                    <span className="absolute -top-6 text-xs font-black font-mono text-slate-900 whitespace-nowrap">
+                      {attempt.percentage}%
+                    </span>
+                    <div className="w-4 h-4 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center shadow">
+                      <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                    </div>
+                  </div>
+                </div>
+                <div className="relative w-full h-4 text-[11px] font-bold text-slate-700 font-mono">
+                  <span className="absolute left-0">0%</span>
+                  <span className="absolute left-[60%] -translate-x-1/2 text-slate-900">60%</span>
+                  <span className="absolute right-0">100%</span>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                <div className="relative w-full py-2">
+                  <div
+                    className="w-full h-3 rounded-full shadow-inner"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, #ea8c2e 0%, #f5b942 35%, #d6d94c 68%, #7ac143 84%, #4caf50 100%)',
+                    }}
+                  />
+                  {/* 10, 200, 250 Vertical Ticks */}
+                  <div className="absolute left-0 top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
+                  <div className="absolute left-[79.16%] top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
+                  <div className="absolute right-0 top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
+                  {/* Candidate Score Marker Circle */}
+                  <div
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center"
+                    style={{ left: `${Math.min(100, Math.max(0, attempt.scaled_score_percent))}%` }}
+                  >
+                    <span className="absolute -top-6 text-xs font-black font-mono text-slate-900 whitespace-nowrap">
+                      {attempt.scaled_score}
+                    </span>
+                    <div className="w-4 h-4 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center shadow">
+                      <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                    </div>
+                  </div>
+                </div>
+                <div className="relative w-full h-4 text-[11px] font-bold text-slate-700 font-mono">
+                  <span className="absolute left-0">10</span>
+                  <span className="absolute left-[79.16%] -translate-x-1/2 text-slate-900">200</span>
+                  <span className="absolute right-0">250</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Bilingual Assessment Verdict Statement */}
+          <div className="space-y-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed pt-1">
+            {attempt.passed ? (
+              <>
+                <p className="font-bold text-slate-900">
+                  {test.category === 'skill'
+                    ? 'あなたは学校の試験（GNS）模擬試験において、特定技能評価試験の合格基準（60%以上）に達していると判定されました。'
+                    : 'あなたは学校の試験（GNS）模擬試験において、ある程度日常会話ができ、生活に支障がない程度の日本語能力水準（CEFR A2）に達していると判定されました。'}
+                </p>
+                <p className="text-slate-600 text-xs sm:text-[13px]">
+                  {test.category === 'skill'
+                    ? 'You were assessed on this Gakkou No Shiken mock test to have met the 60% passing benchmark for Specified Skilled Worker (SSW) preparation.'
+                    : 'You were assessed on this Gakkou No Shiken mock test to have reached a level of Japanese language proficiency (CEFR A2) to be able to engage in everyday conversation to a certain extent and without difficulties in daily life.'}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="font-bold text-slate-900">
+                  {test.category === 'skill'
+                    ? '今回の模擬試験では合格基準（60%）に達しませんでした（現在の判定：不合格）。'
+                    : `今回の模擬試験では判定基準点（200点）に達しませんでした（現在の判定：${attempt.assessment_level}）。`}
+                </p>
+                <p className="text-slate-600 text-xs sm:text-[13px]">
+                  {test.category === 'skill'
+                    ? 'Your simulated score is currently below the 60% passing threshold. Review your weakest sections below and retake a mock test to pass.'
+                    : `Your simulated score (${attempt.scaled_score}/250 — ${attempt.assessment_level}) is currently below the 200-point CEFR A2 passing threshold. Review your section accuracy below and practice again.`}
+                </p>
+              </>
+            )}
+          </div>
+
+          {/* Section-by-Section Accuracy Bars (Warm Orange -> Green Gradient) */}
+          <div className="space-y-4 pt-4 border-t border-slate-200">
+            <div className="text-xs sm:text-sm leading-snug">
+              <h3 className="font-bold text-slate-900">セクション毎の正答率は次のとおりです。</h3>
+              <p className="text-slate-600 text-xs">The percentage of correct answers for each section are as follows.</p>
+            </div>
+
+            <div className="space-y-4 pt-1">
+              {Object.entries(section_breakdown).map(([secKey, secData]) => (
+                <div key={secKey} className="grid grid-cols-1 sm:grid-cols-12 items-center gap-1.5 sm:gap-4">
+                  <div className="sm:col-span-4 text-xs sm:text-sm leading-snug">
+                    <div className="font-bold text-slate-900">{secData.name_ja}</div>
+                    <div className="text-slate-600 text-[11px]">{secData.name_en}</div>
+                  </div>
+                  <div className="sm:col-span-8 relative py-3">
+                    <div
+                      className="w-full h-2.5 rounded-full shadow-inner"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, #ea8c2e 0%, #f5b942 40%, #c8d94c 72%, #7ac143 100%)',
+                      }}
+                    />
+                    <div
+                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center"
+                      style={{ left: `${Math.min(100, Math.max(0, secData.pct))}%` }}
+                    >
+                      <span className="absolute -top-5 text-[11px] font-black font-mono text-slate-900 whitespace-nowrap">
+                        {secData.pct}%
+                      </span>
+                      <div className="w-4 h-4 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center shadow">
+                        <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* GNS Approved Stamp & Clear Independent Mock-Test Verification Notice */}
+        <div className="pt-4 border-t border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
-              <span className="text-[10px] font-mono font-bold text-slate-700 uppercase tracking-wider block">
-                Digital Simulation Verification • Gakkou No Shiken (学校の試験)
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[10px] font-black text-emerald-800 uppercase tracking-wider">
+                <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                GNS Verified Mock Test
               </span>
               <a
                 href="https://www.gakkounoshiken.site"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[10px] font-mono font-extrabold text-japan-red hover:underline block"
+                className="text-[10px] font-mono font-extrabold text-japan-red hover:underline"
               >
                 https://www.gakkounoshiken.site
               </a>
             </div>
-            <p className="text-[10px] sm:text-[11px] text-slate-600 max-w-md leading-relaxed">
-              This practice score report summarizes your simulated mock test performance on Gakkou No Shiken — an independent CBT practice environment built to help you get familiar with the exam interface (not an official Prometric or government certificate).
+            <p className="text-[10px] sm:text-[11px] text-slate-600 max-w-xl leading-relaxed">
+              <strong className="text-slate-800">Notice:</strong> This is a GNS-verified practice mock test score report generated by <strong>Gakkou No Shiken (学校の試験)</strong> for study and self-assessment only. It is <strong>NOT</strong> an official Japan Foundation, Prometric, or government test center certificate.
             </p>
           </div>
 
+          {/* GNS Approved Japanese Hanko Stamp */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="w-16 h-16 rounded-full border-2 border-dashed border-red-500 bg-red-50/60 flex flex-col items-center justify-center text-center p-1 transform rotate-[-4deg] select-none shadow-xs">
-              <span className="text-[7.5px] font-black text-red-600 uppercase tracking-tight block leading-none">GNS PRACTICE</span>
+              <span className="text-[7.5px] font-black text-red-600 uppercase tracking-tight block leading-none">GNS APPROVED</span>
               <span className="text-[11px] font-black text-red-700 block leading-none my-0.5">模擬採点</span>
-              <span className="text-[6.5px] font-extrabold text-red-600 uppercase tracking-wider block leading-none">PRACTICE CBT</span>
+              <span className="text-[6.5px] font-extrabold text-red-600 uppercase tracking-wider block leading-none">MOCK TEST</span>
             </div>
           </div>
         </div>
