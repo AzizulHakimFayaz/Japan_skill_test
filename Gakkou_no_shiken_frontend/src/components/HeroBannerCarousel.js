@@ -194,7 +194,7 @@ export default function HeroBannerCarousel() {
   const latestNotice = notices[0] || null;
 
   // Reusable circular avatar on the RIGHT side
-  const renderRoundAvatar = (sizeClass = 'w-20 h-20 text-xl') => (
+  const renderRoundAvatar = (sizeClass = 'w-28 h-28 text-3xl') => (
     <Link
       href={isSensei ? `/partner/${encodeURIComponent(ownedSchool.slug)}` : '/student-portal?tab=profile'}
       title="View profile"
@@ -391,7 +391,7 @@ export default function HeroBannerCarousel() {
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </Link>
               </div>
-              {renderRoundAvatar('w-20 h-20 text-xl')}
+              {renderRoundAvatar('w-28 h-28 text-3xl')}
             </div>
           ) : isAuthenticated && user ? (
             <div className="flex items-center justify-between gap-4">
@@ -428,7 +428,7 @@ export default function HeroBannerCarousel() {
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </Link>
               </div>
-              {renderRoundAvatar('w-20 h-20 text-xl')}
+              {renderRoundAvatar('w-28 h-28 text-3xl')}
             </div>
           ) : (
             <div className="flex items-center justify-between gap-4">
@@ -457,7 +457,7 @@ export default function HeroBannerCarousel() {
                   </Link>
                 </div>
               </div>
-              <div className="w-16 h-16 rounded-full bg-[#F4FAFA] dark:bg-slate-800 border-2 border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center shrink-0 p-2 shadow-sm">
+              <div className="w-24 h-24 rounded-full bg-[#F4FAFA] dark:bg-slate-800 border-2 border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center shrink-0 p-2.5 shadow-sm">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/img/logo.png" alt="Gakkou No Shiken" className="w-full h-full object-contain" />
               </div>
@@ -600,9 +600,9 @@ export default function HeroBannerCarousel() {
 
           {/* Circular Avatar on the RIGHT */}
           {isAuthenticated ? (
-            renderRoundAvatar('w-12 h-12 text-base')
+            renderRoundAvatar('w-14 h-14 text-lg')
           ) : (
-            <div className="w-12 h-12 rounded-full bg-[#F4FAFA] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center shrink-0 p-1.5">
+            <div className="w-14 h-14 rounded-full bg-[#F4FAFA] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center shrink-0 p-1.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/img/logo.png" alt="Gakkou No Shiken" className="w-full h-full object-contain" />
             </div>
