@@ -184,7 +184,7 @@ export default function HeroBannerCarousel() {
   const ownedSchool = user?.owned_partner_school;
   const isSensei = Boolean(isAuthenticated && ownedSchool?.slug);
   const displayName = user?.first_name?.trim() || user?.username || 'Candidate';
-  const avatarUrl = user?.profile?.avatar_url || null;
+  const avatarUrl = (isSensei && ownedSchool?.logo_url) || user?.profile?.avatar_url || null;
   const targetExamDisplay = user?.profile?.target_exam_display || 'JFT-Basic (A2 Standard)';
   const countdown = useMemo(
     () => computeCountdown(user?.profile?.planned_exam_date),

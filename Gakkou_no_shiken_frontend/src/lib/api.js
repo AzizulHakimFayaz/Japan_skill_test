@@ -808,6 +808,27 @@ export async function deleteProfileAvatar() {
   });
 }
 
+export async function uploadPartnerSchoolLogo(slug, file, key = '') {
+  const formData = new FormData();
+  formData.append('action', 'upload_school_logo');
+  formData.append('logo', file);
+  const query = key ? `?key=${encodeURIComponent(key)}` : '';
+  const headers = {};
+  const token = getAuthToken();
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  if (key) headers['X-Sensei-Key'] = key;
+  const res = await fetch(`${API_BASE_URL}/api/partners/${encodeURIComponent(slug)}/manage/${query}`, {
+    method: 'POST',
+    headers,
+    body: formData,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || data.message || `Upload failed (${res.status})`);
+  }
+  return data;
+}
+
 export async function getActiveSitePopup() {
   return apiRequest('/api/popups/active/', { cache: 'no-store' });
 }

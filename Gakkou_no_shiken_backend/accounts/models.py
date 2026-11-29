@@ -15,6 +15,12 @@ class PartnerSchool(models.Model):
     """Partner Japanese Language School / LPK / Review Center for B2B2C batch tracking."""
 
     name = models.CharField(max_length=200)
+    logo = models.ImageField(
+        upload_to='school_logos/',
+        null=True,
+        blank=True,
+        help_text="Auto-compressed 256x256 WebP academy logo/photo (~20 KB).",
+    )
     slug = models.SlugField(
         max_length=120,
         unique=True,

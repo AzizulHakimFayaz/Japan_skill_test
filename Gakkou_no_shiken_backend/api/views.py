@@ -3526,10 +3526,14 @@ class PartnerSchoolDashboardAPIView(APIView):
             'school': {
                 'id': school.id,
                 'name': school.name,
+                'logo_url': get_absolute_media_url(school.logo, request),
                 'slug': school.slug,
                 'country': school.country,
                 'flag': get_country_flag(school.country) if school.country else '🏫',
                 'city': school.city,
+                'contact_person': school.contact_person,
+                'contact_whatsapp_or_email': school.contact_whatsapp_or_email,
+                'website_url': school.website_url,
                 'welcome_message': school.welcome_message,
                 'invite_url': f"https://www.gakkounoshiken.site/?partner={school.slug}",
                 'join_code': school.join_code,
@@ -3580,6 +3584,91 @@ class PartnerSchoolManageAPIView(APIView):
             )
 
         action = (request.data.get('action') or '').strip().lower()
+
+        # 0. Update Academy / School Profile Details
+        if action == 'update_school_profile':
+            new_name = str(request.data.get('name') or '').strip()
+            if new_name:
+                school.name = new_name[:200]
+            if 'country' in request.data:
+                school.country = str(request.data.get('country') or '').strip()[:100]
+            if 'city' in request.data:
+                school.city = str(request.data.get('city') or '').strip()[:100]
+            if 'contact_person' in request.data:
+                school.contact_person = str(request.data.get('contact_person') or '').strip()[:150]
+            if 'contact_whatsapp_or_email' in request.data:
+                school.contact_whatsapp_or_email = str(request.data.get('contact_whatsapp_or_email') or '').strip()[:200]
+            if 'website_url' in request.data:
+                school.website_url = str(request.data.get('website_url') or '').strip()[:500]
+            if 'welcome_message' in request.data:
+                school.welcome_message = str(request.data.get('welcome_message') or '').strip()[:300]
+            school.save()
+            return Response({
+                'status': 'success',
+                'message': 'Academy profile updated successfully!',
+                'school': {
+                    'id': school.id,
+                    'name': school.name,
+                    'logo_url': get_absolute_media_url(school.logo, request),
+                    'country': school.country,
+                    'city': school.city,
+                    'contact_person': school.contact_person,
+                    'contact_whatsapp_or_email': school.contact_whatsapp_or_email,
+                    'website_url': school.website_url,
+                    'welcome_message': school.welcome_message,
+                },
+            })
+
+        # 0b. Upload / Auto-Compress Academy Logo (256x256 WebP + auto-delete old file)
+        if action == 'upload_school_logo':
+            import uuid
+            from io import BytesIO
+            from django.core.files.base import ContentFile
+            from PIL import Image, ImageOps
+
+            uploaded = request.FILES.get('logo')
+            if not uploaded:
+                return Response({'detail': 'Please choose an academy logo image.'}, status=status.HTTP_400_BAD_REQUEST)
+            if uploaded.size > 5 * 1024 * 1024:
+                return Response({'detail': 'Logo image must be 5 MB or smaller.'}, status=status.HTTP_400_BAD_REQUEST)
+            try:
+                img = Image.open(uploaded)
+                img = ImageOps.exif_transpose(img)
+                if img.mode not in ('RGB', 'RGBA'):
+                    img = img.convert('RGBA')
+                img = ImageOps.fit(img, (256, 256), method=Image.Resampling.LANCZOS)
+                buf = BytesIO()
+                img.save(buf, format='WEBP', quality=82, method=4)
+                webp_bytes = buf.getvalue()
+            except Exception:
+                return Response({'detail': 'Invalid or unsupported image file.'}, status=status.HTTP_400_BAD_REQUEST)
+
+            old_name = school.logo.name if school.logo else None
+            filename = f"s{school.id}_{uuid.uuid4().hex[:10]}.webp"
+            school.logo.save(filename, ContentFile(webp_bytes), save=True)
+            if old_name and old_name != school.logo.name:
+                try:
+                    school.logo.storage.delete(old_name)
+                except Exception:
+                    pass
+            return Response({
+                'status': 'success',
+                'logo_url': get_absolute_media_url(school.logo, request),
+                'size_kb': round(len(webp_bytes) / 1024, 1),
+                'message': 'Academy logo updated!',
+            })
+
+        # 0c. Delete Academy Logo
+        if action == 'delete_school_logo':
+            old_name = school.logo.name if school.logo else None
+            if old_name:
+                try:
+                    school.logo.storage.delete(old_name)
+                except Exception:
+                    pass
+                school.logo = None
+                school.save(update_fields=['logo', 'updated_at'])
+            return Response({'status': 'success', 'logo_url': None, 'message': 'Academy logo removed.'})
 
         # 1. Update School Security / Join PIN / Approval Gate
         if action in ('update_security', 'regenerate_join_code'):

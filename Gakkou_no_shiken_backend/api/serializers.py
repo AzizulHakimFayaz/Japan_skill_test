@@ -35,12 +35,14 @@ from accounts.geolocation import get_country_flag
 
 class PartnerSchoolSummarySerializer(serializers.ModelSerializer):
     flag = serializers.SerializerMethodField()
+    logo_url = serializers.SerializerMethodField()
 
     class Meta:
         model = PartnerSchool
         fields = [
             'id',
             'name',
+            'logo_url',
             'slug',
             'country',
             'flag',
@@ -53,6 +55,9 @@ class PartnerSchoolSummarySerializer(serializers.ModelSerializer):
 
     def get_flag(self, obj):
         return get_country_flag(obj.country) if obj.country else '🏫'
+
+    def get_logo_url(self, obj):
+        return get_absolute_media_url(obj.logo, self.context.get('request'))
 
 
 class UserProfileSerializer(serializers.ModelSerializer):
@@ -110,6 +115,7 @@ class UserSerializer(serializers.ModelSerializer):
                 return {
                     'id': school.id,
                     'name': school.name,
+                    'logo_url': get_absolute_media_url(school.logo, self.context.get('request')),
                     'slug': school.slug,
                     'is_active': school.is_active,
                     'approval_status': 'approved' if school.is_active else 'pending',

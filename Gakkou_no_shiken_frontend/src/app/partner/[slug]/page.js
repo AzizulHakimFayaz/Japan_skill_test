@@ -1251,8 +1251,13 @@ export default function PartnerSchoolDashboardPage() {
           {/* Academy Brand Header */}
           <div className="flex items-center justify-between lg:justify-start gap-2 sm:gap-3 px-0.5 sm:px-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#DB1A1A] text-white flex items-center justify-center shadow-sm shrink-0">
-                <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#DB1A1A] text-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+                {school?.logo_url ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img src={school.logo_url} alt={school.name} className="w-full h-full object-cover" />
+                ) : (
+                  <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
+                )}
               </div>
               <div className="min-w-0">
                 <div className="text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white truncate">
@@ -2993,11 +2998,13 @@ export default function PartnerSchoolDashboardPage() {
           </div>
         )}
 
-        {/* TAB 8: SENSEI PROFILE */}
+        {/* TAB 8: ACADEMY & SENSEI PROFILE */}
         {activeNav === 'profile' && (
           <SenseiProfileSettingsPanel
             mode="profile"
-            schoolName={school?.name || ''}
+            school={school}
+            accessKey={accessKey}
+            onSchoolUpdated={() => fetchDashboard(accessKey)}
             onToast={(msg) => {
               setToast(msg);
               setTimeout(() => setToast(''), 3000);
@@ -3009,7 +3016,8 @@ export default function PartnerSchoolDashboardPage() {
         {activeNav === 'settings' && (
           <SenseiProfileSettingsPanel
             mode="settings"
-            schoolName={school?.name || ''}
+            school={school}
+            accessKey={accessKey}
             onToast={(msg) => {
               setToast(msg);
               setTimeout(() => setToast(''), 3000);
