@@ -307,10 +307,10 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
           </p>
         </div>
 
-        {/* Candidate Photo + Formal Bilingual Key-Value Details */}
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-8 pt-2 px-1 sm:px-4">
-          {/* Left: Candidate Portrait Photo */}
-          <div className="w-28 h-32 sm:w-32 sm:h-36 rounded-lg overflow-hidden border border-slate-300 bg-slate-100 shadow-xs shrink-0 flex items-center justify-center">
+        {/* Candidate Large Portrait Photo + Formal Bilingual Key-Value Details */}
+        <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-5 sm:gap-8 pt-1">
+          {/* Left: Large Candidate Portrait Photo (2026 Format) */}
+          <div className="w-44 h-44 sm:w-56 sm:h-52 rounded-md overflow-hidden border border-slate-300 bg-slate-100 shadow-xs shrink-0 flex items-center justify-center">
             {candidateAvatarUrl ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
@@ -319,38 +319,38 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 flex flex-col items-center justify-center text-slate-500 p-2 text-center">
-                <div className="w-12 h-12 rounded-full bg-[#2C687B] text-white font-black text-xl flex items-center justify-center mb-1.5">
+              <div className="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 flex flex-col items-center justify-center text-slate-500 p-3 text-center">
+                <div className="w-16 h-16 rounded-full bg-[#2C687B] text-white font-black text-2xl flex items-center justify-center mb-2">
                   {candidateDisplayName.replace(/^@/, '').slice(0, 1).toUpperCase()}
                 </div>
-                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                  No Photo Set
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Candidate Photo
                 </span>
               </div>
             )}
           </div>
 
-          {/* Right: Bilingual Metadata Rows */}
-          <div className="flex-1 w-full space-y-2 text-xs sm:text-sm">
+          {/* Right: Crisp Bilingual Metadata Rows */}
+          <div className="flex-1 w-full flex flex-col justify-between space-y-2 text-xs sm:text-sm py-0.5">
             {[
               { ja: '受験番号', en: 'Mock Attempt ID', val: mockRefCode, mono: true },
               { ja: '氏名', en: 'Name', val: candidateDisplayName.toUpperCase(), bold: true },
-              { ja: '国籍・地域', en: 'Country / Region', val: candidateCountry },
+              { ja: '国籍・地域', en: 'Nationality / Region', val: candidateCountry },
               { ja: '模擬試験名', en: 'Mock Exam', val: test.title },
-              { ja: '受験地', en: 'Test Location', val: 'Online CBT (Gakkou No Shiken)' },
+              { ja: '受験地', en: 'Test Location', val: `${candidateCountry} (Online CBT)` },
               { ja: '受験日', en: 'Test Date', val: `${ymdDate} (yyyy/mm/dd)`, mono: true },
             ].map((row) => (
-              <div key={row.en} className="grid grid-cols-12 items-baseline gap-2 border-b border-slate-100 pb-1.5 last:border-b-0">
-                <div className="col-span-5 sm:col-span-4 leading-tight">
-                  <span className="font-bold text-slate-900 block text-xs sm:text-sm">{row.ja}</span>
+              <div key={row.en} className="grid grid-cols-12 items-baseline gap-2">
+                <div className="col-span-5 leading-tight">
+                  <span className="font-bold text-slate-900 block text-xs sm:text-[13px]">{row.ja}</span>
                   <span className="text-[10px] font-semibold text-slate-500 block">{row.en}</span>
                 </div>
                 <div
-                  className={`col-span-7 sm:col-span-8 text-slate-900 flex items-baseline gap-2 ${
+                  className={`col-span-7 text-slate-900 flex items-baseline gap-2 ${
                     row.bold ? 'font-black tracking-wide' : 'font-semibold'
                   } ${row.mono ? 'font-mono' : ''}`}
                 >
-                  <span className="text-slate-400">:</span>
+                  <span className="text-slate-500">:</span>
                   <span className="break-words">{row.val}</span>
                 </div>
               </div>
@@ -358,168 +358,174 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
           </div>
         </div>
 
-        {/* Intro Line */}
-        <div className="pt-1 text-xs sm:text-sm text-slate-800 leading-snug">
-          <p className="font-bold">模擬試験の結果をお知らせします。</p>
-          <p className="text-slate-600">Your mock test results are as follows.</p>
-        </div>
-
-        {/* Formal Bordered Assessment Result Box */}
-        <div className="border border-slate-400 rounded-md p-4 sm:p-6 space-y-6 bg-white">
-          {/* Score Header Row */}
-          <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-3">
-            <div className="flex items-baseline gap-3">
-              <div className="leading-tight">
-                <span className="text-sm sm:text-base font-black text-slate-900 block">総合得点 :</span>
-                <span className="text-[10px] sm:text-xs font-bold text-slate-500 block">Total Score</span>
-              </div>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl sm:text-3xl font-black font-mono text-slate-950">
-                  {test.category === 'skill' ? `${attempt.percentage}%` : attempt.scaled_score}
-                </span>
-                <span className="text-xs sm:text-sm font-bold text-slate-700 leading-tight">
-                  {test.category === 'skill' ? `(${attempt.score}/${attempt.total_questions})` : '点'}
-                  <span className="block text-[10px] font-semibold text-slate-500">
-                    {test.category === 'skill' ? 'correct' : 'points'}
+        {/* Formal Bordered 2026 Assessment Result Box */}
+        <div className="border border-slate-400 rounded-sm p-4 sm:p-6 space-y-6 bg-white">
+          {/* Score & Assessment Results Header Row */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            {/* Left: Total Score + Assessment Level */}
+            <div className="md:col-span-6 space-y-3">
+              <div className="grid grid-cols-12 items-baseline gap-2">
+                <div className="col-span-6 leading-tight">
+                  <span className="text-sm sm:text-base font-bold text-slate-900 block">総合得点:</span>
+                  <span className="text-[11px] font-medium text-slate-600 block">Total Score</span>
+                </div>
+                <div className="col-span-6">
+                  <span className="text-2xl sm:text-3xl font-black font-sans text-slate-950">
+                    {test.category === 'skill' ? `${attempt.percentage}%` : attempt.scaled_score}
                   </span>
-                </span>
+                  {test.category === 'skill' && (
+                    <span className="text-xs font-semibold text-slate-500 ml-1.5">
+                      ({attempt.score}/{attempt.total_questions})
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-12 items-baseline gap-2">
+                <div className="col-span-6 leading-tight">
+                  <span className="text-sm sm:text-base font-bold text-slate-900 block">判定結果:</span>
+                  <span className="text-[11px] font-medium text-slate-600 block">Assessment Results</span>
+                </div>
+                <div className="col-span-6 leading-tight">
+                  <span className="text-xl sm:text-2xl font-black text-slate-950 block">
+                    {attempt.assessment_level}
+                  </span>
+                  <span className="text-[11px] font-semibold text-slate-700 block mt-0.5">
+                    {test.category === 'skill'
+                      ? attempt.passed
+                        ? '(合格基準到達, passed 60%)'
+                        : '(合格基準未到達, below 60%)'
+                      : attempt.passed
+                      ? '(A2到達, reached A2)'
+                      : '(A2未到達, not reached A2)'}
+                  </span>
+                </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-baseline gap-4 sm:gap-6 text-xs text-slate-700">
+            {/* Right: Range of Scores & Passing Thresholds */}
+            <div className="md:col-span-6 space-y-2 text-xs sm:text-[13px] text-slate-800 md:pl-4">
               {test.category === 'skill' ? (
                 <>
                   <div className="leading-tight">
-                    <span className="font-bold">(得点範囲 : 0 - 100%</span>
-                    <span className="block text-[10px] text-slate-500">Range of Scores</span>
+                    <span className="font-bold block">得点範囲: 0-100%</span>
+                    <span className="text-[11px] text-slate-600 block">Range of Scores</span>
                   </div>
                   <div className="leading-tight">
-                    <span className="font-bold">判定基準点 : 60% 以上)</span>
-                    <span className="block text-[10px] text-slate-500">Passing Score</span>
+                    <span className="font-bold block">判定基準点: 60% 以上 (Pass Standard)</span>
+                    <span className="text-[11px] text-slate-600 block">Passing Score</span>
                   </div>
                 </>
               ) : (
                 <>
                   <div className="leading-tight">
-                    <span className="font-bold">(得点範囲 : 10 - 250 点</span>
-                    <span className="block text-[10px] text-slate-500">Range of Scores &nbsp; points</span>
+                    <span className="font-bold block">得点範囲: 10-250</span>
+                    <span className="text-[11px] text-slate-600 block">Range of Scores</span>
                   </div>
                   <div className="leading-tight">
-                    <span className="font-bold">判定基準点 : 200 点)</span>
-                    <span className="block text-[10px] text-slate-500">Passing Score &nbsp; points</span>
+                    <span className="font-bold block">判定基準点 A1: 145, A2.1: 175, A2.2(A2): 200</span>
+                    <span className="text-[11px] text-slate-600 block">Passing Score</span>
                   </div>
                 </>
               )}
             </div>
           </div>
 
-          {/* Warm Orange -> Yellow -> Green Gradient Score Scale Bar (Exact Reference Style) */}
-          <div className="pt-4 pb-2">
+          {/* 2026 Pink -> Orange -> Yellow -> Green Score Scale Bar with A1 / A2.1 / A2.2(A2) Ticks */}
+          <div className="pt-5 pb-2">
             {test.category === 'skill' ? (
               <div className="space-y-1.5">
-                <div className="relative w-full py-2">
+                <div className="relative w-full py-1.5">
                   <div
-                    className="w-full h-3 rounded-full shadow-inner"
+                    className="w-full h-3.5"
                     style={{
                       background:
-                        'linear-gradient(90deg, #ea8c2e 0%, #f5b942 40%, #d6d94c 60%, #7ac143 82%, #4caf50 100%)',
+                        'linear-gradient(90deg, #fce4ec 0%, #ec407a 42%, #f59e0b 60%, #a3e635 82%, #65a30d 100%)',
                     }}
                   />
-                  {/* 60% Passing Tick */}
-                  <div className="absolute left-[60%] top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
-                  <div className="absolute left-0 top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
-                  <div className="absolute right-0 top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
-                  {/* Score Marker Circle */}
+                  <div className="absolute left-0 top-0.5 bottom-0.5 w-[3px] bg-slate-950" />
+                  <div className="absolute left-[60%] top-0.5 bottom-0.5 w-[3px] bg-slate-950" />
+                  <div className="absolute right-0 top-0.5 bottom-0.5 w-[3px] bg-slate-950" />
                   <div
                     className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center"
                     style={{ left: `${Math.min(100, Math.max(0, attempt.percentage))}%` }}
                   >
-                    <span className="absolute -top-6 text-xs font-black font-mono text-slate-900 whitespace-nowrap">
+                    <span className="absolute -top-6 text-xs font-bold text-slate-800 whitespace-nowrap">
                       {attempt.percentage}%
                     </span>
-                    <div className="w-4 h-4 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center shadow">
-                      <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                    <div className="w-5 h-5 rounded-full border-2 border-white bg-white flex items-center justify-center shadow-md ring-1 ring-amber-400">
+                      <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                     </div>
                   </div>
                 </div>
-                <div className="relative w-full h-4 text-[11px] font-bold text-slate-700 font-mono">
-                  <span className="absolute left-0">0%</span>
-                  <span className="absolute left-[60%] -translate-x-1/2 text-slate-900">60%</span>
-                  <span className="absolute right-0">100%</span>
+                <div className="relative w-full h-9 text-xs text-slate-700">
+                  <span className="absolute left-0 font-semibold">0%</span>
+                  <div className="absolute left-[60%] -translate-x-1/2 text-center leading-tight">
+                    <span className="font-semibold block">60%</span>
+                    <span className="font-black text-slate-900">Pass</span>
+                  </div>
+                  <span className="absolute right-0 font-semibold">100%</span>
                 </div>
               </div>
             ) : (
               <div className="space-y-1.5">
-                <div className="relative w-full py-2">
+                <div className="relative w-full py-1.5">
                   <div
-                    className="w-full h-3 rounded-full shadow-inner"
+                    className="w-full h-3.5"
                     style={{
                       background:
-                        'linear-gradient(90deg, #ea8c2e 0%, #f5b942 35%, #d6d94c 68%, #7ac143 84%, #4caf50 100%)',
+                        'linear-gradient(90deg, #fde8ef 0%, #f594b7 30%, #e94b86 56.25%, #f28c28 66%, #f8d43c 79.16%, #88c431 100%)',
                     }}
                   />
-                  {/* 10, 200, 250 Vertical Ticks */}
-                  <div className="absolute left-0 top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
-                  <div className="absolute left-[79.16%] top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
-                  <div className="absolute right-0 top-0.5 bottom-0.5 w-0.5 bg-slate-900" />
+                  {/* Crisp Black Ticks: 10, 145 (A1), 175 (A2.1), 200 (A2.2), 250 */}
+                  <div className="absolute left-0 top-0.5 bottom-0.5 w-[3px] bg-slate-950" />
+                  <div className="absolute left-[56.25%] top-0.5 bottom-0.5 w-[3px] bg-slate-950" />
+                  <div className="absolute left-[68.75%] top-0.5 bottom-0.5 w-[3px] bg-slate-950" />
+                  <div className="absolute left-[79.16%] top-0.5 bottom-0.5 w-[3px] bg-slate-950" />
+                  <div className="absolute right-0 top-0.5 bottom-0.5 w-[3px] bg-slate-950" />
+
                   {/* Candidate Score Marker Circle */}
                   <div
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center"
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center z-10"
                     style={{ left: `${Math.min(100, Math.max(0, attempt.scaled_score_percent))}%` }}
                   >
-                    <span className="absolute -top-6 text-xs font-black font-mono text-slate-900 whitespace-nowrap">
+                    <span className="absolute -top-6 text-xs font-bold text-slate-800 whitespace-nowrap">
                       {attempt.scaled_score}
                     </span>
-                    <div className="w-4 h-4 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center shadow">
-                      <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                    <div className="w-5 h-5 rounded-full border-2 border-white bg-white flex items-center justify-center shadow-md ring-1 ring-amber-400">
+                      <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                     </div>
                   </div>
                 </div>
-                <div className="relative w-full h-4 text-[11px] font-bold text-slate-700 font-mono">
-                  <span className="absolute left-0">10</span>
-                  <span className="absolute left-[79.16%] -translate-x-1/2 text-slate-900">200</span>
-                  <span className="absolute right-0">250</span>
+
+                <div className="relative w-full h-9 text-[11px] sm:text-xs text-slate-700">
+                  <span className="absolute left-0 font-semibold">10</span>
+                  <div className="absolute left-[56.25%] -translate-x-1/2 text-center leading-tight">
+                    <span className="font-semibold block">145</span>
+                    <span className="font-black text-slate-900">A1</span>
+                  </div>
+                  <div className="absolute left-[68.75%] -translate-x-1/2 text-center leading-tight">
+                    <span className="font-semibold block">175</span>
+                    <span className="font-black text-slate-900">A2.1</span>
+                  </div>
+                  <div className="absolute left-[79.16%] -translate-x-1/2 text-center leading-tight">
+                    <span className="font-semibold block">200</span>
+                    <span className="font-black text-slate-900 whitespace-nowrap">
+                      <span className="sm:hidden">A2.2</span>
+                      <span className="hidden sm:inline">A2.2(A2)</span>
+                    </span>
+                  </div>
+                  <span className="absolute right-0 font-semibold">250</span>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Bilingual Assessment Verdict Statement */}
-          <div className="space-y-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed pt-1">
-            {attempt.passed ? (
-              <>
-                <p className="font-bold text-slate-900">
-                  {test.category === 'skill'
-                    ? 'あなたは学校の試験（GNS）模擬試験において、特定技能評価試験の合格基準（60%以上）に達していると判定されました。'
-                    : 'あなたは学校の試験（GNS）模擬試験において、ある程度日常会話ができ、生活に支障がない程度の日本語能力水準（CEFR A2）に達していると判定されました。'}
-                </p>
-                <p className="text-slate-600 text-xs sm:text-[13px]">
-                  {test.category === 'skill'
-                    ? 'You were assessed on this Gakkou No Shiken mock test to have met the 60% passing benchmark for Specified Skilled Worker (SSW) preparation.'
-                    : 'You were assessed on this Gakkou No Shiken mock test to have reached a level of Japanese language proficiency (CEFR A2) to be able to engage in everyday conversation to a certain extent and without difficulties in daily life.'}
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="font-bold text-slate-900">
-                  {test.category === 'skill'
-                    ? '今回の模擬試験では合格基準（60%）に達しませんでした（現在の判定：不合格）。'
-                    : `今回の模擬試験では判定基準点（200点）に達しませんでした（現在の判定：${attempt.assessment_level}）。`}
-                </p>
-                <p className="text-slate-600 text-xs sm:text-[13px]">
-                  {test.category === 'skill'
-                    ? 'Your simulated score is currently below the 60% passing threshold. Review your weakest sections below and retake a mock test to pass.'
-                    : `Your simulated score (${attempt.scaled_score}/250 — ${attempt.assessment_level}) is currently below the 200-point CEFR A2 passing threshold. Review your section accuracy below and practice again.`}
-                </p>
-              </>
-            )}
-          </div>
-
-          {/* Section-by-Section Accuracy Bars (Warm Orange -> Green Gradient) */}
-          <div className="space-y-4 pt-4 border-t border-slate-200">
+          {/* Section-by-Section Accuracy Bars (Clean 2026 Grey Bar + White/Amber Dot) */}
+          <div className="space-y-4 pt-2">
             <div className="text-xs sm:text-sm leading-snug">
-              <h3 className="font-bold text-slate-900">セクション毎の正答率は次のとおりです。</h3>
-              <p className="text-slate-600 text-xs">The percentage of correct answers for each section are as follows.</p>
+              <h3 className="font-bold text-slate-900">セクション毎の正答率:</h3>
+              <p className="text-slate-600 text-xs">Percentage of Correct Answers for Each Section</p>
             </div>
 
             <div className="space-y-4 pt-1">
@@ -530,22 +536,16 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
                     <div className="text-slate-600 text-[11px]">{secData.name_en}</div>
                   </div>
                   <div className="sm:col-span-8 relative py-3">
-                    <div
-                      className="w-full h-2.5 rounded-full shadow-inner"
-                      style={{
-                        background:
-                          'linear-gradient(90deg, #ea8c2e 0%, #f5b942 40%, #c8d94c 72%, #7ac143 100%)',
-                      }}
-                    />
+                    <div className="w-full h-3.5 bg-[#D4D4D8]" />
                     <div
                       className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center"
                       style={{ left: `${Math.min(100, Math.max(0, secData.pct))}%` }}
                     >
-                      <span className="absolute -top-5 text-[11px] font-black font-mono text-slate-900 whitespace-nowrap">
+                      <span className="absolute -top-5 text-[11px] font-bold text-slate-800 whitespace-nowrap">
                         {secData.pct}%
                       </span>
-                      <div className="w-4 h-4 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center shadow">
-                        <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                      <div className="w-5 h-5 rounded-full border-2 border-white bg-white flex items-center justify-center shadow-md ring-1 ring-amber-400">
+                        <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                       </div>
                     </div>
                   </div>
