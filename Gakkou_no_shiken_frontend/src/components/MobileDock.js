@@ -19,8 +19,14 @@ export default function MobileDock() {
   const isTools = pathname?.startsWith('/tools');
   const isGameZone = pathname?.startsWith('/game-zone');
   const isLeaderboard = pathname?.includes('/leaderboard');
+  const ownedSchoolSlug = user?.owned_partner_school?.slug || null;
+  const profileHref = ownedSchoolSlug
+    ? `/partner/${encodeURIComponent(ownedSchoolSlug)}?tab=profile`
+    : '/student-portal?tab=profile';
+
   const isProfile =
     pathname?.startsWith('/student-portal') ||
+    (ownedSchoolSlug && pathname?.startsWith(`/partner/${ownedSchoolSlug}`)) ||
     pathname?.includes('/my-results') ||
     pathname?.includes('/login') ||
     pathname?.includes('/signup');
@@ -80,10 +86,10 @@ export default function MobileDock() {
           <span className="text-[10px] leading-tight">Ranks</span>
         </Link>
 
-        {/* Tab 5: Profile / Login */}
+        {/* Tab 5: Profile / Login (Role-aware: Sensei -> Sensei Portal Profile, Student -> Student Portal Profile) */}
         {isAuthenticated && user ? (
           <Link
-            href="/student-portal?tab=profile"
+            href={profileHref}
             className={`flex flex-col items-center justify-center gap-0.5 py-1 transition-all ${
               isProfile ? 'text-japan-red dark:text-rose-400 font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
             }`}

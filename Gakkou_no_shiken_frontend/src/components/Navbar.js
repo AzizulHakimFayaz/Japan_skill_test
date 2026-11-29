@@ -694,29 +694,6 @@ export default function Navbar() {
                     <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
                   </a>
                 )}
-                <Link
-                  href="/student-portal?tab=profile"
-                  className="flex items-center gap-1.5 group p-1 pr-2 rounded-2xl hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap shrink-0"
-                >
-                  <span className="w-7 h-7 xl:w-8 xl:h-8 rounded-xl bg-gradient-to-tr from-japan-red via-rose-600 to-amber-500 text-white text-xs font-black flex items-center justify-center shadow-md shadow-red-500/20 group-hover:scale-105 transition-transform shrink-0 overflow-hidden">
-                    {user.profile?.avatar_url ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={user.profile.avatar_url}
-                        alt={user.username}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    ) : (
-                      user.username?.slice(0, 1).toUpperCase()
-                    )}
-                  </span>
-                  <span className="text-xs xl:text-sm text-slate-800 dark:text-slate-200 font-extrabold group-hover:text-japan-red dark:group-hover:text-rose-400 transition-colors max-w-[80px] xl:max-w-[120px] truncate">
-                    {user.username}
-                  </span>
-                </Link>
                 <button
                   onClick={logout}
                   className="text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1.5 rounded-xl transition-all border border-slate-200 dark:border-slate-700 cursor-pointer flex items-center gap-1 whitespace-nowrap shrink-0"

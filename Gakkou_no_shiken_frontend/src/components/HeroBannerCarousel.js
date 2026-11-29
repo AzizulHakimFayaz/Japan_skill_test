@@ -196,7 +196,7 @@ export default function HeroBannerCarousel() {
   // Reusable circular avatar on the RIGHT side
   const renderRoundAvatar = (sizeClass = 'w-28 h-28 text-3xl') => (
     <Link
-      href={isSensei ? `/partner/${encodeURIComponent(ownedSchool.slug)}` : '/student-portal?tab=profile'}
+      href={isSensei ? `/partner/${encodeURIComponent(ownedSchool.slug)}?tab=profile` : '/student-portal?tab=profile'}
       title="View profile"
       className={`${sizeClass} rounded-full ring-2 ring-[#CBE5E3] dark:ring-slate-700 bg-gradient-to-tr from-[#2C687B] to-japan-red text-white font-black flex items-center justify-center overflow-hidden shrink-0 shadow-md hover:scale-105 transition-transform`}
     >

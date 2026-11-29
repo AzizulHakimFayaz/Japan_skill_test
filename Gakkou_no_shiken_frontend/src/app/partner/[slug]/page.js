@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/components/AuthContext';
 import SenseiCourseStudio from '@/components/SenseiCourseStudio';
+import SenseiProfileSettingsPanel from '@/components/SenseiProfileSettingsPanel';
 import {
   getPartnerDashboard,
   getPartnerDashboardCsvUrl,
@@ -48,6 +49,8 @@ import {
   LogIn,
   Video,
   Calendar,
+  User,
+  Settings,
 } from 'lucide-react';
 
 const NOTE_CATEGORY_META = {
@@ -159,7 +162,7 @@ export default function PartnerSchoolDashboardPage() {
     if (modeParam === 'classroom') {
       setViewMode('classroom');
     }
-    if (['dashboard', 'courses', 'schedule', 'students', 'exams', 'library', 'notices', 'attempts', 'security'].includes(tabParam)) {
+    if (['dashboard', 'courses', 'schedule', 'students', 'exams', 'library', 'notices', 'attempts', 'security', 'profile', 'settings'].includes(tabParam)) {
       setActiveNav(tabParam);
     }
     setAccessKey(resolvedKey);
@@ -1228,6 +1231,8 @@ export default function PartnerSchoolDashboardPage() {
     { id: 'notices', label: 'Notice Board', icon: Bell, count: notifications.length },
     { id: 'attempts', label: 'Attendance & Scores', icon: Award },
     { id: 'security', label: 'Anti-Leak & PIN', icon: ShieldCheck },
+    { id: 'profile', label: 'Profile', icon: User },
+    { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
   return (
@@ -2986,6 +2991,30 @@ export default function PartnerSchoolDashboardPage() {
               </div>
             </div>
           </div>
+        )}
+
+        {/* TAB 8: SENSEI PROFILE */}
+        {activeNav === 'profile' && (
+          <SenseiProfileSettingsPanel
+            mode="profile"
+            schoolName={school?.name || ''}
+            onToast={(msg) => {
+              setToast(msg);
+              setTimeout(() => setToast(''), 3000);
+            }}
+          />
+        )}
+
+        {/* TAB 9: SENSEI SETTINGS (Color Theme & Display Mode) */}
+        {activeNav === 'settings' && (
+          <SenseiProfileSettingsPanel
+            mode="settings"
+            schoolName={school?.name || ''}
+            onToast={(msg) => {
+              setToast(msg);
+              setTimeout(() => setToast(''), 3000);
+            }}
+          />
         )}
       </main>
 
