@@ -916,3 +916,25 @@ class PartnerScheduleEventAdmin(admin.ModelAdmin):
     list_display = ('title', 'school', 'event_type', 'event_date', 'start_time_label', 'target_batch')
     list_filter = ('school', 'event_type', 'event_date')
     search_fields = ('title', 'school__name', 'target_batch')
+
+
+from .models import UserLoginEvent
+
+
+@admin.register(UserLoginEvent)
+class UserLoginEventAdmin(admin.ModelAdmin):
+    list_display = ('user', 'event_type', 'logged_in_at', 'last_seen_at', 'duration_display', 'device_type', 'ip_address')
+    list_filter = ('event_type', 'device_type', 'logged_in_at')
+    search_fields = ('user__username', 'user__email', 'user__first_name', 'ip_address')
+    date_hierarchy = 'logged_in_at'
+    readonly_fields = ('user', 'event_type', 'logged_in_at', 'last_seen_at', 'duration_seconds', 'device_type', 'ip_address', 'user_agent')
+    list_per_page = 50
+
+    @admin.display(description='Stay Duration')
+    def duration_display(self, obj):
+        mins = round(obj.duration_seconds / 60.0, 1)
+        if mins >= 60:
+            return f"{mins / 60:.1f} hr ({int(mins)}m)"
+        if mins > 0:
+            return f"{mins:.1f} min"
+        return "< 1 min"

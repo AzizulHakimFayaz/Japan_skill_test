@@ -760,6 +760,158 @@ class SitePopupNotice(models.Model):
         return f"[{self.get_popup_type_display()}] {self.title}"
 
 
+class UserLoginEvent(models.Model):
+    """
+    Tracks every user login & returning visit with exact start/end timestamps
+    and session stay duration for repetitiveness, retention, and peak-hour analysis.
+    """
+
+    class EventType(models.TextChoices):
+        PASSWORD_LOGIN = 'password_login', 'Password Login'
+        GOOGLE_LOGIN = 'google_login', 'Google Sign-In'
+        SIGNUP = 'signup', 'New Registration'
+        SESSION_RETURN = 'session_return', 'Returning Visit (Active Session)'
+
+    class DeviceType(models.TextChoices):
+        MOBILE = 'mobile', 'Mobile'
+        TABLET = 'tablet', 'Tablet'
+        DESKTOP = 'desktop', 'Desktop'
+        UNKNOWN = 'unknown', 'Unknown'
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='login_events',
+        db_index=True,
+    )
+    event_type = models.CharField(
+        max_length=24,
+        choices=EventType.choices,
+        default=EventType.PASSWORD_LOGIN,
+        db_index=True,
+    )
+    logged_in_at = models.DateTimeField(default=timezone.now, db_index=True)
+    last_seen_at = models.DateTimeField(default=timezone.now, db_index=True)
+    duration_seconds = models.PositiveIntegerField(
+        default=0,
+        help_text="Estimated active stay duration for this login/visit session in seconds.",
+    )
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    device_type = models.CharField(
+        max_length=16,
+        choices=DeviceType.choices,
+        default=DeviceType.UNKNOWN,
+    )
+    user_agent = models.CharField(max_length=255, blank=True, default='')
+
+    class Meta:
+        ordering = ['-logged_in_at']
+        verbose_name = 'User Login & Session Event'
+        verbose_name_plural = 'User Login & Session Events'
+        indexes = [
+            models.Index(fields=['user', '-logged_in_at']),
+            models.Index(fields=['user', '-last_seen_at']),
+            models.Index(fields=['event_type', '-logged_in_at']),
+        ]
+
+    @property
+    def duration_minutes(self):
+        return round(self.duration_seconds / 60.0, 1)
+
+    @classmethod
+    def detect_device_type(cls, ua_string: str) -> str:
+        ua = (ua_string or '').lower()
+        if not ua:
+            return cls.DeviceType.UNKNOWN
+        if 'ipad' in ua or 'tablet' in ua:
+            return cls.DeviceType.TABLET
+        if any(k in ua for k in ('mobile', 'android', 'iphone', 'ipod', 'blackberry', 'opera mini', 'iemobile')):
+            return cls.DeviceType.MOBILE
+        return cls.DeviceType.DESKTOP
+
+    @staticmethod
+    def _extract_ip_and_ua(request=None, ip_address=None):
+        ua = ''
+        ip = ip_address
+        if request is not None:
+            meta = getattr(request, 'META', {}) or {}
+            ua = str(meta.get('HTTP_USER_AGENT') or '')[:255]
+            if not ip:
+                xff = meta.get('HTTP_X_FORWARDED_FOR', '')
+                if xff:
+                    ip = xff.split(',')[0].strip()
+                else:
+                    ip = meta.get('REMOTE_ADDR')
+        return ip or None, ua
+
+    @classmethod
+    def record_login(cls, user, event_type='password_login', request=None, ip_address=None):
+        """Creates a new login event row. Non-blocking so auth never fails."""
+        if not user or not getattr(user, 'pk', None):
+            return None
+        try:
+            now = timezone.now()
+            ip, ua = cls._extract_ip_and_ua(request=request, ip_address=ip_address)
+            return cls.objects.create(
+                user=user,
+                event_type=event_type,
+                logged_in_at=now,
+                last_seen_at=now,
+                duration_seconds=0,
+                ip_address=ip,
+                device_type=cls.detect_device_type(ua),
+                user_agent=ua,
+            )
+        except Exception:
+            return None
+
+    @classmethod
+    def touch_activity(
+        cls,
+        user,
+        request=None,
+        ip_address=None,
+        session_gap_minutes: int = 30,
+        min_touch_interval_seconds: int = 60,
+    ):
+        """
+        Extends the user's current active visit (updating last_seen_at & duration_seconds)
+        or opens a new `session_return` visit if the user was away for >= session_gap_minutes.
+        """
+        if not user or not getattr(user, 'pk', None):
+            return None
+        try:
+            now = timezone.now()
+            latest = cls.objects.filter(user=user).order_by('-last_seen_at').first()
+            gap_seconds = session_gap_minutes * 60
+            if latest is None or (now - latest.last_seen_at).total_seconds() >= gap_seconds:
+                ip, ua = cls._extract_ip_and_ua(request=request, ip_address=ip_address)
+                return cls.objects.create(
+                    user=user,
+                    event_type=cls.EventType.SESSION_RETURN,
+                    logged_in_at=now,
+                    last_seen_at=now,
+                    duration_seconds=0,
+                    ip_address=ip,
+                    device_type=cls.detect_device_type(ua),
+                    user_agent=ua,
+                )
+
+            since_last_touch = (now - latest.last_seen_at).total_seconds()
+            if since_last_touch >= min_touch_interval_seconds:
+                new_duration = max(0, int((now - latest.logged_in_at).total_seconds()))
+                cls.objects.filter(pk=latest.pk).update(
+                    last_seen_at=now,
+                    duration_seconds=new_duration,
+                )
+            return latest
+        except Exception:
+            return None
+
+    def __str__(self):
+        return f"{self.user.username} ({self.get_event_type_display()}) @ {self.logged_in_at:%Y-%m-%d %H:%M}"
+
+
 
 
 

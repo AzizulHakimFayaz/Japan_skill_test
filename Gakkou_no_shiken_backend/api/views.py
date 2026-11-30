@@ -32,6 +32,7 @@ from accounts.models import (
     PartnerAssignedExam,
     PartnerStudyNote,
     PartnerNotification,
+    UserLoginEvent,
 )
 from accounts.schema_sync import ensure_schema_synced
 from accounts.geolocation import get_client_ip, lookup_ip_country, resolve_user_country_and_flag, get_country_flag
@@ -924,6 +925,7 @@ class RegisterAPIView(APIView):
             user = serializer.save()
             update_last_login(None, user)
             client_ip = get_client_ip(request)
+            UserLoginEvent.record_login(user, UserLoginEvent.EventType.SIGNUP, request=request, ip_address=client_ip)
             if client_ip:
                 profile, _ = UserProfile.objects.get_or_create(user=user)
                 profile.last_known_ip = client_ip
@@ -1002,6 +1004,7 @@ class LoginAPIView(APIView):
 
             update_last_login(None, user)
             client_ip = get_client_ip(request)
+            UserLoginEvent.record_login(user, UserLoginEvent.EventType.PASSWORD_LOGIN, request=request, ip_address=client_ip)
             if client_ip:
                 profile, _ = UserProfile.objects.get_or_create(user=user)
                 update_fields = []
@@ -1273,6 +1276,12 @@ class GoogleAuthAPIView(APIView):
                     profile.country_source = UserProfile.CountrySource.IP
             profile.save()
         update_last_login(None, user)
+        UserLoginEvent.record_login(
+            user,
+            UserLoginEvent.EventType.SIGNUP if is_new_user else UserLoginEvent.EventType.GOOGLE_LOGIN,
+            request=request,
+            ip_address=client_ip,
+        )
 
         tokens = get_tokens_for_user(user)
         welcome_name = user.first_name or user.username
@@ -4014,6 +4023,33 @@ class PartnerStudentClassroomAPIView(APIView):
             return Response({'status': 'ok'})
 
         return Response({'detail': 'Invalid classroom action.'}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class AdminLoginAnalyticsAPIView(APIView):
+    """
+    Staff-only API for analyzing repetitive user logins, exact login timestamps,
+    active days, max streak, retention span, and maximum stay duration per user.
+    GET /api/admin/login-analytics/?days=30&username=&user_id=&event_type=&limit=100
+    """
+    permission_classes = [permissions.IsAdminUser]
+
+    def get(self, request):
+        from accounts.login_analytics import compute_login_analytics
+
+        days = request.query_params.get('days', '30')
+        username = request.query_params.get('username')
+        user_id = request.query_params.get('user_id')
+        event_type = request.query_params.get('event_type')
+        limit = request.query_params.get('limit', '100')
+
+        data = compute_login_analytics(
+            days=days,
+            username=username,
+            user_id=user_id,
+            event_type=event_type,
+            limit=limit,
+        )
+        return Response(data, status=status.HTTP_200_OK)
 
 
 

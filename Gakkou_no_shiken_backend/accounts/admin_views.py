@@ -8,6 +8,7 @@ from django.contrib.auth.models import User
 from django.utils import timezone
 from django.db.models import Count
 from accounts.models import UserProfile
+from accounts.login_analytics import compute_login_analytics
 from tests.models import Test, Attempt
 from accounts.geolocation import get_country_flag
 
@@ -246,6 +247,37 @@ def admin_statistics_view(request):
     avatar_adoption_pct = round((avatar_uploaded_count / total_users * 100), 1) if total_users > 0 else 0.0
     planned_date_adoption_pct = round((planned_total_users / total_users * 100), 1) if total_users > 0 else 0.0
 
+    # Repetitive Login, Retention & Stay-Duration Analytics
+    login_days = (request.GET.get('login_days') or '30').strip()
+    login_user_query = (request.GET.get('login_user') or '').strip()
+    login_analytics = compute_login_analytics(
+        days=login_days,
+        username=login_user_query or None,
+        limit=100,
+    )
+
+    # Optional 1-Click CSV Export for Repetitive Login & Stay-Duration Analytics
+    if request.GET.get('export') == 'login_csv':
+        response = HttpResponse(content_type='text/csv')
+        response['Content-Disposition'] = f'attachment; filename="gakkou_login_retention_{now_bdt.strftime("%Y%m%d")}.csv"'
+        writer = csv.writer(response)
+        writer.writerow([
+            'Username', 'Full Name', 'Email', 'Country', 'Joined (BDT)',
+            'Total Visits', 'Explicit Logins', 'Returning Visits',
+            'Distinct Active Days', 'Max Streak (Days)', 'Retention Span (Days)',
+            'Max Single Stay (Min)', 'Total Stay Time (Min)', 'Avg Stay (Min)',
+            'Peak Login Hour (BDT)', 'First Seen (BDT)', 'Last Seen (BDT)',
+        ])
+        for row in login_analytics['users']:
+            writer.writerow([
+                row['username'], row['full_name'], row['email'], row['country'], row['date_joined_bdt'],
+                row['total_sessions'], row['explicit_logins'], row['session_returns'],
+                row['active_days'], row['max_streak_days'], row['retention_span_days'],
+                row['max_session_minutes'], row['total_time_minutes'], row['avg_session_minutes'],
+                row['peak_hour_label'], row['first_seen_bdt'], row['last_seen_bdt'],
+            ])
+        return response
+
     # Optional 1-Click CSV Data Mining Export
     if request.GET.get('export') == 'csv':
         response = HttpResponse(content_type='text/csv')
@@ -457,6 +489,10 @@ def admin_statistics_view(request):
         'countries_data': countries_data,
         'sources_data': sources_data,
         'tests_performance': tests_performance,
+        # Repetitive Login & Stay-Duration Analytics
+        'login_analytics': login_analytics,
+        'login_days': login_days,
+        'login_user_query': login_user_query,
         # Feeds
         'recent_users': recent_users_list,
         'recent_attempts': recent_attempts_list,

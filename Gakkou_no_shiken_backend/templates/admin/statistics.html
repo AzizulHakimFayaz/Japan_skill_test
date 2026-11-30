@@ -549,6 +549,159 @@
         </div>
     </div>
 
+    <!-- Repetitive Login, Retention & Stay-Duration Analysis -->
+    <div id="login-retention-section" class="dash-card">
+        <div class="dash-card-header flex-wrap gap-2">
+            <div>
+                <h5 class="dash-card-title">
+                    <i class="fas fa-history text-info"></i> Repetitive Login, Retention &amp; Stay-Duration Analysis (BDT)
+                </h5>
+                <div class="small text-muted mt-1">
+                    Tracks every explicit login &amp; returning visit (30m+ gap), exact timestamps, active days, max consecutive streak, and stay duration.
+                </div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <form method="get" action="#login-retention-section" class="d-flex flex-wrap align-items-center gap-2">
+                    <select name="login_days" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto;" onchange="this.form.submit()">
+                        <option value="7" {% if login_days == '7' %}selected{% endif %}>Last 7 Days</option>
+                        <option value="30" {% if login_days == '30' %}selected{% endif %}>Last 30 Days</option>
+                        <option value="90" {% if login_days == '90' %}selected{% endif %}>Last 90 Days</option>
+                        <option value="all" {% if login_days == 'all' %}selected{% endif %}>All Time</option>
+                    </select>
+                    <input type="text" name="login_user" value="{{ login_user_query }}" placeholder="Filter username..." class="form-control form-control-sm bg-dark text-white border-secondary" style="width: 170px;" />
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    {% if login_user_query %}
+                    <a href="?login_days={{ login_days }}#login-retention-section" class="btn btn-sm btn-outline-secondary">Clear</a>
+                    {% endif %}
+                </form>
+                <a href="?export=login_csv&login_days={{ login_days }}&login_user={{ login_user_query|urlencode }}" class="btn btn-sm btn-success">
+                    <i class="fas fa-file-csv me-1"></i> Export CSV
+                </a>
+                <a href="{% url 'admin:accounts_userloginevent_changelist' %}" class="btn btn-sm btn-outline-info">
+                    <i class="fas fa-list me-1"></i> Raw Logs
+                </a>
+            </div>
+        </div>
+
+        <div class="p-3">
+            <!-- 4 KPI Summary Cards -->
+            <div class="row g-3 mb-3">
+                <div class="col-6 col-lg-3">
+                    <div class="p-3 rounded-3 border border-secondary bg-dark bg-opacity-50 h-100">
+                        <div class="small text-muted text-uppercase fw-bold">Returning Users</div>
+                        <div class="fs-3 fw-bold text-info mt-1">{{ login_analytics.summary.returning_users }} <span class="fs-6 text-muted">/ {{ login_analytics.summary.unique_users }}</span></div>
+                        <div class="small text-success fw-semibold">{{ login_analytics.summary.repeat_rate_pct }}% Repeat Rate &middot; {{ login_analytics.summary.total_events }} visits</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="p-3 rounded-3 border border-secondary bg-dark bg-opacity-50 h-100">
+                        <div class="small text-muted text-uppercase fw-bold">Max Active Days</div>
+                        <div class="fs-3 fw-bold text-warning mt-1">{{ login_analytics.summary.max_active_days }}d</div>
+                        <div class="small text-muted">Top: <strong class="text-white">@{{ login_analytics.summary.max_active_days_user }}</strong> &middot; Avg {{ login_analytics.summary.avg_active_days }}d</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="p-3 rounded-3 border border-secondary bg-dark bg-opacity-50 h-100">
+                        <div class="small text-muted text-uppercase fw-bold">Longest Single Stay</div>
+                        <div class="fs-3 fw-bold text-success mt-1">{{ login_analytics.summary.max_session_display }}</div>
+                        <div class="small text-muted">Top: <strong class="text-white">@{{ login_analytics.summary.max_session_user }}</strong> &middot; Avg {{ login_analytics.summary.avg_session_display }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="p-3 rounded-3 border border-secondary bg-dark bg-opacity-50 h-100">
+                        <div class="small text-muted text-uppercase fw-bold">Peak Login Hour (BDT)</div>
+                        <div class="fs-5 fw-bold text-danger mt-2">{{ login_analytics.summary.peak_hour_label }}</div>
+                        <div class="small text-muted">{{ login_analytics.summary.peak_hour_count }} logins &middot; Max Span {{ login_analytics.summary.max_retention_span_days }}d</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 24-Hour Login Distribution Bar Chart -->
+            <div class="mb-4 p-3 rounded-3 border border-secondary bg-dark bg-opacity-25">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold text-uppercase text-muted"><i class="fas fa-clock text-danger me-1"></i> Hourly Login Activity (BDT 00:00–23:00)</span>
+                    <span class="small text-muted">Hover bars for exact counts</span>
+                </div>
+                <div class="d-flex align-items-end gap-1" style="height: 84px;">
+                    {% for h in login_analytics.hourly_distribution %}
+                    <div class="flex-fill d-flex flex-column align-items-center justify-content-end h-100" title="{{ h.label }}: {{ h.count }} visits ({{ h.percentage }}%)">
+                        <div class="w-100 rounded-top {% if h.is_peak %}bg-danger{% else %}bg-info bg-opacity-75{% endif %}" style="height: {% if h.count > 0 %}{{ h.bar_pct|floatformat:0 }}%{% else %}3px{% endif %}; min-height: 3px;"></div>
+                        <span style="font-size: 9px; margin-top: 3px;" class="text-muted">{% if h.hour|divisibleby:3 %}{{ h.hour }}{% endif %}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Per-User Repetitiveness & Stay Table -->
+            <div class="table-responsive">
+                <table class="table table-dash mb-0">
+                    <thead>
+                        <tr>
+                            <th>Candidate</th>
+                            <th class="text-center">Total Visits</th>
+                            <th class="text-center">Active Days</th>
+                            <th class="text-center">Max Streak</th>
+                            <th class="text-center">Retention Span</th>
+                            <th class="text-center">Max Single Stay</th>
+                            <th class="text-center">Total Stay</th>
+                            <th class="text-center">Peak Hour</th>
+                            <th>Exact Timestamps</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in login_analytics.users %}
+                        <tr>
+                            <td>
+                                <strong class="text-white">@{{ u.username }}</strong>
+                                <div class="small text-muted">{{ u.flag }} {{ u.full_name }} &middot; Joined {{ u.date_joined_bdt }}</div>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-info text-dark fw-bold">{{ u.total_sessions }}</span>
+                                <div class="small text-muted" style="font-size: 10px;">{{ u.explicit_logins }} login / {{ u.session_returns }} return</div>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge {% if u.active_days >= 5 %}bg-success{% elif u.active_days >= 2 %}bg-primary{% else %}bg-secondary{% endif %} fw-bold">{{ u.active_days }}d</span>
+                            </td>
+                            <td class="text-center text-warning fw-bold">{{ u.max_streak_days }}d</td>
+                            <td class="text-center">
+                                <span class="text-white fw-semibold">{{ u.retention_span_days }}d</span>
+                                <div class="small text-muted" style="font-size: 10px;">of {{ u.days_since_joined }}d life</div>
+                            </td>
+                            <td class="text-center text-success fw-bold">{{ u.max_session_display }}</td>
+                            <td class="text-center text-white">{{ u.total_time_display }}</td>
+                            <td class="text-center small text-info">{{ u.peak_hour_label }}</td>
+                            <td style="min-width: 240px;">
+                                <div class="small text-muted mb-1">Last: <strong class="text-white">{{ u.last_seen_bdt }}</strong></div>
+                                <details>
+                                    <summary class="small text-info" style="cursor: pointer;">View {{ u.recent_sessions|length }} session timestamps</summary>
+                                    <div class="mt-2 d-flex flex-column gap-1" style="max-height: 180px; overflow-y: auto;">
+                                        {% for s in u.recent_sessions %}
+                                        <div class="px-2 py-1 rounded bg-dark border border-secondary" style="font-size: 11px;">
+                                            <span class="text-white fw-semibold">{{ s.logged_in_bdt }}</span>
+                                            <span class="text-success ms-1">({{ s.duration_display }})</span>
+                                            <span class="text-muted ms-1">&middot; {{ s.event_label }} &middot; {{ s.device_type }}</span>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </details>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" class="text-center text-muted py-4">
+                                <i class="fas fa-history fa-2x mb-2 opacity-50"></i>
+                                <p class="mb-0">No login events recorded in this window yet. Events start recording automatically on every login and returning visit.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
     <!-- Main Content Row -->
     <div class="row g-3">
         <!-- Left Column: Country Distribution & Exam Performance -->

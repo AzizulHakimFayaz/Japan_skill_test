@@ -90,6 +90,7 @@ urlpatterns = [
     path('setup-database/', views.SetupDatabaseAPIView.as_view(), name='api_setup_database'),
     path('run-migration/', views.RunMigrationAPIView.as_view(), name='api_run_migration'),
     path('admin/auto-upload/', views.AdminAutoUploadAPIView.as_view(), name='api_admin_auto_upload'),
+    path('admin/login-analytics/', views.AdminLoginAnalyticsAPIView.as_view(), name='api_admin_login_analytics'),
 
     # JLPT Mock Test Hub (N5–N1) & Short Placement Level Checker
     path('jlpt/overview/', jlpt_views.JLPTOverviewAPIView.as_view(), name='api_jlpt_overview'),

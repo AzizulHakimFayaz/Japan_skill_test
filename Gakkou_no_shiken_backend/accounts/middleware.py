@@ -41,8 +41,11 @@ class FlexibleJWTAuthentication(JWTAuthentication):
             if x_token:
                 raw_token = x_token.split(' ', 1)[1].strip() if x_token.lower().startswith('bearer ') else x_token
 
-        if not raw_token:
+        if not raw_token and hasattr(request, 'query_params'):
             raw_token = (request.query_params.get('auth_token') or '').strip()
+
+        if not raw_token and hasattr(request, 'GET'):
+            raw_token = (request.GET.get('auth_token') or '').strip()
 
         if not raw_token and hasattr(request, 'data') and isinstance(request.data, dict):
             raw_token = str(request.data.get('auth_token') or '').strip()
@@ -60,27 +63,55 @@ class FlexibleJWTAuthentication(JWTAuthentication):
 
 class ActiveUserTrackingMiddleware:
     """
-    Lightweight middleware that tracks real-time candidate and administrator activity.
-    Updates last_login when an authenticated user performs actions, throttled to at most
-    once every 5 minutes (300 seconds) per user to ensure zero database/performance overhead.
+    Lightweight middleware that tracks real-time candidate and administrator activity:
+    1. Updates User.last_login (throttled to every 5 minutes).
+    2. Extends the user's open UserLoginEvent stay duration (throttled to every 60s),
+       or logs a new `session_return` visit when a JWT/session user returns after 30+ minutes.
     """
     def __init__(self, get_response):
         self.get_response = get_response
+        self._jwt_auth = FlexibleJWTAuthentication()
+
+    def _resolve_user(self, request):
+        user = getattr(request, 'user', None)
+        if (not user or not getattr(user, 'is_authenticated', False)) and hasattr(request, '_request'):
+            user = getattr(request._request, 'user', None)
+
+        if user and getattr(user, 'is_authenticated', False) and getattr(user, 'pk', None):
+            return user
+
+        # For DRF JWT API calls, request.user on Django HttpRequest stays AnonymousUser;
+        # resolve the JWT user lightly only when an auth header/token is present.
+        meta = getattr(request, 'META', {}) or {}
+        if (
+            meta.get('HTTP_AUTHORIZATION')
+            or meta.get('REDIRECT_HTTP_AUTHORIZATION')
+            or meta.get('HTTP_X_AUTH_TOKEN')
+            or request.GET.get('auth_token')
+        ):
+            auth_result = self._jwt_auth.authenticate(request)
+            if auth_result and auth_result[0] and getattr(auth_result[0], 'pk', None):
+                return auth_result[0]
+        return None
 
     def __call__(self, request):
         response = self.get_response(request)
         try:
-            # Check request.user (Django session) or request._request.user (DRF JWT)
-            user = getattr(request, 'user', None)
-            if (not user or not getattr(user, 'is_authenticated', False)) and hasattr(request, '_request'):
-                user = getattr(request._request, 'user', None)
+            # Skip auth login/register endpoints (they record explicit login events directly)
+            path = getattr(request, 'path', '') or ''
+            if path.startswith('/api/auth/login') or path.startswith('/api/auth/google') or path.startswith('/api/auth/register') or path.startswith('/api/auth/signup'):
+                return response
 
+            user = self._resolve_user(request)
             if user and getattr(user, 'is_authenticated', False) and getattr(user, 'pk', None):
                 now = timezone.now()
                 last_login = getattr(user, 'last_login', None)
-                # If last_login is not set or was more than 5 minutes ago, update it
                 if not last_login or (now - last_login).total_seconds() > 300:
                     User.objects.filter(pk=user.pk).update(last_login=now)
+
+                # Record returning visit (30m gap) or extend current session stay duration (60s throttle)
+                from accounts.models import UserLoginEvent
+                UserLoginEvent.touch_activity(user, request=request)
         except Exception:
             # Non-blocking: never interrupt request lifecycle for analytics tracking
             pass
