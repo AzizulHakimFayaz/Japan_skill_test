@@ -13,49 +13,48 @@
 
 {% block content %}
 <style>
-/* Theme-Aware DropX Executive Analytics Styles (Dark + Light Mode) */
 .stat-card {
     background: var(--dropx-card-bg);
     border: 1px solid var(--dropx-border);
     border-radius: 14px;
-    padding: 1.5rem;
+    padding: 1.35rem;
     position: relative;
     overflow: hidden;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     box-shadow: var(--dropx-shadow-sm);
+    height: 100%;
 }
 .stat-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: var(--dropx-shadow);
     border-color: var(--dropx-accent);
 }
 .stat-card-icon {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
-    margin-bottom: 1rem;
+    font-size: 20px;
 }
 .stat-number {
-    font-size: 2.2rem;
+    font-size: 2rem;
     font-weight: 800;
     line-height: 1.1;
     color: var(--dropx-text) !important;
     letter-spacing: -0.5px;
 }
 .stat-label {
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 0.78rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     color: var(--dropx-text-muted);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
 }
 .stat-badge {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     padding: 3px 8px;
     border-radius: 9999px;
@@ -63,44 +62,31 @@
     align-items: center;
     gap: 4px;
 }
-.badge-emerald {
-    background: rgba(16, 185, 129, 0.15);
-    color: #10b981;
-    border: 1px solid rgba(16, 185, 129, 0.3);
-}
-.badge-sky {
-    background: rgba(14, 165, 233, 0.15);
-    color: #0ea5e9;
-    border: 1px solid rgba(14, 165, 233, 0.3);
-}
-.badge-indigo {
-    background: rgba(99, 102, 241, 0.15);
-    color: var(--dropx-accent-text);
-    border: 1px solid rgba(99, 102, 241, 0.3);
-}
-.badge-amber {
-    background: rgba(245, 158, 11, 0.15);
-    color: #f59e0b;
-    border: 1px solid rgba(245, 158, 11, 0.3);
-}
+.badge-emerald { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-sky     { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; border: 1px solid rgba(14, 165, 233, 0.3); }
+.badge-indigo  { background: rgba(99, 102, 241, 0.15); color: var(--dropx-accent-text); border: 1px solid rgba(99, 102, 241, 0.3); }
+.badge-amber   { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-rose    { background: rgba(219, 26, 26, 0.15); color: #f43f5e; border: 1px solid rgba(219, 26, 26, 0.3); }
+
 .dash-card {
     background: var(--dropx-card-bg);
     border: 1px solid var(--dropx-border);
     border-radius: 14px;
     overflow: hidden;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
     box-shadow: var(--dropx-shadow-sm);
 }
 .dash-card-header {
-    padding: 1.1rem 1.4rem;
+    padding: 1rem 1.35rem;
     background: var(--dropx-card-elev);
     border-bottom: 1px solid var(--dropx-border);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
 }
 .dash-card-title {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--dropx-text) !important;
     margin: 0;
@@ -109,77 +95,138 @@
     gap: 8px;
 }
 .avatar-circle {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
     color: #fff;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    flex-shrink: 0;
 }
 .progress-dark {
     height: 8px;
-    background: var(--dropx-card-elev);
-    border-radius: 9999px;
+    background: var(--dropx-border);
+    border-radius: 999px;
     overflow: hidden;
 }
-.table-dash th {
+.table-dash { color: var(--dropx-text); margin-bottom: 0; }
+.table-dash thead th {
     background: var(--dropx-card-elev);
-    color: var(--dropx-text-dim);
-    font-weight: 600;
-    font-size: 0.8rem;
+    color: var(--dropx-text-muted);
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     border-bottom: 1px solid var(--dropx-border);
+    padding: 0.75rem 1rem;
 }
-.table-dash td {
+.table-dash tbody td {
+    border-bottom: 1px solid var(--dropx-border);
+    padding: 0.75rem 1rem;
     vertical-align: middle;
-    border-top: 1px solid var(--dropx-border);
-    color: var(--dropx-text);
 }
-.table-dash tbody tr:hover {
-    background: var(--dropx-hover-bg);
+.table-dash tbody tr:hover { background: var(--dropx-hover); }
+
+/* Executive Tab Bar */
+.analytics-tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    background: var(--dropx-card-bg);
+    border: 1px solid var(--dropx-border);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
 }
-.container-fluid .text-white {
+.analytics-tab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.65rem 1.15rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    color: var(--dropx-text-muted) !important;
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
+}
+.analytics-tab-link:hover {
     color: var(--dropx-text) !important;
+    background: var(--dropx-hover);
+    border-color: var(--dropx-border);
+}
+.analytics-tab-link.active {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #DB1A1A 0%, #b91c1c 100%);
+    border-color: rgba(219, 26, 26, 0.5);
+    box-shadow: 0 4px 12px rgba(219, 26, 26, 0.25);
+}
+.analytics-tab-pill {
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    color: inherit;
 }
 </style>
 
 <div class="container-fluid px-0">
-    <!-- Top Action Bar -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4 pb-2 border-bottom border-secondary">
+    <!-- Top Header & Quick Actions -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <div>
-            <h4 class="font-weight-bold text-white mb-1">
-                <i class="fas fa-chart-pie text-info me-2"></i> Platform Statistics &amp; Analytics
+            <h4 class="mb-0 font-weight-bold text-white d-flex align-items-center gap-2">
+                <i class="fas fa-chart-pie text-info"></i> Platform Statistics &amp; Analytics
             </h4>
-            <p class="text-muted small mb-0">
-                Overview of candidate registrations, mock exam attempts, scores, and country demographics.
+            <p class="text-muted mb-0 small">
+                Organized into focused tabs so each section loads fast and stays easy to read.
             </p>
         </div>
-        <div class="d-flex gap-2 mt-2 mt-md-0">
-            <a href="{% url 'admin:auth_user_changelist' %}" class="btn btn-outline-info btn-sm shadow-sm">
-                <i class="fas fa-users me-1"></i> Manage Users ({{ total_users }})
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'admin:auth_user_changelist' %}" class="btn btn-sm btn-outline-info">
+                <i class="fas fa-users me-1"></i> Users ({{ total_users }})
             </a>
-            <a href="{% url 'admin:tests_attempt_changelist' %}" class="btn btn-outline-success btn-sm shadow-sm">
-                <i class="fas fa-file-signature me-1"></i> All Exam Attempts ({{ total_attempts }})
+            <a href="{% url 'admin:tests_attempt_changelist' %}" class="btn btn-sm btn-outline-success">
+                <i class="fas fa-poll me-1"></i> Attempts ({{ total_attempts }})
             </a>
-            <a href="?export=csv" class="btn btn-outline-warning btn-sm shadow-sm font-weight-bold">
-                <i class="fas fa-file-csv me-1"></i> Export Data Mining CSV
+            <a href="?tab={{ active_tab }}" class="btn btn-sm btn-primary">
+                <i class="fas fa-sync-alt me-1"></i> Refresh
             </a>
-            <button onclick="window.location.reload();" class="btn btn-primary btn-sm shadow-sm font-weight-bold">
-                <i class="fas fa-sync-alt me-1"></i> Refresh Data
-            </button>
         </div>
     </div>
 
-    <!-- 3 Primary KPI Metric Cards -->
+    <!-- 4-Tab Organized Navigation Bar (Lazy Server-Side Loading) -->
+    <div class="analytics-tab-bar" role="tablist">
+        <a href="?tab=overview" class="analytics-tab-link {% if active_tab == 'overview' %}active{% endif %}">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Overview &amp; Live Feeds</span>
+            <span class="analytics-tab-pill">{{ total_users }}</span>
+        </a>
+        <a href="?tab=retention" class="analytics-tab-link {% if active_tab == 'retention' %}active{% endif %}">
+            <i class="fas fa-history"></i>
+            <span>Login &amp; Stay Retention</span>
+            <span class="analytics-tab-pill">BDT</span>
+        </a>
+        <a href="?tab=exams" class="analytics-tab-link {% if active_tab == 'exams' %}active{% endif %}">
+            <i class="fas fa-fire"></i>
+            <span>Exam Mining &amp; Forecast</span>
+            <span class="analytics-tab-pill">{{ total_attempts }}</span>
+        </a>
+        <a href="?tab=arcade" class="analytics-tab-link {% if active_tab == 'arcade' %}active{% endif %}">
+            <i class="fas fa-gamepad"></i>
+            <span>Game Zone &amp; Arcade</span>
+        </a>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TAB 1: OVERVIEW & LIVE FEEDS                                       -->
+    <!-- ================================================================== -->
+    {% if active_tab == 'overview' %}
     <div class="row g-3 mb-4">
-        <!-- Card 1: Registered Candidates -->
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-sm-6 col-xl-3">
             <div class="stat-card">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
@@ -191,21 +238,14 @@
                     </div>
                 </div>
                 <div class="d-flex flex-wrap gap-1 mt-3">
-                    <span class="stat-badge badge-emerald" title="Registered today">
-                        <i class="fas fa-arrow-up"></i> +{{ registered_today }} Today
-                    </span>
-                    <span class="stat-badge badge-sky" title="Registered this week">
-                        +{{ registered_this_week }} This Week
-                    </span>
-                    <span class="stat-badge badge-indigo" title="Registered this month">
-                        +{{ registered_this_month }} This Month
-                    </span>
+                    <span class="stat-badge badge-emerald">+{{ registered_today }} Today</span>
+                    <span class="stat-badge badge-sky">+{{ registered_this_week }} Week</span>
+                    <span class="stat-badge badge-indigo">+{{ registered_this_month }} Month</span>
                 </div>
             </div>
         </div>
 
-        <!-- Card 2: Exam Attempts -->
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-sm-6 col-xl-3">
             <div class="stat-card">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
@@ -217,21 +257,14 @@
                     </div>
                 </div>
                 <div class="d-flex flex-wrap gap-1 mt-3">
-                    <span class="stat-badge badge-amber" title="Attempts completed today">
-                        +{{ attempts_today }} Today
-                    </span>
-                    <span class="stat-badge badge-indigo" title="Attempts this month">
-                        +{{ attempts_this_month }} This Month
-                    </span>
-                    <span class="stat-badge badge-sky" title="Unique candidates who took tests">
-                        {{ unique_candidates_attempted }} Candidates
-                    </span>
+                    <span class="stat-badge badge-amber">+{{ attempts_today }} Today</span>
+                    <span class="stat-badge badge-indigo">+{{ attempts_this_month }} Month</span>
+                    <span class="stat-badge badge-sky">{{ unique_candidates_attempted }} Tested</span>
                 </div>
             </div>
         </div>
 
-        <!-- Card 3: Pass Rate & Avg Score -->
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-sm-6 col-xl-3">
             <div class="stat-card">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
@@ -243,313 +276,209 @@
                     </div>
                 </div>
                 <div class="d-flex flex-wrap gap-1 mt-3">
-                    <span class="stat-badge badge-emerald" title="Average Scaled Score (Pass mark is 200)">
-                        Avg: {{ avg_scaled_score }} / 250
-                    </span>
-                    <span class="stat-badge badge-amber" title="Highest Scaled Score recorded">
-                        🏆 High: {{ max_scaled_score }}
-                    </span>
+                    <span class="stat-badge badge-emerald">Avg: {{ avg_scaled_score }} / 250</span>
+                    <span class="stat-badge badge-amber">High: {{ max_scaled_score }}</span>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Game Zone & Arcade Platform Stats Row -->
-    <div class="row g-3 mb-4">
-        <div class="col-12 col-md-3">
-            <div class="stat-card" style="border-left: 4px solid #ef4444;">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <div class="stat-label"><i class="fas fa-gamepad text-danger me-1"></i> Arcade Players</div>
-                        <div class="stat-number text-danger">{{ total_gamers }}</div>
-                    </div>
-                    <div class="stat-card-icon bg-danger bg-opacity-25 text-danger">
-                        <i class="fas fa-users"></i>
-                    </div>
-                </div>
-                <div class="mt-2 text-muted" style="font-size: 11px;">Active game learners</div>
-            </div>
-        </div>
-        <div class="col-12 col-md-3">
-            <div class="stat-card" style="border-left: 4px solid #f59e0b;">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <div class="stat-label"><i class="fas fa-bolt text-warning me-1"></i> Total Game XP</div>
-                        <div class="stat-number text-warning">{{ total_game_xp }}</div>
-                    </div>
-                    <div class="stat-card-icon bg-warning bg-opacity-25 text-warning">
-                        <i class="fas fa-star"></i>
-                    </div>
-                </div>
-                <div class="mt-2 text-muted" style="font-size: 11px;">Experience points accumulated</div>
-            </div>
-        </div>
-        <div class="col-12 col-md-3">
-            <div class="stat-card" style="border-left: 4px solid #10b981;">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <div class="stat-label"><i class="fas fa-check-circle text-success me-1"></i> Words Mastered</div>
-                        <div class="stat-number text-success">{{ total_words_mastered }}</div>
-                    </div>
-                    <div class="stat-card-icon bg-success bg-opacity-25 text-success">
-                        <i class="fas fa-book"></i>
-                    </div>
-                </div>
-                <div class="mt-2 text-muted" style="font-size: 11px;">Vocabulary pairs cleared</div>
-            </div>
-        </div>
-        <div class="col-12 col-md-3">
-            <div class="stat-card" style="border-left: 4px solid #6366f1;">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <div class="stat-label"><i class="fas fa-crown text-indigo me-1"></i> Avg Level</div>
-                        <div class="stat-number text-white">Lvl {{ avg_game_level }}</div>
-                    </div>
-                    <div class="stat-card-icon bg-indigo bg-opacity-25 text-indigo">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                </div>
-                <div class="mt-2 text-muted" style="font-size: 11px;">Player progression curve</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================================================================== -->
-    <!-- DATA MINING & PEAK EXAM INTELLIGENCE SUITE                         -->
-    <!-- ================================================================== -->
-    <div class="row g-3 mb-4">
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card" style="border-top: 3px solid #DB1A1A;">
-                <div class="stat-label"><i class="fas fa-fire text-danger me-1"></i> Peak Exam Month</div>
-                <div class="stat-number" style="font-size: 1.65rem;">
-                    {% if peak_month_row %}{{ peak_month_row.full_label }}{% else %}—{% endif %}
-                </div>
-                <div class="mt-2 small text-muted">
-                    {% if peak_month_row %}
-                        <strong class="text-danger">{{ peak_month_row.attempts }}</strong> mock exams • {{ peak_month_row.pass_rate }}% pass rate
-                    {% else %}
-                        Awaiting exam attempts
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card" style="border-top: 3px solid #f59e0b;">
-                <div class="stat-label"><i class="fas fa-clock text-warning me-1"></i> Peak Exam Hour (BDT)</div>
-                <div class="stat-number" style="font-size: 1.45rem;">{{ peak_hour_label }}</div>
-                <div class="mt-2 small text-muted">
-                    <strong class="text-warning">{{ peak_hour_count }}</strong> exams submitted in this window
-                </div>
-            </div>
-        </div>
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="stat-card" style="border-top: 3px solid #0ea5e9;">
-                <div class="stat-label"><i class="fas fa-calendar-week text-info me-1"></i> Busiest Day of Week</div>
-                <div class="stat-number" style="font-size: 1.65rem;">{{ peak_weekday_name }}</div>
-                <div class="mt-2 small text-muted">
-                    <strong class="text-info">{{ peak_weekday_pct }}%</strong> of all mock exam volume
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Returning Users (30d)</div>
+                        <div class="stat-number text-info">{{ returning_30d_users }} <span class="fs-6 text-muted">/ {{ active_30d_users }}</span></div>
+                    </div>
+                    <div class="stat-card-icon bg-info bg-opacity-25 text-info">
+                        <i class="fas fa-redo"></i>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card" style="border-top: 3px solid #10b981;">
-                <div class="stat-label"><i class="fas fa-calendar-check text-success me-1"></i> Top Upcoming Exam Month</div>
-                <div class="stat-number" style="font-size: 1.65rem;">
-                    {% if top_upcoming_month %}{{ top_upcoming_month.label }}{% else %}Collecting…{% endif %}
-                </div>
-                <div class="mt-2 small text-muted">
-                    {% if top_upcoming_month %}
-                        <strong class="text-success">{{ top_upcoming_month.count }}</strong> candidates ({{ top_upcoming_month.top_track }})
-                    {% else %}
-                        {{ planned_total_users }} candidates set exam date ({{ planned_date_adoption_pct }}%)
-                    {% endif %}
+                <div class="d-flex align-items-center justify-content-between mt-3">
+                    <span class="stat-badge badge-sky">{{ repeat_30d_pct }}% Repeat Rate</span>
+                    <a href="?tab=retention" class="small text-info fw-bold text-decoration-none">Open Retention &rarr;</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Monthly Trend + Upcoming Exam Demand Forecast Row -->
-    <div class="row g-3 mb-4">
-        <div class="col-12 col-lg-7">
-            <div class="dash-card mb-0 h-100">
-                <div class="dash-card-header">
-                    <h5 class="dash-card-title">
-                        <i class="fas fa-chart-bar text-danger"></i> Monthly Exam Volume &amp; Signups (Last 12 Months)
-                    </h5>
-                    <span class="badge bg-secondary">Peak Month Highlighted</span>
-                </div>
-                <div class="p-3">
-                    <div class="d-flex align-items-end justify-content-between gap-1" style="height: 170px; padding-top: 16px;">
-                        {% for m in monthly_trends %}
-                        <div class="d-flex flex-column align-items-center flex-fill" style="min-width: 0;" title="{{ m.full_label }}: {{ m.attempts }} exams, {{ m.registrations }} signups, {{ m.pass_rate }}% pass">
-                            <span class="small font-weight-bold mb-1" style="font-size: 10px; color: {% if m.is_peak %}#DB1A1A{% else %}var(--dropx-text-muted){% endif %};">
-                                {{ m.attempts }}
-                            </span>
-                            <div class="w-100 d-flex align-items-end justify-content-center" style="height: 120px;">
-                                <div style="width: 72%; max-width: 28px; height: {{ m.bar_pct }}%; min-height: {% if m.attempts > 0 %}6px{% else %}2px{% endif %}; border-radius: 6px 6px 2px 2px; background: {% if m.is_peak %}linear-gradient(180deg, #DB1A1A, #f43f5e){% elif m.attempts > 0 %}linear-gradient(180deg, #2C687B, #8CC7C4){% else %}var(--dropx-border){% endif %};"></div>
-                            </div>
-                            <span class="mt-1 text-muted text-truncate" style="font-size: 10px;">{{ m.label }}</span>
-                        </div>
-                        {% endfor %}
-                    </div>
-                    <div class="table-responsive mt-3">
-                        <table class="table table-dash table-sm mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Month</th>
-                                    <th class="text-center">Mock Exams</th>
-                                    <th class="text-center">New Signups</th>
-                                    <th class="text-center">Pass Rate</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for m in monthly_trends reversed %}
-                                {% if m.attempts > 0 or m.registrations > 0 %}
-                                <tr>
-                                    <td>
-                                        <strong class="text-white">{{ m.full_label }}</strong>
-                                        {% if m.is_peak %}<span class="badge bg-danger ms-1" style="font-size: 9px;">PEAK</span>{% endif %}
-                                    </td>
-                                    <td class="text-center font-weight-bold">{{ m.attempts }}</td>
-                                    <td class="text-center text-info">+{{ m.registrations }}</td>
-                                    <td class="text-center">
-                                        <span class="badge {% if m.pass_rate >= 60 %}bg-success{% elif m.pass_rate >= 30 %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
-                                            {{ m.pass_rate }}%
-                                        </span>
-                                    </td>
-                                </tr>
-                                {% endif %}
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+    <div class="row g-3">
+        <!-- Left: Demographics & Profile Adoption -->
         <div class="col-12 col-lg-5">
-            <div class="dash-card mb-0 h-100">
+            <div class="dash-card">
                 <div class="dash-card-header">
                     <h5 class="dash-card-title">
-                        <i class="fas fa-calendar-alt text-success"></i> Upcoming Exam Demand Forecast
+                        <i class="fas fa-globe-asia text-info"></i> Candidate Demographics by Country
                     </h5>
-                    <span class="badge bg-success">{{ planned_total_users }} Planned</span>
+                    <span class="badge bg-secondary">{{ countries_data|length }} Regions</span>
                 </div>
                 <div class="p-3">
-                    <p class="small text-muted mb-3">
-                        Based on candidates' target exam dates chosen during registration &amp; profile setup. Shows which future months will have the highest exam rush.
-                    </p>
-                    {% if upcoming_exam_months %}
-                        <div class="d-flex flex-column gap-3 mb-3">
-                            {% for um in upcoming_exam_months %}
-                            <div>
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="text-white font-weight-bold small">
-                                        {{ um.label }}
-                                        {% if um.is_peak %}<span class="badge bg-success ms-1" style="font-size: 9px;">HIGHEST DEMAND</span>{% endif %}
-                                    </span>
-                                    <span class="small text-muted">
-                                        <strong class="text-success">{{ um.count }}</strong> candidates • {{ um.top_track }}
-                                    </span>
-                                </div>
-                                <div class="progress progress-dark">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ um.bar_pct }}%;"></div>
-                                </div>
+                    {% if countries_data %}
+                    <div class="d-flex flex-column gap-3">
+                        {% for c in countries_data %}
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-white fw-bold" style="font-size: 0.92rem;">
+                                    <span style="font-size: 1.05rem;" class="me-1">{{ c.flag }}</span> {{ c.name }}
+                                </span>
+                                <span class="text-muted small">
+                                    <strong class="text-info">{{ c.count }}</strong> ({{ c.percentage }}%)
+                                </span>
                             </div>
-                            {% endfor %}
+                            <div class="progress progress-dark">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: {{ c.percentage }}%;"></div>
+                            </div>
                         </div>
+                        {% endfor %}
+                    </div>
                     {% else %}
-                        <div class="text-center text-muted py-4 border border-secondary border-opacity-25 rounded-3 mb-3">
-                            <i class="fas fa-calendar-plus fa-2x mb-2 opacity-50"></i>
-                            <p class="small mb-0">No upcoming exam dates recorded yet. As new candidates register with their target exam date, monthly demand will populate here automatically.</p>
-                        </div>
+                    <div class="text-center text-muted py-4">No country data populated yet.</div>
                     {% endif %}
-
-                    <div class="border-top border-secondary border-opacity-25 pt-3">
-                        <div class="d-flex justify-content-between small mb-2">
-                            <span class="text-muted"><i class="fas fa-camera me-1 text-info"></i> Profile Photo Adoption</span>
-                            <strong class="text-white">{{ avatar_uploaded_count }} / {{ total_users }} ({{ avatar_adoption_pct }}%)</strong>
-                        </div>
-                        <div class="d-flex justify-content-between small mb-3">
-                            <span class="text-muted"><i class="fas fa-bullseye me-1 text-success"></i> Exam Date Set Rate</span>
-                            <strong class="text-white">{{ planned_total_users }} / {{ total_users }} ({{ planned_date_adoption_pct }}%)</strong>
-                        </div>
-                        <div class="stat-label mb-2" style="font-size: 0.72rem;">Target Exam Track Breakdown</div>
-                        <div class="d-flex flex-wrap gap-1">
-                            {% for te in target_exam_breakdown %}
-                            <span class="stat-badge badge-indigo">{{ te.label }}: {{ te.count }} ({{ te.percentage }}%)</span>
-                            {% endfor %}
-                        </div>
-                    </div>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- 24-Hour Peak Activity + Day of Week Heatmap Row -->
-    <div class="row g-3 mb-4">
-        <div class="col-12 col-lg-8">
-            <div class="dash-card mb-0 h-100">
+            <div class="dash-card">
                 <div class="dash-card-header">
                     <h5 class="dash-card-title">
-                        <i class="fas fa-stopwatch text-warning"></i> 24-Hour Exam Activity Distribution (BDT / UTC+6)
+                        <i class="fas fa-id-card text-success"></i> Profile Completeness
                     </h5>
-                    <span class="badge bg-warning text-dark">Peak: {{ peak_hour_label }}</span>
+                    <a href="?tab=exams" class="small text-info text-decoration-none">Exam Forecast &rarr;</a>
                 </div>
-                <div class="p-3">
-                    <div class="d-flex align-items-end justify-content-between gap-1" style="height: 145px;">
-                        {% for h in hourly_distribution %}
-                        <div class="d-flex flex-column align-items-center flex-fill" style="min-width: 0;" title="{{ h.label }} (BDT): {{ h.count }} exams ({{ h.percentage }}%)">
-                            <div class="w-100 d-flex align-items-end justify-content-center" style="height: 112px;">
-                                <div style="width: 82%; height: {{ h.bar_pct }}%; min-height: {% if h.count > 0 %}5px{% else %}2px{% endif %}; border-radius: 4px 4px 1px 1px; background: {% if h.is_peak %}#DB1A1A{% elif h.count > 0 %}#f59e0b{% else %}var(--dropx-border){% endif %};"></div>
-                            </div>
-                            <span class="mt-1 text-muted" style="font-size: 9px;">{% if h.hour|divisibleby:2 %}{{ h.short_label }}{% else %}&nbsp;{% endif %}</span>
-                        </div>
-                        {% endfor %}
-                    </div>
-                    <div class="row g-2 mt-2">
-                        {% for tb in time_blocks %}
-                        <div class="col-6 col-md-3">
-                            <div class="p-2 rounded-3 border border-secondary border-opacity-25 text-center">
-                                <div class="small text-muted" style="font-size: 10px;"><i class="fas {{ tb.icon }} me-1" style="color: {{ tb.color }};"></i>{{ tb.name }}</div>
-                                <div class="font-weight-bold text-white">{{ tb.count }} <span class="small text-muted">({{ tb.percentage }}%)</span></div>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-lg-4">
-            <div class="dash-card mb-0 h-100">
-                <div class="dash-card-header">
-                    <h5 class="dash-card-title">
-                        <i class="fas fa-calendar-day text-info"></i> Day-of-Week Exam Load
-                    </h5>
-                    <span class="badge bg-info text-dark">{{ peak_weekday_name }}</span>
-                </div>
-                <div class="p-3 d-flex flex-column gap-2">
-                    {% for wd in weekday_distribution %}
+                <div class="p-3 d-flex flex-column gap-3">
                     <div>
                         <div class="d-flex justify-content-between small mb-1">
-                            <span class="text-white font-weight-bold">
-                                {{ wd.day }}
-                                {% if wd.is_peak %}<span class="badge bg-danger ms-1" style="font-size: 9px;">PEAK</span>{% endif %}
-                            </span>
-                            <span class="text-muted"><strong class="text-info">{{ wd.count }}</strong> ({{ wd.percentage }}%)</span>
+                            <span class="text-muted">Profile Photo Uploaded</span>
+                            <strong class="text-white">{{ avatar_uploaded_count }} / {{ total_users }} ({{ avatar_adoption_pct }}%)</strong>
                         </div>
                         <div class="progress progress-dark">
-                            <div class="progress-bar {% if wd.is_peak %}bg-danger{% else %}bg-info{% endif %}" role="progressbar" style="width: {{ wd.bar_pct }}%;"></div>
+                            <div class="progress-bar bg-info" style="width: {{ avatar_adoption_pct }}%;"></div>
                         </div>
                     </div>
-                    {% endfor %}
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-muted">Planned Exam Date Set</span>
+                            <strong class="text-white">{{ planned_total_users }} / {{ total_users }} ({{ planned_date_adoption_pct }}%)</strong>
+                        </div>
+                        <div class="progress progress-dark">
+                            <div class="progress-bar bg-success" style="width: {{ planned_date_adoption_pct }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Live Activity Feeds -->
+        <div class="col-12 col-lg-7">
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h5 class="dash-card-title">
+                        <i class="fas fa-user-plus text-success"></i> Recent Candidate Signups
+                    </h5>
+                    <a href="{% url 'admin:auth_user_changelist' %}" class="btn btn-sm btn-outline-secondary">
+                        View All <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-dash">
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>Country</th>
+                                <th>Joined</th>
+                                <th class="text-center">Attempts</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for u in recent_users %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle" style="overflow: hidden;">
+                                            {% if u.avatar_url %}
+                                            <img src="{{ u.avatar_url }}" alt="{{ u.username }}" style="width: 100%; height: 100%; object-fit: cover;" />
+                                            {% else %}
+                                            {{ u.username|first|upper }}
+                                            {% endif %}
+                                        </div>
+                                        <div>
+                                            <a href="{% url 'admin:auth_user_change' u.id %}" class="text-info fw-bold text-decoration-none">{{ u.username }}</a>
+                                            {% if u.is_staff %}<span class="badge bg-danger ms-1" style="font-size: 9px;">STAFF</span>{% endif %}
+                                            {% if u.planned_exam_date %}<span class="badge bg-success ms-1" style="font-size: 9px;">Exam: {{ u.planned_exam_date|date:"M Y" }}</span>{% endif %}
+                                            <div class="small text-muted">{{ u.email }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge bg-dark border border-secondary text-light">{{ u.flag }} {{ u.country }}</span></td>
+                                <td class="small text-muted text-nowrap">{{ u.date_joined|date:"M d, Y H:i" }}</td>
+                                <td class="text-center">
+                                    <span class="badge {% if u.attempts_count > 0 %}bg-primary{% else %}bg-secondary opacity-50{% endif %}">{{ u.attempts_count }}</span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="4" class="text-center text-muted py-4">No candidates registered yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h5 class="dash-card-title">
+                        <i class="fas fa-poll-h text-primary"></i> Latest Exam Submissions
+                    </h5>
+                    <a href="{% url 'admin:tests_attempt_changelist' %}" class="btn btn-sm btn-outline-secondary">
+                        View All <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-dash">
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>Exam</th>
+                                <th class="text-center">Score</th>
+                                <th class="text-center">Result</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for att in recent_attempts %}
+                            <tr>
+                                <td>
+                                    <strong class="text-white">{{ att.candidate_name }}</strong>
+                                    {% if att.candidate_country != '—' %}
+                                    <div class="small text-muted">{{ att.candidate_flag }} {{ att.candidate_country }}</div>
+                                    {% endif %}
+                                </td>
+                                <td class="small text-muted">{{ att.test_title }}</td>
+                                <td class="text-center">
+                                    <strong class="text-white">{{ att.scaled_score }}</strong>
+                                    <div class="small text-muted">({{ att.raw_score }})</div>
+                                </td>
+                                <td class="text-center">
+                                    {% if att.is_passed %}
+                                    <span class="badge bg-success fw-bold"><i class="fas fa-check-circle me-1"></i> PASSED</span>
+                                    {% else %}
+                                    <span class="badge bg-danger fw-bold"><i class="fas fa-times-circle me-1"></i> FAILED</span>
+                                    {% endif %}
+                                </td>
+                                <td class="small text-muted text-nowrap">{{ att.completed_at|timesince }} ago</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="5" class="text-center text-muted py-4">No exam submissions recorded yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </div>
+    {% endif %}
 
-    <!-- Repetitive Login, Retention & Stay-Duration Analysis -->
+    <!-- ================================================================== -->
+    <!-- TAB 2: REPETITIVE LOGIN, RETENTION & STAY-DURATION ANALYSIS        -->
+    <!-- ================================================================== -->
+    {% if active_tab == 'retention' %}
     <div id="login-retention-section" class="dash-card">
         <div class="dash-card-header flex-wrap gap-2">
             <div>
@@ -561,19 +490,18 @@
                 </div>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
-                <form method="get" action="#login-retention-section" class="d-flex flex-wrap align-items-center gap-2">
+                <form method="get" action="" class="d-flex flex-wrap align-items-center gap-2">
+                    <input type="hidden" name="tab" value="retention" />
                     <select name="login_days" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto;" onchange="this.form.submit()">
                         <option value="7" {% if login_days == '7' %}selected{% endif %}>Last 7 Days</option>
                         <option value="30" {% if login_days == '30' %}selected{% endif %}>Last 30 Days</option>
                         <option value="90" {% if login_days == '90' %}selected{% endif %}>Last 90 Days</option>
                         <option value="all" {% if login_days == 'all' %}selected{% endif %}>All Time</option>
                     </select>
-                    <input type="text" name="login_user" value="{{ login_user_query }}" placeholder="Filter username..." class="form-control form-control-sm bg-dark text-white border-secondary" style="width: 170px;" />
-                    <button type="submit" class="btn btn-sm btn-primary">
-                        <i class="fas fa-search"></i>
-                    </button>
+                    <input type="text" name="login_user" value="{{ login_user_query }}" placeholder="Search username..." class="form-control form-control-sm bg-dark text-white border-secondary" style="width: 180px;" />
+                    <button type="submit" class="btn btn-sm btn-primary"><i class="fas fa-search"></i></button>
                     {% if login_user_query %}
-                    <a href="?login_days={{ login_days }}#login-retention-section" class="btn btn-sm btn-outline-secondary">Clear</a>
+                    <a href="?tab=retention&login_days={{ login_days }}" class="btn btn-sm btn-outline-secondary">Clear</a>
                     {% endif %}
                 </form>
                 <a href="?export=login_csv&login_days={{ login_days }}&login_user={{ login_user_query|urlencode }}" class="btn btn-sm btn-success">
@@ -586,34 +514,34 @@
         </div>
 
         <div class="p-3">
-            <!-- 4 KPI Summary Cards -->
-            <div class="row g-3 mb-3">
+            <!-- 4 KPI Cards -->
+            <div class="row g-3 mb-4">
                 <div class="col-6 col-lg-3">
-                    <div class="p-3 rounded-3 border border-secondary bg-dark bg-opacity-50 h-100">
-                        <div class="small text-muted text-uppercase fw-bold">Returning Users</div>
-                        <div class="fs-3 fw-bold text-info mt-1">{{ login_analytics.summary.returning_users }} <span class="fs-6 text-muted">/ {{ login_analytics.summary.unique_users }}</span></div>
-                        <div class="small text-success fw-semibold">{{ login_analytics.summary.repeat_rate_pct }}% Repeat Rate &middot; {{ login_analytics.summary.total_events }} visits</div>
+                    <div class="stat-card" style="border-top: 3px solid #0ea5e9;">
+                        <div class="stat-label">Returning Users</div>
+                        <div class="stat-number text-info">{{ login_analytics.summary.returning_users }} <span class="fs-6 text-muted">/ {{ login_analytics.summary.unique_users }}</span></div>
+                        <div class="small text-success fw-semibold mt-2">{{ login_analytics.summary.repeat_rate_pct }}% Repeat Rate &middot; {{ login_analytics.summary.total_events }} visits</div>
                     </div>
                 </div>
                 <div class="col-6 col-lg-3">
-                    <div class="p-3 rounded-3 border border-secondary bg-dark bg-opacity-50 h-100">
-                        <div class="small text-muted text-uppercase fw-bold">Max Active Days</div>
-                        <div class="fs-3 fw-bold text-warning mt-1">{{ login_analytics.summary.max_active_days }}d</div>
-                        <div class="small text-muted">Top: <strong class="text-white">@{{ login_analytics.summary.max_active_days_user }}</strong> &middot; Avg {{ login_analytics.summary.avg_active_days }}d</div>
+                    <div class="stat-card" style="border-top: 3px solid #f59e0b;">
+                        <div class="stat-label">Max Active Days</div>
+                        <div class="stat-number text-warning">{{ login_analytics.summary.max_active_days }}d</div>
+                        <div class="small text-muted mt-2">Top: <strong class="text-white">@{{ login_analytics.summary.max_active_days_user }}</strong> &middot; Avg {{ login_analytics.summary.avg_active_days }}d</div>
                     </div>
                 </div>
                 <div class="col-6 col-lg-3">
-                    <div class="p-3 rounded-3 border border-secondary bg-dark bg-opacity-50 h-100">
-                        <div class="small text-muted text-uppercase fw-bold">Longest Single Stay</div>
-                        <div class="fs-3 fw-bold text-success mt-1">{{ login_analytics.summary.max_session_display }}</div>
-                        <div class="small text-muted">Top: <strong class="text-white">@{{ login_analytics.summary.max_session_user }}</strong> &middot; Avg {{ login_analytics.summary.avg_session_display }}</div>
+                    <div class="stat-card" style="border-top: 3px solid #10b981;">
+                        <div class="stat-label">Longest Single Stay</div>
+                        <div class="stat-number text-success">{{ login_analytics.summary.max_session_display }}</div>
+                        <div class="small text-muted mt-2">Top: <strong class="text-white">@{{ login_analytics.summary.max_session_user }}</strong> &middot; Avg {{ login_analytics.summary.avg_session_display }}</div>
                     </div>
                 </div>
                 <div class="col-6 col-lg-3">
-                    <div class="p-3 rounded-3 border border-secondary bg-dark bg-opacity-50 h-100">
-                        <div class="small text-muted text-uppercase fw-bold">Peak Login Hour (BDT)</div>
-                        <div class="fs-5 fw-bold text-danger mt-2">{{ login_analytics.summary.peak_hour_label }}</div>
-                        <div class="small text-muted">{{ login_analytics.summary.peak_hour_count }} logins &middot; Max Span {{ login_analytics.summary.max_retention_span_days }}d</div>
+                    <div class="stat-card" style="border-top: 3px solid #DB1A1A;">
+                        <div class="stat-label">Peak Login Hour (BDT)</div>
+                        <div class="stat-number" style="font-size: 1.4rem;">{{ login_analytics.summary.peak_hour_label }}</div>
+                        <div class="small text-muted mt-2">{{ login_analytics.summary.peak_hour_count }} logins &middot; Max Span {{ login_analytics.summary.max_retention_span_days }}d</div>
                     </div>
                 </div>
             </div>
@@ -624,11 +552,11 @@
                     <span class="small fw-bold text-uppercase text-muted"><i class="fas fa-clock text-danger me-1"></i> Hourly Login Activity (BDT 00:00–23:00)</span>
                     <span class="small text-muted">Hover bars for exact counts</span>
                 </div>
-                <div class="d-flex align-items-end gap-1" style="height: 84px;">
+                <div class="d-flex align-items-end gap-1" style="height: 92px;">
                     {% for h in login_analytics.hourly_distribution %}
                     <div class="flex-fill d-flex flex-column align-items-center justify-content-end h-100" title="{{ h.label }}: {{ h.count }} visits ({{ h.percentage }}%)">
                         <div class="w-100 rounded-top {% if h.is_peak %}bg-danger{% else %}bg-info bg-opacity-75{% endif %}" style="height: {% if h.count > 0 %}{{ h.bar_pct|floatformat:0 }}%{% else %}3px{% endif %}; min-height: 3px;"></div>
-                        <span style="font-size: 9px; margin-top: 3px;" class="text-muted">{% if h.hour|divisibleby:3 %}{{ h.hour }}{% endif %}</span>
+                        <span style="font-size: 9px; margin-top: 3px;" class="text-muted">{% if h.hour|divisibleby:2 %}{{ h.hour }}h{% endif %}</span>
                     </div>
                     {% endfor %}
                 </div>
@@ -636,7 +564,7 @@
 
             <!-- Per-User Repetitiveness & Stay Table -->
             <div class="table-responsive">
-                <table class="table table-dash mb-0">
+                <table class="table table-dash">
                     <thead>
                         <tr>
                             <th>Candidate</th>
@@ -676,7 +604,7 @@
                                 <div class="small text-muted mb-1">Last: <strong class="text-white">{{ u.last_seen_bdt }}</strong></div>
                                 <details>
                                     <summary class="small text-info" style="cursor: pointer;">View {{ u.recent_sessions|length }} session timestamps</summary>
-                                    <div class="mt-2 d-flex flex-column gap-1" style="max-height: 180px; overflow-y: auto;">
+                                    <div class="mt-2 d-flex flex-column gap-1" style="max-height: 200px; overflow-y: auto;">
                                         {% for s in u.recent_sessions %}
                                         <div class="px-2 py-1 rounded bg-dark border border-secondary" style="font-size: 11px;">
                                             <span class="text-white fw-semibold">{{ s.logged_in_bdt }}</span>
@@ -692,7 +620,7 @@
                         <tr>
                             <td colspan="9" class="text-center text-muted py-4">
                                 <i class="fas fa-history fa-2x mb-2 opacity-50"></i>
-                                <p class="mb-0">No login events recorded in this window yet. Events start recording automatically on every login and returning visit.</p>
+                                <p class="mb-0">No login events recorded in this window yet.</p>
                             </td>
                         </tr>
                         {% endfor %}
@@ -701,298 +629,335 @@
             </div>
         </div>
     </div>
+    {% endif %}
 
-    <!-- Main Content Row -->
-    <div class="row g-3">
-        <!-- Left Column: Country Distribution & Exam Performance -->
-        <div class="col-12 col-lg-5">
-            <!-- Country Breakdown Card -->
-            <div class="dash-card">
-                <div class="dash-card-header">
-                    <h5 class="dash-card-title">
-                        <i class="fas fa-globe-asia text-info"></i> Candidate Demographics by Country
-                    </h5>
-                    <span class="badge bg-secondary">{{ countries_data|length }} Regions</span>
-                </div>
-                <div class="p-3">
-                    {% if countries_data %}
-                        <div class="d-flex flex-column gap-3">
-                            {% for c in countries_data %}
-                            <div>
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="text-white font-weight-bold" style="font-size: 0.95rem;">
-                                        <span style="font-size: 1.1rem;" class="me-1">{{ c.flag }}</span> {{ c.name }}
-                                    </span>
-                                    <span class="text-muted small">
-                                        <strong class="text-info">{{ c.count }}</strong> candidates ({{ c.percentage }}%)
-                                    </span>
-                                </div>
-                                <div class="progress progress-dark">
-                                    <div class="progress-bar bg-info js-dyn-style" role="progressbar" data-style-width="{{ c.percentage }}%" aria-valuenow="{{ c.percentage }}" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                            </div>
-                            {% endfor %}
-                        </div>
-                    {% else %}
-                        <div class="text-center text-muted py-4">
-                            <i class="fas fa-map-marker-alt fa-2x mb-2 opacity-50"></i>
-                            <p class="mb-0">No country data populated yet.</p>
-                        </div>
-                    {% endif %}
-                </div>
-            </div>
+    <!-- ================================================================== -->
+    <!-- TAB 3: EXAM DATA MINING, PEAK WINDOWS & FORECAST                   -->
+    <!-- ================================================================== -->
+    {% if active_tab == 'exams' %}
+    <div class="d-flex justify-content-end mb-3">
+        <a href="?export=csv" class="btn btn-sm btn-warning text-dark fw-bold">
+            <i class="fas fa-file-csv me-1"></i> Export Data Mining CSV
+        </a>
+    </div>
 
-            <!-- Exam Performance Card -->
-            <div class="dash-card">
-                <div class="dash-card-header">
-                    <h5 class="dash-card-title">
-                        <i class="fas fa-tasks text-warning"></i> Mock Exam Performance
-                    </h5>
-                    <span class="badge bg-secondary">{{ tests_performance|length }} Exams</span>
-                </div>
-                <div class="table-responsive">
-                    <table class="table table-dash mb-0">
-                        <thead>
-                            <tr>
-                                <th>Exam Title</th>
-                                <th class="text-center">Attempts</th>
-                                <th class="text-center">Avg Score</th>
-                                <th class="text-center">Pass Rate</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for t in tests_performance %}
-                            <tr>
-                                <td>
-                                    <strong class="text-white">{{ t.title }}</strong>
-                                    <div class="small text-muted">{{ t.category }}</div>
-                                </td>
-                                <td class="text-center">
-                                    <span class="badge bg-dark border border-secondary text-info font-weight-bold">
-                                        {{ t.attempt_count }}
-                                    </span>
-                                </td>
-                                <td class="text-center font-weight-bold text-white">
-                                    {{ t.avg_score }}
-                                </td>
-                                <td class="text-center">
-                                    <span class="badge {% if t.pass_rate >= 70 %}bg-success{% elif t.pass_rate >= 40 %}bg-warning text-dark{% else %}bg-danger{% endif %} font-weight-bold">
-                                        {{ t.pass_rate }}%
-                                    </span>
-                                </td>
-                            </tr>
-                            {% empty %}
-                            <tr>
-                                <td colspan="4" class="text-center text-muted py-4">No tests created yet.</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card" style="border-top: 3px solid #DB1A1A;">
+                <div class="stat-label"><i class="fas fa-fire text-danger me-1"></i> Peak Exam Month</div>
+                <div class="stat-number" style="font-size: 1.65rem;">{% if peak_month_row %}{{ peak_month_row.full_label }}{% else %}—{% endif %}</div>
+                <div class="mt-2 small text-muted">
+                    {% if peak_month_row %}<strong class="text-danger">{{ peak_month_row.attempts }}</strong> exams &middot; {{ peak_month_row.pass_rate }}% pass{% else %}Awaiting data{% endif %}
                 </div>
             </div>
         </div>
-
-        <!-- Right Column: Recent Activity Feeds -->
-        <div class="col-12 col-lg-7">
-            <!-- Recent Candidate Registrations -->
-            <div class="dash-card">
-                <div class="dash-card-header">
-                    <h5 class="dash-card-title">
-                        <i class="fas fa-user-plus text-success"></i> Recent Candidate Signups
-                    </h5>
-                    <a href="{% url 'admin:auth_user_changelist' %}" class="btn btn-sm btn-outline-secondary">
-                        View All <i class="fas fa-arrow-right ms-1"></i>
-                    </a>
-                </div>
-                <div class="table-responsive">
-                    <table class="table table-dash mb-0">
-                        <thead>
-                            <tr>
-                                <th>Candidate</th>
-                                <th>Country</th>
-                                <th>Joined</th>
-                                <th class="text-center">Attempts</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for u in recent_users %}
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="avatar-circle" style="overflow: hidden;">
-                                            {% if u.avatar_url %}
-                                            <img src="{{ u.avatar_url }}" alt="{{ u.username }}" style="width: 100%; height: 100%; object-fit: cover;" />
-                                            {% else %}
-                                            {{ u.username|first|upper }}
-                                            {% endif %}
-                                        </div>
-                                        <div>
-                                            <a href="{% url 'admin:auth_user_change' u.id %}" class="text-info font-weight-bold text-decoration-none">
-                                                {{ u.username }}
-                                            </a>
-                                            {% if u.is_staff %}
-                                            <span class="badge bg-danger ms-1" style="font-size: 10px;">STAFF</span>
-                                            {% endif %}
-                                            {% if u.planned_exam_date %}
-                                            <span class="badge bg-success ms-1" style="font-size: 10px;">Exam: {{ u.planned_exam_date|date:"M Y" }}</span>
-                                            {% endif %}
-                                            <div class="small text-muted">{{ u.email }}</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <span class="badge bg-dark border border-secondary text-light">
-                                        <span class="me-1">{{ u.flag }}</span> {{ u.country }}
-                                    </span>
-                                </td>
-                                <td class="small text-muted text-nowrap">
-                                    {{ u.date_joined|date:"M d, Y H:i" }}
-                                </td>
-                                <td class="text-center">
-                                    <span class="badge {% if u.attempts_count > 0 %}bg-primary{% else %}bg-secondary opacity-50{% endif %}">
-                                        {{ u.attempts_count }}
-                                    </span>
-                                </td>
-                            </tr>
-                            {% empty %}
-                            <tr>
-                                <td colspan="4" class="text-center text-muted py-4">No candidates registered yet.</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card" style="border-top: 3px solid #f59e0b;">
+                <div class="stat-label"><i class="fas fa-clock text-warning me-1"></i> Peak Exam Hour (BDT)</div>
+                <div class="stat-number" style="font-size: 1.45rem;">{{ peak_hour_label }}</div>
+                <div class="mt-2 small text-muted"><strong class="text-warning">{{ peak_hour_count }}</strong> exams submitted</div>
             </div>
-
-            <!-- Recent Mock Exam Attempts -->
-            <div class="dash-card">
-                <div class="dash-card-header">
-                    <h5 class="dash-card-title">
-                        <i class="fas fa-history text-primary"></i> Latest Exam Submissions
-                    </h5>
-                    <a href="{% url 'admin:tests_attempt_changelist' %}" class="btn btn-sm btn-outline-secondary">
-                        View All <i class="fas fa-arrow-right ms-1"></i>
-                    </a>
-                </div>
-                <div class="table-responsive">
-                    <table class="table table-dash mb-0">
-                        <thead>
-                            <tr>
-                                <th>Candidate</th>
-                                <th>Exam</th>
-                                <th class="text-center">Score</th>
-                                <th class="text-center">Result</th>
-                                <th>Time</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for att in recent_attempts %}
-                            <tr>
-                                <td>
-                                    <strong class="text-white">{{ att.candidate_name }}</strong>
-                                    {% if att.candidate_country != '—' %}
-                                    <div class="small text-muted">
-                                        <span>{{ att.candidate_flag }}</span> {{ att.candidate_country }}
-                                    </div>
-                                    {% endif %}
-                                </td>
-                                <td class="small text-muted">
-                                    {{ att.test_title }}
-                                </td>
-                                <td class="text-center">
-                                    <strong class="text-white">{{ att.scaled_score }}</strong>
-                                    <div class="small text-muted">({{ att.raw_score }})</div>
-                                </td>
-                                <td class="text-center">
-                                    {% if att.is_passed %}
-                                    <span class="badge bg-success font-weight-bold">
-                                        <i class="fas fa-check-circle me-1"></i> PASSED
-                                    </span>
-                                    {% else %}
-                                    <span class="badge bg-danger font-weight-bold">
-                                        <i class="fas fa-times-circle me-1"></i> FAILED
-                                    </span>
-                                    {% endif %}
-                                </td>
-                                <td class="small text-muted text-nowrap">
-                                    {{ att.completed_at|timesince }} ago
-                                </td>
-                            </tr>
-                            {% empty %}
-                            <tr>
-                                <td colspan="5" class="text-center text-muted py-4">No exam submissions recorded yet.</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card" style="border-top: 3px solid #0ea5e9;">
+                <div class="stat-label"><i class="fas fa-calendar-week text-info me-1"></i> Busiest Day of Week</div>
+                <div class="stat-number" style="font-size: 1.65rem;">{{ peak_weekday_name }}</div>
+                <div class="mt-2 small text-muted"><strong class="text-info">{{ peak_weekday_pct }}%</strong> of all exam volume</div>
             </div>
-
-            <!-- Game Zone Top Arcade Players -->
-            <div class="dash-card mt-3">
-                <div class="dash-card-header">
-                    <h5 class="dash-card-title">
-                        <i class="fas fa-gamepad text-danger"></i> Top Game Zone Arcade Players
-                    </h5>
-                    <span class="badge bg-danger text-white">Top {{ top_gamers|length }} Players</span>
-                </div>
-                <div class="table-responsive">
-                    <table class="table table-dash mb-0">
-                        <thead>
-                            <tr>
-                                <th class="text-center" style="width: 50px;">Rank</th>
-                                <th>Player</th>
-                                <th>Country</th>
-                                <th class="text-center">Level &amp; XP</th>
-                                <th class="text-center">Streak</th>
-                                <th class="text-center">Mastered</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for g in top_gamers %}
-                            <tr>
-                                <td class="text-center">
-                                    {% if g.rank == 1 %}
-                                    <span class="badge bg-warning text-dark font-weight-bold">🥇 1st</span>
-                                    {% elif g.rank == 2 %}
-                                    <span class="badge bg-light text-dark font-weight-bold">🥈 2nd</span>
-                                    {% elif g.rank == 3 %}
-                                    <span class="badge bg-secondary text-white font-weight-bold">🥉 3rd</span>
-                                    {% else %}
-                                    <span class="text-muted font-weight-bold">#{{ g.rank }}</span>
-                                    {% endif %}
-                                </td>
-                                <td>
-                                    <strong class="text-white">{{ g.full_name }}</strong>
-                                    <div class="small text-muted">@{{ g.username }}</div>
-                                </td>
-                                <td>
-                                    <span class="badge bg-dark border border-secondary text-light">
-                                        <span class="me-1">{{ g.flag }}</span> {{ g.country }}
-                                    </span>
-                                </td>
-                                <td class="text-center">
-                                    <span class="badge bg-danger text-white font-weight-bold">
-                                        Lvl {{ g.level }} • {{ g.xp }} XP
-                                    </span>
-                                </td>
-                                <td class="text-center">
-                                    <span class="text-warning font-weight-bold">🔥 {{ g.streak }}d</span>
-                                </td>
-                                <td class="text-center">
-                                    <span class="text-success font-weight-bold">✅ {{ g.mastered }}</span>
-                                </td>
-                            </tr>
-                            {% empty %}
-                            <tr>
-                                <td colspan="6" class="text-center text-muted py-4">No game activity recorded yet. Candidates will show here as they play!</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card" style="border-top: 3px solid #10b981;">
+                <div class="stat-label"><i class="fas fa-calendar-check text-success me-1"></i> Top Upcoming Exam Month</div>
+                <div class="stat-number" style="font-size: 1.65rem;">{% if top_upcoming_month %}{{ top_upcoming_month.label }}{% else %}Collecting…{% endif %}</div>
+                <div class="mt-2 small text-muted">
+                    {% if top_upcoming_month %}<strong class="text-success">{{ top_upcoming_month.count }}</strong> candidates ({{ top_upcoming_month.top_track }}){% else %}{{ planned_total_users }} set exam date{% endif %}
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Monthly Trend + Upcoming Exam Demand Forecast -->
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-7">
+            <div class="dash-card mb-0 h-100">
+                <div class="dash-card-header">
+                    <h5 class="dash-card-title"><i class="fas fa-chart-bar text-danger"></i> Monthly Exam Volume &amp; Signups (Last 12 Months)</h5>
+                    <span class="badge bg-secondary">Peak Month Highlighted</span>
+                </div>
+                <div class="p-3">
+                    <div class="d-flex align-items-end justify-content-between gap-1" style="height: 170px; padding-top: 16px;">
+                        {% for m in monthly_trends %}
+                        <div class="d-flex flex-column align-items-center flex-fill" style="min-width: 0;" title="{{ m.full_label }}: {{ m.attempts }} exams, {{ m.registrations }} signups, {{ m.pass_rate }}% pass">
+                            <span class="small fw-bold mb-1" style="font-size: 10px; color: {% if m.is_peak %}#DB1A1A{% else %}var(--dropx-text-muted){% endif %};">{{ m.attempts }}</span>
+                            <div class="w-100 d-flex align-items-end justify-content-center" style="height: 120px;">
+                                <div style="width: 72%; max-width: 28px; height: {{ m.bar_pct }}%; min-height: {% if m.attempts > 0 %}6px{% else %}2px{% endif %}; border-radius: 6px 6px 2px 2px; background: {% if m.is_peak %}linear-gradient(180deg, #DB1A1A, #f43f5e){% elif m.attempts > 0 %}linear-gradient(180deg, #2C687B, #8CC7C4){% else %}var(--dropx-border){% endif %};"></div>
+                            </div>
+                            <span class="mt-1 text-muted text-truncate" style="font-size: 10px;">{{ m.label }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="table-responsive mt-3">
+                        <table class="table table-dash table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th class="text-center">Mock Exams</th>
+                                    <th class="text-center">New Signups</th>
+                                    <th class="text-center">Pass Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for m in monthly_trends reversed %}
+                                {% if m.attempts > 0 or m.registrations > 0 %}
+                                <tr>
+                                    <td><strong class="text-white">{{ m.full_label }}</strong>{% if m.is_peak %}<span class="badge bg-danger ms-1" style="font-size: 9px;">PEAK</span>{% endif %}</td>
+                                    <td class="text-center fw-bold">{{ m.attempts }}</td>
+                                    <td class="text-center text-info">+{{ m.registrations }}</td>
+                                    <td class="text-center">
+                                        <span class="badge {% if m.pass_rate >= 60 %}bg-success{% elif m.pass_rate >= 30 %}bg-warning text-dark{% else %}bg-secondary{% endif %}">{{ m.pass_rate }}%</span>
+                                    </td>
+                                </tr>
+                                {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="dash-card mb-0 h-100">
+                <div class="dash-card-header">
+                    <h5 class="dash-card-title"><i class="fas fa-calendar-alt text-success"></i> Upcoming Exam Demand Forecast</h5>
+                    <span class="badge bg-success">{{ planned_total_users }} Planned</span>
+                </div>
+                <div class="p-3">
+                    {% if upcoming_exam_months %}
+                    <div class="d-flex flex-column gap-3 mb-4">
+                        {% for um in upcoming_exam_months %}
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-1 small">
+                                <span class="text-white fw-bold">
+                                    {{ um.label }}
+                                    {% if um.is_peak %}<span class="badge bg-success ms-1" style="font-size: 9px;">HIGHEST DEMAND</span>{% endif %}
+                                </span>
+                                <span class="text-muted"><strong class="text-success">{{ um.count }}</strong> &middot; {{ um.top_track }}</span>
+                            </div>
+                            <div class="progress progress-dark">
+                                <div class="progress-bar bg-success" style="width: {{ um.bar_pct }}%;"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center text-muted py-4">No upcoming exam dates recorded yet.</div>
+                    {% endif %}
+
+                    <div class="pt-3 border-top border-secondary">
+                        <div class="small text-uppercase fw-bold text-muted mb-2">Target Exam Track Breakdown</div>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for te in target_exam_breakdown %}
+                            <span class="stat-badge badge-indigo">{{ te.label }}: {{ te.count }} ({{ te.percentage }}%)</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 24h Exam Activity & Day-of-Week Load -->
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-7">
+            <div class="dash-card mb-0 h-100">
+                <div class="dash-card-header">
+                    <h5 class="dash-card-title"><i class="fas fa-clock text-warning"></i> 24-Hour Exam Activity (BDT / UTC+6)</h5>
+                    <span class="badge bg-warning text-dark">Peak: {{ peak_hour_label }}</span>
+                </div>
+                <div class="p-3">
+                    <div class="d-flex align-items-end gap-1" style="height: 115px;">
+                        {% for h in hourly_distribution %}
+                        <div class="flex-fill d-flex flex-column align-items-center justify-content-end h-100" title="{{ h.label }}: {{ h.count }} exams ({{ h.percentage }}%)">
+                            <div class="w-100 rounded-top" style="height: {% if h.count > 0 %}{{ h.bar_pct }}%{% else %}3px{% endif %}; min-height: 3px; background: {% if h.is_peak %}#DB1A1A{% elif h.count > 0 %}#f59e0b{% else %}var(--dropx-border){% endif %};"></div>
+                            <span style="font-size: 9px; margin-top: 3px;" class="text-muted">{% if h.hour|divisibleby:2 %}{{ h.short_label }}{% endif %}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="row g-2 mt-3">
+                        {% for tb in time_blocks %}
+                        <div class="col-6 col-sm-3">
+                            <div class="p-2 rounded border border-secondary text-center">
+                                <div class="small text-muted" style="font-size: 10px;"><i class="fas {{ tb.icon }} me-1" style="color: {{ tb.color }};"></i>{{ tb.name }}</div>
+                                <div class="fw-bold text-white mt-1">{{ tb.count }} <span class="small text-muted">({{ tb.percentage }}%)</span></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="dash-card mb-0 h-100">
+                <div class="dash-card-header">
+                    <h5 class="dash-card-title"><i class="fas fa-calendar-day text-info"></i> Day-of-Week Exam Load</h5>
+                    <span class="badge bg-info text-dark">{{ peak_weekday_name }}</span>
+                </div>
+                <div class="p-3 d-flex flex-column gap-2">
+                    {% for wd in weekday_distribution %}
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-white fw-bold">{{ wd.day }} {% if wd.is_peak %}<span class="badge bg-danger ms-1" style="font-size: 9px;">PEAK</span>{% endif %}</span>
+                            <span class="text-muted"><strong class="text-info">{{ wd.count }}</strong> ({{ wd.percentage }}%)</span>
+                        </div>
+                        <div class="progress progress-dark">
+                            <div class="progress-bar {% if wd.is_peak %}bg-danger{% else %}bg-info{% endif %}" style="width: {{ wd.bar_pct }}%;"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Per-Exam Performance Table -->
+    <div class="dash-card">
+        <div class="dash-card-header">
+            <h5 class="dash-card-title"><i class="fas fa-tasks text-warning"></i> Mock Exam Performance Breakdown</h5>
+            <span class="badge bg-secondary">{{ tests_performance|length }} Exams</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-dash">
+                <thead>
+                    <tr>
+                        <th>Exam Title</th>
+                        <th class="text-center">Attempts</th>
+                        <th class="text-center">Avg Score</th>
+                        <th class="text-center">Max Score</th>
+                        <th class="text-center">Pass Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in tests_performance %}
+                    <tr>
+                        <td>
+                            <strong class="text-white">{{ t.title }}</strong>
+                            <div class="small text-muted">{{ t.category }}</div>
+                        </td>
+                        <td class="text-center"><span class="badge bg-dark border border-secondary text-info fw-bold">{{ t.attempt_count }}</span></td>
+                        <td class="text-center fw-bold text-white">{{ t.avg_score }}</td>
+                        <td class="text-center text-muted">{{ t.max_score }}</td>
+                        <td class="text-center">
+                            <span class="badge {% if t.pass_rate >= 70 %}bg-success{% elif t.pass_rate >= 40 %}bg-warning text-dark{% else %}bg-danger{% endif %} fw-bold">{{ t.pass_rate }}%</span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center text-muted py-4">No tests created yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ================================================================== -->
+    <!-- TAB 4: GAME ZONE & ARCADE                                          -->
+    <!-- ================================================================== -->
+    {% if active_tab == 'arcade' %}
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card" style="border-left: 4px solid #ef4444;">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label"><i class="fas fa-gamepad text-danger me-1"></i> Arcade Players</div>
+                        <div class="stat-number text-danger">{{ total_gamers }}</div>
+                    </div>
+                    <div class="stat-card-icon bg-danger bg-opacity-25 text-danger"><i class="fas fa-users"></i></div>
+                </div>
+                <div class="mt-2 text-muted small">Active game learners</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card" style="border-left: 4px solid #f59e0b;">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label"><i class="fas fa-bolt text-warning me-1"></i> Total Game XP</div>
+                        <div class="stat-number text-warning">{{ total_game_xp }}</div>
+                    </div>
+                    <div class="stat-card-icon bg-warning bg-opacity-25 text-warning"><i class="fas fa-star"></i></div>
+                </div>
+                <div class="mt-2 text-muted small">Experience points accumulated</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card" style="border-left: 4px solid #10b981;">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label"><i class="fas fa-check-circle text-success me-1"></i> Words Mastered</div>
+                        <div class="stat-number text-success">{{ total_words_mastered }}</div>
+                    </div>
+                    <div class="stat-card-icon bg-success bg-opacity-25 text-success"><i class="fas fa-book"></i></div>
+                </div>
+                <div class="mt-2 text-muted small">Vocabulary pairs cleared</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card" style="border-left: 4px solid #6366f1;">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label"><i class="fas fa-crown text-indigo me-1"></i> Avg Level</div>
+                        <div class="stat-number text-white">Lvl {{ avg_game_level }}</div>
+                    </div>
+                    <div class="stat-card-icon bg-indigo bg-opacity-25 text-indigo"><i class="fas fa-chart-line"></i></div>
+                </div>
+                <div class="mt-2 text-muted small">Player progression curve</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dash-card">
+        <div class="dash-card-header">
+            <h5 class="dash-card-title"><i class="fas fa-trophy text-warning"></i> Top Game Zone Arcade Players</h5>
+            <span class="badge bg-danger text-white">Top {{ top_gamers|length }} Players</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-dash">
+                <thead>
+                    <tr>
+                        <th class="text-center" style="width: 60px;">Rank</th>
+                        <th>Player</th>
+                        <th>Country</th>
+                        <th class="text-center">Level &amp; XP</th>
+                        <th class="text-center">Streak</th>
+                        <th class="text-center">Mastered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for g in top_gamers %}
+                    <tr>
+                        <td class="text-center">
+                            {% if g.rank == 1 %}<span class="badge bg-warning text-dark fw-bold">🥇 1st</span>
+                            {% elif g.rank == 2 %}<span class="badge bg-light text-dark fw-bold">🥈 2nd</span>
+                            {% elif g.rank == 3 %}<span class="badge bg-secondary text-white fw-bold">🥉 3rd</span>
+                            {% else %}<span class="text-muted fw-bold">#{{ g.rank }}</span>{% endif %}
+                        </td>
+                        <td>
+                            <strong class="text-white">{{ g.full_name }}</strong>
+                            <div class="small text-muted">@{{ g.username }}</div>
+                        </td>
+                        <td><span class="badge bg-dark border border-secondary text-light">{{ g.flag }} {{ g.country }}</span></td>
+                        <td class="text-center"><span class="badge bg-danger text-white fw-bold">Lvl {{ g.level }} &middot; {{ g.xp }} XP</span></td>
+                        <td class="text-center text-warning fw-bold">🔥 {{ g.streak }}d</td>
+                        <td class="text-center text-success fw-bold">✅ {{ g.mastered }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="text-center text-muted py-4">No game activity recorded yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
 </div>
 {% endblock %}
