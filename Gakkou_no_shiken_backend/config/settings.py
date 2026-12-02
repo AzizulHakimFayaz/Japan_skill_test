@@ -59,6 +59,8 @@ LOGGING = {
 
 # CORS & CSRF Configuration (authoritative single definition)
 CSRF_TRUSTED_ORIGINS = [
+    'https://api.gakkounoshiken.site',
+    'http://api.gakkounoshiken.site',
     'https://gakkounoshiken.site',
     'https://www.gakkounoshiken.site',
     'http://gakkounoshiken.site',

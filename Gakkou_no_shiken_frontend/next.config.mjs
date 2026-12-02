@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
+  images: {
+    unoptimized: true,
+  },
   async redirects() {
     return [
       {
@@ -24,12 +28,12 @@ const nextConfig = {
       },
       {
         source: '/admin',
-        destination: 'https://gakkounoshiken.site/admin/',
+        destination: 'https://api.gakkounoshiken.site/admin/',
         permanent: false,
       },
       {
         source: '/admin/:path*',
-        destination: 'https://gakkounoshiken.site/admin/:path*',
+        destination: 'https://api.gakkounoshiken.site/admin/:path*',
         permanent: false,
       },
     ];

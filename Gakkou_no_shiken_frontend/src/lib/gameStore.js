@@ -93,7 +93,7 @@ export async function fetchBackendGameProgress() {
   const token = localStorage.getItem('access_token');
   if (!token) return null;
 
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://gakkounoshiken.site';
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.gakkounoshiken.site';
   try {
     const res = await fetch(`${apiUrl}/api/games/profile/`, {
       headers: {
@@ -129,7 +129,7 @@ export async function trySyncWithBackend(progress) {
   const token = localStorage.getItem('access_token');
   if (!token) return;
 
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://gakkounoshiken.site';
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.gakkounoshiken.site';
   try {
     await fetch(`${apiUrl}/api/games/sync/`, {
       method: 'POST',

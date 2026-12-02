@@ -5,7 +5,7 @@ function getApiBase() {
       return 'http://127.0.0.1:8000';
     }
   }
-  return process.env.NEXT_PUBLIC_API_URL || 'https://gakkounoshiken.site';
+  return process.env.NEXT_PUBLIC_API_URL || 'https://api.gakkounoshiken.site';
 }
 
 export function getAuthToken() {
