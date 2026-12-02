@@ -1060,8 +1060,15 @@ def is_profile_active_for_leaderboard(profile, last_activity_dt=None) -> bool:
     return False
 
 
-def _format_cohort_label(date_obj=None) -> str:
-    d = date_obj or get_bdt_today()
+def _format_cohort_label(date_obj=None, fallback_dt=None) -> str:
+    """Formats cohort label cleanly; ignores accidental birth-year dates (< 2024)."""
+    d = date_obj
+    if d and getattr(d, 'year', 9999) < 2024:
+        d = None
+    if d is None and fallback_dt is not None:
+        d = fallback_dt.astimezone(BDT_TZ).date() if hasattr(fallback_dt, 'astimezone') else fallback_dt
+    if d is None or getattr(d, 'year', 9999) < 2024:
+        d = get_bdt_today()
     return d.strftime('%b %Y') + ' Cohort'
 
 
@@ -1231,6 +1238,7 @@ def get_hall_of_fame_list(request=None, limit: int = 60):
 
     entries = list(
         HallOfFameEntry.objects.select_related('user', 'user__profile')
+        .filter(final_points__gt=0)
         .order_by('-official_passed', '-final_points', '-graduated_at')[:limit]
     )
     items = [serialize_hall_of_fame_entry(e, request=request) for e in entries]
@@ -1271,8 +1279,10 @@ def get_hall_of_fame_list(request=None, limit: int = 60):
                     continue  # Still active on live leaderboard!
                 u = prof.user
                 pts = prof.study_points or min(15000, user_passed.get(u.id, 0) * 110)
+                if pts <= 0:
+                    continue
                 country, flag = resolve_user_country_and_flag(prof)
-                cohort_dt = prof.planned_exam_date or (last_dt.astimezone(BDT_TZ).date() if last_dt else None)
+                cohort_label = _format_cohort_label(prof.planned_exam_date, fallback_dt=last_dt)
                 auto_rows.append({
                     'id': f"alumni_{u.id}",
                     'user_id': u.id,
@@ -1281,7 +1291,7 @@ def get_hall_of_fame_list(request=None, limit: int = 60):
                     'avatar_url': _get_avatar_url(prof, request),
                     'country': country,
                     'country_flag': flag,
-                    'exam_cohort_label': _format_cohort_label(cohort_dt),
+                    'exam_cohort_label': cohort_label,
                     'exam_track': prof.get_target_exam_display(),
                     'graduation_reason': 'auto_graduated' if prof.planned_exam_date else 'inactive_alumni',
                     'graduation_reason_label': 'Exam Cohort Alumni',

@@ -536,79 +536,115 @@ export default function LeaderboardPage() {
                 Once candidates complete their exam dates or finish an exam season, their legacy cards and official results are permanently showcased here.
               </p>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {hallOfFame.map((alum) => (
-                <Link
-                  key={alum.id}
-                  href={`/profile/${encodeURIComponent(alum.username)}`}
-                  className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 shadow-xs hover:border-[#2C687B] hover:shadow-md transition-all flex flex-col gap-3.5"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <Avatar
-                        name={alum.full_name}
-                        seed={alum.username}
-                        avatarUrl={alum.avatar_url}
-                        size="md"
-                        ringClass="ring-2 ring-amber-400/60"
-                      />
-                      <div className="min-w-0">
-                        <h3 className="text-sm font-black text-slate-900 dark:text-white truncate group-hover:text-japan-red transition-colors">
-                          {alum.full_name}
-                        </h3>
-                        <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                          <CountryFlag country={alum.country} flagEmoji={alum.country_flag} width={14} height={10} />
-                          <span className="truncate">{alum.country}</span>
+          ) : (() => {
+            const hq = query.trim().toLowerCase();
+            const filteredAlumni = !hq
+              ? hallOfFame
+              : hallOfFame.filter(
+                  (a) =>
+                    (a.full_name || '').toLowerCase().includes(hq) ||
+                    (a.username || '').toLowerCase().includes(hq) ||
+                    (a.country || '').toLowerCase().includes(hq) ||
+                    (a.exam_cohort_label || '').toLowerCase().includes(hq)
+                );
+            return (
+              <div className="space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                    Showing <strong className="text-slate-900 dark:text-white">{filteredAlumni.length}</strong> of {hallOfFame.length} honored alumni
+                  </div>
+                  <div className="relative w-full sm:w-80">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <input
+                      type="text"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Search alumni, country or cohort..."
+                      className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-2.5 pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#2C687B] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                {filteredAlumni.length === 0 ? (
+                  <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500">
+                    No alumni match &ldquo;{query}&rdquo;.
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {filteredAlumni.map((alum) => (
+                      <Link
+                        key={alum.id}
+                        href={`/profile/${encodeURIComponent(alum.username)}`}
+                        className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 shadow-xs hover:border-[#2C687B] hover:shadow-md transition-all flex flex-col gap-3.5"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <Avatar
+                              name={alum.full_name}
+                              seed={alum.username}
+                              avatarUrl={alum.avatar_url}
+                              size="md"
+                              ringClass="ring-2 ring-amber-400/60"
+                            />
+                            <div className="min-w-0">
+                              <h3 className="text-sm font-black text-slate-900 dark:text-white truncate group-hover:text-japan-red transition-colors">
+                                {alum.full_name}
+                              </h3>
+                              <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                <CountryFlag country={alum.country} flagEmoji={alum.country_flag} width={14} height={10} />
+                                <span className="truncate">{alum.country}</span>
+                              </div>
+                            </div>
+                          </div>
+                          <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-black text-slate-600 dark:text-slate-300 shrink-0">
+                            {alum.exam_cohort_label}
+                          </span>
                         </div>
-                      </div>
-                    </div>
-                    <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-black text-slate-600 dark:text-slate-300 shrink-0">
-                      {alum.exam_cohort_label}
-                    </span>
-                  </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {alum.tier && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/50 text-japan-red text-[10px] font-extrabold">
-                        <GamificationIcon name={alum.tier.icon_name} className="w-3 h-3" />
-                        {alum.tier.name}
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/50 text-[#2C687B] dark:text-[#8CC7C4] text-[10px] font-bold">
-                      <GraduationCap className="w-3 h-3" /> {alum.exam_track}
-                    </span>
-                    {alum.official_score && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-[10px] font-black">
-                        <CheckCircle2 className="w-3 h-3" /> Real Exam: {alum.official_score}
-                      </span>
-                    )}
-                  </div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {alum.tier && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/50 text-japan-red text-[10px] font-extrabold">
+                              <GamificationIcon name={alum.tier.icon_name} className="w-3 h-3" />
+                              {alum.tier.name}
+                            </span>
+                          )}
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/50 text-[#2C687B] dark:text-[#8CC7C4] text-[10px] font-bold">
+                            <GraduationCap className="w-3 h-3" /> {alum.exam_track}
+                          </span>
+                          {alum.official_score && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-[10px] font-black">
+                              <CheckCircle2 className="w-3 h-3" /> Real Exam: {alum.official_score}
+                            </span>
+                          )}
+                        </div>
 
-                  <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800 text-center">
-                    <div>
-                      <div className="text-[9px] font-bold uppercase text-slate-400">Points</div>
-                      <div className="text-sm font-black text-japan-red tabular-nums">{(alum.final_points || 0).toLocaleString()}</div>
-                    </div>
-                    <div>
-                      <div className="text-[9px] font-bold uppercase text-slate-400">Passed</div>
-                      <div className="text-sm font-black text-emerald-600 dark:text-emerald-400 tabular-nums">{alum.passed_exams || 0}</div>
-                    </div>
-                    <div>
-                      <div className="text-[9px] font-bold uppercase text-slate-400">Best Mock</div>
-                      <div className="text-sm font-black text-slate-900 dark:text-white tabular-nums">{alum.highest_mock_score || 0}</div>
-                    </div>
-                  </div>
+                        <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800 text-center">
+                          <div>
+                            <div className="text-[9px] font-bold uppercase text-slate-400">Points</div>
+                            <div className="text-sm font-black text-japan-red tabular-nums">{(alum.final_points || 0).toLocaleString()}</div>
+                          </div>
+                          <div>
+                            <div className="text-[9px] font-bold uppercase text-slate-400">Passed</div>
+                            <div className="text-sm font-black text-emerald-600 dark:text-emerald-400 tabular-nums">{alum.passed_exams || 0}</div>
+                          </div>
+                          <div>
+                            <div className="text-[9px] font-bold uppercase text-slate-400">Best Mock</div>
+                            <div className="text-sm font-black text-slate-900 dark:text-white tabular-nums">{alum.highest_mock_score || 0}</div>
+                          </div>
+                        </div>
 
-                  {alum.student_tip && (
-                    <p className="text-xs text-slate-600 dark:text-slate-300 italic leading-relaxed border-l-2 border-[#8CC7C4] pl-2.5">
-                      &ldquo;{alum.student_tip}&rdquo;
-                    </p>
-                  )}
-                </Link>
-              ))}
-            </div>
-          )}
+                        {alum.student_tip && (
+                          <p className="text-xs text-slate-600 dark:text-slate-300 italic leading-relaxed border-l-2 border-[#8CC7C4] pl-2.5">
+                            &ldquo;{alum.student_tip}&rdquo;
+                          </p>
+                        )}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </section>
       ) : (
         <>
