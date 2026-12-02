@@ -1493,7 +1493,10 @@ def _build_ranked_candidates_from_stats(user_stats: dict[Any, dict[str, Any]], p
         pts = points_map.get(u.id)
         if pts is None:
             pts = (profile.study_points if profile else 0) or 0
-        lifetime_pts = (profile.study_points if profile else 0) or pts
+        # Safety fallback: never display 0 pts for veterans with past attempts even before backfill runs
+        if pts == 0 and s['total_attempts'] > 0:
+            pts = min(15000, (s['passed_attempts'] * 110) + ((s['total_attempts'] - s['passed_attempts']) * 40))
+        lifetime_pts = max((profile.study_points if profile else 0) or 0, pts)
         tier_info = get_tier_info(lifetime_pts)
 
         candidates_list.append({
