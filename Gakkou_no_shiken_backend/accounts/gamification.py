@@ -879,11 +879,12 @@ def get_gamification_summary(user, request=None):
     starter_done = sum(1 for q in starter_quests if q['claimed'])
     daily_done = sum(1 for q in daily_quests if q['claimed'])
 
-    # Post-Exam Check-In Detection (triggers after planned_exam_date passes)
+    # Post-Exam Check-In Detection (triggers only for recent exam dates within the last 14 days)
     today_bdt = get_bdt_today()
+    recent_cutoff = today_bdt - datetime.timedelta(days=14)
     needs_post_exam_checkin = bool(
         profile.planned_exam_date
-        and today_bdt > profile.planned_exam_date
+        and recent_cutoff <= profile.planned_exam_date < today_bdt
         and profile.post_exam_checked_date != profile.planned_exam_date
     )
     if needs_post_exam_checkin and profile.post_exam_email_sent_date != profile.planned_exam_date:
@@ -1480,12 +1481,15 @@ def handle_post_exam_checkin(user, action: str, data: dict, request=None):
 def process_due_post_exam_followups(request=None, max_batch: int = 50):
     """
     Batch processor (callable by daily cPanel cron) that:
-      1. Sends post-exam Support Chat message + Email to candidates whose exam date just passed.
+      1. Sends post-exam Support Chat message + Email to candidates whose exam date passed
+         within the last 14 days (ignores accidental birth-year dates like 1993/2005).
       2. Auto-graduates candidates who are > 3 days past planned_exam_date into HallOfFameEntry.
     """
     today_bdt = get_bdt_today()
+    recent_cutoff = today_bdt - datetime.timedelta(days=14)
     due_profiles = list(
         UserProfile.objects.filter(
+            planned_exam_date__gte=recent_cutoff,
             planned_exam_date__lt=today_bdt,
         )
         .exclude(post_exam_email_sent_date=F('planned_exam_date'))
