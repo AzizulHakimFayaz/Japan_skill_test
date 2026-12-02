@@ -248,12 +248,22 @@ export function GamificationProvider({ children }) {
       {activeToast && !celebration && (
         <div className="fixed left-3 right-3 bottom-20 sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-md z-40 animate-in fade-in slide-in-from-bottom-3 duration-200">
           <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/95 dark:bg-[#0d1424]/95 backdrop-blur-xl border border-amber-300/80 dark:border-amber-500/40 shadow-xl shadow-slate-900/15">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-              {activeToast.rank_position === 1 ? (
-                <Crown className="w-5 h-5" />
+            <div className="relative w-11 h-11 shrink-0">
+              {activeToast.avatar_url ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={activeToast.avatar_url}
+                  alt={activeToast.full_name || activeToast.username}
+                  className="w-11 h-11 rounded-full object-cover border-2 border-amber-400 shadow-xs"
+                />
               ) : (
-                <Trophy className="w-5 h-5" />
+                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-slate-800 to-[#2C687B] text-white text-xs font-black flex items-center justify-center border-2 border-amber-400">
+                  {(activeToast.full_name || activeToast.username || 'U').slice(0, 2).toUpperCase()}
+                </div>
               )}
+              <span className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-amber-500 text-white border-2 border-white dark:border-[#0d1424] flex items-center justify-center shadow-xs">
+                {activeToast.rank_position === 1 ? <Crown className="w-3 h-3" /> : <Trophy className="w-3 h-3" />}
+              </span>
             </div>
             <Link
               href={activeToast.board_type === 'weekly' ? '/leaderboard?tab=weekly' : '/leaderboard'}
@@ -321,19 +331,56 @@ export function GamificationProvider({ children }) {
                 <X className="w-4 h-4" />
               </button>
 
-              <div
-                className={`w-16 h-16 mx-auto rounded-2xl flex items-center justify-center shadow-lg mb-3 ${
-                  celebration.mode === 'top_rank'
-                    ? 'bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-amber-500/30'
-                    : 'bg-gradient-to-br from-[#DB1A1A] to-rose-600 text-white shadow-red-500/25'
-                }`}
-              >
-                {celebration.mode === 'top_rank' ? (
-                  <Trophy className="w-8 h-8" />
-                ) : (
-                  <Award className="w-8 h-8" />
-                )}
-              </div>
+              {(() => {
+                const avatarSrc =
+                  user?.profile?.avatar_url ||
+                  celebration.summarySnapshot?.user_avatar_url ||
+                  summary?.user_avatar_url;
+                const displayName =
+                  celebration.summarySnapshot?.user_full_name ||
+                  user?.first_name ||
+                  user?.username ||
+                  'U';
+                return (
+                  <div className="relative w-18 h-18 mx-auto mb-3">
+                    {avatarSrc ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={avatarSrc}
+                        alt={displayName}
+                        className={`w-18 h-18 rounded-full object-cover border-3 shadow-lg ${
+                          celebration.mode === 'top_rank'
+                            ? 'border-amber-400 shadow-amber-500/30'
+                            : 'border-[#DB1A1A] shadow-red-500/20'
+                        }`}
+                      />
+                    ) : (
+                      <div
+                        className={`w-18 h-18 rounded-full flex items-center justify-center text-white text-xl font-black shadow-lg ${
+                          celebration.mode === 'top_rank'
+                            ? 'bg-gradient-to-br from-amber-400 to-amber-600 shadow-amber-500/30'
+                            : 'bg-gradient-to-br from-[#DB1A1A] to-rose-600 shadow-red-500/25'
+                        }`}
+                      >
+                        {displayName.slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
+                    <span
+                      className={`absolute -bottom-1 -right-1 w-7 h-7 rounded-full border-2 border-white dark:border-[#0c1222] text-white flex items-center justify-center shadow-md ${
+                        celebration.mode === 'top_rank'
+                          ? 'bg-amber-500'
+                          : 'bg-[#DB1A1A]'
+                      }`}
+                    >
+                      {celebration.mode === 'top_rank' ? (
+                        <Trophy className="w-3.5 h-3.5" />
+                      ) : (
+                        <Award className="w-3.5 h-3.5" />
+                      )}
+                    </span>
+                  </div>
+                );
+              })()}
 
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 mb-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-japan-red" />

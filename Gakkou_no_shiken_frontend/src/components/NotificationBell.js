@@ -304,8 +304,22 @@ export default function NotificationBell({ align = 'right', compact = false }) {
                       {isBUnread && (
                         <span className="absolute top-4 right-4 w-2 h-2 rounded-full bg-amber-500"></span>
                       )}
-                      <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-500/20 border border-amber-200 dark:border-amber-500/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                        {b.rank_position === 1 ? <Crown className="w-4.5 h-4.5" /> : <Trophy className="w-4.5 h-4.5" />}
+                      <div className="relative w-10 h-10 shrink-0">
+                        {b.avatar_url ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={b.avatar_url}
+                            alt={b.full_name || b.username}
+                            className="w-10 h-10 rounded-full object-cover border-2 border-amber-300 dark:border-amber-500/60 shadow-xs"
+                          />
+                        ) : (
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-slate-800 to-[#2C687B] text-white text-xs font-black flex items-center justify-center border-2 border-amber-300 dark:border-amber-500/60">
+                            {(b.full_name || b.username || 'U').slice(0, 2).toUpperCase()}
+                          </div>
+                        )}
+                        <span className="absolute -bottom-0.5 -right-0.5 w-4.5 h-4.5 rounded-full bg-amber-500 text-white border-2 border-white dark:border-[#0c1222] flex items-center justify-center shadow-xs">
+                          {b.rank_position === 1 ? <Crown className="w-2.5 h-2.5" /> : <Trophy className="w-2.5 h-2.5" />}
+                        </span>
                       </div>
                       <div className="min-w-0 flex-1 pr-3">
                         <div className="flex items-center gap-1.5 flex-wrap">

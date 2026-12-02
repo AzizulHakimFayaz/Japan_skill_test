@@ -227,19 +227,58 @@ def _unlock_achievement(
     return obj, created
 
 
+def _get_avatar_url(profile, request=None):
+    if not profile or not getattr(profile, 'avatar', None):
+        return None
+    try:
+        from api.serializers import get_absolute_media_url
+        return get_absolute_media_url(profile.avatar, request)
+    except Exception:
+        try:
+            return profile.avatar.url
+        except Exception:
+            return None
+
+
+def _get_passed_user_ids(since=None):
+    """Returns set of user_ids who have passed at least 1 published mock exam (optionally since `since`)."""
+    from tests.models import Test
+    skill_ids = set(Test.objects.filter(category=Test.Category.SKILL).values_list('id', flat=True))
+    qs = Attempt.objects.filter(user__isnull=False, test__is_published=True)
+    if since is not None:
+        qs = qs.filter(completed_at__gte=since)
+    passed_uids = set()
+    for uid, tid, score, total_q in qs.values_list('user_id', 'test_id', 'score', 'total_questions').iterator(chunk_size=5000):
+        if not score or not total_q or uid in passed_uids:
+            continue
+        ratio = score / total_q
+        scaled = int(round(10 + ratio * 240))
+        if (ratio * 100.0 >= 60.0) if tid in skill_ids else (scaled >= 200):
+            passed_uids.add(uid)
+    return passed_uids
+
+
 def compute_user_ranks(user):
     """
-    Fast O(1) indexed Global Rank & Weekly Rank calculation with 'Near Me' rival info.
+    Fast Global Rank & Weekly Rank calculation with 'Near Me' rival info.
+    FAIRNESS RULE: Only candidates who have passed at least 1 mock exam (all-time for Global,
+    or this week for Weekly) can enter the ranked Champions pool (Top 50 / Top 10).
     """
     profile, _ = UserProfile.objects.get_or_create(user=user)
     my_global_pts = profile.study_points or 0
 
-    # 1. Global Rank (indexed query on study_points)
+    passed_all_time = _get_passed_user_ids(since=None)
+    has_passed_global = user.id in passed_all_time
+
+    # 1. Global Rank (among candidates who have passed at least 1 exam)
     global_rank = None
     points_to_next_global = 0
     next_global_rival = None
-    if my_global_pts > 0:
-        ahead_qs = UserProfile.objects.filter(study_points__gt=my_global_pts)
+    if has_passed_global and my_global_pts > 0:
+        ahead_qs = UserProfile.objects.filter(
+            user_id__in=passed_all_time,
+            study_points__gt=my_global_pts,
+        )
         global_rank = ahead_qs.count() + 1
         rival = (
             ahead_qs.select_related('user')
@@ -255,48 +294,56 @@ def compute_user_ranks(user):
                 'rank': global_rank - 1,
             }
 
-    # 2. Weekly Rank (Monday 00:00 BDT -> now)
+    # 2. Weekly Rank (Monday 00:00 BDT -> now; must pass >= 1 exam this week for Top 50 / Top 10!)
     week_start_utc = get_bdt_week_start_utc()
-    weekly_agg = list(
+    passed_weekly = _get_passed_user_ids(since=week_start_utc)
+    has_passed_weekly = user.id in passed_weekly
+
+    weekly_agg_all = list(
         UserPointEvent.objects.filter(created_at__gte=week_start_utc)
         .values('user_id', 'user__username', 'user__first_name', 'user__last_name')
         .annotate(w_pts=Sum('points'))
         .order_by('-w_pts', 'user_id')
     )
-    my_weekly_pts = 0
+    # Sort qualified passers first, then non-passers
+    weekly_qualified = [r for r in weekly_agg_all if r['user_id'] in passed_weekly]
+    my_weekly_pts = next((r['w_pts'] or 0 for r in weekly_agg_all if r['user_id'] == user.id), 0)
+
     weekly_rank = None
     points_to_next_weekly = 0
     next_weekly_rival = None
-    for idx, row in enumerate(weekly_agg):
-        if row['user_id'] == user.id:
-            my_weekly_pts = row['w_pts'] or 0
-            weekly_rank = idx + 1
-            if idx > 0:
-                prev = weekly_agg[idx - 1]
-                points_to_next_weekly = max(1, (prev['w_pts'] or 0) - my_weekly_pts)
-                prev_name = f"{prev['user__first_name']} {prev['user__last_name']}".strip() or prev['user__username']
-                next_weekly_rival = {
-                    'username': prev['user__username'],
-                    'full_name': prev_name,
-                    'points': prev['w_pts'] or 0,
-                    'rank': idx,
-                }
-            break
+    if has_passed_weekly and my_weekly_pts > 0:
+        for idx, row in enumerate(weekly_qualified):
+            if row['user_id'] == user.id:
+                weekly_rank = idx + 1
+                if idx > 0:
+                    prev = weekly_qualified[idx - 1]
+                    points_to_next_weekly = max(1, (prev['w_pts'] or 0) - my_weekly_pts)
+                    prev_name = f"{prev['user__first_name']} {prev['user__last_name']}".strip() or prev['user__username']
+                    next_weekly_rival = {
+                        'username': prev['user__username'],
+                        'full_name': prev_name,
+                        'points': prev['w_pts'] or 0,
+                        'rank': idx,
+                    }
+                break
 
     return {
         'total_points': my_global_pts,
         'weekly_points': my_weekly_pts,
+        'has_passed_global': has_passed_global,
+        'has_passed_weekly': has_passed_weekly,
         'global_rank': global_rank,
         'weekly_rank': weekly_rank,
-        'global_in_top_50': bool(global_rank and global_rank <= 50),
-        'weekly_in_top_50': bool(weekly_rank and weekly_rank <= 50),
-        'global_in_top_10': bool(global_rank and global_rank <= 10),
-        'weekly_in_top_10': bool(weekly_rank and weekly_rank <= 10),
+        'global_in_top_50': bool(has_passed_global and global_rank and global_rank <= 50),
+        'weekly_in_top_50': bool(has_passed_weekly and weekly_rank and weekly_rank <= 50),
+        'global_in_top_10': bool(has_passed_global and global_rank and global_rank <= 10),
+        'weekly_in_top_10': bool(has_passed_weekly and weekly_rank and weekly_rank <= 10),
         'points_to_next_global': points_to_next_global,
         'points_to_next_weekly': points_to_next_weekly,
         'next_global_rival': next_global_rival,
         'next_weekly_rival': next_weekly_rival,
-        'total_ranked_weekly': len(weekly_agg),
+        'total_ranked_weekly': len(weekly_qualified),
     }
 
 
@@ -672,12 +719,14 @@ def serialize_achievement(ach: UserAchievement):
     }
 
 
-def serialize_broadcast(b: RankBroadcastNotification):
+def serialize_broadcast(b: RankBroadcastNotification, request=None):
+    prof = getattr(b.user, 'profile', None)
     return {
         'id': b.id,
         'user_id': b.user_id,
         'username': b.user.username,
         'full_name': f"{b.user.first_name} {b.user.last_name}".strip() or b.user.username,
+        'avatar_url': _get_avatar_url(prof, request),
         'board_type': b.board_type,
         'board_label': b.get_board_type_display(),
         'rank_position': b.rank_position,
@@ -813,7 +862,7 @@ def _evaluate_starter_and_daily_quests(user):
     return starter_list, daily_list, next_recommended
 
 
-def get_gamification_summary(user):
+def get_gamification_summary(user, request=None):
     """Full dashboard payload for /api/gamification/summary/."""
     profile, _ = UserProfile.objects.get_or_create(user=user)
     ranks = compute_user_ranks(user)
@@ -827,6 +876,8 @@ def get_gamification_summary(user):
     daily_done = sum(1 for q in daily_quests if q['claimed'])
 
     return {
+        'user_avatar_url': _get_avatar_url(profile, request),
+        'user_full_name': f"{user.first_name} {user.last_name}".strip() or user.username,
         'points': {
             'total_points': profile.study_points or 0,
             'weekly_points': ranks['weekly_points'],
@@ -849,7 +900,7 @@ def get_gamification_summary(user):
     }
 
 
-def claim_quest_reward(user, task_key: str):
+def claim_quest_reward(user, task_key: str, request=None):
     """Validates eligibility and claims a Starter or Daily quest reward."""
     starter_quests, daily_quests, _ = _evaluate_starter_and_daily_quests(user)
     all_quests = starter_quests + daily_quests
@@ -874,7 +925,7 @@ def claim_quest_reward(user, task_key: str):
         task_key=target['key'],
         unique_task_key=True,
     )
-    summary = get_gamification_summary(user)
+    summary = get_gamification_summary(user, request=request)
     return {
         'claimed_quest': target,
         'awarded_points': res['awarded_points'],
@@ -945,14 +996,19 @@ def backfill_existing_users_study_points():
         if new_events:
             UserPointEvent.objects.bulk_create(new_events, batch_size=500)
 
-    # Remove any false early pre-backfill Global Top-10 broadcast (e.g. 150-300 pts ranked #1 while veterans had 0)
-    if to_update:
-        max_pts = max(p.study_points for p in to_update)
-        if max_pts >= 500:
-            RankBroadcastNotification.objects.filter(
-                board_type=RankBroadcastNotification.BoardType.GLOBAL,
-                points_snapshot__lt=500,
-            ).delete()
-            UserProfile.objects.filter(best_global_rank__lte=50, study_points__lt=500).update(best_global_rank=None)
+    # Clean up any premature broadcasts from non-passers or pre-backfill low-point Global #1s
+    passed_all_time = _get_passed_user_ids(since=None)
+    passed_weekly = _get_passed_user_ids(since=week_start_utc)
+    RankBroadcastNotification.objects.filter(
+        board_type=RankBroadcastNotification.BoardType.GLOBAL,
+    ).exclude(user_id__in=passed_all_time).delete()
+    RankBroadcastNotification.objects.filter(
+        board_type=RankBroadcastNotification.BoardType.WEEKLY,
+    ).exclude(user_id__in=passed_weekly).delete()
+    RankBroadcastNotification.objects.filter(
+        board_type=RankBroadcastNotification.BoardType.GLOBAL,
+        points_snapshot__lt=500,
+    ).delete()
+    UserProfile.objects.filter(best_global_rank__lte=50).exclude(user_id__in=passed_all_time).update(best_global_rank=None)
 
     return len(to_update)

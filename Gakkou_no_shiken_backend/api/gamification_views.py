@@ -21,7 +21,7 @@ class GamificationSummaryAPIView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
-        data = get_gamification_summary(request.user)
+        data = get_gamification_summary(request.user, request=request)
         return Response(data, status=status.HTTP_200_OK)
 
 
@@ -39,7 +39,7 @@ class GamificationClaimQuestAPIView(APIView):
         if not task_key:
             return Response({'detail': 'task_key is required.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        result, error = claim_quest_reward(request.user, task_key)
+        result, error = claim_quest_reward(request.user, task_key, request=request)
         if error:
             return Response({'detail': error}, status=status.HTTP_400_BAD_REQUEST)
         return Response(result, status=status.HTTP_200_OK)
@@ -96,7 +96,7 @@ class RankBroadcastListAPIView(APIView):
         except (TypeError, ValueError):
             limit = 15
 
-        qs = RankBroadcastNotification.objects.select_related('user').order_by('-created_at')[:limit]
+        qs = RankBroadcastNotification.objects.select_related('user', 'user__profile').order_by('-created_at')[:limit]
         return Response({
-            'broadcasts': [serialize_broadcast(b) for b in qs],
+            'broadcasts': [serialize_broadcast(b, request=request) for b in qs],
         }, status=status.HTTP_200_OK)

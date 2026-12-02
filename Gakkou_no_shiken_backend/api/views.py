@@ -1473,9 +1473,9 @@ class ProfileAPIView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-def _build_ranked_candidates_from_stats(user_stats: dict[Any, dict[str, Any]], points_map: dict[int, int] | None = None) -> list[dict[str, Any]]:
+def _build_ranked_candidates_from_stats(user_stats: dict[Any, dict[str, Any]], points_map: dict[int, int] | None = None, request=None) -> list[dict[str, Any]]:
     """Formats aggregated per-user stats + study points into a sorted, ranked leaderboard list."""
-    from accounts.gamification import get_tier_info
+    from accounts.gamification import get_tier_info, _get_avatar_url
 
     points_map = points_map or {}
     candidates_list: list[dict[str, Any]] = []
@@ -1503,6 +1503,7 @@ def _build_ranked_candidates_from_stats(user_stats: dict[Any, dict[str, Any]], p
             'user_id': u.id,
             'username': u.username,
             'full_name': full_name if full_name else u.username,
+            'avatar_url': _get_avatar_url(profile, request),
             'bio': profile.bio if profile else '',
             'target_exam': profile.target_exam if profile else 'jft_basic',
             'target_exam_display': profile.get_target_exam_display() if profile else 'JFT-Basic (A2 Standard)',
@@ -1522,8 +1523,16 @@ def _build_ranked_candidates_from_stats(user_stats: dict[Any, dict[str, Any]], p
             'tier': tier_info['current'],
         })
 
+    # FAIRNESS RULE: Candidates who passed at least 1 mock exam ALWAYS rank above 0-pass learners
     candidates_list.sort(
-        key=lambda x: (x['study_points'], x['passed_attempts'], x['highest_score'], x['avg_score'], x['total_attempts']),
+        key=lambda x: (
+            1 if x['passed_attempts'] > 0 else 0,
+            x['study_points'],
+            x['passed_attempts'],
+            x['highest_score'],
+            x['avg_score'],
+            x['total_attempts'],
+        ),
         reverse=True
     )
 
@@ -1568,7 +1577,7 @@ def compute_leaderboard_candidates(since=None):
     return _build_ranked_candidates_from_stats(user_stats)
 
 
-def compute_overall_and_weekly_leaderboards(days=7):
+def compute_overall_and_weekly_leaderboards(days=7, request=None):
     """Computes both Overall and Weekly (Monday 00:00 BDT) leaderboards combining Study Points + Mock Exams."""
     from django.db.models import Sum
     from accounts.models import UserPointEvent
@@ -1640,8 +1649,8 @@ def compute_overall_and_weekly_leaderboards(days=7):
             weekly_stats[u.id]['user'] = u
 
     return (
-        _build_ranked_candidates_from_stats(overall_stats, global_points_map),
-        _build_ranked_candidates_from_stats(weekly_stats, weekly_points_map),
+        _build_ranked_candidates_from_stats(overall_stats, global_points_map, request=request),
+        _build_ranked_candidates_from_stats(weekly_stats, weekly_points_map, request=request),
         week_cutoff,
         now,
     )
@@ -1706,7 +1715,7 @@ class LeaderboardAPIView(APIView):
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
-        overall_list, weekly_list, week_start, week_end = compute_overall_and_weekly_leaderboards(days=7)
+        overall_list, weekly_list, week_start, week_end = compute_overall_and_weekly_leaderboards(days=7, request=request)
 
         overall_top_three = overall_list[:3]
         overall_rankings = overall_list[3:50]

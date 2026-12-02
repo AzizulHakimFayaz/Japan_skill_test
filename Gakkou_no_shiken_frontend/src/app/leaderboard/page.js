@@ -107,12 +107,22 @@ const PLACE = {
 
 /* ─────────────────────────── Sub-components ─────────────────────────── */
 
-function Avatar({ name, seed, size = 'md', ringClass = '' }) {
+function Avatar({ name, seed, avatarUrl = null, size = 'md', ringClass = '' }) {
   const sizes = {
-    sm: 'w-9 h-9 text-xs rounded-xl',
-    md: 'w-12 h-12 text-sm rounded-2xl',
-    lg: 'w-16 h-16 text-lg rounded-2xl',
+    sm: 'w-9 h-9 text-xs rounded-full',
+    md: 'w-12 h-12 text-sm rounded-full',
+    lg: 'w-16 h-16 text-lg rounded-full',
   };
+  if (avatarUrl) {
+    return (
+      /* eslint-disable-next-line @next/next/no-img-element */
+      <img
+        src={avatarUrl}
+        alt={name || seed || 'Candidate'}
+        className={`${sizes[size]} shrink-0 object-cover shadow-sm ${ringClass}`}
+      />
+    );
+  }
   return (
     <div
       className={`${sizes[size]} shrink-0 bg-gradient-to-br ${toneFor(seed || name)} text-white font-black flex items-center justify-center shadow-sm ${ringClass}`}
@@ -161,10 +171,10 @@ function PodiumCard({ c, place, orderClass }) {
 
           <div className="mt-2 sm:mt-4">
             <div className="sm:hidden">
-              <Avatar name={c.full_name} seed={c.username} size="sm" ringClass={`ring-2 ring-offset-1 ring-offset-white dark:ring-offset-slate-900 ${s.ring}`} />
+              <Avatar name={c.full_name} seed={c.username} avatarUrl={c.avatar_url} size="sm" ringClass={`ring-2 ring-offset-1 ring-offset-white dark:ring-offset-slate-900 ${s.ring}`} />
             </div>
             <div className="hidden sm:block">
-              <Avatar name={c.full_name} seed={c.username} size="lg" ringClass={`ring-4 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ${s.ring}`} />
+              <Avatar name={c.full_name} seed={c.username} avatarUrl={c.avatar_url} size="lg" ringClass={`ring-4 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ${s.ring}`} />
             </div>
           </div>
 
@@ -668,7 +678,7 @@ export default function LeaderboardPage() {
                       </td>
                       <td className="px-3 py-3.5">
                         <Link href={`/profile/${encodeURIComponent(c.username)}`} className="flex items-center gap-3 min-w-0">
-                          <Avatar name={c.full_name} seed={c.username} size="sm" />
+                          <Avatar name={c.full_name} seed={c.username} avatarUrl={c.avatar_url} size="sm" />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <span className="truncate font-bold text-slate-900 dark:text-white group-hover:text-japan-red dark:group-hover:text-rose-400 transition-colors max-w-[200px]">
@@ -737,7 +747,7 @@ export default function LeaderboardPage() {
                   className={`flex items-center gap-3 px-4 py-3 ${mine ? 'bg-slate-50/70 dark:bg-slate-950/30' : 'active:bg-slate-50 dark:active:bg-slate-800/50'}`}
                 >
                   <span className="w-7 shrink-0 text-center text-xs font-black tabular-nums text-slate-400">{c.rank}</span>
-                  <Avatar name={c.full_name} seed={c.username} size="sm" />
+                  <Avatar name={c.full_name} seed={c.username} avatarUrl={c.avatar_url} size="sm" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate text-sm font-bold text-slate-900 dark:text-white">{c.full_name}</span>
