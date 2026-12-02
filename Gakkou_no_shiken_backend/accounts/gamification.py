@@ -12,6 +12,10 @@ from accounts.models import (
     UserPointEvent,
     UserAchievement,
     RankBroadcastNotification,
+    HallOfFameEntry,
+    PostExamReport,
+    SupportThread,
+    SupportMessage,
 )
 from tests.models import Attempt
 
@@ -875,9 +879,25 @@ def get_gamification_summary(user, request=None):
     starter_done = sum(1 for q in starter_quests if q['claimed'])
     daily_done = sum(1 for q in daily_quests if q['claimed'])
 
+    # Post-Exam Check-In Detection (triggers after planned_exam_date passes)
+    today_bdt = get_bdt_today()
+    needs_post_exam_checkin = bool(
+        profile.planned_exam_date
+        and today_bdt > profile.planned_exam_date
+        and profile.post_exam_checked_date != profile.planned_exam_date
+    )
+    if needs_post_exam_checkin and profile.post_exam_email_sent_date != profile.planned_exam_date:
+        # Automatically drop direct Support Chat check-in message + send post-exam email once!
+        send_post_exam_support_and_email(user, request=request, send_email=True)
+
     return {
         'user_avatar_url': _get_avatar_url(profile, request),
         'user_full_name': f"{user.first_name} {user.last_name}".strip() or user.username,
+        'planned_exam_date': profile.planned_exam_date.isoformat() if profile.planned_exam_date else None,
+        'target_exam': profile.target_exam or 'jft_basic',
+        'target_exam_display': profile.get_target_exam_display() if profile else 'JFT-Basic (A2 Standard)',
+        'needs_post_exam_checkin': needs_post_exam_checkin,
+        'needs_exam_date_reminder': not bool(profile.planned_exam_date),
         'points': {
             'total_points': profile.study_points or 0,
             'weekly_points': ranks['weekly_points'],
@@ -1012,3 +1032,476 @@ def backfill_existing_users_study_points():
     UserProfile.objects.filter(best_global_rank__lte=50).exclude(user_id__in=passed_all_time).update(best_global_rank=None)
 
     return len(to_update)
+
+
+# ==============================================================================
+# ACTIVE EXAM-DATE LIFECYCLE, HALL OF FAME ALUMNI & POST-EXAM CHECK-IN ENGINE
+# ==============================================================================
+
+def is_profile_active_for_leaderboard(profile, last_activity_dt=None) -> bool:
+    """
+    Determines whether a candidate belongs on the Active Exam Leaderboard or
+    has graduated into the Hall of Fame (Alumni):
+      1. If planned_exam_date is set: Active until planned_exam_date + 3 days grace period.
+      2. If planned_exam_date is NOT set (older account): Active if they had exam/point
+         activity in the last 45 days; otherwise moved to Hall of Fame Alumni.
+    """
+    today_bdt = get_bdt_today()
+    if profile and profile.planned_exam_date:
+        return today_bdt <= (profile.planned_exam_date + datetime.timedelta(days=3))
+
+    # No exam date set: keep active only if recently studying (within 45 days)
+    cutoff_45d = timezone.now() - datetime.timedelta(days=45)
+    if profile and profile.study_last_active_date:
+        if profile.study_last_active_date >= (today_bdt - datetime.timedelta(days=45)):
+            return True
+    if last_activity_dt and last_activity_dt >= cutoff_45d:
+        return True
+    return False
+
+
+def _format_cohort_label(date_obj=None) -> str:
+    d = date_obj or get_bdt_today()
+    return d.strftime('%b %Y') + ' Cohort'
+
+
+def send_post_exam_support_and_email(user, request=None, send_email: bool = True):
+    """
+    Idempotently sends:
+      1. A direct check-in message in the candidate's Support Chat thread.
+      2. An automatic post-exam email via cPanel SMTP (if user has email & send_email=True).
+    Guaranteed to fire at most ONCE per planned_exam_date.
+    """
+    profile, _ = UserProfile.objects.get_or_create(user=user)
+    exam_date = profile.planned_exam_date
+    if not exam_date or profile.post_exam_email_sent_date == exam_date:
+        return {'support_sent': False, 'email_sent': False}
+
+    # Mark sent first so concurrent calls never double-send
+    UserProfile.objects.filter(pk=profile.pk).update(post_exam_email_sent_date=exam_date)
+
+    date_str = exam_date.strftime('%B %d, %Y')
+    display_name = user.first_name or user.username
+    support_sent = False
+    email_sent = False
+
+    # 1. Direct message in Support Chat (SupportThread + SupportMessage)
+    try:
+        thread, _ = SupportThread.objects.get_or_create(
+            user=user,
+            defaults={'subject': f'Post-Exam Check-In ({date_str})'},
+        )
+        msg_body = (
+            f"Hello {display_name}! We noticed your planned exam date ({date_str}) has just passed. "
+            f"Did you complete your exam? Please reply here with your official score and any memorable "
+            f"questions or topics you encountered — or let us know if you would like to extend your exam "
+            f"date for your next attempt. We would love to celebrate your achievement in our Hall of Fame!"
+        )
+        SupportMessage.objects.create(
+            thread=thread,
+            sender_type=SupportMessage.SenderType.ADMIN,
+            sender_name='Gakkou No Shiken Support',
+            body=msg_body,
+            is_read=False,
+        )
+        SupportThread.objects.filter(pk=thread.pk).update(
+            status=SupportThread.Status.REPLIED,
+            unread_by_user=F('unread_by_user') + 1,
+            last_message_preview=msg_body[:250],
+            last_message_at=timezone.now(),
+        )
+        support_sent = True
+    except Exception:
+        pass
+
+    # 2. Automatic Email via cPanel SMTP
+    if send_email and user.email:
+        try:
+            from accounts.emails import send_post_exam_followup_email
+            email_sent = send_post_exam_followup_email(user, exam_date, request=request)
+        except Exception:
+            email_sent = False
+
+    return {'support_sent': support_sent, 'email_sent': email_sent}
+
+
+def _get_user_exam_snapshot(user):
+    from tests.models import Test
+    skill_ids = set(Test.objects.filter(category=Test.Category.SKILL).values_list('id', flat=True))
+    passed_cnt = 0
+    highest_scaled = 0
+    for tid, score, total_q in Attempt.objects.filter(user=user, test__is_published=True).values_list(
+        'test_id', 'score', 'total_questions'
+    ):
+        if not total_q:
+            continue
+        ratio = (score or 0) / total_q
+        scaled = int(round(10 + ratio * 240))
+        if scaled > highest_scaled:
+            highest_scaled = scaled
+        if (ratio * 100.0 >= 60.0) if tid in skill_ids else (scaled >= 200):
+            passed_cnt += 1
+    return passed_cnt, highest_scaled
+
+
+def archive_user_to_hall_of_fame(
+    user,
+    reason: str = HallOfFameEntry.GraduationReason.EXAM_COMPLETED,
+    official_score: str = '',
+    official_passed=None,
+    student_tip: str = '',
+    cohort_date=None,
+):
+    """Archives the user's current exam-cycle achievement permanently in HallOfFameEntry."""
+    profile, _ = UserProfile.objects.get_or_create(user=user)
+    passed_cnt, highest_scaled = _get_user_exam_snapshot(user)
+    pts = profile.study_points or 0
+    tier_code = get_tier_info(pts)['current']['code']
+    cohort_label = _format_cohort_label(cohort_date or profile.planned_exam_date)
+    exam_track = profile.get_target_exam_display() if profile else 'JFT-Basic (A2 Standard)'
+
+    # Update existing entry for same user + same cohort if present, otherwise create
+    existing = HallOfFameEntry.objects.filter(user=user, exam_cohort_label=cohort_label).first()
+    if existing:
+        existing.final_points = max(existing.final_points, pts)
+        existing.passed_exams = max(existing.passed_exams, passed_cnt)
+        existing.highest_mock_score = max(existing.highest_mock_score, highest_scaled)
+        existing.tier_code = tier_code
+        existing.graduation_reason = reason
+        if official_score:
+            existing.official_score = official_score[:40]
+        if official_passed is not None:
+            existing.official_passed = official_passed
+        if student_tip:
+            existing.student_tip = student_tip[:280]
+        existing.save()
+        return existing
+
+    return HallOfFameEntry.objects.create(
+        user=user,
+        exam_cohort_label=cohort_label,
+        exam_track=exam_track,
+        graduation_reason=reason,
+        final_points=pts,
+        passed_exams=passed_cnt,
+        highest_mock_score=highest_scaled,
+        tier_code=tier_code,
+        official_score=(official_score or '')[:40],
+        official_passed=official_passed,
+        student_tip=(student_tip or '')[:280],
+    )
+
+
+def serialize_hall_of_fame_entry(entry: HallOfFameEntry, request=None):
+    from accounts.geolocation import resolve_user_country_and_flag
+    u = entry.user
+    prof = getattr(u, 'profile', None)
+    country, flag = resolve_user_country_and_flag(prof)
+    tier_obj = next((t for t in RANK_TIERS if t['code'] == entry.tier_code), RANK_TIERS[0])
+    return {
+        'id': f"hof_{entry.id}",
+        'user_id': u.id,
+        'username': u.username,
+        'full_name': f"{u.first_name} {u.last_name}".strip() or u.username,
+        'avatar_url': _get_avatar_url(prof, request),
+        'country': country,
+        'country_flag': flag,
+        'exam_cohort_label': entry.exam_cohort_label,
+        'exam_track': entry.exam_track,
+        'graduation_reason': entry.graduation_reason,
+        'graduation_reason_label': entry.get_graduation_reason_display(),
+        'final_points': entry.final_points,
+        'passed_exams': entry.passed_exams,
+        'highest_mock_score': entry.highest_mock_score,
+        'tier': tier_obj,
+        'official_score': entry.official_score,
+        'official_passed': entry.official_passed,
+        'student_tip': entry.student_tip,
+        'graduated_at': entry.graduated_at.isoformat(),
+    }
+
+
+def get_hall_of_fame_list(request=None, limit: int = 60):
+    """
+    Returns the public Hall of Fame combining:
+      1. Explicit HallOfFameEntry alumni (graduated, reported official scores, or archived cycles)
+      2. Auto-graduated past veterans (exam date >3d past or >45d inactive without exam date)
+    """
+    from accounts.geolocation import resolve_user_country_and_flag
+
+    entries = list(
+        HallOfFameEntry.objects.select_related('user', 'user__profile')
+        .order_by('-official_passed', '-final_points', '-graduated_at')[:limit]
+    )
+    items = [serialize_hall_of_fame_entry(e, request=request) for e in entries]
+    seen_uids = {e.user_id for e in entries}
+
+    # Include auto-graduated inactive veterans (so Hall of Fame is populated on Day 1!)
+    if len(items) < limit:
+        from tests.models import Test
+        skill_ids = set(Test.objects.filter(category=Test.Category.SKILL).values_list('id', flat=True))
+        user_last_dt = {}
+        user_passed = {}
+        user_hi = {}
+        for uid, tid, score, total_q, completed_at in Attempt.objects.filter(
+            user__isnull=False, test__is_published=True
+        ).values_list('user_id', 'test_id', 'score', 'total_questions', 'completed_at').iterator(chunk_size=5000):
+            if uid in seen_uids or not total_q:
+                continue
+            if completed_at and (uid not in user_last_dt or completed_at > user_last_dt[uid]):
+                user_last_dt[uid] = completed_at
+            ratio = (score or 0) / total_q
+            scaled = int(round(10 + ratio * 240))
+            if scaled > user_hi.get(uid, 0):
+                user_hi[uid] = scaled
+            if (ratio * 100.0 >= 60.0) if tid in skill_ids else (scaled >= 200):
+                user_passed[uid] = user_passed.get(uid, 0) + 1
+
+        candidate_uids = [uid for uid, p in user_passed.items() if p >= 1]
+        if candidate_uids:
+            alumni_profiles = (
+                UserProfile.objects.filter(user_id__in=candidate_uids)
+                .select_related('user')
+                .order_by('-study_points')
+            )
+            auto_rows = []
+            for prof in alumni_profiles:
+                last_dt = user_last_dt.get(prof.user_id)
+                if is_profile_active_for_leaderboard(prof, last_activity_dt=last_dt):
+                    continue  # Still active on live leaderboard!
+                u = prof.user
+                pts = prof.study_points or min(15000, user_passed.get(u.id, 0) * 110)
+                country, flag = resolve_user_country_and_flag(prof)
+                cohort_dt = prof.planned_exam_date or (last_dt.astimezone(BDT_TZ).date() if last_dt else None)
+                auto_rows.append({
+                    'id': f"alumni_{u.id}",
+                    'user_id': u.id,
+                    'username': u.username,
+                    'full_name': f"{u.first_name} {u.last_name}".strip() or u.username,
+                    'avatar_url': _get_avatar_url(prof, request),
+                    'country': country,
+                    'country_flag': flag,
+                    'exam_cohort_label': _format_cohort_label(cohort_dt),
+                    'exam_track': prof.get_target_exam_display(),
+                    'graduation_reason': 'auto_graduated' if prof.planned_exam_date else 'inactive_alumni',
+                    'graduation_reason_label': 'Exam Cohort Alumni',
+                    'final_points': pts,
+                    'passed_exams': user_passed.get(u.id, 0),
+                    'highest_mock_score': user_hi.get(u.id, 0),
+                    'tier': get_tier_info(pts)['current'],
+                    'official_score': '',
+                    'official_passed': None,
+                    'student_tip': '',
+                    'graduated_at': last_dt.isoformat() if last_dt else timezone.now().isoformat(),
+                })
+            auto_rows.sort(key=lambda r: (r['final_points'], r['passed_exams']), reverse=True)
+            items.extend(auto_rows[: max(0, limit - len(items))])
+
+    for idx, row in enumerate(items):
+        row['hall_rank'] = idx + 1
+    return items
+
+
+def handle_post_exam_checkin(user, action: str, data: dict, request=None):
+    """
+    Processes candidate's post-exam check-in choice:
+      - 'completed': saves PostExamReport, forwards score & recalled questions to Support Chat,
+                     archives candidate to Hall of Fame, and returns shareable alumni card.
+      - 'extend':    archives old cycle to Hall of Fame, starts fresh Active Leaderboard season
+                     with 15% veteran head-start (max 300 pts), and saves new planned_exam_date.
+      - 'set_exam_date': sets planned_exam_date for older accounts that had none.
+      - 'dismiss':   acknowledges check-in for current exam date.
+    """
+    profile, _ = UserProfile.objects.get_or_create(user=user)
+    today_bdt = get_bdt_today()
+    prev_exam_date = profile.planned_exam_date
+
+    if action == 'completed':
+        outcome = str(data.get('outcome') or 'passed').strip().lower()
+        if outcome not in ('passed', 'retaking'):
+            outcome = 'passed'
+        official_score = str(data.get('official_score') or '').strip()[:40]
+        questions_recalled = str(data.get('questions_recalled') or '').strip()[:2000]
+        advice_for_juniors = str(data.get('advice_for_juniors') or '').strip()[:280]
+        match_rating = data.get('match_rating')
+        try:
+            match_rating = max(1, min(5, int(match_rating))) if match_rating not in (None, '') else None
+        except (TypeError, ValueError):
+            match_rating = None
+
+        report = PostExamReport.objects.create(
+            user=user,
+            exam_date=prev_exam_date,
+            exam_track=profile.get_target_exam_display(),
+            outcome=outcome,
+            official_score=official_score,
+            match_rating=match_rating,
+            questions_recalled=questions_recalled,
+            advice_for_juniors=advice_for_juniors,
+        )
+
+        # Forward score & recalled exam questions directly into Support Chat so admin sees it!
+        try:
+            thread, _ = SupportThread.objects.get_or_create(
+                user=user,
+                defaults={'subject': 'Post-Exam Score & Questions Feedback'},
+            )
+            parts = [
+                f"Post-Exam Report ({profile.get_target_exam_display()}):",
+                f"Result: {'Passed' if outcome == 'passed' else 'Completed / Planning Retake'}",
+            ]
+            if official_score:
+                parts.append(f"Official Score: {official_score}")
+            if match_rating:
+                parts.append(f"Mock Accuracy Rating: {match_rating}/5")
+            if questions_recalled:
+                parts.append(f"Recalled Questions / Topics: {questions_recalled}")
+            if advice_for_juniors:
+                parts.append(f"Tip for Juniors: {advice_for_juniors}")
+            summary_msg = "\n".join(parts)[:1500]
+            SupportMessage.objects.create(
+                thread=thread,
+                sender_type=SupportMessage.SenderType.USER,
+                sender_name=f"{user.first_name} {user.last_name}".strip() or user.username,
+                body=summary_msg,
+                is_read=False,
+            )
+            SupportThread.objects.filter(pk=thread.pk).update(
+                status=SupportThread.Status.NEEDS_REPLY,
+                unread_by_admin=F('unread_by_admin') + 1,
+                last_message_preview=summary_msg[:250],
+                last_message_at=timezone.now(),
+            )
+        except Exception:
+            pass
+
+        # Archive permanently in Hall of Fame
+        hof_entry = archive_user_to_hall_of_fame(
+            user,
+            reason=HallOfFameEntry.GraduationReason.EXAM_COMPLETED,
+            official_score=official_score,
+            official_passed=(outcome == 'passed'),
+            student_tip=advice_for_juniors,
+            cohort_date=prev_exam_date,
+        )
+
+        # Mark post-exam checked & award Alumni Contributor badge (+100 pts)
+        if prev_exam_date:
+            UserProfile.objects.filter(pk=profile.pk).update(post_exam_checked_date=prev_exam_date)
+        _unlock_achievement(
+            user,
+            code=f"exam_alumni_{prev_exam_date.isoformat() if prev_exam_date else today_bdt.isoformat()}",
+            title='Hall of Fame Alumni',
+            description='Shared your real exam experience and graduated into the Gakkou No Shiken Hall of Fame.',
+            icon_name='award',
+            category='milestone',
+            points_awarded=100,
+        )
+
+        return {
+            'status': 'graduated',
+            'report_id': report.id,
+            'hall_of_fame_entry': serialize_hall_of_fame_entry(hof_entry, request=request),
+            'summary': get_gamification_summary(user, request=request),
+        }, None
+
+    if action in ('extend', 'set_exam_date'):
+        raw_date = str(data.get('new_exam_date') or '').strip()
+        if not raw_date:
+            return None, 'Please select your upcoming exam date.'
+        try:
+            new_date = datetime.date.fromisoformat(raw_date)
+        except ValueError:
+            return None, 'Invalid date format. Please use YYYY-MM-DD.'
+        if new_date < today_bdt:
+            return None, 'Please select today or a future exam date.'
+
+        new_track = str(data.get('target_exam') or '').strip()
+        valid_tracks = {c[0] for c in UserProfile.TargetExam.choices}
+
+        archived_entry = None
+        head_start_pts = None
+
+        # Only archive & reset active season when EXTENDING a passed exam date
+        if action == 'extend' and prev_exam_date and today_bdt > prev_exam_date:
+            old_pts = profile.study_points or 0
+            if old_pts >= 100:
+                archived_entry = archive_user_to_hall_of_fame(
+                    user,
+                    reason=HallOfFameEntry.GraduationReason.DATE_EXTENDED,
+                    cohort_date=prev_exam_date,
+                )
+            # Fair New Season Reset: 15% Veteran Head-Start (capped at 300 pts) so nobody hogs #1 forever!
+            head_start_pts = min(300, int(round(old_pts * 0.15))) if old_pts > 300 else old_pts
+            profile.study_points = head_start_pts
+            profile.best_global_rank = None
+
+            PostExamReport.objects.create(
+                user=user,
+                exam_date=prev_exam_date,
+                exam_track=profile.get_target_exam_display(),
+                outcome=PostExamReport.Outcome.EXTENDED,
+                extended_to_date=new_date,
+            )
+
+        profile.planned_exam_date = new_date
+        profile.post_exam_checked_date = None
+        profile.post_exam_email_sent_date = None
+        if new_track and new_track in valid_tracks:
+            profile.target_exam = new_track
+        profile.save()
+
+        return {
+            'status': 'extended' if action == 'extend' else 'date_set',
+            'planned_exam_date': new_date.isoformat(),
+            'head_start_points': head_start_pts,
+            'hall_of_fame_entry': serialize_hall_of_fame_entry(archived_entry, request=request) if archived_entry else None,
+            'summary': get_gamification_summary(user, request=request),
+        }, None
+
+    if action == 'dismiss':
+        if prev_exam_date:
+            UserProfile.objects.filter(pk=profile.pk).update(post_exam_checked_date=prev_exam_date)
+        return {'status': 'dismissed'}, None
+
+    return None, 'Invalid post-exam action.'
+
+
+def process_due_post_exam_followups(request=None, max_batch: int = 50):
+    """
+    Batch processor (callable by daily cPanel cron) that:
+      1. Sends post-exam Support Chat message + Email to candidates whose exam date just passed.
+      2. Auto-graduates candidates who are > 3 days past planned_exam_date into HallOfFameEntry.
+    """
+    today_bdt = get_bdt_today()
+    due_profiles = list(
+        UserProfile.objects.filter(
+            planned_exam_date__lt=today_bdt,
+        )
+        .exclude(post_exam_email_sent_date=F('planned_exam_date'))
+        .select_related('user')[:max_batch]
+    )
+
+    emailed = 0
+    messaged = 0
+    graduated = 0
+    for prof in due_profiles:
+        res = send_post_exam_support_and_email(prof.user, request=request, send_email=True)
+        if res.get('support_sent'):
+            messaged += 1
+        if res.get('email_sent'):
+            emailed += 1
+        if today_bdt > (prof.planned_exam_date + datetime.timedelta(days=3)) and (prof.study_points or 0) >= 100:
+            archive_user_to_hall_of_fame(
+                prof.user,
+                reason=HallOfFameEntry.GraduationReason.AUTO_GRADUATED,
+                cohort_date=prof.planned_exam_date,
+            )
+            graduated += 1
+
+    return {
+        'processed': len(due_profiles),
+        'support_messages_sent': messaged,
+        'emails_sent': emailed,
+        'auto_graduated': graduated,
+    }

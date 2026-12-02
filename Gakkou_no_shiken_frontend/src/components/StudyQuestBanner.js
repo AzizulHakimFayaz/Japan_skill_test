@@ -111,6 +111,15 @@ export default function StudyQuestBanner() {
                   ? `Starter Path ${summary.starter_progress.completed}/${summary.starter_progress.total}`
                   : `Daily Quests ${summary.daily_progress.completed}/${summary.daily_progress.total}`}
               </span>
+              {summary.needs_exam_date_reminder && (
+                <Link
+                  href="/student-portal?tab=profile"
+                  onClick={(e) => e.stopPropagation()}
+                  className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-700/60 text-amber-700 dark:text-amber-300 text-[10px] font-bold hover:underline"
+                >
+                  <CalendarCheck className="w-3 h-3" /> Set Exam Date
+                </Link>
+              )}
             </div>
           </div>
         </button>

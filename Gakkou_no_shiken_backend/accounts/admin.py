@@ -918,7 +918,29 @@ class PartnerScheduleEventAdmin(admin.ModelAdmin):
     search_fields = ('title', 'school__name', 'target_batch')
 
 
-from .models import UserLoginEvent, UserPointEvent, UserAchievement, RankBroadcastNotification
+from .models import (
+    UserLoginEvent,
+    UserPointEvent,
+    UserAchievement,
+    RankBroadcastNotification,
+    HallOfFameEntry,
+    PostExamReport,
+)
+
+
+@admin.register(HallOfFameEntry)
+class HallOfFameEntryAdmin(admin.ModelAdmin):
+    list_display = ('user', 'exam_cohort_label', 'exam_track', 'final_points', 'passed_exams', 'official_score', 'official_passed', 'graduation_reason', 'graduated_at')
+    list_filter = ('graduation_reason', 'official_passed', 'exam_cohort_label')
+    search_fields = ('user__username', 'user__first_name', 'exam_track', 'official_score', 'student_tip')
+
+
+@admin.register(PostExamReport)
+class PostExamReportAdmin(admin.ModelAdmin):
+    list_display = ('user', 'outcome', 'exam_date', 'official_score', 'match_rating', 'extended_to_date', 'created_at')
+    list_filter = ('outcome', 'match_rating', 'created_at')
+    search_fields = ('user__username', 'official_score', 'questions_recalled', 'advice_for_juniors')
+    date_hierarchy = 'created_at'
 
 
 @admin.register(UserPointEvent)

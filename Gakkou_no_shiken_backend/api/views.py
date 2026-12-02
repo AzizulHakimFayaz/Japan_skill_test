@@ -1594,6 +1594,7 @@ def compute_overall_and_weekly_leaderboards(days=7, request=None):
             'passed_attempts': 0,
             'scores': [],
             'highest_score': 0,
+            'last_attempt_at': None,
         }
 
     overall_stats: dict[int, dict[str, Any]] = defaultdict(_new_bucket)
@@ -1620,13 +1621,25 @@ def compute_overall_and_weekly_leaderboards(days=7, request=None):
                 stats['highest_score'] = scaled
             if scaled >= 200:
                 stats['passed_attempts'] += 1
+            if att.completed_at and (stats['last_attempt_at'] is None or att.completed_at > stats['last_attempt_at']):
+                stats['last_attempt_at'] = att.completed_at
 
     # Merge Global Study Points (includes fresh students who earned points from Starter/Daily Quests & Lessons!)
+    from accounts.gamification import is_profile_active_for_leaderboard
+
     global_points_map: dict[int, int] = {}
     for prof in UserProfile.objects.filter(study_points__gt=0).select_related('user'):
         global_points_map[prof.user_id] = prof.study_points
         if prof.user_id not in overall_stats:
             overall_stats[prof.user_id]['user'] = prof.user
+
+    # Keep Active All-Time Leaderboard fresh: graduate past-exam & >45d inactive alumni to Hall of Fame!
+    active_overall_stats = {}
+    for uid, s in overall_stats.items():
+        u = s['user']
+        prof = getattr(u, 'profile', None)
+        if is_profile_active_for_leaderboard(prof, last_activity_dt=s.get('last_attempt_at')):
+            active_overall_stats[uid] = s
 
     # Merge Weekly Study Points (Monday 00:00 BDT -> now)
     weekly_points_map: dict[int, int] = {}
@@ -1649,7 +1662,7 @@ def compute_overall_and_weekly_leaderboards(days=7, request=None):
             weekly_stats[u.id]['user'] = u
 
     return (
-        _build_ranked_candidates_from_stats(overall_stats, global_points_map, request=request),
+        _build_ranked_candidates_from_stats(active_overall_stats, global_points_map, request=request),
         _build_ranked_candidates_from_stats(weekly_stats, weekly_points_map, request=request),
         week_cutoff,
         now,

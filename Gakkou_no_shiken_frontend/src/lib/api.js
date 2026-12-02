@@ -864,6 +864,17 @@ export async function getRankBroadcasts(limit = 15) {
   return apiRequest(`/api/gamification/broadcasts/?limit=${encodeURIComponent(limit)}`, { cache: 'no-store' });
 }
 
+export async function submitPostExamCheckin(payload) {
+  return apiRequest('/api/gamification/post-exam/', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getHallOfFame(limit = 60) {
+  return apiRequest(`/api/gamification/hall-of-fame/?limit=${encodeURIComponent(limit)}`, { cache: 'no-store' });
+}
+
 
 
 

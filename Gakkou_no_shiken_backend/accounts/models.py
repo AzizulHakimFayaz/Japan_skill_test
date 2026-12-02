@@ -232,6 +232,8 @@ class UserProfile(models.Model):
     best_global_rank = models.PositiveIntegerField(null=True, blank=True, help_text="Best achieved global leaderboard rank.")
     best_weekly_rank = models.PositiveIntegerField(null=True, blank=True, help_text="Best achieved rank in current ISO week.")
     best_weekly_rank_week = models.CharField(max_length=12, blank=True, default='', help_text="ISO week key for best_weekly_rank (e.g. 2026-W49).")
+    post_exam_checked_date = models.DateField(null=True, blank=True, help_text="Last planned_exam_date that was checked in or graduated.")
+    post_exam_email_sent_date = models.DateField(null=True, blank=True, help_text="Last planned_exam_date for which post-exam email/support message was sent.")
 
     # Partner School / LPK Enrollment Tracking
     partner_school = models.ForeignKey(
@@ -1016,6 +1018,77 @@ class RankBroadcastNotification(models.Model):
 
     def __str__(self):
         return f"[{self.get_board_type_display()}] #{self.rank_position} {self.user.username}"
+
+
+class HallOfFameEntry(models.Model):
+    """
+    Permanent alumni archive preserving the achievements of candidates who completed
+    their exam cycle (graduated after planned_exam_date, extended to a new exam season,
+    or archived after 45+ days of inactivity without an exam date).
+    """
+
+    class GraduationReason(models.TextChoices):
+        EXAM_COMPLETED = 'exam_completed', 'Exam Completed'
+        DATE_EXTENDED = 'date_extended', 'New Exam Season'
+        AUTO_GRADUATED = 'auto_graduated', 'Exam Date Passed'
+        INACTIVE_ALUMNI = 'inactive_alumni', 'Past Cohort Alumni'
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='hall_of_fame_entries')
+    exam_cohort_label = models.CharField(max_length=40, default='2026 Cohort')
+    exam_track = models.CharField(max_length=80, blank=True, default='JFT-Basic (A2 Standard)')
+    graduation_reason = models.CharField(
+        max_length=24,
+        choices=GraduationReason.choices,
+        default=GraduationReason.EXAM_COMPLETED,
+    )
+    final_points = models.PositiveIntegerField(default=0, db_index=True)
+    passed_exams = models.PositiveIntegerField(default=0)
+    highest_mock_score = models.PositiveIntegerField(default=0)
+    tier_code = models.CharField(max_length=24, default='sakura')
+    official_score = models.CharField(max_length=40, blank=True, default='', help_text="Self-reported official exam score (e.g. 224/250).")
+    official_passed = models.BooleanField(null=True, blank=True)
+    student_tip = models.CharField(max_length=280, blank=True, default='', help_text="1-sentence advice or testimonial shown on the public Hall of Fame card.")
+    graduated_at = models.DateTimeField(default=timezone.now, db_index=True)
+
+    class Meta:
+        ordering = ['-final_points', '-graduated_at']
+        verbose_name = 'Hall of Fame Alumni'
+        verbose_name_plural = 'Hall of Fame Alumni'
+
+    def __str__(self):
+        return f"{self.user.username} ({self.exam_cohort_label}) — {self.final_points} pts"
+
+
+class PostExamReport(models.Model):
+    """
+    Stores post-exam check-in submissions: whether the user completed the exam,
+    their official score, 1-5 mock accuracy rating, recalled exam questions/topics,
+    advice for juniors, or new extended exam date.
+    """
+
+    class Outcome(models.TextChoices):
+        PASSED = 'passed', 'Completed & Passed'
+        RETAKING = 'retaking', 'Completed — Planning Retake'
+        EXTENDED = 'extended', 'Extended / Rescheduled Exam Date'
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='post_exam_reports')
+    exam_date = models.DateField(null=True, blank=True)
+    exam_track = models.CharField(max_length=80, blank=True, default='JFT-Basic')
+    outcome = models.CharField(max_length=20, choices=Outcome.choices, default=Outcome.PASSED)
+    official_score = models.CharField(max_length=40, blank=True, default='')
+    match_rating = models.PositiveSmallIntegerField(null=True, blank=True, help_text="1-5 rating of how closely mock tests matched the real exam.")
+    questions_recalled = models.TextField(max_length=2000, blank=True, default='', help_text="Topics or questions remembered from the real exam.")
+    advice_for_juniors = models.CharField(max_length=280, blank=True, default='')
+    extended_to_date = models.DateField(null=True, blank=True)
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Post-Exam Candidate Report'
+        verbose_name_plural = 'Post-Exam Candidate Reports'
+
+    def __str__(self):
+        return f"{self.user.username} [{self.get_outcome_display()}] {self.official_score or self.extended_to_date or ''}"
 
 
 

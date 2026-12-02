@@ -127,6 +127,9 @@ urlpatterns = [
     path('gamification/track-activity/', gamification_views.GamificationTrackActivityAPIView.as_view(), name='api_gamification_track_activity'),
     path('gamification/celebrations/ack/', gamification_views.GamificationAckCelebrationsAPIView.as_view(), name='api_gamification_ack_celebrations'),
     path('gamification/broadcasts/', gamification_views.RankBroadcastListAPIView.as_view(), name='api_gamification_broadcasts'),
+    path('gamification/post-exam/', gamification_views.PostExamCheckinAPIView.as_view(), name='api_gamification_post_exam'),
+    path('gamification/hall-of-fame/', gamification_views.HallOfFameAPIView.as_view(), name='api_gamification_hall_of_fame'),
+    path('gamification/process-post-exam/', gamification_views.ProcessPostExamFollowupsAPIView.as_view(), name='api_gamification_process_post_exam'),
 ]
 
 

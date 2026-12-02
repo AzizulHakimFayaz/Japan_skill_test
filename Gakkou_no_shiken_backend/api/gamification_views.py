@@ -8,6 +8,9 @@ from accounts.gamification import (
     claim_quest_reward,
     record_lesson_reward,
     serialize_broadcast,
+    handle_post_exam_checkin,
+    get_hall_of_fame_list,
+    process_due_post_exam_followups,
 )
 
 
@@ -100,3 +103,58 @@ class RankBroadcastListAPIView(APIView):
         return Response({
             'broadcasts': [serialize_broadcast(b, request=request) for b in qs],
         }, status=status.HTTP_200_OK)
+
+
+class PostExamCheckinAPIView(APIView):
+    """
+    POST /api/gamification/post-exam/
+    Handles candidate post-exam check-in:
+      - action='completed': save official score, rating, recalled questions, post to Support Chat & enter Hall of Fame
+      - action='extend': archive past cycle to Hall of Fame, start fresh Active season (15% head-start) & update date
+      - action='set_exam_date': set planned_exam_date for older accounts
+      - action='dismiss': dismiss check-in for current exam date
+    """
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        action = str(request.data.get('action') or '').strip().lower()
+        result, error = handle_post_exam_checkin(request.user, action, request.data, request=request)
+        if error:
+            return Response({'detail': error}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(result, status=status.HTTP_200_OK)
+
+
+class HallOfFameAPIView(APIView):
+    """
+    GET /api/gamification/hall-of-fame/?limit=60
+    Public Hall of Fame showing graduated exam alumni, official scores, cohorts, and study tips.
+    """
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        try:
+            limit = max(1, min(100, int(request.query_params.get('limit', 60))))
+        except (TypeError, ValueError):
+            limit = 60
+        items = get_hall_of_fame_list(request=request, limit=limit)
+        return Response({
+            'total_alumni': len(items),
+            'alumni': items,
+        }, status=status.HTTP_200_OK)
+
+
+class ProcessPostExamFollowupsAPIView(APIView):
+    """
+    GET/POST /api/gamification/process-post-exam/
+    Lightweight daily cron endpoint (staff or cPanel cron) to send post-exam Support Chat messages
+    and emails to candidates whose planned_exam_date has passed.
+    """
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        res = process_due_post_exam_followups(request=request, max_batch=50)
+        return Response(res, status=status.HTTP_200_OK)
+
+    def post(self, request):
+        res = process_due_post_exam_followups(request=request, max_batch=50)
+        return Response(res, status=status.HTTP_200_OK)

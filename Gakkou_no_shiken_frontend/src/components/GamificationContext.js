@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from './AuthContext';
 import GamificationIcon from './GamificationIcon';
+import PostExamCheckinModal from './PostExamCheckinModal';
 import {
   getGamificationSummary,
   claimQuestReward,
@@ -82,7 +83,9 @@ export function GamificationProvider({ children }) {
 
   // Top-10 Global/Weekly live broadcast toast (shown to EVERY user)
   const [activeToast, setActiveToast] = useState(null);
+  const [postExamModalOpen, setPostExamModalOpen] = useState(false);
   const seenCelebrationIdsRef = useRef(new Set());
+  const postExamAutoOpenedRef = useRef(false);
 
   const fetchBroadcasts = useCallback(async () => {
     try {
@@ -129,6 +132,11 @@ export function GamificationProvider({ children }) {
           summarySnapshot: data,
         });
         fireLightweightConfetti(hasTopRank);
+      } else if (data?.needs_post_exam_checkin && !postExamAutoOpenedRef.current) {
+        postExamAutoOpenedRef.current = true;
+        setPostExamModalOpen(true);
+      } else if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('post_exam') === '1') {
+        setPostExamModalOpen(true);
       }
       return data;
     } catch {
@@ -797,6 +805,17 @@ export function GamificationProvider({ children }) {
             </div>
           </div>
         </div>
+      )}
+      {/* 4. Post-Exam Return Check-In & Hall of Fame Graduation Modal */}
+      {postExamModalOpen && user && summary && !celebration && (
+        <PostExamCheckinModal
+          user={user}
+          summary={summary}
+          onClose={() => setPostExamModalOpen(false)}
+          onCompleted={(nextSummary) => {
+            if (nextSummary) setSummary(nextSummary);
+          }}
+        />
       )}
     </GamificationContext.Provider>
   );
