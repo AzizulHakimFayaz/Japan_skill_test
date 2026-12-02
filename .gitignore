@@ -25,3 +25,4 @@ Gakkou_no_shiken_frontend/.env.local
 .DS_Store
 .vercel
 *.zip
+.env.cpanel
