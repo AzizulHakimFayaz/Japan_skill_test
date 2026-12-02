@@ -833,6 +833,37 @@ export async function getActiveSitePopup() {
   return apiRequest('/api/popups/active/', { cache: 'no-store' });
 }
 
+// --- Unified Study Points, Quests, Achievements & Top-10 Rank Broadcasts ---
+
+export async function getGamificationSummary() {
+  return apiRequest('/api/gamification/summary/', { cache: 'no-store' });
+}
+
+export async function claimQuestReward(taskKey) {
+  return apiRequest('/api/gamification/claim/', {
+    method: 'POST',
+    body: JSON.stringify({ task_key: taskKey }),
+  });
+}
+
+export async function trackStudyActivity({ activityType = 'lesson', refKey = 'general', title = 'Japanese Study Unit' } = {}) {
+  return apiRequest('/api/gamification/track-activity/', {
+    method: 'POST',
+    body: JSON.stringify({ activity_type: activityType, ref_key: refKey, title }),
+  });
+}
+
+export async function ackCelebrations(ids = []) {
+  return apiRequest('/api/gamification/celebrations/ack/', {
+    method: 'POST',
+    body: JSON.stringify({ ids }),
+  });
+}
+
+export async function getRankBroadcasts(limit = 15) {
+  return apiRequest(`/api/gamification/broadcasts/?limit=${encodeURIComponent(limit)}`, { cache: 'no-store' });
+}
+
 
 
 

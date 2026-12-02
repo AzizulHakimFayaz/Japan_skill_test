@@ -220,6 +220,19 @@ class UserProfile(models.Model):
     game_words_mastered = models.PositiveIntegerField(default=0, help_text="Total vocabulary items matched/mastered.")
     game_last_played = models.DateField(null=True, blank=True, help_text="Last date game was played.")
 
+    # Unified Study Points, Quests & Leaderboard Gamification
+    study_points = models.PositiveIntegerField(
+        default=0,
+        db_index=True,
+        help_text="Total lifetime study points earned from tasks, mock tests, lessons, and games.",
+    )
+    study_streak = models.PositiveIntegerField(default=0, help_text="Consecutive BDT study days.")
+    study_last_active_date = models.DateField(null=True, blank=True, help_text="Last BDT date user earned study points.")
+    streak_freezes = models.PositiveSmallIntegerField(default=1, help_text="Available streak freezes.")
+    best_global_rank = models.PositiveIntegerField(null=True, blank=True, help_text="Best achieved global leaderboard rank.")
+    best_weekly_rank = models.PositiveIntegerField(null=True, blank=True, help_text="Best achieved rank in current ISO week.")
+    best_weekly_rank_week = models.CharField(max_length=12, blank=True, default='', help_text="ISO week key for best_weekly_rank (e.g. 2026-W49).")
+
     # Partner School / LPK Enrollment Tracking
     partner_school = models.ForeignKey(
         PartnerSchool,
@@ -910,6 +923,99 @@ class UserLoginEvent(models.Model):
 
     def __str__(self):
         return f"{self.user.username} ({self.get_event_type_display()}) @ {self.logged_in_at:%Y-%m-%d %H:%M}"
+
+
+class UserPointEvent(models.Model):
+    """Audit ledger of every study point awarded to a user (powers Weekly & Global leaderboards)."""
+
+    class Source(models.TextChoices):
+        STARTER_TASK = 'starter_task', 'Starter Journey Task'
+        DAILY_QUEST = 'daily_quest', 'Daily Study Quest'
+        MOCK_TEST = 'mock_test', 'Mock Test Completion'
+        MOCK_PASS_BONUS = 'mock_pass_bonus', 'Mock Test Pass Bonus'
+        SECTION_PRACTICE = 'section_practice', 'JFT Section Practice'
+        JLPT_TEST = 'jlpt_test', 'JLPT Mock Test'
+        LESSON = 'lesson', 'Lesson Completed'
+        GAME_ZONE = 'game_zone', 'Game Zone Practice'
+        STREAK_BONUS = 'streak_bonus', 'Study Streak Bonus'
+        ACHIEVEMENT = 'achievement', 'Achievement Unlocked'
+        BACKFILL = 'backfill', 'Initial History Credit'
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='point_events', db_index=True)
+    source = models.CharField(max_length=24, choices=Source.choices, default=Source.DAILY_QUEST, db_index=True)
+    task_key = models.CharField(max_length=80, blank=True, default='', db_index=True)
+    points = models.PositiveIntegerField(default=0)
+    title = models.CharField(max_length=180)
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'User Point Event'
+        verbose_name_plural = 'User Point Events'
+        indexes = [
+            models.Index(fields=['user', '-created_at']),
+            models.Index(fields=['user', 'task_key']),
+            models.Index(fields=['source', '-created_at']),
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} +{self.points} pts ({self.title})"
+
+
+class UserAchievement(models.Model):
+    """Unlocked achievements, tier promotions, and Top-50/Top-10 milestones per user."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='achievements', db_index=True)
+    code = models.CharField(max_length=64, db_index=True)
+    category = models.CharField(max_length=24, default='milestone')  # milestone | tier | top50 | top10
+    title = models.CharField(max_length=140)
+    description = models.CharField(max_length=260, blank=True, default='')
+    icon_name = models.CharField(max_length=32, default='award')  # Lucide icon key
+    points_awarded = models.PositiveIntegerField(default=0)
+    rank_snapshot = models.PositiveIntegerField(null=True, blank=True)
+    board_type = models.CharField(max_length=16, blank=True, default='')  # weekly | global | ''
+    is_seen = models.BooleanField(default=False, db_index=True)
+    unlocked_at = models.DateTimeField(default=timezone.now, db_index=True)
+
+    class Meta:
+        ordering = ['-unlocked_at']
+        unique_together = ('user', 'code')
+        verbose_name = 'User Achievement'
+        verbose_name_plural = 'User Achievements'
+
+    def __str__(self):
+        return f"{self.user.username} — {self.title}"
+
+
+class RankBroadcastNotification(models.Model):
+    """
+    Platform-wide announcement created whenever any candidate enters Top 10
+    on the Global or Weekly Leaderboard (shown to every user in NotificationBell & Toast).
+    """
+
+    class BoardType(models.TextChoices):
+        WEEKLY = 'weekly', 'Weekly Leaderboard'
+        GLOBAL = 'global', 'Global Leaderboard'
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='rank_broadcasts')
+    board_type = models.CharField(max_length=16, choices=BoardType.choices, default=BoardType.WEEKLY, db_index=True)
+    rank_position = models.PositiveSmallIntegerField(default=10)
+    points_snapshot = models.PositiveIntegerField(default=0)
+    tier_code = models.CharField(max_length=24, default='sakura')
+    title = models.CharField(max_length=160)
+    message = models.CharField(max_length=280)
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Top-10 Rank Broadcast'
+        verbose_name_plural = 'Top-10 Rank Broadcasts'
+        indexes = [
+            models.Index(fields=['user', 'board_type', '-created_at']),
+        ]
+
+    def __str__(self):
+        return f"[{self.get_board_type_display()}] #{self.rank_position} {self.user.username}"
 
 
 

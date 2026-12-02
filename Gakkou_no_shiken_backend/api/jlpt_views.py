@@ -508,6 +508,21 @@ class JLPTSetSubmitAPIView(APIView):
             answers={str(k): v for k, v in submitted.items()},
         )
 
+        reward = {'awarded_points': 0, 'newly_unlocked': []}
+        if request.user and request.user.is_authenticated and correct_count > 0:
+            try:
+                from accounts.gamification import record_section_or_jlpt_reward
+                reward = record_section_or_jlpt_reward(
+                    request.user,
+                    title=f"JLPT {jlpt_set.level}: {jlpt_set.title}",
+                    score=correct_count,
+                    total=denom,
+                    source_type='jlpt_test',
+                    ref_key=f"jlpt_set_{jlpt_set.id}",
+                )
+            except Exception:
+                pass
+
         return Response(
             {
                 "attempt_id": attempt.id,
@@ -522,6 +537,7 @@ class JLPTSetSubmitAPIView(APIView):
                 "passed": passed,
                 "is_ready": jlpt_set.is_ready,
                 "review": review,
+                "reward": reward,
             }
         )
 

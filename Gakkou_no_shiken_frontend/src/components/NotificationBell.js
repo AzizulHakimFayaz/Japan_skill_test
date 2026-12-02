@@ -3,8 +3,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { getNotices, downloadNoticePdf } from '@/lib/api';
+import { useGamification } from './GamificationContext';
 import {
   Bell,
+  Crown,
   FileText,
   AlertTriangle,
   FileDown,
@@ -13,6 +15,7 @@ import {
   ChevronRight,
   CheckCheck,
   Pin,
+  Trophy,
   X,
   Calendar,
   Layers,
@@ -20,10 +23,12 @@ import {
 } from 'lucide-react';
 
 export default function NotificationBell({ align = 'right', compact = false }) {
+  const { broadcasts = [] } = useGamification();
   const [isOpen, setIsOpen] = useState(false);
   const [notices, setNotices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [readIds, setReadIds] = useState([]);
+  const [readBroadcastIds, setReadBroadcastIds] = useState([]);
   const [activeTab, setActiveTab] = useState('all');
   const dropdownRef = useRef(null);
 
@@ -33,6 +38,10 @@ export default function NotificationBell({ align = 'right', compact = false }) {
       const stored = localStorage.getItem('gakkou_read_notices');
       if (stored) {
         setReadIds(JSON.parse(stored));
+      }
+      const storedB = localStorage.getItem('gakkou_read_rank_broadcasts');
+      if (storedB) {
+        setReadBroadcastIds(JSON.parse(storedB));
       }
     } catch {
       // Ignore
@@ -90,11 +99,26 @@ export default function NotificationBell({ align = 'right', compact = false }) {
     }
   };
 
+  const markBroadcastAsRead = (id) => {
+    if (!readBroadcastIds.includes(id)) {
+      const updated = [...readBroadcastIds, id];
+      setReadBroadcastIds(updated);
+      try {
+        localStorage.setItem('gakkou_read_rank_broadcasts', JSON.stringify(updated));
+      } catch {
+        // Ignore
+      }
+    }
+  };
+
   const markAllAsRead = () => {
     const allIds = notices.map((n) => n.id);
+    const allBIds = broadcasts.map((b) => b.id);
     setReadIds(allIds);
+    setReadBroadcastIds(allBIds);
     try {
       localStorage.setItem('gakkou_read_notices', JSON.stringify(allIds));
+      localStorage.setItem('gakkou_read_rank_broadcasts', JSON.stringify(allBIds));
     } catch {
       // Ignore
     }
@@ -114,12 +138,14 @@ export default function NotificationBell({ align = 'right', compact = false }) {
     }
   };
 
-  const unreadCount = notices.filter((n) => !readIds.includes(n.id)).length;
+  const unreadBroadcastCount = broadcasts.filter((b) => !readBroadcastIds.includes(b.id)).length;
+  const unreadCount = notices.filter((n) => !readIds.includes(n.id)).length + unreadBroadcastCount;
 
   const filteredNotices = notices.filter((n) => {
     if (activeTab === 'all') return true;
     if (activeTab === 'material') return n.notice_type === 'material';
     if (activeTab === 'alerts') return n.notice_type === 'exam_alert';
+    if (activeTab === 'ranks') return false;
     return true;
   });
 
@@ -216,7 +242,19 @@ export default function NotificationBell({ align = 'right', compact = false }) {
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
-              All ({notices.length})
+              All ({notices.length + broadcasts.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('ranks')}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1 ${
+                activeTab === 'ranks'
+                  ? 'bg-amber-500 text-white shadow-2xs'
+                  : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900/50'
+              }`}
+            >
+              <Trophy className="w-3 h-3" />
+              <span>Top 10 ({broadcasts.length})</span>
             </button>
             <button
               type="button"
@@ -244,9 +282,62 @@ export default function NotificationBell({ align = 'right', compact = false }) {
             </button>
           </div>
 
-          {/* Notices Scrollable List */}
+          {/* Notices & Top-10 Rank Broadcasts Scrollable List */}
           <div className="max-h-[22rem] sm:max-h-[26rem] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80 custom-scrollbar">
-            {loading ? (
+            {/* Top-10 Leaderboard Broadcasts (shown on 'ranks' tab and at top of 'all' tab) */}
+            {(activeTab === 'ranks' || activeTab === 'all') && broadcasts.length > 0 && (
+              <>
+                {(activeTab === 'ranks' ? broadcasts : broadcasts.slice(0, 3)).map((b) => {
+                  const isBUnread = !readBroadcastIds.includes(b.id);
+                  return (
+                    <Link
+                      key={`rank-b-${b.id}`}
+                      href={b.board_type === 'weekly' ? '/leaderboard?tab=weekly' : '/leaderboard'}
+                      onClick={() => {
+                        markBroadcastAsRead(b.id);
+                        setIsOpen(false);
+                      }}
+                      className={`p-3.5 sm:p-4 hover:bg-amber-50/50 dark:hover:bg-amber-950/20 transition-colors flex items-start gap-3 relative ${
+                        isBUnread ? 'bg-amber-50/40 dark:bg-amber-950/15' : ''
+                      }`}
+                    >
+                      {isBUnread && (
+                        <span className="absolute top-4 right-4 w-2 h-2 rounded-full bg-amber-500"></span>
+                      )}
+                      <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-500/20 border border-amber-200 dark:border-amber-500/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        {b.rank_position === 1 ? <Crown className="w-4.5 h-4.5" /> : <Trophy className="w-4.5 h-4.5" />}
+                      </div>
+                      <div className="min-w-0 flex-1 pr-3">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md font-black text-[10px] bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
+                            Top 10 {b.board_type === 'weekly' ? 'Weekly' : 'Global'}
+                          </span>
+                          <span className="text-[10px] font-bold text-slate-500">
+                            Rank #{b.rank_position} &middot; {b.points_snapshot?.toLocaleString()} pts
+                          </span>
+                        </div>
+                        <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-snug mt-1">
+                          {b.title}
+                        </h4>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-2">
+                          {b.message}
+                        </p>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </>
+            )}
+
+            {activeTab === 'ranks' ? (
+              broadcasts.length === 0 ? (
+                <div className="p-8 text-center text-slate-400 dark:text-slate-500 text-xs">
+                  <Trophy className="w-8 h-8 mx-auto mb-2 opacity-30" />
+                  <p className="font-bold text-slate-600 dark:text-slate-400">No Top 10 announcements yet</p>
+                  <p className="text-[11px] mt-0.5">When any student enters Top 10 Weekly or Global, every user is notified here.</p>
+                </div>
+              ) : null
+            ) : loading ? (
               <div className="p-8 text-center text-slate-400 text-xs flex flex-col items-center gap-2">
                 <div className="w-6 h-6 border-2 border-japan-red border-t-transparent rounded-full animate-spin"></div>
                 <span>Checking latest notices...</span>

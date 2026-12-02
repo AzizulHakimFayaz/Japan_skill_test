@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import { getCountryFlag } from '@/lib/utils';
 import CountryFlag from '@/components/CountryFlag';
+import GamificationIcon from '@/components/GamificationIcon';
+import { useGamification } from '@/components/GamificationContext';
 
 /* ─────────────────────────── Helpers ─────────────────────────── */
 
@@ -177,24 +179,30 @@ function PodiumCard({ c, place, orderClass }) {
           </div>
 
           <div className={`mt-2 sm:mt-4 w-full rounded-xl sm:rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 ${isFirst ? 'py-2 sm:py-4' : 'py-1.5 sm:py-3'}`}>
-            <div className="text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400">Score</div>
-            <div className={`font-black tabular-nums leading-none mt-0.5 sm:mt-1 ${isFirst ? 'text-lg sm:text-4xl' : 'text-base sm:text-3xl'} ${s.score}`}>
-              {c.highest_score}
-              <span className="hidden sm:inline text-xs font-semibold text-slate-400"> / 250</span>
+            <div className="text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400">Study Points</div>
+            <div className={`font-black tabular-nums leading-none mt-0.5 sm:mt-1 ${isFirst ? 'text-lg sm:text-3xl' : 'text-base sm:text-2xl'} ${s.score}`}>
+              {(c.study_points ?? 0).toLocaleString()}
+              <span className="hidden sm:inline text-xs font-semibold text-slate-400"> pts</span>
             </div>
+            {c.tier && (
+              <div className="mt-1.5 hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                <GamificationIcon name={c.tier.icon_name} className="w-3 h-3 text-japan-red" />
+                {c.tier.name}
+              </div>
+            )}
           </div>
 
-          {/* Mobile compact pass/avg line */}
+          {/* Mobile compact pass/score line */}
           <div className="mt-1.5 sm:hidden flex items-center justify-center gap-1.5 text-[9px] font-bold tabular-nums w-full truncate">
-            <span className="text-emerald-600 dark:text-emerald-400">{c.passed_attempts}✓</span>
+            <span className="text-emerald-600 dark:text-emerald-400">{c.passed_attempts} pass</span>
             <span className="text-slate-400">·</span>
-            <span className="text-slate-500 dark:text-slate-400">avg {c.avg_score}</span>
+            <span className="text-slate-500 dark:text-slate-400">hi {c.highest_score}</span>
           </div>
 
           {/* Desktop 2-col stats + link */}
           <div className="hidden sm:grid mt-3 w-full grid-cols-2 divide-x divide-slate-100 dark:divide-slate-800">
             <StatCell label="Passed" value={c.passed_attempts} valueClass="text-emerald-600 dark:text-emerald-400" />
-            <StatCell label="Average" value={c.avg_score} />
+            <StatCell label="High Score" value={c.highest_score} />
           </div>
 
           <span className="hidden sm:inline-flex mt-4 items-center gap-1 text-xs font-bold text-slate-500 group-hover:text-japan-red dark:group-hover:text-rose-400 transition-colors">
@@ -227,6 +235,7 @@ function ScoreBar({ value }) {
 
 export default function LeaderboardPage() {
   const { user } = useAuth();
+  const { openQuestDrawer } = useGamification();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -260,8 +269,20 @@ export default function LeaderboardPage() {
   const weeklyTotal = weekly?.total_candidates || 0;
 
   const board = isWeekly
-    ? { top: weekly?.top_three || [], rows: weekly?.rankings || [], me: weekly?.current_user_rank || null, total: weeklyTotal }
-    : { top: data?.top_three || [], rows: data?.rankings || [], me: data?.current_user_rank || null, total: overallTotal };
+    ? {
+        top: weekly?.top_three || [],
+        rows: weekly?.rankings || [],
+        me: weekly?.current_user_rank || null,
+        nearMe: weekly?.near_me || null,
+        total: weeklyTotal,
+      }
+    : {
+        top: data?.top_three || [],
+        rows: data?.rankings || [],
+        me: data?.current_user_rank || null,
+        nearMe: data?.near_me || null,
+        total: overallTotal,
+      };
 
   const otherMe = isWeekly ? data?.current_user_rank : weekly?.current_user_rank;
 
@@ -442,12 +463,12 @@ export default function LeaderboardPage() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-rose-500" />
               </span>
               <Calendar className="h-3.5 w-3.5" />
-              Rolling 7 days · {rangeText}
+              Weekly Cycle (Mon–Sun BDT) · {rangeText}
             </>
           ) : (
             <>
               <TrendingUp className="h-3.5 w-3.5" />
-              Ranked by passed exams, then high score
+              Ranked by Study Points, passed exams &amp; high score
             </>
           )}
         </div>
@@ -490,9 +511,9 @@ export default function LeaderboardPage() {
             </div>
 
             <div className="grid grid-cols-4 gap-2 md:gap-0 md:divide-x divide-slate-200 dark:divide-slate-800 rounded-2xl md:rounded-none bg-white/70 dark:bg-slate-950/40 md:bg-transparent p-3 md:p-0">
+              <div className="md:px-5"><StatCell label="Points" value={(me.study_points ?? 0).toLocaleString()} valueClass="text-japan-red" /></div>
               <div className="md:px-5"><StatCell label="Passed" value={me.passed_attempts} valueClass="text-emerald-600 dark:text-emerald-400" /></div>
               <div className="md:px-5"><StatCell label="High" value={me.highest_score} /></div>
-              <div className="md:px-5"><StatCell label="Average" value={me.avg_score} /></div>
               <button
                 type="button"
                 onClick={() => selectPeriod(isWeekly ? 'overall' : 'weekly')}
@@ -506,6 +527,44 @@ export default function LeaderboardPage() {
                 />
               </button>
             </div>
+          </div>
+
+          {/* Near-Me Micro-Rivalry & Study Quests CTA */}
+          <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              {me.tier && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-extrabold">
+                  <GamificationIcon name={me.tier.icon_name} className="w-3.5 h-3.5 text-japan-red" />
+                  {me.tier.name}
+                </span>
+              )}
+              {me.study_streak > 0 && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 font-extrabold">
+                  <Flame className="w-3.5 h-3.5" /> {me.study_streak}d Streak
+                </span>
+              )}
+              {board.nearMe?.above ? (
+                <span className="text-slate-600 dark:text-slate-300 font-semibold">
+                  Just <strong className="text-japan-red">{board.nearMe.points_to_next.toLocaleString()} pts</strong> behind{' '}
+                  <strong className="text-slate-900 dark:text-white">#{board.nearMe.above.rank} @{board.nearMe.above.username}</strong>
+                </span>
+              ) : me.rank === 1 ? (
+                <span className="text-amber-600 dark:text-amber-400 font-extrabold inline-flex items-center gap-1">
+                  <Crown className="w-3.5 h-3.5" /> You currently hold the #1 Rank!
+                </span>
+              ) : (
+                <span className="text-slate-500 dark:text-slate-400">
+                  Complete Starter &amp; Daily Quests to earn points and enter Top 50.
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={openQuestDrawer}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-japan-red hover:bg-red-700 text-white text-xs font-extrabold cursor-pointer shrink-0 transition-colors"
+            >
+              <Target className="w-3.5 h-3.5" /> Earn Points in Quests
+            </button>
           </div>
         </section>
       )}
@@ -585,9 +644,9 @@ export default function LeaderboardPage() {
                   <th className="px-3 py-3.5">Candidate</th>
                   <th className="px-3 py-3.5">Country</th>
                   <th className="px-3 py-3.5">Target</th>
+                  <th className="px-3 py-3.5 text-center">Points</th>
                   <th className="px-3 py-3.5 text-center">Passed</th>
                   <th className="px-3 py-3.5">High Score</th>
-                  <th className="px-3 py-3.5 text-center">Avg</th>
                   <th className="py-3.5 pl-3 pr-6 w-10" />
                 </tr>
               </thead>
@@ -633,13 +692,20 @@ export default function LeaderboardPage() {
                         <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">{c.target_exam_display}</span>
                       </td>
                       <td className="px-3 py-3.5 text-center">
+                        <span className="font-black tabular-nums text-japan-red">{(c.study_points ?? 0).toLocaleString()}</span>
+                        {c.tier && (
+                          <div className="inline-flex items-center gap-1 ml-1.5 text-[10px] font-bold text-slate-400">
+                            <GamificationIcon name={c.tier.icon_name} className="w-3 h-3" />
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-3 py-3.5 text-center">
                         <span className="font-black tabular-nums text-emerald-600 dark:text-emerald-400">{c.passed_attempts}</span>
                         <span className="ml-1 text-[10px] text-slate-400">/ {c.total_attempts}</span>
                       </td>
                       <td className="px-3 py-3.5">
                         <ScoreBar value={c.highest_score} />
                       </td>
-                      <td className="px-3 py-3.5 text-center font-bold tabular-nums text-slate-600 dark:text-slate-300">{c.avg_score}</td>
                       <td className="py-3.5 pl-3 pr-6">
                         <Link
                           href={`/profile/${encodeURIComponent(c.username)}`}
@@ -685,8 +751,8 @@ export default function LeaderboardPage() {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-sm font-black tabular-nums text-slate-900 dark:text-white">{c.highest_score}</div>
-                    <div className="text-[10px] text-slate-400">avg {c.avg_score}</div>
+                    <div className="text-sm font-black tabular-nums text-japan-red">{(c.study_points ?? 0).toLocaleString()} pts</div>
+                    <div className="text-[10px] text-slate-400">hi {c.highest_score}</div>
                   </div>
                 </Link>
               );

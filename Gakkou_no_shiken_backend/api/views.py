@@ -396,11 +396,20 @@ class SubmitQuizAPIView(APIView):
             answers=attempt_answers
         )
 
+        reward = {'awarded_points': 0, 'newly_unlocked': []}
+        if user and not is_preview:
+            try:
+                from accounts.gamification import record_mock_test_reward
+                reward = record_mock_test_reward(user, attempt)
+            except Exception:
+                pass
+
         return Response({
             'attempt_id': attempt.id,
             'score': score,
             'total_questions': total_questions,
             'is_preview': is_preview,
+            'reward': reward,
             'message': 'Quiz submitted successfully!'
         }, status=status.HTTP_201_CREATED)
 
@@ -1464,8 +1473,11 @@ class ProfileAPIView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-def _build_ranked_candidates_from_stats(user_stats: dict[Any, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Formats aggregated per-user stats into a sorted, ranked leaderboard list."""
+def _build_ranked_candidates_from_stats(user_stats: dict[Any, dict[str, Any]], points_map: dict[int, int] | None = None) -> list[dict[str, Any]]:
+    """Formats aggregated per-user stats + study points into a sorted, ranked leaderboard list."""
+    from accounts.gamification import get_tier_info
+
+    points_map = points_map or {}
     candidates_list: list[dict[str, Any]] = []
     for user_id, s in user_stats.items():
         u = s['user']
@@ -1476,6 +1488,13 @@ def _build_ranked_candidates_from_stats(user_stats: dict[Any, dict[str, Any]]) -
         profile = getattr(u, 'profile', None)
         full_name = f"{u.first_name} {u.last_name}".strip()
         country, country_flag = resolve_user_country_and_flag(profile)
+
+        # Study Points directly power leaderboard ranking (global or weekly window)
+        pts = points_map.get(u.id)
+        if pts is None:
+            pts = (profile.study_points if profile else 0) or 0
+        lifetime_pts = (profile.study_points if profile else 0) or pts
+        tier_info = get_tier_info(lifetime_pts)
 
         candidates_list.append({
             'user_id': u.id,
@@ -1494,10 +1513,14 @@ def _build_ranked_candidates_from_stats(user_stats: dict[Any, dict[str, Any]]) -
             'highest_score': s['highest_score'],
             'avg_score': avg_score,
             'pass_rate': pass_rate,
+            'study_points': pts,
+            'lifetime_points': lifetime_pts,
+            'study_streak': (profile.study_streak if profile else 0) or 0,
+            'tier': tier_info['current'],
         })
 
     candidates_list.sort(
-        key=lambda x: (x['passed_attempts'], x['highest_score'], x['avg_score'], x['total_attempts']),
+        key=lambda x: (x['study_points'], x['passed_attempts'], x['highest_score'], x['avg_score'], x['total_attempts']),
         reverse=True
     )
 
@@ -1543,9 +1566,13 @@ def compute_leaderboard_candidates(since=None):
 
 
 def compute_overall_and_weekly_leaderboards(days=7):
-    """Computes both Overall and Weekly (rolling N-day) leaderboards in a single DB query."""
+    """Computes both Overall and Weekly (Monday 00:00 BDT) leaderboards combining Study Points + Mock Exams."""
+    from django.db.models import Sum
+    from accounts.models import UserPointEvent
+    from accounts.gamification import get_bdt_week_start_utc
+
     now = timezone.now()
-    week_cutoff = now - timezone.timedelta(days=days)
+    week_cutoff = get_bdt_week_start_utc()
     attempts_qs = Attempt.objects.filter(user__isnull=False, test__is_published=True).select_related('user', 'user__profile')
 
     def _new_bucket() -> dict[str, Any]:
@@ -1582,12 +1609,56 @@ def compute_overall_and_weekly_leaderboards(days=7):
             if scaled >= 200:
                 stats['passed_attempts'] += 1
 
+    # Merge Global Study Points (includes fresh students who earned points from Starter/Daily Quests & Lessons!)
+    global_points_map: dict[int, int] = {}
+    for prof in UserProfile.objects.filter(study_points__gt=0).select_related('user'):
+        global_points_map[prof.user_id] = prof.study_points
+        if prof.user_id not in overall_stats:
+            overall_stats[prof.user_id]['user'] = prof.user
+
+    # Merge Weekly Study Points (Monday 00:00 BDT -> now)
+    weekly_points_map: dict[int, int] = {}
+    weekly_pt_rows = (
+        UserPointEvent.objects.filter(created_at__gte=week_cutoff)
+        .values('user_id')
+        .annotate(total_w=Sum('points'))
+    )
+    missing_weekly_uids = []
+    for row in weekly_pt_rows:
+        uid = row['user_id']
+        w_pts = row['total_w'] or 0
+        if w_pts > 0:
+            weekly_points_map[uid] = w_pts
+            if uid not in weekly_stats:
+                missing_weekly_uids.append(uid)
+
+    if missing_weekly_uids:
+        for u in User.objects.filter(pk__in=missing_weekly_uids).select_related('profile'):
+            weekly_stats[u.id]['user'] = u
+
     return (
-        _build_ranked_candidates_from_stats(overall_stats),
-        _build_ranked_candidates_from_stats(weekly_stats),
+        _build_ranked_candidates_from_stats(overall_stats, global_points_map),
+        _build_ranked_candidates_from_stats(weekly_stats, weekly_points_map),
         week_cutoff,
         now,
     )
+
+
+def _resolve_near_me(request_user, candidates_list):
+    if not request_user or not request_user.is_authenticated:
+        return None
+    for idx, item in enumerate(candidates_list):
+        if item['user_id'] == request_user.id:
+            above = candidates_list[idx - 1] if idx > 0 else None
+            below = candidates_list[idx + 1] if idx + 1 < len(candidates_list) else None
+            pts_to_next = max(1, (above['study_points'] - item['study_points'])) if above else 0
+            return {
+                'above': above,
+                'me': item,
+                'below': below,
+                'points_to_next': pts_to_next,
+            }
+    return None
 
 
 def _resolve_current_user_rank(request_user, candidates_list):
@@ -1637,20 +1708,23 @@ class LeaderboardAPIView(APIView):
         overall_top_three = overall_list[:3]
         overall_rankings = overall_list[3:50]
         overall_user_rank = _resolve_current_user_rank(request.user, overall_list)
+        overall_near_me = _resolve_near_me(request.user, overall_list)
 
         weekly_top_three = weekly_list[:3]
         weekly_rankings = weekly_list[3:50]
         weekly_user_rank = _resolve_current_user_rank(request.user, weekly_list)
+        weekly_near_me = _resolve_near_me(request.user, weekly_list)
 
         total_registered = User.objects.count()
         weekly_payload = {
-            'period_label': 'Last 7 Days',
+            'period_label': 'This Week (Mon–Sun BDT)',
             'window_start': week_start.isoformat(),
             'window_end': week_end.isoformat(),
             'total_candidates': len(weekly_list),
             'top_three': weekly_top_three,
             'rankings': weekly_rankings,
             'current_user_rank': weekly_user_rank,
+            'near_me': weekly_near_me,
         }
 
         period = (request.query_params.get('period') or 'overall').strip().lower()
@@ -1662,6 +1736,7 @@ class LeaderboardAPIView(APIView):
                 'top_three': weekly_top_three,
                 'rankings': weekly_rankings,
                 'current_user_rank': weekly_user_rank,
+                'near_me': weekly_near_me,
                 'weekly': weekly_payload,
             })
 
@@ -1672,6 +1747,7 @@ class LeaderboardAPIView(APIView):
             'top_three': overall_top_three,
             'rankings': overall_rankings,
             'current_user_rank': overall_user_rank,
+            'near_me': overall_near_me,
             'weekly': weekly_payload,
         })
 
@@ -2033,6 +2109,13 @@ class RunMigrationAPIView(APIView):
             with redirect_stdout(out), redirect_stderr(out):
                 call_command('migrate', interactive=False, fake_initial=True)
             logs.append(f"✅ Migrations Output:\n{out.getvalue().strip() or 'All migrations up to date.'}")
+            try:
+                from accounts.gamification import backfill_existing_users_study_points
+                credited = backfill_existing_users_study_points()
+                if credited:
+                    logs.append(f"Study Points Backfill: credited initial study_points for {credited} existing candidates.")
+            except Exception as bf_err:
+                logs.append(f"Study Points Backfill Note: {bf_err}")
         except Exception as e:
             err_str = str(e)
             if "already exists" in err_str or "duplicate column" in err_str:
@@ -2484,6 +2567,7 @@ class GameProgressSyncAPIView(APIView):
         streak = request.data.get('streak')
         mastered = request.data.get('mastered')
 
+        prev_xp = profile.game_xp or 0
         if xp is not None:
             profile.game_xp = max(profile.game_xp, int(xp))
         if level is not None:
@@ -2496,12 +2580,22 @@ class GameProgressSyncAPIView(APIView):
         profile.game_last_played = timezone.now().date()
         profile.save()
 
+        reward = {'awarded_points': 0, 'newly_unlocked': []}
+        xp_delta = max(0, (profile.game_xp or 0) - prev_xp)
+        if xp_delta >= 10:
+            try:
+                from accounts.gamification import record_game_zone_reward
+                reward = record_game_zone_reward(request.user, xp_delta)
+            except Exception:
+                pass
+
         return Response({
             'status': 'synced',
             'xp': profile.game_xp,
             'level': profile.game_level,
             'streak': profile.game_streak,
             'mastered': profile.game_words_mastered,
+            'reward': reward,
         })
 
 

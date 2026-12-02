@@ -28,7 +28,7 @@ import {
   Play,
   Pause,
 } from 'lucide-react';
-import { getCurriculumLessonDetail, getCurriculumLessons } from '@/lib/api';
+import { getCurriculumLessonDetail, getCurriculumLessons, trackStudyActivity } from '@/lib/api';
 
 export default function LessonStudyPage() {
   const params = useParams();
@@ -110,6 +110,11 @@ export default function LessonStudyPage() {
           setLesson(data);
           setFlashcardIndex(0);
           setIsFlipped(false);
+          trackStudyActivity({
+            activityType: 'lesson',
+            refKey: `curriculum_${lessonId}`,
+            title: data?.title || `Lesson ${lessonId}`,
+          }).catch(() => {});
           if (data?.lesson_type) {
             getCurriculumLessons({ type: data.lesson_type })
               .then((listRes) => {

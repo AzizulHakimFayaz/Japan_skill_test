@@ -1,0 +1,102 @@
+from rest_framework import permissions, status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from accounts.models import UserAchievement, RankBroadcastNotification
+from accounts.gamification import (
+    get_gamification_summary,
+    claim_quest_reward,
+    record_lesson_reward,
+    serialize_broadcast,
+)
+
+
+class GamificationSummaryAPIView(APIView):
+    """
+    GET /api/gamification/summary/
+    Returns current user's study points, weekly points, rank tier, study streak,
+    Global & Weekly ranks (with Near-Me rival), 5-step Starter Journey,
+    Rule-of-3 Daily Quests, unlocked achievements, and unseen pending celebrations.
+    """
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        data = get_gamification_summary(request.user)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class GamificationClaimQuestAPIView(APIView):
+    """
+    POST /api/gamification/claim/
+    Body: { "task_key": "daily_checkin" | "starter_profile" | ... }
+    Validates eligibility, awards points, updates streak & Top-50/Top-10 ranks,
+    and returns instant celebration data.
+    """
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        task_key = str(request.data.get('task_key') or '').strip()
+        if not task_key:
+            return Response({'detail': 'task_key is required.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        result, error = claim_quest_reward(request.user, task_key)
+        if error:
+            return Response({'detail': error}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(result, status=status.HTTP_200_OK)
+
+
+class GamificationTrackActivityAPIView(APIView):
+    """
+    POST /api/gamification/track-activity/
+    Body: { "activity_type": "lesson", "ref_key": "lesson-1", "title": "Lesson 1 Vocabulary" }
+    Records lesson/study progress and awards fair anti-farming points.
+    """
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        activity_type = str(request.data.get('activity_type') or 'lesson').strip().lower()
+        ref_key = str(request.data.get('ref_key') or 'general').strip()[:60]
+        title = str(request.data.get('title') or 'Japanese Study Unit').strip()[:140]
+
+        if activity_type == 'lesson':
+            res = record_lesson_reward(request.user, lesson_key=ref_key, lesson_title=title)
+            return Response(res, status=status.HTTP_200_OK)
+
+        return Response({'awarded_points': 0, 'newly_unlocked': []}, status=status.HTTP_200_OK)
+
+
+class GamificationAckCelebrationsAPIView(APIView):
+    """
+    POST /api/gamification/celebrations/ack/
+    Body: { "ids": [1, 2, 3] } (or omit ids to acknowledge all unseen celebrations)
+    Marks unseen achievement/Top-50 celebrations as seen after the user views the modal.
+    """
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        ids = request.data.get('ids')
+        qs = UserAchievement.objects.filter(user=request.user, is_seen=False)
+        if isinstance(ids, list) and ids:
+            qs = qs.filter(id__in=ids)
+        updated = qs.update(is_seen=True)
+        return Response({'acknowledged': updated}, status=status.HTTP_200_OK)
+
+
+class RankBroadcastListAPIView(APIView):
+    """
+    GET /api/gamification/broadcasts/?limit=15
+    Public/Authenticated endpoint returning the latest Top-10 Global & Weekly
+    Leaderboard rank broadcasts so every user sees them in NotificationBell & Toast.
+    """
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        try:
+            limit = max(1, min(30, int(request.query_params.get('limit', 15))))
+        except (TypeError, ValueError):
+            limit = 15
+
+        qs = RankBroadcastNotification.objects.select_related('user').order_by('-created_at')[:limit]
+        return Response({
+            'broadcasts': [serialize_broadcast(b) for b in qs],
+        }, status=status.HTTP_200_OK)

@@ -289,6 +289,20 @@ class JftSectionSubmitAPIView(APIView):
         section_points = round((correct_count / total_questions) * meta["max_points"], 1) if total_questions > 0 else 0.0
         passed = percentage >= 80.0
 
+        reward = {'awarded_points': 0, 'newly_unlocked': []}
+        if request.user and request.user.is_authenticated and correct_count > 0:
+            try:
+                from accounts.gamification import record_section_or_jlpt_reward
+                reward = record_section_or_jlpt_reward(
+                    request.user,
+                    title=f"JFT Section: {meta['name']}",
+                    score=correct_count,
+                    total=total_questions,
+                    source_type='section_practice',
+                )
+            except Exception:
+                pass
+
         return Response(
             {
                 "section": meta["key"],
@@ -302,5 +316,6 @@ class JftSectionSubmitAPIView(APIView):
                 "passed": passed,
                 "question_ids": clean_qids,
                 "review": review,
+                "reward": reward,
             }
         )

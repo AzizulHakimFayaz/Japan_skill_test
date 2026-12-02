@@ -3,7 +3,7 @@
 import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { getLearnTopicDetail, getLearnTopics } from '@/lib/api';
+import { getLearnTopicDetail, getLearnTopics, trackStudyActivity } from '@/lib/api';
 import {
   ArrowLeft,
   ChevronRight,
@@ -54,6 +54,11 @@ export default function LearnTopicDetailPage({ params }) {
       .then((data) => {
         if (!active) return;
         setTopic(data);
+        trackStudyActivity({
+          activityType: 'lesson',
+          refKey: `topic_${slug}`,
+          title: data?.title || `Topic ${slug}`,
+        }).catch(() => {});
         // If only 1 part exists, open it directly; if multiple parts/days exist, show the clean Day/Part list first!
         if (data?.lessons?.length === 1) {
           setActivePartIdx(0);

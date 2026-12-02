@@ -5,6 +5,7 @@ import HeroBannerCarousel from '@/components/HeroBannerCarousel';
 import LeaderboardPodiumShowcase from '@/components/LeaderboardPodiumShowcase';
 import StudentExamGuide from '@/components/StudentExamGuide';
 import LearningHubShowcase from '@/components/LearningHubShowcase';
+import StudyQuestBanner from '@/components/StudyQuestBanner';
 import AdsterraNativeBanner from '@/components/AdsterraNativeBanner';
 
 export const revalidate = 60; // Refresh ISR every 60s so scheduled test countdowns stay live
@@ -97,6 +98,9 @@ export default async function HomePage() {
 
       {/* 1. Hero Banner (Interactive Auto-Sliding Glassmorphic Carousel) */}
       <HeroBannerCarousel />
+
+      {/* 1.5 Guided Study Quests, Points & Rank Progress Bar */}
+      <StudyQuestBanner />
 
       {/* 2. Interactive Learning & Game Hub Showcase (Game Zone, Lessons, Tools, Daily Vocab) */}
       <LearningHubShowcase />

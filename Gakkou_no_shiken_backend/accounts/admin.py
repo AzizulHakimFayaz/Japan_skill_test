@@ -918,7 +918,29 @@ class PartnerScheduleEventAdmin(admin.ModelAdmin):
     search_fields = ('title', 'school__name', 'target_batch')
 
 
-from .models import UserLoginEvent
+from .models import UserLoginEvent, UserPointEvent, UserAchievement, RankBroadcastNotification
+
+
+@admin.register(UserPointEvent)
+class UserPointEventAdmin(admin.ModelAdmin):
+    list_display = ('user', 'points', 'source', 'title', 'created_at')
+    list_filter = ('source', 'created_at')
+    search_fields = ('user__username', 'title', 'task_key')
+    date_hierarchy = 'created_at'
+
+
+@admin.register(UserAchievement)
+class UserAchievementAdmin(admin.ModelAdmin):
+    list_display = ('user', 'title', 'category', 'points_awarded', 'rank_snapshot', 'board_type', 'is_seen', 'unlocked_at')
+    list_filter = ('category', 'board_type', 'is_seen')
+    search_fields = ('user__username', 'title', 'code')
+
+
+@admin.register(RankBroadcastNotification)
+class RankBroadcastNotificationAdmin(admin.ModelAdmin):
+    list_display = ('user', 'board_type', 'rank_position', 'points_snapshot', 'title', 'created_at')
+    list_filter = ('board_type', 'rank_position', 'created_at')
+    search_fields = ('user__username', 'title', 'message')
 
 
 @admin.register(UserLoginEvent)

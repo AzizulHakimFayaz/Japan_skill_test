@@ -5,6 +5,7 @@ from . import jlpt_views
 from . import learn_views
 from . import jft_section_views
 from . import portal_views
+from . import gamification_views
 
 urlpatterns = [
     # Tests & Quiz
@@ -119,6 +120,13 @@ urlpatterns = [
     # Auto-Compressed WebP Profile Avatar & Admin-Controlled Smart Popups
     path('auth/profile/avatar/', portal_views.ProfileAvatarAPIView.as_view(), name='api_profile_avatar'),
     path('popups/active/', portal_views.ActivePopupNoticeAPIView.as_view(), name='api_active_popup'),
+
+    # Unified Study Points, Quests, Achievements & Top-10 Rank Broadcasts
+    path('gamification/summary/', gamification_views.GamificationSummaryAPIView.as_view(), name='api_gamification_summary'),
+    path('gamification/claim/', gamification_views.GamificationClaimQuestAPIView.as_view(), name='api_gamification_claim'),
+    path('gamification/track-activity/', gamification_views.GamificationTrackActivityAPIView.as_view(), name='api_gamification_track_activity'),
+    path('gamification/celebrations/ack/', gamification_views.GamificationAckCelebrationsAPIView.as_view(), name='api_gamification_ack_celebrations'),
+    path('gamification/broadcasts/', gamification_views.RankBroadcastListAPIView.as_view(), name='api_gamification_broadcasts'),
 ]
 
 

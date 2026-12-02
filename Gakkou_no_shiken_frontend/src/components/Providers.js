@@ -10,6 +10,7 @@ import CountryConfirmationBanner from './CountryConfirmationBanner';
 import PartnerInviteBanner from './PartnerInviteBanner';
 import SmartPopupNoticeModal from './SmartPopupNoticeModal';
 import AdsterraSocialBar from './AdsterraSocialBar';
+import { GamificationProvider } from './GamificationContext';
 
 export default function Providers({ children }) {
   return (
@@ -17,11 +18,13 @@ export default function Providers({ children }) {
       <LanguageProvider>
         <AnimatedThemeBackground />
         <AuthProvider>
-          <AdsterraSocialBar />
-          <CountryConfirmationBanner />
-          <PartnerInviteBanner />
-          <SmartPopupNoticeModal />
-          <AppLayout>{children}</AppLayout>
+          <GamificationProvider>
+            <AdsterraSocialBar />
+            <CountryConfirmationBanner />
+            <PartnerInviteBanner />
+            <SmartPopupNoticeModal />
+            <AppLayout>{children}</AppLayout>
+          </GamificationProvider>
         </AuthProvider>
       </LanguageProvider>
     </ThemeProvider>
