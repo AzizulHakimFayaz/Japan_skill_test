@@ -43,7 +43,7 @@ const SUITE_CARDS = [
     meta: '4 Sections',
     ctaStyle: 'primary',
     icon: BookOpen,
-    iconCls: 'bg-[#DB1A1A] text-white',
+    iconCls: 'bg-japan-red text-white',
   },
   {
     id: 'jlpt',
@@ -60,7 +60,7 @@ const SUITE_CARDS = [
     meta: '1,935 Sets',
     ctaStyle: 'primary',
     icon: GraduationCap,
-    iconCls: 'bg-slate-900 dark:bg-slate-800 text-white group-hover:bg-[#DB1A1A]',
+    iconCls: 'bg-slate-900 dark:bg-slate-800 text-white group-hover:bg-japan-red',
   },
   {
     id: 'ssw',
@@ -180,7 +180,7 @@ const SUITE_CARDS = [
     meta: 'PDF + Audio',
     ctaStyle: 'primary',
     icon: BookMarked,
-    iconCls: 'bg-[#DB1A1A] text-white',
+    iconCls: 'bg-japan-red text-white',
   },
   {
     id: 'guides',
@@ -243,9 +243,9 @@ export default function LearningHubShowcase() {
   const badgeBase =
     'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#CBE5E3] text-[10px] font-black uppercase tracking-wider border border-[#CBE5E3] dark:border-slate-700';
   const ctaPrimary =
-    'inline-flex items-center gap-1 text-xs font-black text-white px-3 py-1.5 rounded-lg bg-[#DB1A1A] group-hover:bg-[#B81515] shadow-2xs transition-colors';
+    'inline-flex items-center gap-1 text-xs font-black text-white px-3 py-1.5 rounded-lg bg-japan-red group-hover:bg-japan-redhover shadow-2xs transition-colors';
   const ctaInk =
-    'inline-flex items-center gap-1 text-xs font-black text-white px-3 py-1.5 rounded-lg bg-slate-900 group-hover:bg-[#DB1A1A] dark:bg-slate-800 dark:group-hover:bg-[#DB1A1A] shadow-2xs transition-colors';
+    'inline-flex items-center gap-1 text-xs font-black text-white px-3 py-1.5 rounded-lg bg-slate-900 group-hover:bg-japan-red dark:bg-slate-800 dark:group-hover:bg-japan-red shadow-2xs transition-colors';
 
   const primaryCards = SUITE_CARDS.filter((c) => c.tier === 'primary');
   const secondaryCards = SUITE_CARDS.filter((c) => c.tier === 'secondary');
@@ -275,14 +275,14 @@ export default function LearningHubShowcase() {
               </div>
             )}
             <span className={badgeBase}>
-              {BadgeIcon && <BadgeIcon className="w-2.5 h-2.5 text-[#DB1A1A]" />}
+              {BadgeIcon && <BadgeIcon className="w-2.5 h-2.5 text-japan-red" />}
               <span>{card.badge}</span>
             </span>
           </div>
           <div>
             <h3
               className={`${isLarge ? 'text-lg' : 'text-base'
-                } font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] transition-colors leading-tight`}
+                } font-black text-slate-900 dark:text-white group-hover:text-japan-red transition-colors leading-tight`}
             >
               {card.title}
             </h3>
@@ -313,7 +313,7 @@ export default function LearningHubShowcase() {
       <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border-b border-[#EAF4F4] dark:border-slate-800/80 pb-3 sm:pb-3.5 mb-3 sm:mb-5">
         <div className="space-y-0.5 sm:space-y-1 min-w-0">
           <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[10px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
-            <Sparkles className="w-3 h-3 text-[#DB1A1A]" />
+            <Sparkles className="w-3 h-3 text-japan-red" />
             <span>Complete Japanese Exam &amp; Study Suite</span>
           </div>
           <h2 className="text-sm sm:text-xl font-black text-slate-900 dark:text-white tracking-tight truncate">
@@ -378,7 +378,7 @@ export default function LearningHubShowcase() {
                       </div>
                     </div>
                     <span
-                      className={`inline-flex items-center justify-center gap-1 w-full py-1 rounded-lg text-[10px] font-black text-white ${item.ctaStyle === 'primary' ? 'bg-[#DB1A1A]' : 'bg-slate-900 dark:bg-slate-700'
+                      className={`inline-flex items-center justify-center gap-1 w-full py-1 rounded-lg text-[10px] font-black text-white ${item.ctaStyle === 'primary' ? 'bg-japan-red' : 'bg-slate-900 dark:bg-slate-700'
                         }`}
                     >
                       <span>{item.mobileCta}</span>
@@ -453,7 +453,7 @@ export default function LearningHubShowcase() {
                     </div>
                   </div>
                   <span
-                    className={`inline-flex items-center justify-center gap-1 w-full py-1 rounded-lg text-[10px] font-black text-white ${item.ctaStyle === 'primary' ? 'bg-[#DB1A1A]' : 'bg-slate-900 dark:bg-slate-700'
+                    className={`inline-flex items-center justify-center gap-1 w-full py-1 rounded-lg text-[10px] font-black text-white ${item.ctaStyle === 'primary' ? 'bg-japan-red' : 'bg-slate-900 dark:bg-slate-700'
                       }`}
                   >
                     <span>{item.mobileCta}</span>

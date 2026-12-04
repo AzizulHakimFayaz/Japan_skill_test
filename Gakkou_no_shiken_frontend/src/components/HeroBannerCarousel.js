@@ -219,19 +219,88 @@ export default function HeroBannerCarousel() {
   return (
     <section
       aria-label="Hero Showcase and Live Updates"
-      className="space-y-3 lg:space-y-0"
+      className="relative space-y-3 lg:space-y-0 lg:pt-8 xl:pt-10 lg:pb-2"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* =====================================================================
-          SMART SPLIT HERO BENTO (Desktop 7/5 Split • Compact ~335px Height)
+          DESKTOP-ONLY FULL-BLEED EDITORIAL HERO BACKDROP (Halfway Behind Bento)
          ===================================================================== */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-4 items-stretch">
+      <div
+        aria-hidden="true"
+        className="hidden lg:block pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-screen h-[360px] xl:h-[390px] overflow-hidden z-0 border-b border-slate-200/30 dark:border-slate-800/80"
+      >
+        {/* Atmospheric Japanese Street Photography */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-[1.02]"
+          style={{ backgroundImage: "url('/img/japanese_night_street.jpg')" }}
+        />
+        {/* Deep Architectural Editorial Scrim */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#07131d]/92 via-[#0d2433]/82 to-[#07111a]/88" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07111a]/80 via-transparent to-[#07111a]/45" />
+        {/* Subtle Precision Grid Texture */}
+        <div
+          className="absolute inset-0 opacity-15"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.14) 1px, transparent 1px)',
+            backgroundSize: '42px 42px',
+          }}
+        />
+        {/* Soft Ambient Accent Glow */}
+        <div className="absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-[#8CC7C4]/15 blur-3xl" />
+      </div>
+
+      {/* =====================================================================
+          DESKTOP-ONLY EDITORIAL MOTIVATIONAL HEADER (Above Banner & Profile)
+         ===================================================================== */}
+      <div className="hidden lg:flex relative z-10 items-end justify-between gap-8 pb-6 xl:pb-7">
+        <div className="max-w-3xl space-y-2.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] xl:text-[11px] font-black uppercase tracking-[0.14em] text-[#8CC7C4]">
+            <Sparkles className="w-3.5 h-3.5 text-[#8CC7C4] shrink-0" />
+            <span>Authentic Prometric CBT Simulator • JFT-Basic, JLPT &amp; SSW</span>
+          </div>
+          <h1 className="text-3xl xl:text-[38px] 2xl:text-[42px] font-black tracking-tight text-white leading-[1.12] drop-shadow-xs">
+            Experience the Real Japanese CBT Exam —{' '}
+            <span className="text-[#8CC7C4]">Before Test Day.</span>
+          </h1>
+          <p className="text-sm xl:text-[15px] text-slate-200/90 font-medium leading-relaxed max-w-2xl">
+            Practice with realistic exam timers, native Japanese listening audio, 32,800+ curated
+            questions, and instant 250-point CEFR scorecards — built to turn exam pressure into
+            calm, test-day confidence.
+          </p>
+        </div>
+
+        {/* Clean Frosted Trust Metrics (Right Side of Editorial Header) */}
+        <div className="hidden xl:grid grid-cols-2 gap-2.5 shrink-0 w-[340px] 2xl:w-[370px]">
+          <div className="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+            <div className="text-base font-black text-white leading-none">32,800+</div>
+            <div className="text-[11px] font-semibold text-slate-300 mt-1">Curated CBT Questions</div>
+          </div>
+          <div className="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+            <div className="text-base font-black text-[#8CC7C4] leading-none">100% Free</div>
+            <div className="text-[11px] font-semibold text-slate-300 mt-1">Prometric Mock Mode</div>
+          </div>
+          <div className="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+            <div className="text-base font-black text-white leading-none">7 Languages</div>
+            <div className="text-[11px] font-semibold text-slate-300 mt-1">Detailed Explanations</div>
+          </div>
+          <div className="px-3.5 py-2.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+            <div className="text-base font-black text-[#8CC7C4] leading-none">250-Pt CEFR</div>
+            <div className="text-[11px] font-semibold text-slate-300 mt-1">Instant Score Reports</div>
+          </div>
+        </div>
+      </div>
+
+      {/* =====================================================================
+          SMART SPLIT HERO BENTO (Halfway Overlapping Backdrop on Desktop)
+         ===================================================================== */}
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-5 items-stretch">
         {/* -------------------------------------------------------------------
             LEFT SIDE (7 cols on Desktop • Slim 172px Banner on Mobile)
            ------------------------------------------------------------------- */}
         <div
-          className="lg:col-span-7 relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#090d16] text-white shadow-lg border border-slate-800/80 group select-none flex flex-col justify-between"
+          className="lg:col-span-7 relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#090d16] text-white shadow-lg lg:shadow-2xl lg:shadow-slate-950/25 border border-slate-800/80 lg:ring-1 lg:ring-white/15 group select-none flex flex-col justify-between"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
@@ -266,9 +335,9 @@ export default function HeroBannerCarousel() {
                     </div>
 
                     <div className="mt-auto space-y-2 sm:space-y-3 max-w-[88%] sm:max-w-[78%] pb-4 sm:pb-2">
-                      <h1 className="text-lg sm:text-2xl lg:text-[26px] font-black tracking-tight leading-tight text-white drop-shadow-sm line-clamp-2">
+                      <h2 className="text-lg sm:text-2xl lg:text-[26px] font-black tracking-tight leading-tight text-white drop-shadow-sm line-clamp-2">
                         {slide.title}
-                      </h1>
+                      </h2>
                       {slide.subtitle && (
                         <p className="hidden sm:block text-xs lg:text-[13px] text-slate-200/90 font-medium leading-relaxed line-clamp-2">
                           {slide.subtitle}
@@ -369,7 +438,7 @@ export default function HeroBannerCarousel() {
             RIGHT SIDE (5 cols on Desktop • Round Avatar on Right + Live Notices)
             Zero duplication with the Exam/Lessons/Game cards below!
            ------------------------------------------------------------------- */}
-        <div className="hidden lg:flex lg:col-span-5 flex-col justify-between rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 shadow-md shadow-slate-200/40 dark:shadow-none">
+        <div className="hidden lg:flex lg:col-span-5 flex-col justify-between rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 xl:p-6 shadow-2xl shadow-slate-950/15 dark:shadow-black/50">
           {/* Top Personalized Header — Short Left CTA + Large Round Picture on the RIGHT */}
           {isSensei ? (
             <div className="flex items-center justify-between gap-4">

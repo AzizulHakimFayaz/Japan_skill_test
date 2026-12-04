@@ -93,7 +93,7 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-[#FFFFFF]/90 dark:bg-[#060913]/90 backdrop-blur-md border-b border-[#CBE5E3] dark:border-slate-800/80 shadow-xs transition-colors duration-300">
-        <nav className="max-w-[1600px] 2xl:max-w-[1800px] mx-auto px-2.5 sm:px-6 md:px-8 lg:px-6 xl:px-10 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2.5">
+        <nav className="max-w-[1760px] 2xl:max-w-[1920px] mx-auto px-2.5 sm:px-6 md:px-8 lg:px-8 xl:px-10 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2.5">
         {/* Brand Logo & Mobile Left Extended Menu Button */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 min-w-0">
           {/* Mobile Extended Menu Button */}
