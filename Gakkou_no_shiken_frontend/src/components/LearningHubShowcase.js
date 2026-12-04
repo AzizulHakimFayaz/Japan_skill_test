@@ -77,7 +77,7 @@ const SUITE_CARDS = [
     meta: 'Work Visa',
     ctaStyle: 'ink',
     icon: Briefcase,
-    iconCls: 'bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[#2C687B] dark:text-[#8CC7C4]',
+    iconCls: 'bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-theme-ink dark:text-theme-coral',
   },
   {
     id: 'lessons',
@@ -145,7 +145,7 @@ const SUITE_CARDS = [
     meta: '100% Match',
     ctaStyle: 'primary',
     icon: ShieldCheck,
-    iconCls: 'bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[#2C687B] dark:text-[#8CC7C4]',
+    iconCls: 'bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-theme-ink dark:text-theme-coral',
   },
   // Extra rich cards shown when specific category tabs are active
   {
@@ -163,7 +163,7 @@ const SUITE_CARDS = [
     meta: 'Catalog',
     ctaStyle: 'ink',
     icon: Layers,
-    iconCls: 'bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[#2C687B] dark:text-[#8CC7C4]',
+    iconCls: 'bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-theme-ink dark:text-theme-coral',
   },
   {
     id: 'books',
@@ -239,9 +239,9 @@ export default function LearningHubShowcase() {
   const [activeTab, setActiveTab] = useState('all');
 
   const cardBase =
-    'group relative h-full flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4] hover:bg-[#FFFFFF]/50 dark:hover:bg-slate-800/80 p-5 shadow-2xs hover:shadow-md active:scale-[0.99] transition-all duration-200 cursor-pointer text-left';
+    'group relative h-full flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 hover:border-theme-coral hover:bg-[#FFFFFF]/50 dark:hover:bg-slate-800/80 p-5 shadow-2xs hover:shadow-md active:scale-[0.99] transition-all duration-200 cursor-pointer text-left';
   const badgeBase =
-    'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#CBE5E3] text-[10px] font-black uppercase tracking-wider border border-[#CBE5E3] dark:border-slate-700';
+    'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-border text-[10px] font-black uppercase tracking-wider border border-theme-border dark:border-slate-700';
   const ctaPrimary =
     'inline-flex items-center gap-1 text-xs font-black text-white px-3 py-1.5 rounded-lg bg-japan-red group-hover:bg-japan-redhover shadow-2xs transition-colors';
   const ctaInk =
@@ -262,7 +262,7 @@ export default function LearningHubShowcase() {
         <div className={isLarge ? 'space-y-2.5' : 'space-y-2'}>
           <div className="flex items-center justify-between gap-2">
             {card.img ? (
-              <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#CBE5E3] dark:border-slate-700 bg-[#FFFFFF] group-hover:scale-105 transition-transform shrink-0">
+              <div className="w-10 h-10 rounded-xl overflow-hidden border border-theme-border dark:border-slate-700 bg-[#FFFFFF] group-hover:scale-105 transition-transform shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={card.img} alt={card.title} className="w-full h-full object-cover" />
               </div>
@@ -291,28 +291,28 @@ export default function LearningHubShowcase() {
             </p>
           </div>
         </div>
-        <div className="pt-3 mt-3 border-t border-[#EAF4F4] dark:border-slate-800 flex items-center justify-between">
+        <div className="pt-3 mt-3 border-t border-theme-surface dark:border-slate-800 flex items-center justify-between">
           <span className={card.ctaStyle === 'primary' ? ctaPrimary : ctaInk}>
             <span>{card.cta}</span>
             <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
           </span>
-          <span className="text-[10px] font-bold text-[#2C687B] dark:text-[#8CC7C4]">{card.meta}</span>
+          <span className="text-[10px] font-bold text-theme-ink dark:text-theme-coral">{card.meta}</span>
         </div>
       </Link>
     );
   };
 
   return (
-    <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800/90 p-3 sm:p-6 lg:p-7 shadow-sm transition-all">
+    <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-slate-900 border border-theme-border dark:border-slate-800/90 p-3 sm:p-6 lg:p-7 shadow-sm transition-all">
       {/* Subtle Corner Glow */}
-      <div className="hidden sm:block absolute -top-24 -right-24 w-72 h-72 bg-[#EAF4F4]/60 dark:bg-[#8CC7C4]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="hidden sm:block absolute -top-24 -right-24 w-72 h-72 bg-theme-surface/60 dark:bg-theme-coral/5 rounded-full blur-3xl pointer-events-none" />
 
       {/* ===================================================================
           SHARED HEADER + INTERACTIVE PILL FILTER NAVBAR (Refreshes Cards Live!)
          =================================================================== */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border-b border-[#EAF4F4] dark:border-slate-800/80 pb-3 sm:pb-3.5 mb-3 sm:mb-5">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border-b border-theme-surface dark:border-slate-800/80 pb-3 sm:pb-3.5 mb-3 sm:mb-5">
         <div className="space-y-0.5 sm:space-y-1 min-w-0">
-          <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[10px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
+          <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
             <Sparkles className="w-3 h-3 text-japan-red" />
             <span>Complete Japanese Exam &amp; Study Suite</span>
           </div>
@@ -338,7 +338,7 @@ export default function LearningHubShowcase() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer border ${isActive
                     ? 'bg-japan-red text-white border-japan-red shadow-xs'
-                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-[#CBE5E3] dark:border-slate-700 hover:bg-[#EAF4F4] dark:hover:bg-slate-700'
+                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-theme-border dark:border-slate-700 hover:bg-theme-surface dark:hover:bg-slate-700'
                   }`}
               >
                 {tab.label}
@@ -362,7 +362,7 @@ export default function LearningHubShowcase() {
                   <Link
                     key={item.id}
                     href={item.href}
-                    className="w-[162px] shrink-0 snap-start rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-[#CBE5E3] dark:border-slate-700/80 p-2.5 flex flex-col justify-between gap-2 active:scale-[0.98] transition"
+                    className="w-[162px] shrink-0 snap-start rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-theme-border dark:border-slate-700/80 p-2.5 flex flex-col justify-between gap-2 active:scale-[0.98] transition"
                   >
                     <div className="flex items-center gap-2">
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${item.iconCls}`}>
@@ -400,7 +400,7 @@ export default function LearningHubShowcase() {
                     className="flex items-center gap-2.5 p-2 rounded-xl bg-white dark:bg-slate-800/40 border border-slate-200/90 dark:border-slate-800 active:scale-[0.98] transition"
                   >
                     {hub.img ? (
-                      <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#CBE5E3] dark:border-slate-700 bg-white shrink-0">
+                      <div className="w-8 h-8 rounded-lg overflow-hidden border border-theme-border dark:border-slate-700 bg-white shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={hub.img} alt={hub.mobileTitle} className="w-full h-full object-cover" />
                       </div>
@@ -430,11 +430,11 @@ export default function LearningHubShowcase() {
                 <Link
                   key={item.id}
                   href={item.href}
-                  className="rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-[#CBE5E3] dark:border-slate-700/80 p-2.5 flex flex-col justify-between gap-2 active:scale-[0.98] transition"
+                  className="rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-theme-border dark:border-slate-700/80 p-2.5 flex flex-col justify-between gap-2 active:scale-[0.98] transition"
                 >
                   <div className="flex items-center gap-2">
                     {item.img ? (
-                      <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#CBE5E3] dark:border-slate-700 bg-white shrink-0">
+                      <div className="w-8 h-8 rounded-lg overflow-hidden border border-theme-border dark:border-slate-700 bg-white shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={item.img} alt={item.mobileTitle} className="w-full h-full object-cover" />
                       </div>

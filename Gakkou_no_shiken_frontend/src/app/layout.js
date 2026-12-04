@@ -159,7 +159,7 @@ export default function RootLayout({ children }) {
         <meta name="google-adsense-account" content="ca-pub-8435487820435842" />
       </head>
 
-      <body className="flex flex-col min-h-full text-slate-900 dark:text-slate-100 bg-transparent antialiased font-sans selection:bg-[#8CC7C4] selection:text-slate-900 relative overflow-x-clip transition-colors duration-500">
+      <body className="flex flex-col min-h-full text-slate-900 dark:text-slate-100 bg-transparent antialiased font-sans selection:bg-theme-coral selection:text-slate-900 relative overflow-x-clip transition-colors duration-500">
         <GoogleAdsense />
         <Providers>{children}</Providers>
       </body>

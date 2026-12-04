@@ -229,33 +229,33 @@ export default function PracticeTestGrid({
     if (isFree) {
       return {
         isFree: true,
-        topBar: 'bg-gradient-to-r from-[#CBE5E3] via-[#8CC7C4] to-[#DB1A1A]',
-        cardBorderHover: 'hover:border-[#8CC7C4] dark:hover:border-[#8CC7C4]/60',
+        topBar: 'bg-gradient-to-r from-theme-border via-theme-coral to-japan-red',
+        cardBorderHover: 'hover:border-theme-coral dark:hover:border-theme-coral/60',
         cardGlowHover: 'hover:shadow-md',
-        titleHover: 'group-hover:text-[#DB1A1A] dark:group-hover:text-[#8CC7C4]',
-        button: 'bg-slate-900 hover:bg-[#DB1A1A] text-white shadow-sm',
-        badge: 'bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#CBE5E3] border-[#CBE5E3] dark:border-slate-700 shadow-2xs',
+        titleHover: 'group-hover:text-japan-red dark:group-hover:text-theme-coral',
+        button: 'bg-slate-900 hover:bg-japan-red text-white shadow-sm',
+        badge: 'bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-border border-theme-border dark:border-slate-700 shadow-2xs',
       };
     }
     if (catKey === 'skill') {
       return {
         isFree: false,
-        topBar: 'bg-gradient-to-r from-[#8CC7C4] to-[#DB1A1A]',
-        cardBorderHover: 'hover:border-[#8CC7C4] dark:hover:border-[#8CC7C4]/60',
+        topBar: 'bg-gradient-to-r from-theme-coral to-japan-red',
+        cardBorderHover: 'hover:border-theme-coral dark:hover:border-theme-coral/60',
         cardGlowHover: 'hover:shadow-md',
-        titleHover: 'group-hover:text-[#DB1A1A] dark:group-hover:text-[#8CC7C4]',
-        button: 'bg-[#DB1A1A] hover:bg-[#B81515] text-white shadow-sm',
-        badge: 'bg-[#FFFFFF] dark:bg-slate-800 text-[#2C687B] dark:text-[#CBE5E3] border-[#CBE5E3] dark:border-slate-700',
+        titleHover: 'group-hover:text-japan-red dark:group-hover:text-theme-coral',
+        button: 'bg-japan-red hover:bg-japan-redhover text-white shadow-sm',
+        badge: 'bg-[#FFFFFF] dark:bg-slate-800 text-theme-ink dark:text-theme-border border-theme-border dark:border-slate-700',
       };
     }
     return {
       isFree: false,
-      topBar: 'bg-gradient-to-r from-[#8CC7C4] to-[#DB1A1A]',
-      cardBorderHover: 'hover:border-[#8CC7C4] dark:hover:border-[#8CC7C4]/60',
+      topBar: 'bg-gradient-to-r from-theme-coral to-japan-red',
+      cardBorderHover: 'hover:border-theme-coral dark:hover:border-theme-coral/60',
       cardGlowHover: 'hover:shadow-md',
-      titleHover: 'group-hover:text-[#DB1A1A] dark:group-hover:text-[#8CC7C4]',
-      button: 'bg-[#DB1A1A] hover:bg-[#B81515] text-white shadow-sm',
-      badge: 'bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#CBE5E3] border-[#CBE5E3] dark:border-slate-700',
+      titleHover: 'group-hover:text-japan-red dark:group-hover:text-theme-coral',
+      button: 'bg-japan-red hover:bg-japan-redhover text-white shadow-sm',
+      badge: 'bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-border border-theme-border dark:border-slate-700',
     };
   };
 

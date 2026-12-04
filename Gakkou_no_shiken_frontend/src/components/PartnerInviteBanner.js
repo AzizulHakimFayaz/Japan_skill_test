@@ -233,7 +233,7 @@ export default function PartnerInviteBanner() {
                 <Link
                   href={`/partner/${encodeURIComponent(joinedSuccess.slug)}?mode=classroom`}
                   onClick={() => setJoinedSuccess(null)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold shadow-sm transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-theme-ink hover:bg-theme-ink text-white text-xs font-extrabold shadow-sm transition-all"
                 >
                   <span>Open My Classroom</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -269,16 +269,16 @@ export default function PartnerInviteBanner() {
         aria-hidden="true"
       />
 
-      <div className="fixed z-[75] inset-x-4 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md max-w-sm w-full mx-auto sm:mx-0 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/80 rounded-3xl p-5 sm:p-6 shadow-2xl animate-fade-in-up max-h-[90dvh] overflow-y-auto">
+      <div className="fixed z-[75] inset-x-4 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md max-w-sm w-full mx-auto sm:mx-0 bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl animate-fade-in-up max-h-[90dvh] overflow-y-auto">
         <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500/15 to-rose-500/15 dark:from-indigo-500/25 dark:to-rose-500/25 border border-indigo-200 dark:border-indigo-700/60 flex items-center justify-center shrink-0 text-indigo-600 dark:text-indigo-300">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-theme-ink/15 to-rose-500/15 dark:from-theme-ink/25 dark:to-rose-500/25 border border-theme-border dark:border-slate-700/60 flex items-center justify-center shrink-0 text-theme-ink dark:text-theme-coral">
             <GraduationCap className="w-5 h-5" />
           </div>
 
           <div className="flex-1 min-w-0 space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-[10px] font-black uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1">
+                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-theme-surface dark:bg-slate-900/60 border border-theme-border dark:border-slate-700 text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral mb-1">
                   <Sparkles className="w-2.5 h-2.5" />
                   <span>Partner Training Center Invite</span>
                 </div>
@@ -335,7 +335,7 @@ export default function PartnerInviteBanner() {
                       onChange={(e) => setFirstName(e.target.value)}
                       placeholder="e.g. Budi"
                       required
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-theme-ink"
                     />
                   </div>
                   <div>
@@ -347,7 +347,7 @@ export default function PartnerInviteBanner() {
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
                       placeholder="e.g. Santoso"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-theme-ink"
                     />
                   </div>
                 </div>
@@ -362,7 +362,7 @@ export default function PartnerInviteBanner() {
                       value={batch}
                       onChange={(e) => setBatch(e.target.value)}
                       placeholder="e.g. Batch-12"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-theme-ink"
                     />
                   </div>
                   <div>
@@ -374,14 +374,14 @@ export default function PartnerInviteBanner() {
                       value={studentId}
                       onChange={(e) => setStudentId(e.target.value)}
                       placeholder="Optional"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-theme-ink"
                     />
                   </div>
                 </div>
 
                 {schoolInfo.require_join_pin && (
-                  <div className="p-2.5 rounded-xl bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800">
-                    <label className="block text-[10px] font-black uppercase tracking-wide text-violet-700 dark:text-violet-300 mb-1">
+                  <div className="p-2.5 rounded-xl bg-theme-surface dark:bg-slate-900/60 border border-theme-border dark:border-slate-700">
+                    <label className="block text-[10px] font-black uppercase tracking-wide text-theme-ink dark:text-theme-coral mb-1">
                       🔐 6-Digit Class Join PIN (Required by Sensei) *
                     </label>
                     <input
@@ -391,7 +391,7 @@ export default function PartnerInviteBanner() {
                       value={joinCode}
                       onChange={(e) => setJoinCode(e.target.value)}
                       placeholder="Enter 6-digit PIN from your Sensei..."
-                      className="w-full px-3 py-2 text-xs font-mono font-black tracking-widest rounded-xl border border-violet-300 dark:border-violet-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+                      className="w-full px-3 py-2 text-xs font-mono font-black tracking-widest rounded-xl border border-theme-border dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:border-theme-ink"
                     />
                   </div>
                 )}
@@ -412,7 +412,7 @@ export default function PartnerInviteBanner() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-japan-red hover:from-indigo-700 hover:to-rose-700 text-white text-xs font-extrabold shadow-md shadow-indigo-500/20 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-theme-ink to-theme-ink hover:from-theme-ink hover:to-rose-700 text-white text-xs font-extrabold shadow-md shadow-slate-900/20 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <UserCheck className="w-3.5 h-3.5" />
                     <span>{submitting ? 'Linking...' : `Link Account to ${schoolInfo.name}`}</span>
@@ -437,7 +437,7 @@ export default function PartnerInviteBanner() {
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                   <Link
                     href="/accounts/signup"
-                    className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white text-xs font-extrabold text-center shadow-md shadow-red-500/20 flex items-center justify-center gap-1.5"
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white text-xs font-extrabold text-center shadow-md shadow-red-500/20 flex items-center justify-center gap-1.5"
                   >
                     <span>Create Free Account</span>
                     <ArrowRight className="w-3.5 h-3.5" />

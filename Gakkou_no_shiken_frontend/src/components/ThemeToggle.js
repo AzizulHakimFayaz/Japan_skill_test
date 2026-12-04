@@ -35,7 +35,7 @@ export default function ThemeToggle({ className = '', showLabel = false, size = 
     >
       {/* Animated Glowing Ring in Dark Mode */}
       {isDark && (
-        <span className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-amber-500/10 via-purple-500/10 to-indigo-500/10 pointer-events-none"></span>
+        <span className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-amber-500/10 via-theme-ink/10 to-japan-red/10 pointer-events-none"></span>
       )}
 
       {/* Morphing Sun / Moon Icon with Spring Spin Animation */}

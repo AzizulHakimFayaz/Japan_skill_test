@@ -16,17 +16,17 @@ const TRANSLATIONS = {
     game_zone: 'Game Zone',
     admin_panel: 'Admin',
     cbt_portal: 'CBT Portal',
-    
+
     // Ticker & Notices
     latest_notices: 'Latest Notices',
     live_stream: 'Live Activity',
-    
+
     // Hero & Headers
     hero_title: "Asia's #1 JFT-Basic & SSW Skills CBT Exam Platform",
     hero_subtitle: "Asia's authentic Prometric CBT examination simulator with native listening audio, 10 language aids, and immediate CEFR scoring.",
     start_mock_exam: 'Start Mock Exam',
     explore_test_centers: 'Test Venues (BDJ01 & BDJ02)',
-    
+
     // Test Cards
     practice_tests: 'Practice Mock Exams',
     available_tests: 'Tests Available',
@@ -44,13 +44,13 @@ const TRANSLATIONS = {
     not_attempted: 'Not Attempted',
     best_score: 'Best Score',
     passed_badge: 'Passed (CEFR A2)',
-    
+
     // Coming Soon
     coming_soon: 'Coming Soon',
     coming_soon_title: 'SSW Sector Practice Exams Under Preparation',
     coming_soon_desc: 'New exam-style CBT practice sets for Nursing Care, Food Service, and Agriculture are being published.',
     get_notified: 'Get Notified (Email/WhatsApp)',
-    
+
     // Test Centers & Checklist
     test_centers_title: 'Prometric Bangladesh Exam Centers (BDJ01 & BDJ02)',
     test_centers_desc: 'Official test venues in Bangladesh for JFT-Basic and SSW Skills Evaluation Exams.',
@@ -59,11 +59,11 @@ const TRANSLATIONS = {
     checklist_voucher: 'Printed Prometric confirmation voucher with Registration ID.',
     checklist_arrive: 'Arrive 30 minutes prior for biometric registration and locker check.',
     search_centers: 'Search BDJ01, BDJ02, address...',
-    
+
     // Voucher & Payment
     voucher_guide_title: 'How to Buy Prometric Vouchers in Bangladesh',
     voucher_guide_desc: 'For candidates without international credit cards: purchase official vouchers in BDT via authorized bank partners or local test agencies.',
-    
+
     // Pre-Exam Audio Check
     audio_check_title: 'Pre-Exam Audio & Headphone Check',
     audio_check_subtitle: 'Ensure your audio output is clearly audible before the 60-minute countdown starts.',
@@ -72,7 +72,7 @@ const TRANSLATIONS = {
     pause_sample: 'Pause Audio',
     audio_confirmed: 'I Can Hear Clearly • Start Exam',
     audio_trouble: 'Having Trouble? Check system volume or plug in headphones.',
-    
+
     // Section Practice
     select_section_title: 'Select Section to Practice',
     select_section_subtitle: 'Drill individual sections with focused timing instead of a full 60-minute mock exam.',
@@ -104,17 +104,17 @@ const TRANSLATIONS = {
     game_zone: 'গেম জোন',
     admin_panel: 'অ্যাডমিন',
     cbt_portal: 'সিবিটি পোর্টাল',
-    
+
     // Ticker & Notices
     latest_notices: 'জরুরি নোটিশ',
     live_stream: 'লাইভ আপডেট',
-    
+
     // Hero & Headers
     hero_title: 'বাংলাদেশের ১ম ও শীর্ষ জেএফটি-বেসিক ও এসএসডব্লিউ সিবিটি মক টেস্ট পোর্টাল',
     hero_subtitle: 'জাপান ভিসা পরীক্ষার সিস্টেম ও ইন্টারফেসের সাথে পরিচিত হওয়ার জন্য নির্ভরযোগ্য CBT প্র্যাকটিস মক টেস্ট, অডিও লিসেনিং ও তাৎক্ষণিক স্কোরিং প্ল্যাটফর্ম।',
     start_mock_exam: 'মক টেস্ট শুরু করুন',
     explore_test_centers: 'পরীক্ষা কেন্দ্রসমূহ (BDJ01 ও BDJ02)',
-    
+
     // Test Cards
     practice_tests: 'অনলাইন প্র্যাকটিস মক টেস্ট',
     available_tests: 'উপলব্ধ পরীক্ষা',
@@ -132,13 +132,13 @@ const TRANSLATIONS = {
     not_attempted: 'শুরু করা হয়নি',
     best_score: 'সেরা স্কোর',
     passed_badge: 'উত্তীর্ণ (CEFR A2)',
-    
+
     // Coming Soon
     coming_soon: 'শীঘ্রই আসছে',
     coming_soon_title: 'এসএসডব্লিউ স্কিল পরীক্ষার নতুন সেট প্রস্তুত হচ্ছে',
     coming_soon_desc: 'নার্সিং কেয়ার, ফুড সার্ভিস এবং এগ্রিকালচার সেক্টরের নতুন প্রশ্ন সেট শীঘ্রই আপলোড করা হবে।',
     get_notified: 'আপডেট নোটিফিকেশন পান (Email/WhatsApp)',
-    
+
     // Test Centers & Checklist
     test_centers_title: 'প্রমেট্রিক বাংলাদেশ পরীক্ষা কেন্দ্র (BDJ01 ও BDJ02)',
     test_centers_desc: 'বাংলাদেশে জেএফটি-বেসিক এবং এসএসডব্লিউ পরীক্ষার অনুমোদিত ভেন্যুসমূহ।',
@@ -147,11 +147,11 @@ const TRANSLATIONS = {
     checklist_voucher: 'রেজিস্ট্রেশন আইডি সহ প্রিন্ট করা প্রমেট্রিক কনফার্মেশন ভাউচার।',
     checklist_arrive: 'বায়োমেট্রিক ও লকার ভেরিফিকেশনের জন্য ৩০ মিনিট আগে উপস্থিত হন।',
     search_centers: 'BDJ01, BDJ02, ঠিকানা দিয়ে খুঁজুন...',
-    
+
     // Voucher & Payment
     voucher_guide_title: 'বাংলাদেশে প্রমেট্রিক ভাউচার ক্রয়ের নিয়ম',
     voucher_guide_desc: 'যাদের আন্তর্জাতিক ক্রেডিট কার্ড নেই: অনুমোদিত ব্যাংক পার্টনার বা লোকাল এজেন্সির মাধ্যমে টাকায় (BDT) ভাউচার সংগ্রহ করতে পারবেন।',
-    
+
     // Pre-Exam Audio Check
     audio_check_title: 'পরীক্ষার পূর্বে অডিও ও হেডফোন চেক',
     audio_check_subtitle: 'পরীক্ষার ৬০ মিনিটের কাউন্টডাউন শুরু হওয়ার আগে নিশ্চিত করুন সাউন্ড স্পষ্টভাবে শোনা যাচ্ছে।',
@@ -160,7 +160,7 @@ const TRANSLATIONS = {
     pause_sample: 'অডিও থামান',
     audio_confirmed: 'সাউন্ড স্পষ্ট শোনা যাচ্ছে • পরীক্ষা শুরু করুন',
     audio_trouble: 'শব্দ শুনতে সমস্যা হলে হেডফোন চেক করুন বা ভলিউম বাড়ান।',
-    
+
     // Section Practice
     select_section_title: 'অনুশীলনের জন্য সেকশন নির্বাচন করুন',
     select_section_subtitle: 'সম্পূর্ণ ৬০ মিনিটের পরিবর্তে নির্দিষ্ট সেকশনে ১০-২০ মিনিটের শর্ট ড্রিল প্র্যাকটিস করুন।',
@@ -367,17 +367,17 @@ const TRANSLATIONS = {
     sign_out: 'ログアウト',
     admin_panel: '管理画面',
     cbt_portal: 'CBTポータル',
-    
+
     // Ticker & Notices
     latest_notices: '最新のお知らせ',
     live_stream: 'ライブ活動',
-    
+
     // Hero & Headers
     hero_title: 'JFT-Basic & 特定技能（SSW）本番形式CBT模擬試験・練習ポータル',
     hero_subtitle: 'バングラデシュ初の本格的プロメトリックCBT試験シミュレーター。ネイティブ聴解音声と即時CEFR採点システム。',
     start_mock_exam: '模擬試験を開始',
     explore_test_centers: '試験会場案内 (BDJ01 & BDJ02)',
-    
+
     // Test Cards
     practice_tests: '本番形式 模擬試験一覧',
     available_tests: '利用可能テスト',
@@ -395,13 +395,13 @@ const TRANSLATIONS = {
     not_attempted: '未受験',
     best_score: '最高得点',
     passed_badge: '合格基準達成 (CEFR A2)',
-    
+
     // Coming Soon
     coming_soon: '準備中',
     coming_soon_title: '特定技能分野別模擬試験は準備中です',
     coming_soon_desc: '介護、外食業、農業分野の最新CBT模擬テストを順次公開予定です。',
     get_notified: '公開通知を受け取る (Email/WhatsApp)',
-    
+
     // Test Centers & Checklist
     test_centers_title: 'プロメトリック バングラデシュ試験会場 (BDJ01 & BDJ02)',
     test_centers_desc: 'バングラデシュにおけるJFT-Basicおよび特定技能評価試験の公式テストセンター。',
@@ -410,11 +410,11 @@ const TRANSLATIONS = {
     checklist_voucher: '予約確認書（Prometric Admission Ticket）の印刷物。',
     checklist_arrive: '生体認証およびロッカー手続きのため、開始30分前までに集合。',
     search_centers: '会場番号 (BDJ01, BDJ02) や住所で検索...',
-    
+
     // Voucher & Payment
     voucher_guide_title: 'バングラデシュにおける受験バウチャー購入案内',
     voucher_guide_desc: '国際クレジットカードをお持ちでない場合、公認銀行または現地指定代理店より現地通貨（BDT）にてご購入可能です。',
-    
+
     // Pre-Exam Audio Check
     audio_check_title: '受験前 音声・ヘッドホン動作確認',
     audio_check_subtitle: '60分の試験タイマーが始まる前に、音声が正常に聞こえることをご確認ください。',
@@ -423,7 +423,7 @@ const TRANSLATIONS = {
     pause_sample: '音声を停止',
     audio_confirmed: '音声が正常に聞こえます • 試験開始',
     audio_trouble: '音声が聞こえない場合は、音量設定またはヘッドホンの接続をご確認ください。',
-    
+
     // Section Practice
     select_section_title: '練習するセクションを選択',
     select_section_subtitle: '60分の通し試験だけでなく、10〜20分のセクション別ドリルで効率的に対策できます。',
@@ -446,7 +446,7 @@ const TRANSLATIONS = {
 
 const LanguageContext = createContext({
   language: 'en',
-  setLanguage: () => {},
+  setLanguage: () => { },
   t: (key) => key,
 });
 

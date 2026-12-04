@@ -189,7 +189,7 @@ export default function JftListeningStrategyGuidePage() {
           </div>
 
           <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-            <span className="font-bold text-sm text-indigo-600 dark:text-indigo-400">The &quot;Sore yori mo&quot; Pivot (それよりも)</span>
+            <span className="font-bold text-sm text-theme-ink dark:text-theme-coral">The &quot;Sore yori mo&quot; Pivot (それよりも)</span>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               <strong>Dialogue:</strong> <em>&quot;A: Kono hon o kaimashō ka? B: Sore yori mo, mazu jisho o kaimashō.&quot;</em><br />
               <strong>Trap:</strong> Speaker B overrides Speaker A&apos;s suggestion. The correct action to perform first is buying the dictionary (辞書), not the book.

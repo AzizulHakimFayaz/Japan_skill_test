@@ -150,7 +150,7 @@ export default function SswSkillTestGuidePage() {
           </div>
 
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-            <div className="flex items-center gap-2 text-indigo-600 font-black text-base">
+            <div className="flex items-center gap-2 text-theme-ink font-black text-base">
               <UtensilsCrossed className="w-5 h-5" />
               <span>Food & Beverage Manufacturing (飲食料品製造業)</span>
             </div>

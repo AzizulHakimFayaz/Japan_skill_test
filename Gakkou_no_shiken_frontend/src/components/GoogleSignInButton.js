@@ -290,8 +290,8 @@ export default function GoogleSignInButton({
               </div>
 
               {/* Required Exam Date or 1-Tap Estimate */}
-              <div className="p-3.5 rounded-2xl bg-[#F4FAFA] dark:bg-slate-800/60 border border-[#CBE5E3] dark:border-slate-700 space-y-2.5">
-                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
+              <div className="p-3.5 rounded-2xl bg-theme-wash dark:bg-slate-800/60 border border-theme-border dark:border-slate-700 space-y-2.5">
+                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-theme-ink dark:text-theme-coral">
                   Expected Exam Date (or Best Guess) <span className="text-japan-red">*</span>
                 </label>
 
@@ -308,8 +308,8 @@ export default function GoogleSignInButton({
                       }}
                       className={`py-2 px-2.5 rounded-xl text-[11px] font-extrabold border transition cursor-pointer ${
                         activePreset === p.id
-                          ? 'bg-[#2C687B] text-white border-[#2C687B] shadow-xs'
-                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-[#2C687B]'
+                          ? 'bg-theme-ink text-white border-theme-ink shadow-xs'
+                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-theme-ink'
                       }`}
                     >
                       {p.label}
@@ -327,7 +327,7 @@ export default function GoogleSignInButton({
                       setActivePreset('');
                       setModalError(null);
                     }}
-                    className="w-full h-11 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2C687B]/20 focus:border-[#2C687B] transition-all"
+                    className="w-full h-11 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-theme-ink/20 focus:border-theme-ink transition-all"
                   />
                 </div>
                 <p className="text-[10px] text-slate-500 dark:text-slate-400">
@@ -338,7 +338,7 @@ export default function GoogleSignInButton({
               <button
                 type="submit"
                 disabled={savingUsername}
-                className="w-full py-3.5 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-extrabold rounded-xl text-sm transition-all shadow-lg shadow-red-500/20 active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-extrabold rounded-xl text-sm transition-all shadow-lg shadow-red-500/20 active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <span>{savingUsername ? 'Saving Profile...' : 'Save & Start Practice'}</span>
                 <ArrowRight className="w-4 h-4" />

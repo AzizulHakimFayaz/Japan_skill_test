@@ -236,7 +236,7 @@ export default function JftCenterMap({ centersData = [] }) {
                 {center.name}
               </h4>
 
-              <p className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400 mb-2 flex items-center gap-1.5">
+              <p className="text-[11px] font-semibold text-theme-ink dark:text-theme-coral mb-2 flex items-center gap-1.5">
                 <Building2 className="w-3.5 h-3.5" />
                 <span>Operator: <strong>{center.operator}</strong></span>
               </p>
@@ -337,12 +337,12 @@ export default function JftCenterMap({ centersData = [] }) {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-50 to-blue-50 dark:from-indigo-950/40 dark:to-blue-950/40 border border-indigo-200 dark:border-indigo-800/60 space-y-2">
-                  <strong className="text-sm font-extrabold text-indigo-950 dark:text-indigo-200 flex items-center gap-1.5">
-                    <CreditCard className="w-4 h-4 text-indigo-600" />
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-theme-surface to-blue-50 dark:from-slate-900/40 dark:to-blue-950/40 border border-theme-border dark:border-slate-700/60 space-y-2">
+                  <strong className="text-sm font-extrabold text-theme-ink dark:text-theme-coral flex items-center gap-1.5">
+                    <CreditCard className="w-4 h-4 text-theme-ink" />
                     <span>{t('voucher_guide_title')}</span>
                   </strong>
-                  <p className="text-xs text-indigo-900/80 dark:text-indigo-300 leading-relaxed">
+                  <p className="text-xs text-theme-ink/80 dark:text-theme-coral leading-relaxed">
                     {t('voucher_guide_desc')}
                   </p>
                 </div>

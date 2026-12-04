@@ -179,7 +179,7 @@ export default function SswNursingCareGuidePage() {
           </div>
 
           <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-            <span className="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/60 font-bold text-xs text-indigo-600">
+            <span className="px-2.5 py-1 rounded-md bg-theme-surface dark:bg-slate-900/60 font-bold text-xs text-theme-ink">
               Exam 3 (Sector Japanese)
             </span>
             <h3 className="font-bold text-sm text-slate-900 dark:text-white">Nursing Care Japanese Test</h3>
@@ -208,7 +208,7 @@ export default function SswNursingCareGuidePage() {
           </div>
 
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-            <h4 className="font-bold text-indigo-600 dark:text-indigo-400">Hygiene &amp; Health Monitoring (清潔・健康管理)</h4>
+            <h4 className="font-bold text-theme-ink dark:text-theme-coral">Hygiene &amp; Health Monitoring (清潔・健康管理)</h4>
             <ul className="space-y-1.5 text-slate-600 dark:text-slate-300">
               <li>• <strong>入浴介助 (Nyūyoku Kaijo):</strong> Bathing support, monitoring water temperature (38–40°C).</li>
               <li>• <strong>排泄介助 (Haisetsu Kaijo):</strong> Toilet assistance and respectful diaper changing etiquette.</li>

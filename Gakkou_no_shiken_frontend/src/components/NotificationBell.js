@@ -313,7 +313,7 @@ export default function NotificationBell({ align = 'right', compact = false }) {
                             className="w-10 h-10 rounded-full object-cover border-2 border-amber-300 dark:border-amber-500/60 shadow-xs"
                           />
                         ) : (
-                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-slate-800 to-[#2C687B] text-white text-xs font-black flex items-center justify-center border-2 border-amber-300 dark:border-amber-500/60">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-slate-800 to-theme-ink text-white text-xs font-black flex items-center justify-center border-2 border-amber-300 dark:border-amber-500/60">
                             {(b.full_name || b.username || 'U').slice(0, 2).toUpperCase()}
                           </div>
                         )}

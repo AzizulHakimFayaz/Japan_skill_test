@@ -283,16 +283,16 @@ export default function LessonsHubPage() {
       {/* =====================================================================
           HERO & 3-PILLAR SWITCHER (Learn Japanese | JFT Lessons & Notes | SSW)
          ===================================================================== */}
-      <section className="border-b border-[#CBE5E3] dark:border-slate-800 bg-gradient-to-b from-[#EAF4F4]/75 via-[#FFFFFF] to-[#FFFFFF] dark:from-[#120d14] dark:to-[#060913]">
+      <section className="border-b border-theme-border dark:border-slate-800 bg-gradient-to-b from-theme-surface/75 via-[#FFFFFF] to-[#FFFFFF] dark:from-[#120d14] dark:to-[#060913]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-[11px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
-                <Sparkles className="w-3.5 h-3.5 text-[#DB1A1A]" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-[11px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
+                <Sparkles className="w-3.5 h-3.5 text-japan-red" />
                 <span>{ui.heroBadge}</span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
-                {ui.heroTitlePrefix} <span className="text-[#DB1A1A]">{ui.heroTitleAccent}</span>
+                {ui.heroTitlePrefix} <span className="text-japan-red">{ui.heroTitleAccent}</span>
               </h1>
               <p className="text-xs sm:text-base text-slate-600 dark:text-slate-300">
                 {ui.heroSubtitle}
@@ -302,7 +302,7 @@ export default function LessonsHubPage() {
             {/* 7-Language Meaning Selector */}
             <div className="flex flex-col gap-1.5">
               <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1">
-                <Globe className="w-3 h-3 text-[#DB1A1A]" /> {ui.prefLangLabel}
+                <Globe className="w-3 h-3 text-japan-red" /> {ui.prefLangLabel}
               </span>
               <div className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none">
                 {STUDY_LANGUAGES.map((lang) => (
@@ -313,7 +313,7 @@ export default function LessonsHubPage() {
                     className={`px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition cursor-pointer whitespace-nowrap border ${
                       studyLang === lang.code
                         ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700 hover:bg-[#EAF4F4]'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700 hover:bg-theme-surface'
                     }`}
                   >
                     {lang.flag} {lang.label}
@@ -329,7 +329,7 @@ export default function LessonsHubPage() {
               <button
                 type="button"
                 onClick={() => selectPillar(null)}
-                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#2C687B] dark:text-[#8CC7C4] hover:text-[#DB1A1A] transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-theme-ink dark:text-theme-coral hover:text-japan-red transition cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>{ui.allTracksBack}</span>
@@ -341,15 +341,15 @@ export default function LessonsHubPage() {
                   onClick={() => selectPillar('learn')}
                   className={`rounded-2xl p-3 sm:p-4 text-left border-2 transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 ${
                     activePillar === 'learn'
-                      ? 'bg-[#DB1A1A] text-white border-[#DB1A1A] shadow-md'
-                      : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4]'
+                      ? 'bg-japan-red text-white border-japan-red shadow-md'
+                      : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-theme-border dark:border-slate-800 hover:border-theme-coral'
                   }`}
                 >
                   <div
                     className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${
                       activePillar === 'learn'
                         ? 'bg-white/20 text-white'
-                        : 'bg-[#EAF4F4] dark:bg-slate-800 text-[#DB1A1A]'
+                        : 'bg-theme-surface dark:bg-slate-800 text-japan-red'
                     }`}
                   >
                     <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -373,15 +373,15 @@ export default function LessonsHubPage() {
                   onClick={() => selectPillar('jft')}
                   className={`rounded-2xl p-3 sm:p-4 text-left border-2 transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 ${
                     activePillar === 'jft'
-                      ? 'bg-[#DB1A1A] text-white border-[#DB1A1A] shadow-md'
-                      : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4]'
+                      ? 'bg-japan-red text-white border-japan-red shadow-md'
+                      : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-theme-border dark:border-slate-800 hover:border-theme-coral'
                   }`}
                 >
                   <div
                     className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${
                       activePillar === 'jft'
                         ? 'bg-white/20 text-white'
-                        : 'bg-[#EAF4F4] dark:bg-slate-800 text-[#DB1A1A]'
+                        : 'bg-theme-surface dark:bg-slate-800 text-japan-red'
                     }`}
                   >
                     <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -405,15 +405,15 @@ export default function LessonsHubPage() {
                   onClick={() => selectPillar('ssw')}
                   className={`rounded-2xl p-3 sm:p-4 text-left border-2 transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 ${
                     activePillar === 'ssw'
-                      ? 'bg-[#DB1A1A] text-white border-[#DB1A1A] shadow-md'
-                      : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4]'
+                      ? 'bg-japan-red text-white border-japan-red shadow-md'
+                      : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-theme-border dark:border-slate-800 hover:border-theme-coral'
                   }`}
                 >
                   <div
                     className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${
                       activePillar === 'ssw'
                         ? 'bg-white/20 text-white'
-                        : 'bg-[#EAF4F4] dark:bg-slate-800 text-[#DB1A1A]'
+                        : 'bg-theme-surface dark:bg-slate-800 text-japan-red'
                     }`}
                   >
                     <Briefcase className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -444,7 +444,7 @@ export default function LessonsHubPage() {
         {!activePillar && (
           <div className="space-y-6">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF4F4] dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-[11px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-surface dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-[11px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
                 {ui.stepBadge}
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
@@ -460,19 +460,19 @@ export default function LessonsHubPage() {
               <button
                 type="button"
                 onClick={() => selectPillar('learn')}
-                className="group text-left rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-[#CBE5E3] dark:border-slate-800 hover:border-[#DB1A1A] p-6 sm:p-7 shadow-xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between gap-6"
+                className="group text-left rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-theme-border dark:border-slate-800 hover:border-japan-red p-6 sm:p-7 shadow-xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between gap-6"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-13 h-13 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center text-[#DB1A1A] group-hover:bg-[#DB1A1A] group-hover:text-white transition-colors">
+                    <div className="w-13 h-13 rounded-2xl bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 flex items-center justify-center text-japan-red group-hover:bg-japan-red group-hover:text-white transition-colors">
                       <BookOpen className="w-6 h-6" />
                     </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-[#EAF4F4] dark:bg-slate-800 text-[11px] font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                    <span className="px-2.5 py-1 rounded-lg bg-theme-surface dark:bg-slate-800 text-[11px] font-black text-theme-ink dark:text-theme-coral">
                       {ui.learnStats(learnTotals.topics, learnTotals.lessons)}
                     </span>
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] transition-colors">
+                    <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white group-hover:text-japan-red transition-colors">
                       {ui.learnTitle}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -490,7 +490,7 @@ export default function LessonsHubPage() {
                     ))}
                   </div>
                 </div>
-                <div className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#DB1A1A] group-hover:bg-[#B81515] text-white text-sm font-black transition-colors">
+                <div className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-japan-red group-hover:bg-japan-redhover text-white text-sm font-black transition-colors">
                   <span>{ui.learnCta}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -500,19 +500,19 @@ export default function LessonsHubPage() {
               <button
                 type="button"
                 onClick={() => selectPillar('jft')}
-                className="group text-left rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-[#CBE5E3] dark:border-slate-800 hover:border-[#DB1A1A] p-6 sm:p-7 shadow-xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between gap-6"
+                className="group text-left rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-theme-border dark:border-slate-800 hover:border-japan-red p-6 sm:p-7 shadow-xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between gap-6"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-13 h-13 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center text-[#DB1A1A] group-hover:bg-[#DB1A1A] group-hover:text-white transition-colors">
+                    <div className="w-13 h-13 rounded-2xl bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 flex items-center justify-center text-japan-red group-hover:bg-japan-red group-hover:text-white transition-colors">
                       <GraduationCap className="w-6 h-6" />
                     </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-[#EAF4F4] dark:bg-slate-800 text-[11px] font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                    <span className="px-2.5 py-1 rounded-lg bg-theme-surface dark:bg-slate-800 text-[11px] font-black text-theme-ink dark:text-theme-coral">
                       {ui.jftStats}
                     </span>
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] transition-colors">
+                    <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white group-hover:text-japan-red transition-colors">
                       {ui.jftTitle}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -530,7 +530,7 @@ export default function LessonsHubPage() {
                     ))}
                   </div>
                 </div>
-                <div className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#DB1A1A] group-hover:bg-[#B81515] text-white text-sm font-black transition-colors">
+                <div className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-japan-red group-hover:bg-japan-redhover text-white text-sm font-black transition-colors">
                   <span>{ui.jftCta}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -540,19 +540,19 @@ export default function LessonsHubPage() {
               <button
                 type="button"
                 onClick={() => selectPillar('ssw')}
-                className="group text-left rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-[#CBE5E3] dark:border-slate-800 hover:border-[#DB1A1A] p-6 sm:p-7 shadow-xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between gap-6"
+                className="group text-left rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-theme-border dark:border-slate-800 hover:border-japan-red p-6 sm:p-7 shadow-xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between gap-6"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-13 h-13 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center text-[#DB1A1A] group-hover:bg-[#DB1A1A] group-hover:text-white transition-colors">
+                    <div className="w-13 h-13 rounded-2xl bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 flex items-center justify-center text-japan-red group-hover:bg-japan-red group-hover:text-white transition-colors">
                       <Briefcase className="w-6 h-6" />
                     </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-[#EAF4F4] dark:bg-slate-800 text-[11px] font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                    <span className="px-2.5 py-1 rounded-lg bg-theme-surface dark:bg-slate-800 text-[11px] font-black text-theme-ink dark:text-theme-coral">
                       {ui.sswStats}
                     </span>
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] transition-colors">
+                    <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white group-hover:text-japan-red transition-colors">
                       {ui.sswTitle}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -570,7 +570,7 @@ export default function LessonsHubPage() {
                     ))}
                   </div>
                 </div>
-                <div className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#DB1A1A] group-hover:bg-[#B81515] text-white text-sm font-black transition-colors">
+                <div className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-japan-red group-hover:bg-japan-redhover text-white text-sm font-black transition-colors">
                   <span>{ui.sswCta}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -594,7 +594,7 @@ export default function LessonsHubPage() {
                     className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap border ${
                       learnCategory === cat.id
                         ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700 hover:bg-[#EAF4F4]'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700 hover:bg-theme-surface'
                     }`}
                   >
                     {ui.cats[cat.id] || cat.label}
@@ -609,7 +609,7 @@ export default function LessonsHubPage() {
                   value={learnSearch}
                   onChange={(e) => setLearnSearch(e.target.value)}
                   placeholder={ui.searchTopicsPlaceholder}
-                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 focus:border-[#DB1A1A] text-xs font-semibold outline-none"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-700 focus:border-japan-red text-xs font-semibold outline-none"
                 />
               </div>
             </div>
@@ -617,12 +617,12 @@ export default function LessonsHubPage() {
             {learnLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <div key={n} className="h-32 rounded-2xl bg-white/80 dark:bg-slate-900 animate-pulse border border-[#CBE5E3]" />
+                  <div key={n} className="h-32 rounded-2xl bg-white/80 dark:bg-slate-900 animate-pulse border border-theme-border" />
                 ))}
               </div>
             ) : learnTopics.length === 0 ? (
-              <div className="rounded-3xl bg-white dark:bg-slate-900 border border-[#CBE5E3] p-12 text-center space-y-2">
-                <Layers className="w-10 h-10 text-[#8CC7C4] mx-auto" />
+              <div className="rounded-3xl bg-white dark:bg-slate-900 border border-theme-border p-12 text-center space-y-2">
+                <Layers className="w-10 h-10 text-theme-coral mx-auto" />
                 <h3 className="text-base font-black">{ui.noTopicsTitle}</h3>
                 <p className="text-xs text-slate-500">{ui.noTopicsDesc}</p>
               </div>
@@ -634,25 +634,25 @@ export default function LessonsHubPage() {
                   <Link
                     key={topic.slug}
                     href={`/lessons/learn/${topic.slug}?lang=${studyLang}`}
-                    className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4] hover:bg-[#FFFFFF]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all flex items-start gap-4"
+                    className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 hover:border-theme-coral hover:bg-[#FFFFFF]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all flex items-start gap-4"
                   >
                     {/* Japanese Glyph Tile */}
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center text-xl sm:text-2xl font-black text-[#2C687B] dark:text-[#8CC7C4] shrink-0 group-hover:bg-[#DB1A1A] group-hover:text-white transition-colors">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 flex items-center justify-center text-xl sm:text-2xl font-black text-theme-ink dark:text-theme-coral shrink-0 group-hover:bg-japan-red group-hover:text-white transition-colors">
                       {topic.icon_text || '日'}
                     </div>
 
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] transition-colors truncate">
+                        <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white group-hover:text-japan-red transition-colors truncate">
                           {loc.title}
                         </h3>
-                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#DB1A1A] group-hover:translate-x-0.5 transition shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-japan-red group-hover:translate-x-0.5 transition shrink-0" />
                       </div>
                       <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-snug">
                         {loc.description}
                       </p>
                       <div className="flex items-center gap-2 pt-1.5 text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400">
-                        <span className="px-2 py-0.5 rounded-md bg-[#FFFFFF] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[#2C687B] dark:text-[#CBE5E3]">
+                        <span className="px-2 py-0.5 rounded-md bg-[#FFFFFF] dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-theme-ink dark:text-theme-border">
                           {topic.lesson_count} {topic.lesson_count === 1 ? ui.partSingular : ui.partsPlural}
                         </span>
                         <span>•</span>
@@ -681,7 +681,7 @@ export default function LessonsHubPage() {
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer border ${
                     jftSubTab === 'vocabulary'
                       ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700'
                   }`}
                 >
                   {ui.minnaVocabTab}
@@ -692,7 +692,7 @@ export default function LessonsHubPage() {
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer border ${
                     jftSubTab === 'kanji'
                       ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700'
                   }`}
                 >
                   {ui.kanjiUnitsTab}
@@ -703,7 +703,7 @@ export default function LessonsHubPage() {
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer border ${
                     jftSubTab === 'notes'
                       ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700'
                   }`}
                 >
                   {ui.grammarNotesTab}
@@ -717,7 +717,7 @@ export default function LessonsHubPage() {
                   value={jftSearch}
                   onChange={(e) => setJftSearch(e.target.value)}
                   placeholder={ui.searchJftPlaceholder}
-                  className="w-full pl-9 pr-8 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 focus:border-[#DB1A1A] text-xs font-semibold outline-none"
+                  className="w-full pl-9 pr-8 py-2 rounded-xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-700 focus:border-japan-red text-xs font-semibold outline-none"
                 />
                 {jftSearch && (
                   <button
@@ -733,7 +733,7 @@ export default function LessonsHubPage() {
 
             {/* Instant Word Search Results */}
             {searchResults && (
-              <div className="rounded-2xl bg-white dark:bg-slate-900 border border-[#8CC7C4] p-4 sm:p-5 space-y-3">
+              <div className="rounded-2xl bg-white dark:bg-slate-900 border border-theme-coral p-4 sm:p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-black">
                     Search Results for &ldquo;{searchResults.query}&rdquo; ({(searchResults.vocab_count || 0) + (searchResults.kanji_count || 0)})
@@ -743,14 +743,14 @@ export default function LessonsHubPage() {
                   {(searchResults.vocabularies || []).slice(0, 12).map((v) => (
                     <div
                       key={`v-${v.id}`}
-                      className="rounded-xl bg-[#FFFFFF]/70 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 p-3 flex items-center justify-between gap-2"
+                      className="rounded-xl bg-[#FFFFFF]/70 dark:bg-slate-800 border border-theme-border dark:border-slate-700 p-3 flex items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
                         <div className="text-sm font-black text-slate-900 dark:text-white truncate">
                           {v.word}{' '}
                           <span className="text-xs font-semibold text-slate-500">({v.furigana})</span>
                         </div>
-                        <div className="text-xs text-[#2C687B] dark:text-[#CBE5E3] font-bold truncate">
+                        <div className="text-xs text-theme-ink dark:text-theme-border font-bold truncate">
                           {v.meaning_en} {v.meaning_bn ? `• ${v.meaning_bn}` : ''}
                         </div>
                       </div>
@@ -759,8 +759,8 @@ export default function LessonsHubPage() {
                         onClick={() => playSpeech(v.word, `sv-${v.id}`)}
                         className={`p-2 rounded-lg border shrink-0 cursor-pointer ${
                           speakingId === `sv-${v.id}`
-                            ? 'bg-[#DB1A1A] text-white border-[#DB1A1A]'
-                            : 'bg-white dark:bg-slate-900 text-slate-700 border-[#CBE5E3]'
+                            ? 'bg-japan-red text-white border-japan-red'
+                            : 'bg-white dark:bg-slate-900 text-slate-700 border-theme-border'
                         }`}
                       >
                         <Volume2 className="w-3.5 h-3.5" />
@@ -778,28 +778,28 @@ export default function LessonsHubPage() {
                   <Link
                     key={note.href}
                     href={note.href}
-                    className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4] p-5 flex items-start gap-4 shadow-2xs hover:shadow-md transition"
+                    className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 hover:border-theme-coral p-5 flex items-start gap-4 shadow-2xs hover:shadow-md transition"
                   >
-                    <div className="w-12 h-12 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] flex items-center justify-center text-xl font-black text-[#2C687B] shrink-0">
+                    <div className="w-12 h-12 rounded-2xl bg-theme-surface dark:bg-slate-800 border border-theme-border flex items-center justify-center text-xl font-black text-theme-ink shrink-0">
                       {note.icon}
                     </div>
                     <div className="flex-1 space-y-1">
-                      <span className="inline-block px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#CBE5E3] text-[10px] font-black text-[#2C687B]">
+                      <span className="inline-block px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-theme-border text-[10px] font-black text-theme-ink">
                         {note.badge}
                       </span>
-                      <h3 className="text-base font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A]">
+                      <h3 className="text-base font-black text-slate-900 dark:text-white group-hover:text-japan-red">
                         {note.title}
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-slate-400">{note.desc}</p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#DB1A1A] shrink-0 mt-1" />
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-japan-red shrink-0 mt-1" />
                   </Link>
                 ))}
               </div>
             ) : curriculumLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <div key={n} className="h-28 rounded-2xl bg-white/80 dark:bg-slate-900 animate-pulse border border-[#CBE5E3]" />
+                  <div key={n} className="h-28 rounded-2xl bg-white/80 dark:bg-slate-900 animate-pulse border border-theme-border" />
                 ))}
               </div>
             ) : (
@@ -820,13 +820,13 @@ export default function LessonsHubPage() {
                         <Link
                           key={lesson.id}
                           href={`/lessons/${lesson.id}?lang=${studyLang}`}
-                          className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4] p-4 shadow-2xs hover:shadow-md transition flex items-start gap-3.5"
+                          className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 hover:border-theme-coral p-4 shadow-2xs hover:shadow-md transition flex items-start gap-3.5"
                         >
-                          <div className="w-10 h-10 rounded-xl bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] font-black text-sm flex items-center justify-center shrink-0 group-hover:bg-[#DB1A1A] group-hover:text-white transition">
+                          <div className="w-10 h-10 rounded-xl bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral font-black text-sm flex items-center justify-center shrink-0 group-hover:bg-japan-red group-hover:text-white transition">
                             {lesson.lesson_number}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-sm font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] truncate">
+                            <div className="text-sm font-black text-slate-900 dark:text-white group-hover:text-japan-red truncate">
                               {lesson.title}
                             </div>
                             {lesson.title_ja && (
@@ -838,7 +838,7 @@ export default function LessonsHubPage() {
                               <span className="text-slate-500">
                                 {lesson.items_count || 0} {jftSubTab === 'vocabulary' ? ui.wordsLabel : ui.kanjiLabel}
                               </span>
-                              <span className="text-[#DB1A1A] font-black">{ui.studyBtn}</span>
+                              <span className="text-japan-red font-black">{ui.studyBtn}</span>
                             </div>
                           </div>
                         </Link>
@@ -854,7 +854,7 @@ export default function LessonsHubPage() {
                       <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
                         {jftSubTab === 'vocabulary' ? ui.book2Vocab : ui.book2Kanji}
                       </h2>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#CBE5E3] border border-[#CBE5E3] text-[10px] font-black">
+                      <span className="px-2.5 py-0.5 rounded-full bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-border border border-theme-border text-[10px] font-black">
                         JLPT N4 • SSW Ready
                       </span>
                     </div>
@@ -863,13 +863,13 @@ export default function LessonsHubPage() {
                         <Link
                           key={lesson.id}
                           href={`/lessons/${lesson.id}?lang=${studyLang}`}
-                          className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4] p-4 shadow-2xs hover:shadow-md transition flex items-start gap-3.5"
+                          className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 hover:border-theme-coral p-4 shadow-2xs hover:shadow-md transition flex items-start gap-3.5"
                         >
-                          <div className="w-10 h-10 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-black text-sm flex items-center justify-center shrink-0 group-hover:bg-[#DB1A1A] transition">
+                          <div className="w-10 h-10 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-black text-sm flex items-center justify-center shrink-0 group-hover:bg-japan-red transition">
                             {lesson.lesson_number}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-sm font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] truncate">
+                            <div className="text-sm font-black text-slate-900 dark:text-white group-hover:text-japan-red truncate">
                               {lesson.title}
                             </div>
                             {lesson.title_ja && (
@@ -881,7 +881,7 @@ export default function LessonsHubPage() {
                               <span className="text-slate-500">
                                 {lesson.items_count || 0} {jftSubTab === 'vocabulary' ? ui.wordsLabel : ui.kanjiLabel}
                               </span>
-                              <span className="text-[#DB1A1A] font-black">{ui.studyBtn}</span>
+                              <span className="text-japan-red font-black">{ui.studyBtn}</span>
                             </div>
                           </div>
                         </Link>
@@ -909,25 +909,25 @@ export default function LessonsHubPage() {
                   <Link
                     key={g.href}
                     href={g.href}
-                    className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4] p-4 flex flex-col justify-between gap-3 shadow-2xs hover:shadow-md transition"
+                    className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 hover:border-theme-coral p-4 flex flex-col justify-between gap-3 shadow-2xs hover:shadow-md transition"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <div className="w-10 h-10 rounded-xl bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] font-black text-lg flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-xl bg-theme-surface dark:bg-slate-800 text-theme-ink font-black text-lg flex items-center justify-center">
                           {g.icon}
                         </div>
-                        <span className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#CBE5E3] text-[10px] font-black text-[#2C687B]">
+                        <span className="px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-theme-border text-[10px] font-black text-theme-ink">
                           {g.badge}
                         </span>
                       </div>
-                      <h3 className="text-sm font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A]">
+                      <h3 className="text-sm font-black text-slate-900 dark:text-white group-hover:text-japan-red">
                         {g.title}
                       </h3>
                       <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
                         {g.desc}
                       </p>
                     </div>
-                    <span className="text-xs font-black text-[#DB1A1A]">{ui.readGuideBtn}</span>
+                    <span className="text-xs font-black text-japan-red">{ui.readGuideBtn}</span>
                   </Link>
                 ))}
               </div>
@@ -958,7 +958,7 @@ export default function LessonsHubPage() {
                       className={`px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer whitespace-nowrap border ${
                         sswCategory === c.id
                           ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900'
-                          : 'bg-white dark:bg-slate-900 text-slate-700 border-[#CBE5E3]'
+                          : 'bg-white dark:bg-slate-900 text-slate-700 border-theme-border'
                       }`}
                     >
                       {c.label}
@@ -970,7 +970,7 @@ export default function LessonsHubPage() {
               {sswLoading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {[1, 2, 3, 4, 5, 6].map((n) => (
-                    <div key={n} className="h-32 rounded-2xl bg-white/80 animate-pulse border border-[#CBE5E3]" />
+                    <div key={n} className="h-32 rounded-2xl bg-white/80 animate-pulse border border-theme-border" />
                   ))}
                 </div>
               ) : (
@@ -979,30 +979,30 @@ export default function LessonsHubPage() {
                     <Link
                       key={book.id}
                       href={`/books/${book.id}`}
-                      className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4] p-4 flex flex-col justify-between gap-3 shadow-2xs hover:shadow-md transition"
+                      className="group rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 hover:border-theme-coral p-4 flex flex-col justify-between gap-3 shadow-2xs hover:shadow-md transition"
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="px-2 py-0.5 rounded-md bg-[#EAF4F4] text-[#2C687B] text-[10px] font-black uppercase">
+                          <span className="px-2 py-0.5 rounded-md bg-theme-surface text-theme-ink text-[10px] font-black uppercase">
                             {book.language_flag} {book.language_name || book.language}
                           </span>
                           <span className="text-[10px] font-bold text-slate-500 uppercase">
                             {book.category}
                           </span>
                         </div>
-                        <h3 className="text-sm font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] line-clamp-2">
+                        <h3 className="text-sm font-black text-slate-900 dark:text-white group-hover:text-japan-red line-clamp-2">
                           {book.title}
                         </h3>
                         {book.title_ja && (
                           <p className="text-[11px] text-slate-500 truncate">{book.title_ja}</p>
                         )}
                       </div>
-                      <div className="flex items-center justify-between pt-2 border-t border-[#EAF4F4] dark:border-slate-800 text-xs font-black">
+                      <div className="flex items-center justify-between pt-2 border-t border-theme-surface dark:border-slate-800 text-xs font-black">
                         <span className="text-slate-500 text-[11px]">
                           <FileText className="w-3.5 h-3.5 inline mr-1" />
                           {book.total_pages || 'PDF'} pages
                         </span>
-                        <span className="text-[#DB1A1A]">Open Reader →</span>
+                        <span className="text-japan-red">Open Reader →</span>
                       </div>
                     </Link>
                   ))}

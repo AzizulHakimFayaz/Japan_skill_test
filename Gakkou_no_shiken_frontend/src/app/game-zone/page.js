@@ -37,7 +37,7 @@ const ARCADE_GAMES = [
     icon: Layers,
     href: '/game-zone/word-match',
     tag: 'Hot & Featured',
-    gradient: 'from-rose-500 to-red-600',
+    gradient: 'from-japan-red to-japan-redhover',
     xpReward: '+50 XP',
     time: '2-3 min',
   },
@@ -50,7 +50,7 @@ const ARCADE_GAMES = [
     icon: Zap,
     href: '/game-zone/word-rush',
     tag: 'Speed Test',
-    gradient: 'from-amber-500 to-orange-600',
+    gradient: 'from-amber-500 to-japan-redhover',
     xpReward: '+60 XP',
     time: '1 min',
   },
@@ -76,7 +76,7 @@ const ARCADE_GAMES = [
     icon: BookOpen,
     href: '/game-zone/sentence-builder',
     tag: 'Grammar',
-    gradient: 'from-blue-500 to-indigo-600',
+    gradient: 'from-blue-500 to-japan-red',
     xpReward: '+70 XP',
     time: '3 min',
   },
@@ -89,7 +89,7 @@ const ARCADE_GAMES = [
     icon: Headphones,
     href: '/game-zone/listen-catch',
     tag: 'Listening',
-    gradient: 'from-violet-500 to-purple-600',
+    gradient: 'from-theme-ink to-theme-ink',
     xpReward: '+80 XP',
     time: '2 min',
   },
@@ -102,7 +102,7 @@ const ARCADE_GAMES = [
     icon: Crosshair,
     href: '/game-zone/kanji-hunter',
     tag: 'Kanji Drill',
-    gradient: 'from-pink-500 to-rose-600',
+    gradient: 'from-theme-ink to-rose-600',
     xpReward: '+65 XP',
     time: '2 min',
   },
@@ -115,7 +115,7 @@ const ARCADE_GAMES = [
     icon: Compass,
     href: '/game-zone/situation-quest',
     tag: 'Story RPG',
-    gradient: 'from-cyan-500 to-blue-600',
+    gradient: 'from-theme-ink to-blue-600',
     xpReward: '+100 XP',
     time: '5 min',
   },
@@ -183,7 +183,7 @@ export default function GameZoneHomePage() {
                 Arcade Zone
               </span>
               <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/20 text-white text-[10px] sm:text-xs font-bold backdrop-blur-xs flex items-center gap-1">
-                <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-orange-400 fill-orange-400" />
+                <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 fill-orange-400" />
                 <span>{progress.streak > 0 ? `${progress.streak} Day Streak` : 'Start Streak'}</span>
               </span>
               {!isAuthenticated && (
@@ -203,7 +203,7 @@ export default function GameZoneHomePage() {
             <div className="mt-3 sm:mt-5 flex items-center gap-2 sm:gap-3 flex-wrap">
               <Link
                 href="/game-zone/word-match"
-                className="px-4 py-2 sm:px-6 sm:py-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-japan-red to-rose-600 hover:from-red-600 hover:to-rose-700 text-white font-black text-xs sm:text-sm shadow-lg shadow-red-500/30 flex items-center gap-1.5 sm:gap-2 hover:scale-102 transition-all cursor-pointer"
+                className="px-4 py-2 sm:px-6 sm:py-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-japan-red to-japan-redhover hover:from-red-600 hover:to-rose-700 text-white font-black text-xs sm:text-sm shadow-lg shadow-red-500/30 flex items-center gap-1.5 sm:gap-2 hover:scale-102 transition-all cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white" />
                 <span>Play Word Match</span>
@@ -222,7 +222,7 @@ export default function GameZoneHomePage() {
       </div>
 
       {/* 2. Leaderboard & Rankings Podium Strip (Dual Theme Supported) */}
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white dark:bg-gradient-to-r dark:from-[#0c1328] dark:via-[#090e1c] dark:to-[#0c1328] border border-slate-200/90 dark:border-cyan-500/30 p-3.5 sm:p-5 flex items-center justify-between gap-3 flex-wrap shadow-xs dark:shadow-xl transition-colors">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white dark:bg-gradient-to-r dark:from-[#0c1328] dark:via-[#090e1c] dark:to-[#0c1328] border border-slate-200/90 dark:border-theme-ink/30 p-3.5 sm:p-5 flex items-center justify-between gap-3 flex-wrap shadow-xs dark:shadow-xl transition-colors">
         <div className="absolute top-0 right-1/4 w-40 h-20 bg-amber-400/10 dark:bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
         <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 relative">
           <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-500 text-slate-950 flex items-center justify-center text-xl sm:text-2xl shadow-md shadow-amber-500/20 shrink-0 font-black">
@@ -230,7 +230,7 @@ export default function GameZoneHomePage() {
           </div>
           <div className="min-w-0">
             <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight flex items-center gap-1.5 truncate">
-              <span className="bg-gradient-to-r from-slate-900 via-rose-700 to-amber-600 dark:from-amber-300 dark:to-cyan-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-slate-900 via-rose-700 to-amber-600 dark:from-amber-300 dark:to-japan-red bg-clip-text text-transparent">
                 Hall of Champions &amp; Top 3
               </span>
               <span className="text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-500/50 text-japan-red dark:text-rose-300 shrink-0">

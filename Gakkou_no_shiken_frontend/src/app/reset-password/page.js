@@ -65,7 +65,7 @@ function ResetPasswordForm() {
         <div className="pt-2">
           <Link
             href="/accounts/forgot-password"
-            className="inline-flex items-center gap-2 py-3 px-6 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-bold rounded-2xl text-xs transition-all shadow-md"
+            className="inline-flex items-center gap-2 py-3 px-6 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-bold rounded-2xl text-xs transition-all shadow-md"
           >
             Request New Reset Link
           </Link>
@@ -89,7 +89,7 @@ function ResetPasswordForm() {
         <div className="pt-2">
           <Link
             href="/accounts/login"
-            className="w-full py-4 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-extrabold rounded-2xl text-sm transition-all shadow-lg shadow-red-500/20 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-4 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-extrabold rounded-2xl text-sm transition-all shadow-lg shadow-red-500/20 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Proceed to Candidate Sign In</span>
             <ArrowRight className="w-4 h-4" />
@@ -180,7 +180,7 @@ function ResetPasswordForm() {
         <button
           type="submit"
           disabled={submitting || !password || !passwordConfirm}
-          className="w-full py-4 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-extrabold rounded-2xl text-sm transition-all shadow-lg shadow-red-500/20 active:scale-95 cursor-pointer disabled:opacity-50 mt-2"
+          className="w-full py-4 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-extrabold rounded-2xl text-sm transition-all shadow-lg shadow-red-500/20 active:scale-95 cursor-pointer disabled:opacity-50 mt-2"
         >
           {submitting ? 'Updating Password...' : 'Save New Password & Sign In'}
         </button>

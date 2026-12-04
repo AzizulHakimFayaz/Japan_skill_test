@@ -151,7 +151,7 @@ export default function JftBasicExamGuidePage() {
           </div>
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
             <span className="text-xs font-black uppercase tracking-wider text-slate-400">Question Volume</span>
-            <div className="text-2xl font-black text-indigo-600">50 – 60 Questions</div>
+            <div className="text-2xl font-black text-theme-ink">50 – 60 Questions</div>
             <p className="text-xs text-slate-500">Divided evenly across 4 distinct linguistic sections.</p>
           </div>
         </div>

@@ -428,7 +428,7 @@ export default function AnimatedThemeBackground() {
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden transition-colors duration-700">
       {/* Light Mode Clean Canvas Background (Lightweight CSS on Mobile & Desktop) */}
       <div className="absolute inset-0 bg-[#f8fafc] bg-grid-mesh dark:hidden block transition-opacity duration-700">
-        <div className="absolute inset-0 bg-gradient-to-b from-rose-50/30 via-transparent to-slate-100/50 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-theme-wash/60 via-transparent to-slate-100/50 pointer-events-none"></div>
       </div>
 
       {/* Dark Mode Celestial Night Canvas Background */}
@@ -436,10 +436,10 @@ export default function AnimatedThemeBackground() {
         {/* Cyber Grid */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4.5rem_4.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
 
-        {/* Ambient Glowing Nebula Glows */}
-        <div className="absolute -top-32 -left-32 w-[38rem] h-[38rem] rounded-full bg-gradient-to-br from-indigo-600/18 via-purple-600/12 to-transparent blur-[100px] pointer-events-none"></div>
-        <div className="absolute -top-20 -right-20 w-[35rem] h-[35rem] rounded-full bg-gradient-to-bl from-japan-red/18 via-rose-600/10 to-transparent blur-[100px] pointer-events-none"></div>
-        <div className="absolute bottom-10 left-1/3 w-[45rem] h-[45rem] rounded-full bg-gradient-to-tr from-cyan-500/10 via-emerald-500/08 to-transparent blur-[110px] pointer-events-none"></div>
+        {/* Ambient Glowing Nebula Glows (100% Theme-Adaptive) */}
+        <div className="absolute -top-32 -left-32 w-[38rem] h-[38rem] rounded-full bg-gradient-to-br from-theme-ink/18 via-theme-ink/10 to-transparent blur-[100px] pointer-events-none"></div>
+        <div className="absolute -top-20 -right-20 w-[35rem] h-[35rem] rounded-full bg-gradient-to-bl from-japan-red/18 via-japan-red/10 to-transparent blur-[100px] pointer-events-none"></div>
+        <div className="absolute bottom-10 left-1/3 w-[45rem] h-[45rem] rounded-full bg-gradient-to-tr from-theme-ink/10 via-theme-coral/10 to-transparent blur-[110px] pointer-events-none"></div>
       </div>
 
       {/* Canvas only active on Desktop (hidden on mobile for 0% GPU load & 120Hz buttery scrolling) */}

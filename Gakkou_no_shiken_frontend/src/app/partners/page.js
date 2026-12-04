@@ -120,7 +120,7 @@ export default function PartnersPage() {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <a
               href="#apply-partner"
-              className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-black text-sm shadow-lg shadow-red-500/25 flex items-center gap-2 transition-all active:scale-95"
+              className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-black text-sm shadow-lg shadow-red-500/25 flex items-center gap-2 transition-all active:scale-95"
             >
               <span>Request Free School Account</span>
               <ArrowRight className="w-4 h-4" />

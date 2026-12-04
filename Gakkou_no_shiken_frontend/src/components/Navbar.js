@@ -92,7 +92,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#FFFFFF]/90 dark:bg-[#060913]/90 backdrop-blur-md border-b border-[#CBE5E3] dark:border-slate-800/80 shadow-xs transition-colors duration-300">
+      <header className="sticky top-0 z-40 bg-[#FFFFFF]/90 dark:bg-[#060913]/90 backdrop-blur-md border-b border-theme-border dark:border-slate-800/80 shadow-xs transition-colors duration-300">
         <nav className="max-w-[1760px] 2xl:max-w-[1920px] mx-auto px-2.5 sm:px-6 md:px-8 lg:px-8 xl:px-10 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2.5">
         {/* Brand Logo & Mobile Left Extended Menu Button */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 min-w-0">
@@ -105,7 +105,7 @@ export default function Navbar() {
             {open ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6" />}
           </button>
 
-          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group btn-touch-active shrink-0 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C687B]/40 rounded-lg">
+          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group btn-touch-active shrink-0 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-ink/40 rounded-lg">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/img/logo.png"
@@ -117,7 +117,7 @@ export default function Navbar() {
                 <span className="font-black text-[13px] sm:text-base xl:text-lg tracking-tight text-slate-900 dark:text-white leading-none whitespace-nowrap">
                   Gakkou No <span className="text-japan-red">Shiken</span>
                 </span>
-                <span className="hidden 2xl:inline-flex items-center px-1 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/60 text-japan-red border border-rose-200/80 dark:border-rose-800/60 text-[8px] xl:text-[9px] font-black tracking-wider uppercase whitespace-nowrap">
+                <span className="hidden 2xl:inline-flex items-center px-1 py-0.5 rounded-md bg-theme-surface dark:bg-theme-surface text-japan-red border border-theme-border dark:border-theme-border text-[8px] xl:text-[9px] font-black tracking-wider uppercase whitespace-nowrap">
                   CBT 2026
                 </span>
               </div>
@@ -137,8 +137,8 @@ export default function Navbar() {
               href="/"
               className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2 xl:px-3 rounded-xl flex items-center gap-1 xl:gap-1.5 whitespace-nowrap shrink-0 ${
                 isActive('/')
-                  ? 'text-japan-red bg-red-50/90 dark:bg-red-950/40 shadow-2xs'
-                  : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 hover:bg-red-50/50 dark:hover:bg-slate-800/60'
+                  ? 'text-japan-red bg-theme-surface dark:bg-theme-surface shadow-2xs'
+                  : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-japan-red hover:bg-theme-surface/70 dark:hover:bg-slate-800/60'
               }`}
             >
               <Home className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
@@ -156,8 +156,8 @@ export default function Navbar() {
                 onClick={() => setActiveDropdown(activeDropdown === 'exams' ? null : 'exams')}
                 className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2 xl:px-3 rounded-xl flex items-center gap-1 xl:gap-1.5 whitespace-nowrap cursor-pointer ${
                   isExamsActive
-                    ? 'text-japan-red bg-red-50/90 dark:bg-red-950/40 shadow-2xs'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 hover:bg-red-50/50 dark:hover:bg-slate-800/60'
+                    ? 'text-japan-red bg-theme-surface dark:bg-theme-surface shadow-2xs'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-japan-red hover:bg-theme-surface/70 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
@@ -177,7 +177,7 @@ export default function Navbar() {
                       onClick={() => setActiveDropdown(null)}
                       className={`flex items-start gap-2.5 p-2 rounded-xl transition-all ${
                         isActive('/jft-basic')
-                          ? 'bg-rose-50/80 dark:bg-rose-950/40 text-japan-red'
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                       }`}
                     >
@@ -202,17 +202,17 @@ export default function Navbar() {
                       onClick={() => setActiveDropdown(null)}
                       className={`flex items-start gap-2.5 p-2 rounded-xl transition-all ${
                         pathname.startsWith('/jlpt')
-                          ? 'bg-rose-50/80 dark:bg-rose-950/40 text-japan-red'
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                       }`}
                     >
-                      <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-japan-red flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-8 h-8 rounded-lg bg-theme-surface0/10 text-japan-red flex items-center justify-center shrink-0 mt-0.5">
                         <GraduationCap className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-black leading-tight">JLPT Mock Tests</span>
-                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-rose-100 dark:bg-rose-950 text-japan-red dark:text-rose-300">
+                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-rose-100 dark:bg-theme-surface text-japan-red dark:text-japan-red">
                             N5–N1
                           </span>
                         </div>
@@ -227,7 +227,7 @@ export default function Navbar() {
                       onClick={() => setActiveDropdown(null)}
                       className={`flex items-start gap-2.5 p-2 rounded-xl transition-all ${
                         isActive('/ssw-skill-test')
-                          ? 'bg-rose-50/80 dark:bg-rose-950/40 text-japan-red'
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                       }`}
                     >
@@ -287,8 +287,8 @@ export default function Navbar() {
                 onClick={() => setActiveDropdown(activeDropdown === 'learning' ? null : 'learning')}
                 className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2 xl:px-3 rounded-xl flex items-center gap-1 xl:gap-1.5 whitespace-nowrap cursor-pointer ${
                   isLearningActive
-                    ? 'text-japan-red bg-red-50/90 dark:bg-red-950/40 shadow-2xs'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 hover:bg-red-50/50 dark:hover:bg-slate-800/60'
+                    ? 'text-japan-red bg-theme-surface dark:bg-theme-surface shadow-2xs'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-japan-red hover:bg-theme-surface/70 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <GraduationCap className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
@@ -309,13 +309,13 @@ export default function Navbar() {
                         onClick={() => setActiveDropdown(null)}
                         className="flex items-start gap-2.5 p-2 rounded-xl transition-all hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200"
                       >
-                        <div className="w-8 h-8 rounded-lg bg-[#DB1A1A] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                        <div className="w-8 h-8 rounded-lg bg-japan-red text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
                           <GraduationCap className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-black leading-tight">Sensei Portal</span>
-                            <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-[#DB1A1A] text-white">
+                            <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-japan-red text-white">
                               SENSEI
                             </span>
                           </div>
@@ -330,17 +330,17 @@ export default function Navbar() {
                         onClick={() => setActiveDropdown(null)}
                         className={`flex items-start gap-2.5 p-2 rounded-xl transition-all ${
                           isActive('/student-portal')
-                            ? 'bg-[#EAF4F4] dark:bg-slate-800 text-japan-red'
+                            ? 'bg-theme-surface dark:bg-slate-800 text-japan-red'
                             : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                         }`}
                       >
-                        <div className="w-8 h-8 rounded-lg bg-[#DB1A1A] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                        <div className="w-8 h-8 rounded-lg bg-japan-red text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
                           <GraduationCap className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-black leading-tight">Student Portal</span>
-                            <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4]">
+                            <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral">
                               LMS
                             </span>
                           </div>
@@ -416,11 +416,11 @@ export default function Navbar() {
                       onClick={() => setActiveDropdown(null)}
                       className={`flex items-start gap-2.5 p-2 rounded-xl transition-all ${
                         isActive('/books')
-                          ? 'bg-rose-50 dark:bg-rose-950/40 text-japan-red'
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                       }`}
                     >
-                      <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 mt-0.5 shadow-xs border border-rose-200 dark:border-rose-800 bg-rose-50">
+                      <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 mt-0.5 shadow-xs border border-theme-border dark:border-theme-border bg-theme-surface">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src="/img/daily_vocab_icon.png"
@@ -431,7 +431,7 @@ export default function Navbar() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-black leading-tight">Books &amp; Audio Reader</span>
-                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-rose-100 dark:bg-rose-950 text-japan-red dark:text-rose-300">
+                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-rose-100 dark:bg-theme-surface text-japan-red dark:text-japan-red">
                             26 JAC Books
                           </span>
                         </div>
@@ -456,8 +456,8 @@ export default function Navbar() {
                 onClick={() => setActiveDropdown(activeDropdown === 'tools' ? null : 'tools')}
                 className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2 xl:px-3 rounded-xl flex items-center gap-1 xl:gap-1.5 whitespace-nowrap cursor-pointer ${
                   isToolsActive
-                    ? 'text-japan-red bg-red-50/90 dark:bg-red-950/40 shadow-2xs'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 hover:bg-red-50/50 dark:hover:bg-slate-800/60'
+                    ? 'text-japan-red bg-theme-surface dark:bg-theme-surface shadow-2xs'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-japan-red hover:bg-theme-surface/70 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
@@ -507,7 +507,7 @@ export default function Navbar() {
                       onClick={() => setActiveDropdown(null)}
                       className={`flex items-start gap-2.5 p-2 rounded-xl transition-all ${
                         pathname.startsWith('/guides')
-                          ? 'bg-rose-50/80 dark:bg-rose-950/40 text-japan-red'
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                       }`}
                     >
@@ -532,17 +532,17 @@ export default function Navbar() {
                       onClick={() => setActiveDropdown(null)}
                       className={`flex items-start gap-2.5 p-2 rounded-xl transition-all ${
                         isActive('/notices')
-                          ? 'bg-rose-50/80 dark:bg-rose-950/40 text-japan-red'
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                       }`}
                     >
-                      <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-japan-red dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-8 h-8 rounded-lg bg-theme-surface0/10 text-japan-red dark:text-japan-red flex items-center justify-center shrink-0 mt-0.5">
                         <Bell className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-black leading-tight">Notices &amp; Materials</span>
-                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-rose-100 dark:bg-rose-950 text-japan-red dark:text-rose-300">
+                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-rose-100 dark:bg-theme-surface text-japan-red dark:text-japan-red">
                             Live
                           </span>
                         </div>
@@ -567,8 +567,8 @@ export default function Navbar() {
                 onClick={() => setActiveDropdown(activeDropdown === 'more' ? null : 'more')}
                 className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2 xl:px-2.5 rounded-xl flex items-center gap-1 whitespace-nowrap cursor-pointer ${
                   isMoreActive
-                    ? 'text-japan-red bg-red-50/90 dark:bg-red-950/40 shadow-2xs'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 hover:bg-red-50/50 dark:hover:bg-slate-800/60'
+                    ? 'text-japan-red bg-theme-surface dark:bg-theme-surface shadow-2xs'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-japan-red hover:bg-theme-surface/70 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <span>More</span>
@@ -605,7 +605,7 @@ export default function Navbar() {
                       onClick={() => setActiveDropdown(null)}
                       className={`flex items-center gap-2.5 p-2 rounded-xl transition-all ${
                         isActive('/how-it-works')
-                          ? 'bg-rose-50/80 dark:bg-rose-950/40 text-japan-red font-bold'
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red font-bold'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                       }`}
                     >
@@ -618,7 +618,7 @@ export default function Navbar() {
                       onClick={() => setActiveDropdown(null)}
                       className={`flex items-center gap-2.5 p-2 rounded-xl transition-all ${
                         isActive('/about')
-                          ? 'bg-rose-50/80 dark:bg-rose-950/40 text-japan-red font-bold'
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red font-bold'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                       }`}
                     >
@@ -631,7 +631,7 @@ export default function Navbar() {
                       onClick={() => setActiveDropdown(null)}
                       className={`flex items-center gap-2.5 p-2 rounded-xl transition-all ${
                         isActive('/contact')
-                          ? 'bg-rose-50/80 dark:bg-rose-950/40 text-japan-red font-bold'
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red font-bold'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                       }`}
                     >
@@ -673,8 +673,8 @@ export default function Navbar() {
                     href="/student-portal"
                     className={`text-xs font-extrabold transition-all py-1.5 px-2.5 rounded-xl flex items-center gap-1 whitespace-nowrap shrink-0 border ${
                       isActive('/student-portal')
-                        ? 'bg-[#DB1A1A] text-white border-[#DB1A1A]'
-                        : 'text-[#2C687B] dark:text-[#8CC7C4] bg-[#EAF4F4]/80 dark:bg-slate-900 hover:bg-[#EAF4F4] border-[#CBE5E3] dark:border-slate-700'
+                        ? 'bg-japan-red text-white border-japan-red'
+                        : 'text-theme-ink dark:text-theme-coral bg-theme-surface/80 dark:bg-slate-900 hover:bg-theme-surface border-theme-border dark:border-slate-700'
                     }`}
                     title="Open Student Portal"
                   >
@@ -688,7 +688,7 @@ export default function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title={t('admin_panel')}
-                    className="text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 transition-all py-1.5 px-2 rounded-xl hover:bg-red-50/50 dark:hover:bg-slate-800/60 flex items-center gap-1 whitespace-nowrap shrink-0"
+                    className="text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-japan-red transition-all py-1.5 px-2 rounded-xl hover:bg-theme-surface/70 dark:hover:bg-slate-800/60 flex items-center gap-1 whitespace-nowrap shrink-0"
                   >
                     <Shield className="w-3.5 h-3.5 text-japan-red shrink-0" />
                     <span className="hidden 2xl:inline">{t('admin_panel')}</span>
@@ -709,14 +709,14 @@ export default function Navbar() {
               <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
                 <Link
                   href="/accounts/login"
-                  className="text-xs xl:text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 transition-colors px-2 py-1.5 flex items-center gap-1 whitespace-nowrap shrink-0"
+                  className="text-xs xl:text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-japan-red transition-colors px-2 py-1.5 flex items-center gap-1 whitespace-nowrap shrink-0"
                 >
                   <LogIn className="w-3.5 h-3.5 opacity-75 shrink-0" />
                   <span>{t('sign_in')}</span>
                 </Link>
                 <Link
                   href="/accounts/signup"
-                  className="text-xs xl:text-sm font-extrabold bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-red-700 text-white px-3 xl:px-4 py-1.5 xl:py-2 rounded-xl transition-all shadow-md shadow-red-500/20 hover:shadow-lg hover:shadow-red-500/30 active:scale-95 flex items-center gap-1 whitespace-nowrap shrink-0"
+                  className="text-xs xl:text-sm font-extrabold bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white px-3 xl:px-4 py-1.5 xl:py-2 rounded-xl transition-all shadow-md shadow-japan-red/20 hover:shadow-lg hover:shadow-japan-red/30 active:scale-95 flex items-center gap-1 whitespace-nowrap shrink-0"
                 >
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   <span>{t('register')}</span>
@@ -742,7 +742,7 @@ export default function Navbar() {
                     ? `/partner/${encodeURIComponent(user.owned_partner_school.slug)}`
                     : '/student-portal'
                 }
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-[#CBE5E3] dark:border-slate-700 bg-[#EAF4F4]/80 dark:bg-slate-900 text-[#2C687B] dark:text-[#8CC7C4] hover:bg-[#EAF4F4] transition-colors whitespace-nowrap"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-theme-border dark:border-slate-700 bg-theme-surface/80 dark:bg-slate-900 text-theme-ink dark:text-theme-coral hover:bg-theme-surface transition-colors whitespace-nowrap"
               >
                 <GraduationCap className="w-3.5 h-3.5 shrink-0" />
                 <span>{user.owned_partner_school?.slug ? 'Sensei LMS' : 'Portal'}</span>
@@ -816,7 +816,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className={`p-2.5 rounded-2xl border transition-all flex items-center gap-2.5 ${
                       isActive('/')
-                        ? 'bg-rose-50/90 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        ? 'bg-theme-surface dark:bg-theme-surface border-theme-border dark:border-theme-border text-japan-red'
                         : 'bg-slate-50/80 dark:bg-slate-900/60 border-slate-200/70 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
@@ -835,15 +835,15 @@ export default function Navbar() {
                       onClick={() => setOpen(false)}
                       className={`p-2.5 rounded-2xl border transition-all flex items-center gap-2.5 ${
                         pathname.startsWith('/partner/')
-                          ? 'bg-[#DB1A1A] text-white border-[#DB1A1A] shadow-xs'
-                          : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200/80 dark:border-rose-900/60 text-[#DB1A1A] dark:text-rose-300 hover:bg-rose-100/80'
+                          ? 'bg-japan-red text-white border-japan-red shadow-xs'
+                          : 'bg-theme-surface dark:bg-theme-surface border-theme-border dark:border-theme-border text-japan-red dark:text-japan-red hover:bg-theme-surface/80'
                       }`}
                     >
                       <span
                         className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                           pathname.startsWith('/partner/')
                             ? 'bg-white/20 text-white'
-                            : 'bg-white dark:bg-slate-800 border border-rose-200/70 dark:border-rose-900/50 text-[#DB1A1A]'
+                            : 'bg-white dark:bg-slate-800 border border-theme-border/70 dark:border-theme-border text-japan-red'
                         }`}
                       >
                         <GraduationCap className="w-4 h-4" />
@@ -852,7 +852,7 @@ export default function Navbar() {
                         <div className="text-xs font-extrabold truncate leading-tight">Sensei</div>
                         <div
                           className={`text-[10px] truncate mt-0.5 ${
-                            pathname.startsWith('/partner/') ? 'text-rose-100' : 'text-rose-700/80 dark:text-rose-300/80'
+                            pathname.startsWith('/partner/') ? 'text-rose-100' : 'text-rose-700/80 dark:text-japan-red/80'
                           }`}
                         >
                           Academy LMS
@@ -865,15 +865,15 @@ export default function Navbar() {
                       onClick={() => setOpen(false)}
                       className={`p-2.5 rounded-2xl border transition-all flex items-center gap-2.5 ${
                         pathname.startsWith('/student-portal')
-                          ? 'bg-[#2C687B] text-white border-[#2C687B] shadow-xs'
-                          : 'bg-[#EAF4F4]/70 dark:bg-slate-900/70 border-[#CBE5E3] dark:border-slate-800 text-[#2C687B] dark:text-[#8CC7C4] hover:bg-[#EAF4F4]'
+                          ? 'bg-theme-ink text-white border-theme-ink shadow-xs'
+                          : 'bg-theme-surface/70 dark:bg-slate-900/70 border-theme-border dark:border-slate-800 text-theme-ink dark:text-theme-coral hover:bg-theme-surface'
                       }`}
                     >
                       <span
                         className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                           pathname.startsWith('/student-portal')
                             ? 'bg-white/20 text-white'
-                            : 'bg-white dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[#2C687B] dark:text-[#8CC7C4]'
+                            : 'bg-white dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-theme-ink dark:text-theme-coral'
                         }`}
                       >
                         <GraduationCap className="w-4 h-4" />
@@ -896,16 +896,16 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className={`p-2.5 rounded-2xl border transition-all flex items-center gap-2.5 ${
                       pathname.startsWith('/game-zone')
-                        ? 'bg-rose-50/90 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/70 text-japan-red'
-                        : 'bg-rose-50/45 dark:bg-rose-950/20 border-rose-100 dark:border-rose-950/60 text-slate-800 dark:text-slate-200 hover:bg-rose-50/80'
+                        ? 'bg-theme-surface dark:bg-theme-surface border-theme-border dark:border-theme-border text-japan-red'
+                        : 'bg-theme-wash dark:bg-theme-surface border-theme-border dark:border-rose-950/60 text-slate-800 dark:text-slate-200 hover:bg-theme-surface'
                     }`}
                   >
-                    <span className="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 border border-rose-100 dark:border-rose-900/60 flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 border border-theme-border dark:border-theme-border flex items-center justify-center shrink-0">
                       <Gamepad2 className="w-4 h-4 text-japan-red" />
                     </span>
                     <div className="min-w-0">
                       <div className="text-xs font-extrabold truncate leading-tight">Game Zone</div>
-                      <div className="text-[10px] text-rose-600/90 dark:text-rose-400 font-semibold truncate mt-0.5">8 Games</div>
+                      <div className="text-[10px] text-rose-600/90 dark:text-japan-red font-semibold truncate mt-0.5">8 Games</div>
                     </div>
                   </Link>
 
@@ -940,7 +940,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className={`px-3 py-2.5 flex items-center justify-between gap-2.5 transition-colors ${
                       isActive('/jft-basic')
-                        ? 'bg-rose-50/80 dark:bg-rose-950/30 text-japan-red'
+                        ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
                         : 'text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900'
                     }`}
                   >
@@ -961,7 +961,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className={`px-3 py-2.5 flex items-center justify-between gap-2.5 transition-colors ${
                       pathname.startsWith('/jlpt')
-                        ? 'bg-rose-50/80 dark:bg-rose-950/30 text-japan-red'
+                        ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
                         : 'text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900'
                     }`}
                   >
@@ -985,13 +985,13 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className={`px-3 py-2.5 flex items-center justify-between gap-2.5 transition-colors ${
                       isActive('/ssw-skill-test')
-                        ? 'bg-rose-50/80 dark:bg-rose-950/30 text-japan-red'
+                        ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
                         : 'text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <span className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center shrink-0">
-                        <Layers className="w-3.5 h-3.5 text-[#2C687B] dark:text-[#8CC7C4]" />
+                        <Layers className="w-3.5 h-3.5 text-theme-ink dark:text-theme-coral" />
                       </span>
                       <span className="min-w-0">
                         <span className="text-xs font-extrabold block truncate leading-tight">{t('ssw_skills')}</span>
@@ -1014,7 +1014,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className={`p-2.5 rounded-xl border transition-all ${
                       pathname.startsWith('/lessons')
-                        ? 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        ? 'bg-theme-surface dark:bg-theme-surface border-theme-border dark:border-theme-border text-japan-red'
                         : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
@@ -1030,12 +1030,12 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className={`p-2.5 rounded-xl border transition-all ${
                       pathname.startsWith('/books')
-                        ? 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        ? 'bg-theme-surface dark:bg-theme-surface border-theme-border dark:border-theme-border text-japan-red'
                         : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <BookOpen className="w-4 h-4 text-[#2C687B] dark:text-[#8CC7C4] shrink-0" />
+                      <BookOpen className="w-4 h-4 text-theme-ink dark:text-theme-coral shrink-0" />
                       <span className="text-xs font-extrabold truncate">PDF Books</span>
                     </div>
                     <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">Textbooks &amp; Audio</div>
@@ -1046,7 +1046,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className={`p-2.5 rounded-xl border transition-all ${
                       pathname.startsWith('/tools')
-                        ? 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        ? 'bg-theme-surface dark:bg-theme-surface border-theme-border dark:border-theme-border text-japan-red'
                         : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
@@ -1062,7 +1062,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className={`p-2.5 rounded-xl border transition-all ${
                       pathname.startsWith('/guides')
-                        ? 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        ? 'bg-theme-surface dark:bg-theme-surface border-theme-border dark:border-theme-border text-japan-red'
                         : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
@@ -1099,10 +1099,10 @@ export default function Navbar() {
                     className="px-3 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors flex items-center justify-between"
                   >
                     <span className="flex items-center gap-2.5">
-                      <GraduationCap className="w-3.5 h-3.5 text-[#2C687B] dark:text-[#8CC7C4] shrink-0" />
+                      <GraduationCap className="w-3.5 h-3.5 text-theme-ink dark:text-theme-coral shrink-0" />
                       <span>Schools &amp; LPKs</span>
                     </span>
-                    <span className="text-[10px] font-bold text-[#2C687B] dark:text-[#8CC7C4]">Partner Free</span>
+                    <span className="text-[10px] font-bold text-theme-ink dark:text-theme-coral">Partner Free</span>
                   </Link>
 
                   <Link
@@ -1213,7 +1213,7 @@ export default function Navbar() {
                   <Link
                     href="/accounts/signup"
                     onClick={() => setOpen(false)}
-                    className="text-center font-extrabold bg-gradient-to-r from-japan-red to-rose-600 text-white py-2 rounded-xl shadow-xs transition-all text-xs flex items-center justify-center gap-1"
+                    className="text-center font-extrabold bg-gradient-to-r from-japan-red to-japan-redhover text-white py-2 rounded-xl shadow-xs transition-all text-xs flex items-center justify-center gap-1"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>{t('register')}</span>

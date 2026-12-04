@@ -207,7 +207,7 @@ export default function SswFoodServiceGuidePage() {
 
           {/* Domain 3 */}
           <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-3">
-            <div className="flex items-center gap-2 font-black text-sm text-indigo-600 dark:text-indigo-400">
+            <div className="flex items-center gap-2 font-black text-sm text-theme-ink dark:text-theme-coral">
               <Coffee className="w-4 h-4" />
               <span>Domain 3: Customer Service &amp; Dining Room Management (接客全般)</span>
             </div>

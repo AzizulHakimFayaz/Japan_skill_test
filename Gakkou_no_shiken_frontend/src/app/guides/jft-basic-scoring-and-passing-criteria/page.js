@@ -155,7 +155,7 @@ export default function JftScoringCriteriaGuidePage() {
         </div>
         <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
           <span className="text-xs font-black uppercase tracking-wider text-slate-400">Total Questions</span>
-          <div className="text-2xl font-black text-indigo-600">50 – 60 Items</div>
+          <div className="text-2xl font-black text-theme-ink">50 – 60 Items</div>
           <p className="text-xs text-slate-500">Multiple-choice format with audio prompts.</p>
         </div>
       </section>
@@ -214,7 +214,7 @@ export default function JftScoringCriteriaGuidePage() {
           <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-bold text-sm text-slate-900 dark:text-white">Section 2: Conversation &amp; Expression (会話と表現)</span>
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400 font-bold">12 Questions • ~15 Mins</span>
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-theme-surface text-theme-ink dark:bg-slate-900/60 dark:text-theme-coral font-bold">12 Questions • ~15 Mins</span>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Measures practical sentence grammar, particle usage (は, が, に, で, を), verb conjugations (te-form, nai-form, conditional tara), and polite conversational exchanges (requests, invitations, apologizing, asking directions).

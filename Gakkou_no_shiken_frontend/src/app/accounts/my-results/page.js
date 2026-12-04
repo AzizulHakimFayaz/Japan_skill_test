@@ -141,13 +141,13 @@ export default function MyResultsPage() {
   return (
     <div className="space-y-6 sm:space-y-10 animate-fade-in">
       {/* Unified Student Portal Banner */}
-      <div className="rounded-2xl bg-[#EAF4F4] dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-bold text-[#2C687B] dark:text-[#8CC7C4]">
+      <div className="rounded-2xl bg-theme-surface dark:bg-slate-900 border border-theme-border dark:border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs font-bold text-theme-ink dark:text-theme-coral">
           Your Exam Scorecard, Courses &amp; Profile are now unified inside the new <strong>Student Portal</strong>.
         </span>
         <Link
           href="/student-portal?tab=results"
-          className="px-3.5 py-1.5 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black inline-flex items-center gap-1"
+          className="px-3.5 py-1.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black inline-flex items-center gap-1"
         >
           Open in Student Portal <ArrowRight className="w-3.5 h-3.5" />
         </Link>
@@ -187,8 +187,8 @@ export default function MyResultsPage() {
               {/* Badges: Target Exam, Level, Location */}
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 {profile.target_exam_display && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-500/20 text-indigo-200 border border-indigo-500/30 text-[11px] font-bold">
-                    <Target className="w-3.5 h-3.5 text-indigo-400" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-theme-ink/20 text-theme-coral border border-theme-ink/30 text-[11px] font-bold">
+                    <Target className="w-3.5 h-3.5 text-theme-coral" />
                     <span>{profile.target_exam_display}</span>
                   </span>
                 )}
@@ -235,7 +235,7 @@ export default function MyResultsPage() {
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-extrabold px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl transition-all shadow-lg shadow-red-500/20 text-xs sm:text-sm active:scale-95"
+              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-extrabold px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl transition-all shadow-lg shadow-red-500/20 text-xs sm:text-sm active:scale-95"
             >
               <span>Take Exam</span>
               <ArrowRight className="w-4 h-4" />
@@ -388,7 +388,7 @@ export default function MyResultsPage() {
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="px-6 py-2.5 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white text-xs font-extrabold rounded-xl shadow-md shadow-red-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white text-xs font-extrabold rounded-xl shadow-md shadow-red-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
                 >
                   {savingProfile ? 'Saving...' : 'Save Profile Changes'}
                 </button>
@@ -476,7 +476,7 @@ export default function MyResultsPage() {
                         sec.color === 'rose'
                           ? 'bg-rose-500'
                           : sec.color === 'indigo'
-                          ? 'bg-indigo-500'
+                          ? 'bg-theme-ink'
                           : sec.color === 'amber'
                           ? 'bg-amber-500'
                           : 'bg-emerald-500'
@@ -615,7 +615,7 @@ export default function MyResultsPage() {
           <div className="pt-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-japan-red to-rose-600 text-white font-extrabold px-6 py-3 rounded-2xl text-xs shadow-md shadow-red-500/20 active:scale-95"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-japan-red to-japan-redhover text-white font-extrabold px-6 py-3 rounded-2xl text-xs shadow-md shadow-red-500/20 active:scale-95"
             >
               <span>Browse Practice Exams</span>
               <ArrowRight className="w-4 h-4" />

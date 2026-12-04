@@ -33,8 +33,8 @@ const SECTIONS = [
     title_en: 'Conversation & Expression',
     title_ja: '会話と表現',
     badge: 'Section 2',
-    badgeColor: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60',
-    iconColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
+    badgeColor: 'bg-theme-surface dark:bg-slate-900/60 text-theme-ink dark:text-theme-coral border-theme-border dark:border-slate-700/60',
+    iconColor: 'bg-theme-ink/10 text-theme-ink dark:text-theme-coral',
     icon: MessageSquare,
     questions: '12 Qs',
     timeEst: '~15m',
@@ -113,7 +113,7 @@ export default function StudentExamGuide() {
                 200/250 Pass
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <Languages className="w-3.5 h-3.5 text-indigo-500" />
+                <Languages className="w-3.5 h-3.5 text-theme-ink" />
                 10 Languages
               </span>
             </div>
@@ -163,7 +163,7 @@ export default function StudentExamGuide() {
       <ScrollReveal variant="up" duration={600} delay={60}>
         <section className="bg-white dark:bg-slate-900/90 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <HelpCircle className="w-4 h-4 text-theme-ink dark:text-theme-coral" />
             <h2 className="text-base sm:text-xl font-black text-slate-900 dark:text-white tracking-tight">
               Frequently Asked Questions
             </h2>
@@ -177,7 +177,7 @@ export default function StudentExamGuide() {
                   key={index}
                   className={`rounded-xl border transition-all duration-200 overflow-hidden h-fit ${
                     isOpen
-                      ? 'border-indigo-300 dark:border-indigo-700/80 bg-indigo-50/30 dark:bg-indigo-950/40'
+                      ? 'border-theme-border dark:border-slate-700/80 bg-theme-surface/30 dark:bg-slate-900/40'
                       : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70'
                   }`}
                 >
@@ -191,7 +191,7 @@ export default function StudentExamGuide() {
                     <div
                       className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 transition-transform ${
                         isOpen
-                          ? 'bg-indigo-600 text-white rotate-180'
+                          ? 'bg-theme-ink text-white rotate-180'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                       }`}
                     >
@@ -200,7 +200,7 @@ export default function StudentExamGuide() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-3 sm:px-3.5 pb-3 sm:pb-3.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-indigo-100/60 dark:border-indigo-900/40 pt-2">
+                    <div className="px-3 sm:px-3.5 pb-3 sm:pb-3.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-theme-border/60 dark:border-slate-700/40 pt-2">
                       {faq.a}
                     </div>
                   )}

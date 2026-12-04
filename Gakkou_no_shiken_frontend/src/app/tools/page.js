@@ -48,7 +48,7 @@ const TOOLS = [
     badge: 'Study Tool',
     badgeColor: 'bg-rose-50 dark:bg-rose-950/70 text-japan-red dark:text-rose-300 border-rose-200 dark:border-rose-800',
     icon: BookOpen,
-    iconColor: 'from-rose-500 to-red-600',
+    iconColor: 'from-japan-red to-japan-redhover',
     desc: 'Interactive 3D flip flashcards for JFT-Basic A2 high-frequency vocabulary and workplace SSW terms with audio pronunciation and Bengali meanings.',
     features: ['300+ JFT A2 Words', 'Audio Pronunciation', 'Bengali & English Meanings', 'Mastery Tracker'],
   },

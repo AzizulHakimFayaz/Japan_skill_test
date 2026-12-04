@@ -265,7 +265,7 @@ export function GamificationProvider({ children }) {
                   className="w-11 h-11 rounded-full object-cover border-2 border-amber-400 shadow-xs"
                 />
               ) : (
-                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-slate-800 to-[#2C687B] text-white text-xs font-black flex items-center justify-center border-2 border-amber-400">
+                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-slate-800 to-theme-ink text-white text-xs font-black flex items-center justify-center border-2 border-amber-400">
                   {(activeToast.full_name || activeToast.username || 'U').slice(0, 2).toUpperCase()}
                 </div>
               )}
@@ -359,7 +359,7 @@ export function GamificationProvider({ children }) {
                         className={`w-18 h-18 rounded-full object-cover border-3 shadow-lg ${
                           celebration.mode === 'top_rank'
                             ? 'border-amber-400 shadow-amber-500/30'
-                            : 'border-[#DB1A1A] shadow-red-500/20'
+                            : 'border-japan-red shadow-red-500/20'
                         }`}
                       />
                     ) : (
@@ -367,7 +367,7 @@ export function GamificationProvider({ children }) {
                         className={`w-18 h-18 rounded-full flex items-center justify-center text-white text-xl font-black shadow-lg ${
                           celebration.mode === 'top_rank'
                             ? 'bg-gradient-to-br from-amber-400 to-amber-600 shadow-amber-500/30'
-                            : 'bg-gradient-to-br from-[#DB1A1A] to-rose-600 shadow-red-500/25'
+                            : 'bg-gradient-to-br from-japan-red to-japan-redhover shadow-red-500/25'
                         }`}
                       >
                         {displayName.slice(0, 2).toUpperCase()}
@@ -377,7 +377,7 @@ export function GamificationProvider({ children }) {
                       className={`absolute -bottom-1 -right-1 w-7 h-7 rounded-full border-2 border-white dark:border-[#0c1222] text-white flex items-center justify-center shadow-md ${
                         celebration.mode === 'top_rank'
                           ? 'bg-amber-500'
-                          : 'bg-[#DB1A1A]'
+                          : 'bg-japan-red'
                       }`}
                     >
                       {celebration.mode === 'top_rank' ? (
@@ -446,7 +446,7 @@ export function GamificationProvider({ children }) {
                   </div>
                   <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#DB1A1A] to-[#2C687B] transition-all duration-500"
+                      className="h-full rounded-full bg-gradient-to-r from-japan-red to-theme-ink transition-all duration-500"
                       style={{ width: `${celebration.summarySnapshot.points.tier_progress_pct || 0}%` }}
                     />
                   </div>
@@ -572,7 +572,7 @@ export function GamificationProvider({ children }) {
               ) : (
                 <>
                   {/* Rank & Points Overview Card */}
-                  <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 via-[#152538] to-[#2C687B] text-white shadow-lg">
+                  <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 via-[#152538] to-theme-ink text-white shadow-lg">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         <div className="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
@@ -713,7 +713,7 @@ export function GamificationProvider({ children }) {
                   <div>
                     <div className="flex items-center justify-between mb-2.5">
                       <h3 className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-[#2C687B]" /> Starter Learning Path
+                        <Sparkles className="w-4 h-4 text-theme-ink" /> Starter Learning Path
                       </h3>
                       <span className="text-[11px] font-bold text-slate-500">
                         {summary.starter_progress?.completed}/{summary.starter_progress?.total} Steps
@@ -735,7 +735,7 @@ export function GamificationProvider({ children }) {
                             className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${
                               q.claimed
                                 ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400'
-                                : 'bg-[#2C687B]/10 text-[#2C687B] dark:text-[#8CC7C4]'
+                                : 'bg-theme-ink/10 text-theme-ink dark:text-theme-coral'
                             }`}
                           >
                             {q.claimed ? <Check className="w-4 h-4" /> : q.step}
@@ -743,7 +743,7 @@ export function GamificationProvider({ children }) {
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
                               <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{q.title}</p>
-                              <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/50 text-[#2C687B] dark:text-[#8CC7C4] shrink-0">
+                              <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/50 text-theme-ink dark:text-theme-coral shrink-0">
                                 +{q.points}
                               </span>
                             </div>
@@ -766,7 +766,7 @@ export function GamificationProvider({ children }) {
                             <Link
                               href={q.href}
                               onClick={() => setDrawerOpen(false)}
-                              className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-bold hover:border-[#2C687B] hover:text-[#2C687B] transition-colors shrink-0"
+                              className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-bold hover:border-theme-ink hover:text-theme-ink transition-colors shrink-0"
                             >
                               Start
                             </Link>

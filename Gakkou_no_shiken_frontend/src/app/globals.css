@@ -14,6 +14,12 @@
   --color-sakura-mist: #EAF4F4;
   --color-sakura-blush: #CBE5E3;
   --color-sakura-coral: #8CC7C4;
+  /* Semantic Theme Tokens (Adapt automatically across Torii, Aqua, Sakura & Dark) */
+  --color-theme-ink: #2C687B;
+  --color-theme-coral: #8CC7C4;
+  --color-theme-border: #CBE5E3;
+  --color-theme-surface: #EAF4F4;
+  --color-theme-wash: #F4FAFA;
 }
 
 /* ==========================================================================
@@ -27,6 +33,20 @@ html[data-color-theme='torii'] {
   --gns-accent: #DB1A1A;
   --gns-accent-hover: #B81515;
   --gns-secondary: #2C687B;
+  --gns-glow-primary: rgba(219, 26, 26, 0.14);
+  --gns-glow-secondary: rgba(140, 199, 196, 0.22);
+  --gns-grid-line: rgba(44, 104, 123, 0.08);
+}
+
+html[data-color-theme='torii'].dark {
+  --color-theme-ink: #8CC7C4;
+  --color-theme-coral: #8CC7C4;
+  --color-theme-border: #1e293b;
+  --color-theme-surface: #0f172a;
+  --color-theme-wash: #0b1120;
+  --gns-glow-primary: rgba(219, 26, 26, 0.22);
+  --gns-glow-secondary: rgba(140, 199, 196, 0.14);
+  --gns-grid-line: rgba(140, 199, 196, 0.12);
 }
 
 html[data-color-theme='aqua']:not(.dark) {
@@ -36,12 +56,20 @@ html[data-color-theme='aqua']:not(.dark) {
   --color-sakura-mist: #CBF1F5;
   --color-sakura-blush: #A6E3E9;
   --color-sakura-coral: #71C9CE;
+  --color-theme-ink: #0B6B71;
+  --color-theme-coral: #45B6BE;
+  --color-theme-border: #A6E3E9;
+  --color-theme-surface: #D8F7FA;
+  --color-theme-wash: #EEFCFD;
   --gns-page-bg: #E3FDFD;
   --gns-surface-soft: #CBF1F5;
   --gns-border-soft: #A6E3E9;
   --gns-accent: #0E8A91;
   --gns-accent-hover: #0A6E74;
-  --gns-secondary: #71C9CE;
+  --gns-secondary: #0B6B71;
+  --gns-glow-primary: rgba(14, 138, 145, 0.20);
+  --gns-glow-secondary: rgba(113, 201, 206, 0.28);
+  --gns-grid-line: rgba(14, 138, 145, 0.09);
 }
 
 html[data-color-theme='aqua']:not(.dark) body {
@@ -55,12 +83,20 @@ html[data-color-theme='sakura']:not(.dark) {
   --color-sakura-mist: #F8E8EE;
   --color-sakura-blush: #FDCEDF;
   --color-sakura-coral: #F2BED1;
+  --color-theme-ink: #9E345C;
+  --color-theme-coral: #E68DAE;
+  --color-theme-border: #F3C4D7;
+  --color-theme-surface: #FBEAF0;
+  --color-theme-wash: #FDF5F8;
   --gns-page-bg: #F9F5F6;
   --gns-surface-soft: #F8E8EE;
   --gns-border-soft: #FDCEDF;
   --gns-accent: #C94A78;
   --gns-accent-hover: #A83862;
-  --gns-secondary: #F2BED1;
+  --gns-secondary: #9E345C;
+  --gns-glow-primary: rgba(201, 74, 120, 0.18);
+  --gns-glow-secondary: rgba(242, 190, 209, 0.34);
+  --gns-grid-line: rgba(201, 74, 120, 0.08);
 }
 
 html[data-color-theme='sakura']:not(.dark) body {
@@ -70,11 +106,27 @@ html[data-color-theme='sakura']:not(.dark) body {
 html[data-color-theme='aqua'].dark {
   --color-japan-red: #22B8C2;
   --color-japan-redhover: #179BA4;
+  --color-theme-ink: #5ED8E0;
+  --color-theme-coral: #5ED8E0;
+  --color-theme-border: #164e63;
+  --color-theme-surface: #082f49;
+  --color-theme-wash: #071b2b;
+  --gns-glow-primary: rgba(34, 184, 194, 0.24);
+  --gns-glow-secondary: rgba(113, 201, 206, 0.16);
+  --gns-grid-line: rgba(94, 216, 224, 0.12);
 }
 
 html[data-color-theme='sakura'].dark {
   --color-japan-red: #E8749F;
   --color-japan-redhover: #D45B88;
+  --color-theme-ink: #F2A2C0;
+  --color-theme-coral: #F2A2C0;
+  --color-theme-border: #4c1d34;
+  --color-theme-surface: #2a101d;
+  --color-theme-wash: #1b0b13;
+  --gns-glow-primary: rgba(232, 116, 159, 0.24);
+  --gns-glow-secondary: rgba(242, 162, 192, 0.15);
+  --gns-grid-line: rgba(242, 162, 192, 0.12);
 }
 
 /* Keep browser autofilled inputs clean instead of jarring light-blue blocks */

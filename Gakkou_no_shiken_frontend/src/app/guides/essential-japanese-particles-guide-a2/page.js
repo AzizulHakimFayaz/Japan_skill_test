@@ -157,8 +157,8 @@ export default function JapaneseParticlesGuidePage() {
 
           <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xl font-black text-indigo-600 dark:text-indigo-400">が (GA)</span>
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400 font-bold">Subject Identifier</span>
+              <span className="text-xl font-black text-theme-ink dark:text-theme-coral">が (GA)</span>
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-theme-surface text-theme-ink dark:bg-slate-900/60 dark:text-theme-coral font-bold">Subject Identifier</span>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               <strong>Function:</strong> Identifies specifically <strong>WHO</strong> or <strong>WHAT</strong> does the action. The emphasis is on the word <strong>BEFORE</strong> the が.
@@ -258,7 +258,7 @@ export default function JapaneseParticlesGuidePage() {
                 <td className="p-3.5 font-sans">This is a pen.</td>
               </tr>
               <tr>
-                <td className="p-3.5 font-bold text-indigo-600">が (ga)</td>
+                <td className="p-3.5 font-bold text-theme-ink">が (ga)</td>
                 <td className="p-3.5 font-sans">Subject identifier, likes/dislikes</td>
                 <td className="p-3.5">すしが すきです。</td>
                 <td className="p-3.5 font-sans">I like sushi.</td>
@@ -288,7 +288,7 @@ export default function JapaneseParticlesGuidePage() {
                 <td className="p-3.5 font-sans">Head towards the north.</td>
               </tr>
               <tr>
-                <td className="p-3.5 font-bold text-purple-600">から / まで</td>
+                <td className="p-3.5 font-bold text-theme-ink">から / まで</td>
                 <td className="p-3.5 font-sans">From / Until (time &amp; space)</td>
                 <td className="p-3.5">9時から 5時まで はたらきます。</td>
                 <td className="p-3.5 font-sans">I work from 9:00 to 5:00.</td>

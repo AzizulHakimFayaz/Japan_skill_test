@@ -27,7 +27,7 @@ export default function Footer() {
             <Link href="/how-it-works" className="hover:text-japan-red dark:hover:text-rose-400 transition-colors font-bold">
               How It Works
             </Link>
-            <Link href="/partners" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-bold text-indigo-600 dark:text-indigo-400">
+            <Link href="/partners" className="hover:text-theme-ink dark:hover:text-theme-coral transition-colors font-bold text-theme-ink dark:text-theme-coral">
               Schools &amp; LPKs
             </Link>
             <Link href="/tools" className="hover:text-japan-red dark:hover:text-rose-400 transition-colors">
@@ -82,7 +82,7 @@ export default function Footer() {
               href="https://www.instagram.com/gakkou.no.shiken/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors flex items-center gap-1"
+              className="hover:text-theme-ink dark:hover:text-theme-coral transition-colors flex items-center gap-1"
             >
               <span>Instagram</span>
               <ExternalLink className="w-3 h-3 opacity-60" />

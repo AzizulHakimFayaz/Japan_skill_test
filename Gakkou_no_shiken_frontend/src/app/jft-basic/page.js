@@ -107,7 +107,7 @@ export default function JftBasicPage() {
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2 sm:pt-4">
             <Link
               href="/lessons?tab=jft"
-              className="inline-flex items-center gap-2 bg-[#DB1A1A] hover:bg-[#B81515] text-white font-extrabold px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl transition-all shadow-lg text-xs sm:text-sm active:scale-95"
+              className="inline-flex items-center gap-2 bg-japan-red hover:bg-japan-redhover text-white font-extrabold px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl transition-all shadow-lg text-xs sm:text-sm active:scale-95"
             >
               <GraduationCap className="w-4 h-4" />
               <span>JFT-Basic Lessons &amp; Notes</span>
@@ -123,7 +123,7 @@ export default function JftBasicPage() {
             </a>
             <a
               href="#section-mocks"
-              className="inline-flex items-center gap-2 bg-[#2C687B]/80 hover:bg-[#2C687B] text-white font-bold px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl transition-all text-xs sm:text-sm border border-[#8CC7C4]/40"
+              className="inline-flex items-center gap-2 bg-theme-ink/80 hover:bg-theme-ink text-white font-bold px-5 py-3 sm:px-6 sm:py-3.5 rounded-2xl transition-all text-xs sm:text-sm border border-theme-coral/40"
             >
               <Shuffle className="w-4 h-4" />
               <span>Section-Wise Mocks</span>
@@ -191,13 +191,13 @@ export default function JftBasicPage() {
       </div>
 
       {/* Pre-Exam Study CTA: JFT-Basic Learn Japanese & Lessons Hub */}
-      <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 sm:p-7 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 sm:p-7 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center text-[#2C687B] dark:text-[#8CC7C4] shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 flex items-center justify-center text-theme-ink dark:text-theme-coral shrink-0">
             <GraduationCap className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] text-[10px] font-black uppercase tracking-wider">
+            <span className="inline-block px-2.5 py-0.5 rounded-md bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral text-[10px] font-black uppercase tracking-wider">
               Start Here Before Your Mock Exam
             </span>
             <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-snug">
@@ -210,7 +210,7 @@ export default function JftBasicPage() {
         </div>
         <Link
           href="/lessons?tab=jft"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs sm:text-sm font-black shadow-sm transition shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs sm:text-sm font-black shadow-sm transition shrink-0"
         >
           <span>Study JFT-Basic Lessons</span>
           <ArrowRight className="w-4 h-4" />
@@ -218,7 +218,7 @@ export default function JftBasicPage() {
       </div>
 
       {/* Online Practice Mock Exams Section */}
-      <div id="mock-tests" className="bg-white dark:bg-slate-950/75 rounded-3xl border border-[#CBE5E3] dark:border-slate-800/90 p-5 sm:p-10 shadow-sm">
+      <div id="mock-tests" className="bg-white dark:bg-slate-950/75 rounded-3xl border border-theme-border dark:border-slate-800/90 p-5 sm:p-10 shadow-sm">
         <PracticeTestGrid
           practiceTests={practiceTests}
           title="JFT-Basic Full CBT Mock Exams"
@@ -232,12 +232,12 @@ export default function JftBasicPage() {
          ===================================================================== */}
       <div
         id="section-mocks"
-        className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 sm:p-8 shadow-xs space-y-6 scroll-mt-20"
+        className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 sm:p-8 shadow-xs space-y-6 scroll-mt-20"
       >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#EAF4F4] dark:border-slate-800 pb-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-theme-surface dark:border-slate-800 pb-5">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] text-[10px] sm:text-xs font-black uppercase tracking-wider">
-              <Shuffle className="w-3.5 h-3.5 text-[#DB1A1A]" /> Smart Non-Repeating Practice
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral text-[10px] sm:text-xs font-black uppercase tracking-wider">
+              <Shuffle className="w-3.5 h-3.5 text-japan-red" /> Smart Non-Repeating Practice
             </span>
             <h2 className="text-xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
               Section-Wise Randomized Mock Tests
@@ -248,9 +248,9 @@ export default function JftBasicPage() {
           </div>
 
           {/* Live Combined 4-Section Score Pill */}
-          <div className="rounded-2xl bg-[#EAF4F4] dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 px-4 py-3 flex items-center gap-3 shrink-0">
+          <div className="rounded-2xl bg-theme-surface dark:bg-slate-900 border border-theme-border dark:border-slate-700 px-4 py-3 flex items-center gap-3 shrink-0">
             <div>
-              <div className="text-[10px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
+              <div className="text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
                 Combined 4-Section Score
               </div>
               <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-tight">
@@ -262,7 +262,7 @@ export default function JftBasicPage() {
               className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase ${
                 totalCombinedPoints >= 200
                   ? 'bg-emerald-600 text-white'
-                  : 'bg-white dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] border border-[#CBE5E3] dark:border-slate-700'
+                  : 'bg-white dark:bg-slate-800 text-theme-ink dark:text-theme-coral border border-theme-border dark:border-slate-700'
               }`}
             >
               {totalCombinedPoints >= 200 ? 'Pass Ready' : 'Goal: 200'}
@@ -282,14 +282,14 @@ export default function JftBasicPage() {
             return (
               <div
                 key={sec.key}
-                className="rounded-2xl bg-white dark:bg-slate-900/80 border border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4] p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-2xs hover:shadow-md transition"
+                className="rounded-2xl bg-white dark:bg-slate-900/80 border border-theme-border dark:border-slate-800 hover:border-theme-coral p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-2xs hover:shadow-md transition"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-10 h-10 rounded-xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center text-[#2C687B] dark:text-[#8CC7C4]">
+                    <div className="w-10 h-10 rounded-xl bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 flex items-center justify-center text-theme-ink dark:text-theme-coral">
                       <IconComp className="w-5 h-5" />
                     </div>
-                    <span className="px-2 py-0.5 rounded-md bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] text-[10px] font-black">
+                    <span className="px-2 py-0.5 rounded-md bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral text-[10px] font-black">
                       {sec.name_ja}
                     </span>
                   </div>
@@ -304,9 +304,9 @@ export default function JftBasicPage() {
                   </div>
 
                   {/* Per-Section Points Tracker Box */}
-                  <div className="rounded-xl bg-[#EAF4F4]/70 dark:bg-slate-800/70 border border-[#CBE5E3] dark:border-slate-700 p-3 space-y-1.5">
+                  <div className="rounded-xl bg-theme-surface/70 dark:bg-slate-800/70 border border-theme-border dark:border-slate-700 p-3 space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] font-extrabold">
-                      <span className="text-[#2C687B] dark:text-[#8CC7C4]">Your Section Points</span>
+                      <span className="text-theme-ink dark:text-theme-coral">Your Section Points</span>
                       <span className="text-slate-900 dark:text-white font-black">
                         {saved ? `${pts.toFixed(1)} / ${maxPts}` : `— / ${maxPts}`}
                       </span>
@@ -314,7 +314,7 @@ export default function JftBasicPage() {
                     <div className="w-full h-1.5 rounded-full bg-white dark:bg-slate-900 overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          saved?.passed ? 'bg-emerald-500' : 'bg-[#DB1A1A]'
+                          saved?.passed ? 'bg-emerald-500' : 'bg-japan-red'
                         }`}
                         style={{ width: `${saved ? pct : 0}%` }}
                       />
@@ -326,7 +326,7 @@ export default function JftBasicPage() {
                           : 'Not attempted yet'}
                       </span>
                       {saved?.best_points > 0 && (
-                        <span className="text-[#2C687B] dark:text-[#8CC7C4]">
+                        <span className="text-theme-ink dark:text-theme-coral">
                           Best: {Number(saved.best_points).toFixed(1)}
                         </span>
                       )}
@@ -336,7 +336,7 @@ export default function JftBasicPage() {
 
                 <Link
                   href={`/jft-basic/section/${sec.key}`}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black text-center transition flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 px-4 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black text-center transition flex items-center justify-center gap-1.5"
                 >
                   <span>{saved ? 'Try Fresh Random Set' : 'Start Section Mock'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />

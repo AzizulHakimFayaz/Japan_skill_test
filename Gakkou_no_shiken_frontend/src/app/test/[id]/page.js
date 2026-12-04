@@ -157,8 +157,8 @@ function QuizContent({ params: paramsPromise }) {
 
   const sswActiveSteps = isSkillTest
     ? (sswPhase === 1
-        ? (phase1Steps.length > 0 ? phase1Steps : steps)
-        : (phase2Steps.length > 0 ? phase2Steps : steps))
+      ? (phase1Steps.length > 0 ? phase1Steps : steps)
+      : (phase2Steps.length > 0 ? phase2Steps : steps))
     : [];
 
   const phase1TotalQuestions = phase1Steps.reduce((acc, s) => acc + (s.questions?.length || 0), 0);
@@ -176,14 +176,14 @@ function QuizContent({ params: paramsPromise }) {
   const activeSectionKey = isSkillTest
     ? (sswPhase === 1 ? 'audio' : 'occupational')
     : currentStep === 0
-    ? 'intro'
-    : currentStepData?.section || 'script_vocab';
+      ? 'intro'
+      : currentStepData?.section || 'script_vocab';
 
   const activeSectionName = isSkillTest
     ? (sswPhase === 1 ? '第1部：音声・入力試験 (Audio & Typing)' : '第2部：専門・実技試験 (Occupational & Practical)')
     : currentStep === 0
-    ? 'Introduction'
-    : SECTION_LABELS[activeSectionKey] || 'Script & Vocabulary';
+      ? 'Introduction'
+      : SECTION_LABELS[activeSectionKey] || 'Script & Vocabulary';
 
   const currentQuestionTranslations =
     currentStep > 0 && currentStepData?.questions?.[0]?.translations
@@ -554,841 +554,831 @@ function QuizContent({ params: paramsPromise }) {
 
   return (
     <>
-    <ExamSecurityGuard user={user} testTitle={test?.title} enableWatermark={!isSubmitting} enableBlurOnBlur={!isSubmitting} strictMode={!isSubmitting}>
-      <div className="fixed inset-0 z-50 h-[100dvh] h-screen w-screen max-h-[100dvh] m-0 p-0 overflow-hidden font-sans text-slate-900 bg-white flex flex-col select-none">
-        {/* ==========================================
+      <ExamSecurityGuard user={user} testTitle={test?.title} enableWatermark={!isSubmitting} enableBlurOnBlur={!isSubmitting} strictMode={!isSubmitting}>
+        <div className="fixed inset-0 z-50 h-[100dvh] h-screen w-screen max-h-[100dvh] m-0 p-0 overflow-hidden font-sans text-slate-900 bg-white flex flex-col select-none">
+          {/* ==========================================
              TOP HEADER 1: BLACK BAR (Section & Timer)
              ========================================== */}
 
-        <header className="bg-black text-white min-h-[2.5rem] py-1.5 px-3 sm:px-4 flex items-center justify-between gap-2 border-b border-slate-800 text-xs font-sans flex-shrink-0 relative">
-          <div className="flex items-center gap-1.5 sm:gap-3 truncate z-10 max-w-[35%] sm:max-w-[32%] md:max-w-none">
-            <span className="font-bold whitespace-nowrap bg-slate-800 px-2 py-0.5 rounded text-[11px] sm:text-xs">
-              Q {currentStep === 0 ? 'Intro' : isSkillTest ? `${sswActiveSteps.indexOf(currentStepData) + 1}/${sswActiveSteps.length}` : `${currentSectionStepNum}/${totalStepsInSection}`}
-            </span>
-            <span className="truncate text-slate-200 text-[11px] sm:text-xs">
-              Sec: <span className="font-bold text-white">{activeSectionName}</span>
-            </span>
-          </div>
-
-          {/* Top Middle Branding: Official Logo + Responsive Brand Name */}
-          <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 sm:gap-2 pointer-events-none select-none z-0">
-            <Image
-              src="/img/logo.png"
-              alt="Gakkou No Shiken"
-              width={24}
-              height={24}
-              className="h-4 sm:h-5 md:h-5.5 w-auto object-contain filter drop-shadow-xs"
-            />
-            <span className="hidden sm:inline text-xs sm:text-xs md:text-sm font-black tracking-wider uppercase text-white whitespace-nowrap drop-shadow-sm font-sans">
-              Gakkou No Shiken
-            </span>
-          </div>
-
-          {/* Timer & Section Action */}
-          <div className="flex items-center gap-2 z-10 flex-shrink-0">
-            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs bg-slate-900 px-2.5 py-1 rounded border border-slate-700">
-              <svg
-                className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 animate-pulse"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-              <span className="font-mono font-bold text-white">{formatTimer(timeLeft)}</span>
+          <header className="bg-black text-white min-h-[2.5rem] py-1.5 px-3 sm:px-4 flex items-center justify-between gap-2 border-b border-slate-800 text-xs font-sans flex-shrink-0 relative">
+            <div className="flex items-center gap-1.5 sm:gap-3 truncate z-10 max-w-[35%] sm:max-w-[32%] md:max-w-none">
+              <span className="font-bold whitespace-nowrap bg-slate-800 px-2 py-0.5 rounded text-[11px] sm:text-xs">
+                Q {currentStep === 0 ? 'Intro' : isSkillTest ? `${sswActiveSteps.indexOf(currentStepData) + 1}/${sswActiveSteps.length}` : `${currentSectionStepNum}/${totalStepsInSection}`}
+              </span>
+              <span className="truncate text-slate-200 text-[11px] sm:text-xs">
+                Sec: <span className="font-bold text-white">{activeSectionName}</span>
+              </span>
             </div>
 
-            <button
-              type="button"
-              onClick={finishCurrentSection}
-              className="bg-[#F59E0B] hover:bg-[#D97706] text-black font-extrabold px-2.5 py-1 sm:px-4 sm:py-1.5 rounded text-[10px] sm:text-xs transition-all active:scale-95 whitespace-nowrap cursor-pointer"
-            >
-              {isSkillTest
-                ? sswPhase === 1 && phase2Steps.length > 0
-                  ? '第1部 終了 (Next Sec)'
-                  : '試験 終了 (Finish Exam)'
-                : 'Finish Sec'}
-            </button>
-          </div>
-        </header>
+            {/* Top Middle Branding: Official Logo + Responsive Brand Name */}
+            <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 sm:gap-2 pointer-events-none select-none z-0">
+              <Image
+                src="/img/logo.png"
+                alt="Gakkou No Shiken"
+                width={24}
+                height={24}
+                className="h-4 sm:h-5 md:h-5.5 w-auto object-contain filter drop-shadow-xs"
+              />
+              <span className="hidden sm:inline text-xs sm:text-xs md:text-sm font-black tracking-wider uppercase text-white whitespace-nowrap drop-shadow-sm font-sans">
+                Gakkou No Shiken
+              </span>
+            </div>
 
-        {/* ==========================================
+            {/* Timer & Section Action */}
+            <div className="flex items-center gap-2 z-10 flex-shrink-0">
+              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs bg-slate-900 px-2.5 py-1 rounded border border-slate-700">
+                <svg
+                  className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 animate-pulse"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                <span className="font-mono font-bold text-white">{formatTimer(timeLeft)}</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={finishCurrentSection}
+                className="bg-[#F59E0B] hover:bg-[#D97706] text-black font-extrabold px-2.5 py-1 sm:px-4 sm:py-1.5 rounded text-[10px] sm:text-xs transition-all active:scale-95 whitespace-nowrap cursor-pointer"
+              >
+                {isSkillTest
+                  ? sswPhase === 1 && phase2Steps.length > 0
+                    ? '第1部 終了 (Next Sec)'
+                    : '試験 終了 (Finish Exam)'
+                  : 'Finish Sec'}
+              </button>
+            </div>
+          </header>
+
+          {/* ==========================================
              TOP HEADER 2: OLIVE GREEN BAR (Test Title & Candidate)
              ========================================== */}
-        <div className="bg-[#6B9E2B] text-white min-h-[1.75rem] py-1 px-3 sm:px-4 flex items-center justify-between text-[11px] sm:text-xs font-bold flex-shrink-0 truncate shadow-xs">
-          <div className="truncate mr-2 flex items-center gap-1.5">
-            <span className="truncate font-semibold">{test.title}</span>
-            {test.is_published === false && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-400 text-slate-950 text-[9px] sm:text-[10px] uppercase font-black rounded flex-shrink-0 shadow-xs border border-amber-500">
-                <Lock className="w-2.5 h-2.5" />
-                <span>Draft Preview (Staff Only)</span>
-              </span>
-            )}
-
-            {test.is_actual_exam_demo && (
-              <span className="px-1.5 py-0.5 bg-white text-slate-900 text-[9px] sm:text-[10px] uppercase font-extrabold rounded flex-shrink-0">
-                Demo
-              </span>
-            )}
-          </div>
-          <div className="whitespace-nowrap text-[10px] sm:text-xs text-lime-100 flex items-center gap-2">
-            <span className="hidden sm:inline-flex items-center gap-1 bg-black/20 text-lime-200 px-2 py-0.5 rounded text-[10px] font-mono">
-              <ShieldCheck className="w-3 h-3 text-lime-300" />
-              <span>Anti-Capture Protected</span>
-            </span>
-            <span className="font-semibold">{user?.username || 'Candidate'}</span>
-          </div>
-        </div>
-
-
-
-      {/* ==========================================
-           MAIN CONTENT AREA: RESPONSIVE SIDEBAR + CANVAS
-           ========================================== */}
-      <div className="flex-1 min-h-0 flex flex-row overflow-hidden relative">
-        {/* Left Navigation Sidebar */}
-        <aside className={`${isSkillTest ? 'w-24 sm:w-32' : 'w-24 sm:w-36'} bg-white border-r border-[#E2E8F0] h-full min-h-0 flex flex-row p-1 sm:p-1.5 gap-1 sm:gap-1.5 flex-shrink-0 select-none overflow-hidden`}>
-
-          {isSkillTest ? (
-            /* =========================================================
-                 SSW SINGLE SECTION VIEW (NO 4 JFT VERTICAL STRIPS!)
-               ========================================================= */
-            <div className="w-full flex flex-col h-full overflow-hidden">
-              {/* Active Section Header Card */}
-              <div className="p-1.5 sm:p-2 bg-[#466928] text-white rounded-lg mb-1.5 text-center shadow-xs flex-shrink-0">
-                <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider text-emerald-200 block">
-                  {sswPhase === 1 ? '第1部 (Section 1)' : '第2部 (Section 2)'}
+          <div className="bg-[#6B9E2B] text-white min-h-[1.75rem] py-1 px-3 sm:px-4 flex items-center justify-between text-[11px] sm:text-xs font-bold flex-shrink-0 truncate shadow-xs">
+            <div className="truncate mr-2 flex items-center gap-1.5">
+              <span className="truncate font-semibold">{test.title}</span>
+              {test.is_published === false && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-400 text-slate-950 text-[9px] sm:text-[10px] uppercase font-black rounded flex-shrink-0 shadow-xs border border-amber-500">
+                  <Lock className="w-2.5 h-2.5" />
+                  <span>Draft Preview (Staff Only)</span>
                 </span>
-                <strong className="text-[11px] sm:text-xs font-black block truncate">
-                  {sswPhase === 1 ? '音声・入力試験' : '専門・実技試験'}
-                </strong>
-                <span className="text-[8px] sm:text-[9px] text-emerald-100/80 block mt-0.5">
-                  {sswPhase === 1 ? 'Audio & Typing' : 'Practical Knowledge'}
+              )}
+
+              {test.is_actual_exam_demo && (
+                <span className="px-1.5 py-0.5 bg-white text-slate-900 text-[9px] sm:text-[10px] uppercase font-extrabold rounded flex-shrink-0">
+                  Demo
                 </span>
-              </div>
-
-              {/* Questions List for Current Phase Only */}
-              <div className="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-1 pr-0.5">
-                {sswActiveSteps.map((step, phaseIdx) => {
-                  const globalStepNum = steps.indexOf(step) + 1;
-                  const phaseStepNum = phaseIdx + 1;
-
-                  const isAnswered = step.questions.every(
-                    (q) => answers[`q${q.id}`] !== undefined && answers[`q${q.id}`] !== null && String(answers[`q${q.id}`]).trim() !== ''
-                  );
-                  const isActive = currentStep === globalStepNum;
-                  const isFlagged = Boolean(flagged[`q${globalStepNum}`]);
-
-                  return (
-                    <button
-                      key={globalStepNum}
-                      type="button"
-                      onClick={() => goToStep(globalStepNum)}
-                      className={`w-full h-8 text-xs font-black flex items-center justify-between px-2 transition-all shadow-2xs relative rounded cursor-pointer ${
-                        isActive
-                          ? 'cbt-chevron-tab'
-                          : 'cbt-tab-green opacity-90 hover:opacity-100'
-                      }`}
-                    >
-                      <span className="flex items-center gap-1">
-                        <span>{phaseStepNum}</span>
-                        {isFlagged && <Flag className="w-2.5 h-2.5 fill-current text-amber-300" />}
-                      </span>
-                      {isAnswered && <span className="text-[10px] font-extrabold text-amber-300">✓</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ) : (
-            /* =========================================================
-                 JFT 4-SECTION VIEW (100% UNTOUCHED AND INTACT)
-               ========================================================= */
-            <>
-              {/* Sub-Column 1: Section Tabs with vertical progress fill */}
-              <div className="w-8 sm:w-11 h-full flex flex-col justify-between gap-1 sm:gap-1.5 flex-shrink-0 font-sans py-0.5">
-                {/* Section 0: Intro (Visible in Actual Exam Demo) */}
-                {test.is_actual_exam_demo && (
-                  <div
-                    onClick={() => goToStep(0)}
-                    className={`flex-1 bg-white border p-0.5 sm:p-1 flex flex-col items-center justify-between text-[9px] sm:text-[11px] text-slate-800 transition-colors cursor-pointer ${
-                      currentStep === 0 ? 'border-2 border-[#6B9E2B] font-bold shadow-xs' : 'border-[#C5C5C5]'
-                    }`}
-                  >
-                    <span className="leading-none pt-0.5 font-semibold text-center">Intro</span>
-                    <div className="w-2 sm:w-2.5 flex-1 my-1 bg-slate-100 rounded-full overflow-hidden flex flex-col justify-end">
-                      <div
-                        className="w-full bg-[#6B9E2B] transition-all duration-300"
-                        style={{ height: currentStep === 0 ? '100%' : '0%' }}
-                      ></div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Section 1: Script and Vocabulary */}
-                <div
-                  className={`flex-1 bg-white border p-0.5 sm:p-1 flex flex-col items-center justify-between text-[9px] sm:text-[11px] text-slate-800 transition-colors relative ${
-                    activeSectionKey === 'script_vocab' ? 'border-2 border-[#6B9E2B] font-bold shadow-xs' : 'border-[#C5C5C5]'
-                  }`}
-                >
-                  <span className="leading-none pt-0.5 text-center">{SECTION_SHORT_LABELS.script_vocab}</span>
-                  {isSectionCompleted('script_vocab') && (
-                    <Lock className="w-2.5 h-2.5 text-red-500" />
-                  )}
-                  <div className="w-2 sm:w-2.5 flex-1 my-1 bg-slate-100 rounded-full overflow-hidden flex flex-col justify-end">
-                    <div
-                      className="w-full bg-[#6B9E2B] transition-all duration-300"
-                      style={{ height: `${getSectionFill('script_vocab')}%` }}
-                    ></div>
-                  </div>
-                </div>
-
-                {/* Section 2: Conversation and Expression */}
-                <div
-                  className={`flex-1 bg-white border p-0.5 sm:p-1 flex flex-col items-center justify-between text-[9px] sm:text-[11px] text-slate-800 transition-colors relative ${
-                    activeSectionKey === 'conversation' ? 'border-2 border-[#6B9E2B] font-bold shadow-xs' : 'border-[#C5C5C5]'
-                  }`}
-                >
-                  <span className="leading-none pt-0.5 text-center">{SECTION_SHORT_LABELS.conversation}</span>
-                  {isSectionCompleted('conversation') && (
-                    <Lock className="w-2.5 h-2.5 text-red-500" />
-                  )}
-                  <div className="w-2 sm:w-2.5 flex-1 my-1 bg-slate-100 rounded-full overflow-hidden flex flex-col justify-end">
-                    <div
-                      className="w-full bg-[#6B9E2B] transition-all duration-300"
-                      style={{ height: `${getSectionFill('conversation')}%` }}
-                    ></div>
-                  </div>
-                </div>
-
-                {/* Section 3: Listening Comprehension */}
-                <div
-                  className={`flex-1 bg-white border p-0.5 sm:p-1 flex flex-col items-center justify-between text-[9px] sm:text-[11px] text-slate-800 transition-colors relative ${
-                    activeSectionKey === 'listening' ? 'border-2 border-[#6B9E2B] font-bold shadow-xs' : 'border-[#C5C5C5]'
-                  }`}
-                >
-                  <span className="leading-none pt-0.5 text-center">{SECTION_SHORT_LABELS.listening}</span>
-                  {isSectionCompleted('listening') && (
-                    <Lock className="w-2.5 h-2.5 text-red-500" />
-                  )}
-                  <div className="w-2 sm:w-2.5 flex-1 my-1 bg-slate-100 rounded-full overflow-hidden flex flex-col justify-end">
-                    <div
-                      className="w-full bg-[#6B9E2B] transition-all duration-300"
-                      style={{ height: `${getSectionFill('listening')}%` }}
-                    ></div>
-                  </div>
-                </div>
-
-                {/* Section 4: Reading Comprehension */}
-                <div
-                  className={`flex-1 bg-white border p-0.5 sm:p-1 flex flex-col items-center justify-between text-[9px] sm:text-[11px] text-slate-800 transition-colors relative ${
-                    activeSectionKey === 'reading' ? 'border-2 border-[#6B9E2B] font-bold shadow-xs' : 'border-[#C5C5C5]'
-                  }`}
-                >
-                  <span className="leading-none pt-0.5 text-center">{SECTION_SHORT_LABELS.reading}</span>
-                  {isSectionCompleted('reading') && (
-                    <Lock className="w-2.5 h-2.5 text-red-500" />
-                  )}
-                  <div className="w-2 sm:w-2.5 flex-1 my-1 bg-slate-100 rounded-full overflow-hidden flex flex-col justify-end">
-                    <div
-                      className="w-full bg-[#6B9E2B] transition-all duration-300"
-                      style={{ height: `${getSectionFill('reading')}%` }}
-                    ></div>
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Sub-Column 2: Question List for Active Section */}
-              <div className="flex-1 h-full overflow-y-auto custom-scrollbar flex flex-col gap-1 pr-0.5">
-                {/* Section 0: Intro Tab */}
-                {test.is_actual_exam_demo && activeSectionKey === 'intro' && (
-                  <button
-                    type="button"
-                    onClick={() => goToStep(0)}
-                    className={`w-full h-8 text-[11px] font-bold flex items-center justify-center border transition-colors shadow-2xs cursor-pointer ${
-                      currentStep === 0
-                        ? 'cbt-chevron-tab'
-                        : 'bg-white text-slate-800 border-[#CCCCCC] hover:bg-slate-50'
-                    }`}
-                  >
-                    Intro
-                  </button>
-                )}
-
-                {/* Dynamic Question Step Tabs for Active Section (Starting from 1 in each section) */}
-                {(() => {
-                  const activeSectionSteps = steps.filter((s) => s.section === activeSectionKey);
-                  return activeSectionSteps.map((step, sectionIdx) => {
-                    const globalStepNum = steps.indexOf(step) + 1;
-                    const sectionStepNum = sectionIdx + 1;
-
-                    const isAnswered = step.questions.every(
-                      (q) => answers[`q${q.id}`] !== undefined && answers[`q${q.id}`] !== null
-                    );
-                    const isActive = currentStep === globalStepNum;
-                    const isLocked = isSectionCompleted(step.section);
-
-                    return (
-                      <button
-                        key={globalStepNum}
-                        type="button"
-                        onClick={() => goToStep(globalStepNum)}
-                        disabled={isLocked}
-                        className={`w-full h-7 sm:h-8 text-xs font-black flex items-center justify-between px-1.5 transition-all shadow-2xs relative disabled:opacity-50 cursor-pointer ${
-                          isActive
-                            ? 'cbt-chevron-tab'
-                            : 'cbt-tab-green opacity-90 hover:opacity-100'
-                        }`}
-                      >
-                        <span className="flex items-center gap-0.5">
-                          <span>{sectionStepNum}</span>
-                        </span>
-                        {isAnswered && <span className="text-[10px] font-extrabold text-amber-300">✓</span>}
-                      </button>
-                    );
-                  });
-                })()}
-              </div>
-            </>
-          )}
-        </aside>
-
-
-        {/* Right Main Canvas Area */}
-        <main className="flex-1 min-h-0 bg-white h-full overflow-y-auto p-3 sm:p-6 text-slate-900 font-sans">
-
-          {/* SECTION 0: INTRO CANVAS (Demo only) */}
-          {test.is_actual_exam_demo && currentStep === 0 && (
-            <div className="max-w-4xl mx-auto space-y-4 animate-fade-in">
-              <div className="border-2 border-black p-4 sm:p-6 bg-slate-50 space-y-4">
-                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-300 pb-2">
-                  Welcome to Japan Foundation Test for Basic Japanese (JFT-Basic) CBT Simulation
-                </h2>
-                <p className="text-xs sm:text-sm leading-relaxed text-slate-800">
-                  This independent practice CBT simulator mirrors the real exam interface and 4-section flow so you can get familiar with the system before test day.
-                </p>
-
-                <div className="pt-4">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      pauseAllAudio();
-                      setCurrentStep(1);
-                    }}
-                    className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white font-extrabold px-6 py-2.5 rounded shadow-sm text-sm active:scale-95 cursor-pointer"
-                  >
-                    Start Examination &gt;
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* SECTIONS 1..4 QUESTION CANVASES */}
-          {currentStep > 0 && currentStepData && (
-            <div className="max-w-4xl mx-auto space-y-4 pb-12 sm:pb-0 animate-fade-in">
-              {/* Official Light-Blue Prompt Box Container */}
-              <div className="bg-[#EBF6FF] border border-[#C5E1F5] p-4 sm:p-6 rounded-xs space-y-3 shadow-2xs">
-                {currentStepData.group?.instruction && (
-                  <div
-                    className="text-sm sm:text-base text-slate-900 font-medium leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: renderUnderline(currentStepData.group.instruction) }}
-                  />
-                )}
-                {!currentStepData.group && currentStepData.questions[0]?.resolved_instruction && (
-                  <div
-                    className="text-sm sm:text-base text-slate-900 font-medium leading-relaxed"
-                    dangerouslySetInnerHTML={{
-                      __html: renderUnderline(currentStepData.questions[0].resolved_instruction),
-                    }}
-                  />
-                )}
-                {!currentStepData.group && currentStepData.questions[0]?.prompt && (
-                  <div
-                    className="text-lg sm:text-2xl font-bold text-slate-950 leading-relaxed font-sans tracking-wide"
-                    dangerouslySetInnerHTML={{ __html: formatPrompt(currentStepData.questions[0].prompt) }}
-                  />
-                )}
-              </div>
-
-              {/* Translation Helper Button */}
-              <div className="flex items-center gap-2.5 my-2">
-                <button
-                  type="button"
-                  onClick={() => setShowLanguageModal(true)}
-                  className="inline-flex items-center justify-between gap-3 text-xs font-semibold bg-[#F5F5F5] hover:bg-[#EAEAEA] border border-[#A0A0A0] text-slate-900 px-3 py-1.5 rounded-xs shadow-2xs cursor-pointer active:scale-98"
-                >
-                  <span className="flex items-center gap-1.5">
-                    <Globe className="w-3.5 h-3.5 text-slate-600" />
-                    <span>Your Language</span>
-                  </span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
-                </button>
-              </div>
-
-
-              {/* Shared Group Image or Standalone Question Image */}
-              {currentStepData.group?.image_url ? (
-                <div className="my-3 sm:my-4 flex justify-start">
-                  <ZoomableImage
-                    src={currentStepData.group.image_url}
-                    alt="Shared passage illustration"
-                    className="max-h-64 sm:max-h-96 w-auto object-contain rounded border border-slate-300 shadow-xs"
-                    caption="Passage Illustration"
-                  />
-                </div>
-              ) : currentStepData.questions[0]?.image_url ? (
-                <div className="my-3 sm:my-4 flex justify-start">
-                  <ZoomableImage
-                    src={currentStepData.questions[0].image_url}
-                    alt="Question illustration"
-                    className="max-h-56 sm:max-h-80 w-auto object-contain rounded border border-slate-200 shadow-xs"
-                    caption="Question Illustration"
-                  />
-                </div>
-              ) : null}
-
-              {/* Shared Group Audio or Standalone Question Audio */}
-              {currentStepData.group?.audio_url ? (
-                <div className="my-3 sm:my-4 p-3 bg-slate-900 text-white rounded-xl max-w-md shadow-xs">
-                  <audio
-                    controls
-                    controlsList="nodownload noplaybackrate"
-                    onContextMenu={(e) => e.preventDefault()}
-                    src={currentStepData.group.audio_url}
-                    className="w-full h-9"
-                  ></audio>
-                </div>
-              ) : currentStepData.questions[0]?.audio_url ? (
-                <div className="my-3 sm:my-4 p-3 bg-slate-900 text-white rounded-xl max-w-md shadow-xs">
-                  <audio
-                    controls
-                    controlsList="nodownload noplaybackrate"
-                    onContextMenu={(e) => e.preventDefault()}
-                    src={currentStepData.questions[0].audio_url}
-                    className="w-full h-9"
-                  ></audio>
-                </div>
-              ) : null}
-
-              {/* Sub-Questions List & Options */}
-              <div className="space-y-6 pt-2">
-                {currentStepData.questions.map((question, qIdx) => (
-                  <div key={question.id} className="space-y-3 bg-slate-50/70 p-4 rounded-xl border border-slate-200/80 shadow-2xs">
-                    {currentStepData.group && question.prompt && (
-                      <div className="text-base sm:text-lg font-bold text-slate-950 leading-relaxed font-sans border-b border-slate-200/60 pb-2">
-                        {currentStepData.questions.length > 1 && (
-                          <span className="inline-block bg-[#6B9E2B] text-white text-xs px-2 py-0.5 rounded font-extrabold mr-2">
-                            Question {qIdx + 1}
-                          </span>
-                        )}
-                        <span dangerouslySetInnerHTML={{ __html: formatPrompt(question.prompt) }} />
-                      </div>
-                    )}
-
-                    {/* Choice Boxes OR Typing Input Field */}
-                    {question.type === 'typing' || question.type === 'audio_typing' ? (
-                      /* Typing Input Field for Prometric SSW Skill Test */
-                      <div className="space-y-3 pt-2">
-                        <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                          <Keyboard className="w-4 h-4 text-emerald-600" />
-                          <span>解答入力欄 (Type your answer below):</span>
-                        </div>
-                        <input
-                          type="text"
-                          value={answers[`q${question.id}`] || ''}
-                          onChange={(e) => {
-                            if (isSectionCompleted(activeSectionKey)) return;
-                            setAnswers((prev) => ({
-                              ...prev,
-                              [`q${question.id}`]: e.target.value,
-                            }));
-                          }}
-                          disabled={isSectionCompleted(activeSectionKey)}
-                          placeholder="ひらがな、カタカナ、またはローマ字で入力してください..."
-                          className="w-full max-w-lg px-4 py-3 text-base sm:text-lg font-bold bg-white border-2 border-slate-300 focus:border-[#6B9E2B] focus:ring-2 focus:ring-[#6B9E2B]/30 rounded-lg outline-none transition-all shadow-inner disabled:bg-slate-100 disabled:text-slate-500"
-                        />
-                        <p className="text-[11px] text-slate-500 italic">
-                          ※入力後、次の問題へ進むと入力した解答が自動保存されます。
-                        </p>
-                      </div>
-                    ) : (
-                      /* Choice Boxes for Multiple Choice */
-                      <div className="space-y-3 pt-1">
-                        {question.options.map((option) => {
-                          const isSelected = answers[`q${question.id}`] === option.id;
-                          const isLocked = isSectionCompleted(question.section);
-
-                          return (
-                            <label
-                              key={option.id}
-                              onClick={() => handleSelectOption(question.id, option.id)}
-                              className={`cbt-choice-box block relative rounded-xl transition-all ${
-                                isLocked ? 'pointer-events-none opacity-80' : 'cursor-pointer'
-                              }`}
-                              style={
-                                isSelected
-                                  ? { backgroundColor: '#FFE6D5', borderColor: '#D97706', borderWidth: '2px' }
-                                  : {}
-                              }
-                            >
-                              <input
-                                type="radio"
-                                name={`question_${question.id}`}
-                                value={option.id}
-                                checked={isSelected}
-                                onChange={() => handleSelectOption(question.id, option.id)}
-                                className="sr-only"
-                              />
-                              <div className="w-full h-full font-bold flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                                {option.image_url && (
-                                  <ZoomableImage
-                                    src={option.image_url}
-                                    alt="Option illustration"
-                                    className="max-h-28 sm:max-h-36 w-auto object-contain rounded border border-slate-300 bg-white p-1 flex-shrink-0"
-                                    stopLabelPropagation={true}
-                                  />
-                                )}
-                                {option.label && <span className="leading-snug">{option.label}</span>}
-                              </div>
-                            </label>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </main>
-      </div>
-
-      {/* ==========================================
-           BOTTOM CONTROL FOOTER: BLACK BAR
-           ========================================== */}
-      <footer className="bg-black text-white min-h-[3.25rem] py-2 px-3 sm:px-4 flex items-center justify-between border-t border-black text-xs font-bold flex-shrink-0 select-none z-30 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-lg">
-
-        {/* Left: CBT Control */}
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] sm:text-xs text-slate-400 font-mono hidden xs:inline">CBT Control</span>
-        </div>
-
-        {/* Right Action Controls */}
-        <div className="flex items-center gap-2">
-          {/* Flag Button */}
-          <button
-            type="button"
-            onClick={() => toggleFlag(currentStep)}
-            className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-lg flex items-center gap-1.5 shadow-xs text-xs font-extrabold active:scale-95 whitespace-nowrap cursor-pointer"
-          >
-            <Flag className="w-3.5 h-3.5 fill-current" />
-            <span>{flagged[`q${currentStep}`] ? 'Flagged' : 'Flag'}</span>
-          </button>
-
-
-          {/* Back Button */}
-          <button
-            type="button"
-            onClick={prevStep}
-            disabled={
-              isSkillTest
-                ? (sswPhase === 1
-                    ? phase1Steps.indexOf(currentStepData) <= 0
-                    : phase2Steps.indexOf(currentStepData) <= 0)
-                : (currentStep === 0 ||
-                  (getFirstStepForSection(activeSectionKey) !== null &&
-                    currentStep === getFirstStepForSection(activeSectionKey)))
-            }
-            className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white px-3.5 py-2 sm:px-4 sm:py-1.5 rounded-lg flex items-center gap-1 disabled:opacity-40 shadow-xs text-xs font-extrabold active:scale-95 whitespace-nowrap cursor-pointer"
-          >
-            &lt; Back
-          </button>
-
-          {/* Next Button / Phase Transition / Submit Button */}
-          {(() => {
-            if (isSkillTest) {
-              if (sswPhase === 1 && phase2Steps.length > 0) {
-                const isLastInPhase1 = phase1Steps.indexOf(currentStepData) === phase1Steps.length - 1;
-                return (
-                  <button
-                    type="button"
-                    onClick={nextStep}
-                    className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white px-4 py-2 sm:px-5 sm:py-1.5 rounded-lg flex items-center gap-1 shadow-xs text-xs font-extrabold active:scale-95 whitespace-nowrap cursor-pointer"
-                  >
-                    <span>{isLastInPhase1 ? 'Next Sec >' : 'Next >'}</span>
-                  </button>
-                );
-              } else {
-                // In Phase 2 (or only 1 phase total in SSW)
-                const isLastInPhase2 =
-                  currentStep === totalSteps ||
-                  (phase2Steps.length > 0 && phase2Steps.indexOf(currentStepData) === phase2Steps.length - 1);
-
-                if (!isLastInPhase2) {
-                  return (
-                    <button
-                      type="button"
-                      onClick={nextStep}
-                      className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white px-4 py-2 sm:px-5 sm:py-1.5 rounded-lg flex items-center gap-1 shadow-xs text-xs font-extrabold active:scale-95 whitespace-nowrap cursor-pointer"
-                    >
-                      <span>Next &gt;</span>
-                    </button>
-                  );
-                } else {
-                  return (
-                    <button
-                      type="button"
-                      onClick={() => setShowUnansweredModal(true)}
-                      className="bg-[#F59E0B] hover:bg-[#D97706] text-black font-black px-4 py-2 sm:px-5 sm:py-1.5 rounded-lg flex items-center gap-1 shadow-xs text-xs active:scale-95 whitespace-nowrap cursor-pointer"
-                    >
-                      Finish &gt;
-                    </button>
-                  );
-                }
-              }
-            }
-
-            // JFT logic (100% UNTOUCHED):
-            return (
-              <>
-                {currentStep < totalSteps && (
-                  <button
-                    type="button"
-                    onClick={nextStep}
-                    className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white px-4 py-2 sm:px-5 sm:py-1.5 rounded-lg flex items-center gap-1 shadow-xs text-xs font-extrabold active:scale-95 whitespace-nowrap cursor-pointer"
-                  >
-                    <span>
-                      {currentStep === 0
-                        ? 'Start Exam >'
-                        : currentStep === getLastStepForSection(activeSectionKey)
-                        ? 'Finish Sec >'
-                        : 'Next >'}
-                    </span>
-                  </button>
-                )}
-
-                {currentStep === totalSteps && (
-                  <button
-                    type="button"
-                    onClick={() => setShowUnansweredModal(true)}
-                    className="bg-[#F59E0B] hover:bg-[#D97706] text-black font-black px-4 py-2 sm:px-5 sm:py-1.5 rounded-lg flex items-center gap-1 shadow-xs text-xs active:scale-95 whitespace-nowrap cursor-pointer"
-                  >
-                    Finish &gt;
-                  </button>
-                )}
-              </>
-            );
-          })()}
-        </div>
-      </footer>
-
-      {/* =========================================================================
-           MULTI-LANGUAGE TRANSLATION MODAL OVERLAY (10 LANGUAGES)
-           ========================================================================= */}
-      {showLanguageModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-2 sm:p-4 bg-black/60 animate-fade-in">
-          <div className="bg-white max-w-2xl sm:max-w-3xl w-full border-2 border-black shadow-2xl overflow-hidden font-sans text-slate-900">
-            {/* Modal Black Title Bar */}
-            <div className="bg-black text-white px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between select-none">
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide">Your Language Instructions</h3>
-              <button
-                type="button"
-                onClick={() => setShowLanguageModal(false)}
-                className="text-white hover:text-amber-300 font-bold text-base px-2 py-0.5 cursor-pointer"
-              >
-                ✖
-              </button>
-            </div>
-
-            {/* Multi-Language Translation Table */}
-            <div className="p-0 overflow-x-auto max-h-[75vh]">
-              <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                <tbody>
-                  {LANGUAGES_LIST.map((langItem) => {
-                    const text =
-                      currentQuestionTranslations[langItem.key] ||
-                      (langItem.altKey && currentQuestionTranslations[langItem.altKey]) ||
-                      '—';
-                    return (
-                      <tr key={langItem.key} className="border-b border-slate-300 hover:bg-slate-50">
-                        <td className="w-28 sm:w-40 p-2 sm:p-3 font-bold text-slate-900 bg-slate-100 border-r border-slate-300 align-top">
-                          {langItem.label}
-                        </td>
-                        <td className="p-2 sm:p-3 text-slate-800 leading-relaxed align-top">{text}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Footer Close Action */}
-            <div className="p-2.5 sm:p-3 bg-slate-100 border-t border-slate-300 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setShowLanguageModal(false)}
-                className="bg-black hover:bg-slate-800 text-white text-xs font-bold px-4 py-1.5 sm:px-5 sm:py-2 rounded cursor-pointer"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* =========================================================================
-           SSW PHASE 1 -> PHASE 2 TRANSITION CONFIRMATION MODAL
-           ========================================================================= */}
-      {showPhaseTransitionModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-3 sm:p-4 bg-black/60 animate-fade-in backdrop-blur-xs">
-          <div className="bg-white max-w-lg w-full rounded-xl shadow-2xl border border-slate-300 overflow-hidden font-sans">
-            {/* Modal Header */}
-            <div className="bg-[#466928] text-white px-5 py-3 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-amber-300" />
-                <h3 className="text-sm sm:text-base font-extrabold tracking-wide">
-                  セクション終了の確認 (Section 1 Completion)
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowPhaseTransitionModal(false)}
-                className="text-white hover:text-amber-200 font-bold text-lg leading-none cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Modal Body */}
-            <div className="p-5 sm:p-6 space-y-4 text-slate-800">
-              <div className="space-y-2">
-                <h4 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
-                  第1部（音声・入力試験）を終了し、<br className="hidden sm:inline" />第2部（専門・実技試験）へ進みますか？
-                </h4>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Are you sure you want to complete Section 1 (Audio &amp; Typing) and proceed to Section 2 (Practical Knowledge)?
-                </p>
-              </div>
-
-              {/* Status Banner */}
-              <div className={`p-3.5 rounded-lg border text-xs sm:text-sm font-semibold flex items-center gap-3 ${
-                phase1UnansweredCount > 0
-                  ? 'bg-amber-50 border-amber-300 text-amber-900'
-                  : 'bg-emerald-50 border-emerald-300 text-emerald-900'
-              }`}>
-                {phase1UnansweredCount > 0 ? (
-                  <>
-                    <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0" />
-                    <div>
-                      <span>第1部の未解答問題が </span>
-                      <strong className="text-amber-700 font-black">{phase1UnansweredCount}問</strong>
-                      <span> あります。（解答済み: {phase1AnsweredCount}/{phase1TotalQuestions}問）</span>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <span className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center font-black text-xs flex-shrink-0">✓</span>
-                    <div>
-                      <span>第1部のすべての問題（全</span>
-                      <strong className="text-emerald-700 font-black">{phase1TotalQuestions}問</strong>
-                      <span>）に解答済みです。</span>
-                    </div>
-                  </>
-                )}
-              </div>
-
-              {/* Warning Notice */}
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 space-y-1">
-                <p className="font-bold flex items-center gap-1.5 text-rose-900">
-                  <Lock className="w-3.5 h-3.5 text-rose-600" />
-                  <span>重要：次のセクションへ進んだ後の制限</span>
-                </p>
-                <p className="leading-relaxed">
-                  次のセクションへ進むと、第1部の問題に戻って確認や解答の変更を行うことはできません。
-                  (Once you advance to Section 2, you cannot return to Section 1.)
-                </p>
-              </div>
-            </div>
-
-            {/* Modal Actions */}
-            <div className="px-5 py-3.5 bg-slate-100 border-t border-slate-200 flex flex-col sm:flex-row gap-2 sm:gap-3 justify-end">
-              <button
-                type="button"
-                onClick={() => setShowPhaseTransitionModal(false)}
-                className="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm rounded-lg border border-slate-300 transition-all cursor-pointer shadow-xs"
-              >
-                前の画面に戻る (Return to Review)
-              </button>
-              <button
-                type="button"
-                onClick={proceedToPhase2}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[#6B9E2B] hover:bg-[#5A8226] text-white font-extrabold text-xs sm:text-sm rounded-lg transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
-              >
-                <span>次のセクションへ進む (Proceed to Section 2)</span>
-                <span>&gt;</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* =========================================================================
-           UNANSWERED QUESTIONS ALERT MODAL
-           ========================================================================= */}
-      {showUnansweredModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-3 sm:p-4 bg-black/50 animate-fade-in">
-          <div className="bg-white max-w-md w-full p-4 sm:p-6 space-y-3 sm:space-y-4 shadow-2xl border border-slate-400 font-sans">
-            <div className="space-y-1.5 sm:space-y-2">
-              <h3 className="text-sm sm:text-base font-bold text-slate-900">Finish Exam &amp; Submit</h3>
-              {totalQuestions - answeredCount > 0 ? (
-                <p className="text-xs text-slate-700 leading-relaxed">
-                  You have{' '}
-                  <span className="font-bold text-red-600">{totalQuestions - answeredCount}</span>{' '}
-                  unanswered question(s) remaining out of{' '}
-                  <span className="font-bold">{totalQuestions}</span> total questions. Do you want to finish and submit your exam results now?
-                </p>
-              ) : (
-                <p className="text-xs text-slate-700 leading-relaxed">
-                  You have answered all <span className="font-bold text-emerald-600">{totalQuestions}</span> questions! Are you sure you want to finish and submit your exam results now?
-                </p>
               )}
             </div>
-
-            <div className="flex gap-2 sm:gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowUnansweredModal(false)}
-                className="flex-1 py-2 bg-slate-200 text-slate-800 font-bold text-xs hover:bg-slate-300 rounded cursor-pointer"
-              >
-                Return to Exam
-              </button>
-              <button
-                type="button"
-                onClick={handleManualSubmit}
-                className="flex-1 py-2 bg-[#6B9E2B] text-white font-bold text-xs hover:bg-[#5A8226] rounded cursor-pointer"
-              >
-                Finish &amp; Submit
-              </button>
+            <div className="whitespace-nowrap text-[10px] sm:text-xs text-theme-coral flex items-center gap-2">
+              <span className="hidden sm:inline-flex items-center gap-1 bg-black/20 text-theme-coral px-2 py-0.5 rounded text-[10px] font-mono">
+                <ShieldCheck className="w-3 h-3 text-theme-coral" />
+                <span>Anti-Capture Protected</span>
+              </span>
+              <span className="font-semibold">{user?.username || 'Candidate'}</span>
             </div>
           </div>
-        </div>
-      )}
 
-      {/* Global Animated Evaluation Loading Overlay */}
-      <GlobalLoader
-        visible={Boolean(loadingOverlayText)}
-        title={loadingOverlayText || 'Evaluating Exam Results...'}
-        subtitle="Submitting your answers, calculating simulated practice scores and performance breakdown..."
-      />
-      </div>
-    </ExamSecurityGuard>
+
+
+          {/* ==========================================
+           MAIN CONTENT AREA: RESPONSIVE SIDEBAR + CANVAS
+           ========================================== */}
+          <div className="flex-1 min-h-0 flex flex-row overflow-hidden relative">
+            {/* Left Navigation Sidebar */}
+            <aside className={`${isSkillTest ? 'w-24 sm:w-32' : 'w-24 sm:w-36'} bg-white border-r border-[#E2E8F0] h-full min-h-0 flex flex-row p-1 sm:p-1.5 gap-1 sm:gap-1.5 flex-shrink-0 select-none overflow-hidden`}>
+
+              {isSkillTest ? (
+                /* =========================================================
+                     SSW SINGLE SECTION VIEW (NO 4 JFT VERTICAL STRIPS!)
+                   ========================================================= */
+                <div className="w-full flex flex-col h-full overflow-hidden">
+                  {/* Active Section Header Card */}
+                  <div className="p-1.5 sm:p-2 bg-[#466928] text-white rounded-lg mb-1.5 text-center shadow-xs flex-shrink-0">
+                    <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider text-emerald-200 block">
+                      {sswPhase === 1 ? '第1部 (Section 1)' : '第2部 (Section 2)'}
+                    </span>
+                    <strong className="text-[11px] sm:text-xs font-black block truncate">
+                      {sswPhase === 1 ? '音声・入力試験' : '専門・実技試験'}
+                    </strong>
+                    <span className="text-[8px] sm:text-[9px] text-emerald-100/80 block mt-0.5">
+                      {sswPhase === 1 ? 'Audio & Typing' : 'Practical Knowledge'}
+                    </span>
+                  </div>
+
+                  {/* Questions List for Current Phase Only */}
+                  <div className="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-1 pr-0.5">
+                    {sswActiveSteps.map((step, phaseIdx) => {
+                      const globalStepNum = steps.indexOf(step) + 1;
+                      const phaseStepNum = phaseIdx + 1;
+
+                      const isAnswered = step.questions.every(
+                        (q) => answers[`q${q.id}`] !== undefined && answers[`q${q.id}`] !== null && String(answers[`q${q.id}`]).trim() !== ''
+                      );
+                      const isActive = currentStep === globalStepNum;
+                      const isFlagged = Boolean(flagged[`q${globalStepNum}`]);
+
+                      return (
+                        <button
+                          key={globalStepNum}
+                          type="button"
+                          onClick={() => goToStep(globalStepNum)}
+                          className={`w-full h-8 text-xs font-black flex items-center justify-between px-2 transition-all shadow-2xs relative rounded cursor-pointer ${isActive
+                              ? 'cbt-chevron-tab'
+                              : 'cbt-tab-green opacity-90 hover:opacity-100'
+                            }`}
+                        >
+                          <span className="flex items-center gap-1">
+                            <span>{phaseStepNum}</span>
+                            {isFlagged && <Flag className="w-2.5 h-2.5 fill-current text-amber-300" />}
+                          </span>
+                          {isAnswered && <span className="text-[10px] font-extrabold text-amber-300">✓</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                /* =========================================================
+                     JFT 4-SECTION VIEW (100% UNTOUCHED AND INTACT)
+                   ========================================================= */
+                <>
+                  {/* Sub-Column 1: Section Tabs with vertical progress fill */}
+                  <div className="w-8 sm:w-11 h-full flex flex-col justify-between gap-1 sm:gap-1.5 flex-shrink-0 font-sans py-0.5">
+                    {/* Section 0: Intro (Visible in Actual Exam Demo) */}
+                    {test.is_actual_exam_demo && (
+                      <div
+                        onClick={() => goToStep(0)}
+                        className={`flex-1 bg-white border p-0.5 sm:p-1 flex flex-col items-center justify-between text-[9px] sm:text-[11px] text-slate-800 transition-colors cursor-pointer ${currentStep === 0 ? 'border-2 border-[#6B9E2B] font-bold shadow-xs' : 'border-[#C5C5C5]'
+                          }`}
+                      >
+                        <span className="leading-none pt-0.5 font-semibold text-center">Intro</span>
+                        <div className="w-2 sm:w-2.5 flex-1 my-1 bg-slate-100 rounded-full overflow-hidden flex flex-col justify-end">
+                          <div
+                            className="w-full bg-[#6B9E2B] transition-all duration-300"
+                            style={{ height: currentStep === 0 ? '100%' : '0%' }}
+                          ></div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Section 1: Script and Vocabulary */}
+                    <div
+                      className={`flex-1 bg-white border p-0.5 sm:p-1 flex flex-col items-center justify-between text-[9px] sm:text-[11px] text-slate-800 transition-colors relative ${activeSectionKey === 'script_vocab' ? 'border-2 border-[#6B9E2B] font-bold shadow-xs' : 'border-[#C5C5C5]'
+                        }`}
+                    >
+                      <span className="leading-none pt-0.5 text-center">{SECTION_SHORT_LABELS.script_vocab}</span>
+                      {isSectionCompleted('script_vocab') && (
+                        <Lock className="w-2.5 h-2.5 text-red-500" />
+                      )}
+                      <div className="w-2 sm:w-2.5 flex-1 my-1 bg-slate-100 rounded-full overflow-hidden flex flex-col justify-end">
+                        <div
+                          className="w-full bg-[#6B9E2B] transition-all duration-300"
+                          style={{ height: `${getSectionFill('script_vocab')}%` }}
+                        ></div>
+                      </div>
+                    </div>
+
+                    {/* Section 2: Conversation and Expression */}
+                    <div
+                      className={`flex-1 bg-white border p-0.5 sm:p-1 flex flex-col items-center justify-between text-[9px] sm:text-[11px] text-slate-800 transition-colors relative ${activeSectionKey === 'conversation' ? 'border-2 border-[#6B9E2B] font-bold shadow-xs' : 'border-[#C5C5C5]'
+                        }`}
+                    >
+                      <span className="leading-none pt-0.5 text-center">{SECTION_SHORT_LABELS.conversation}</span>
+                      {isSectionCompleted('conversation') && (
+                        <Lock className="w-2.5 h-2.5 text-red-500" />
+                      )}
+                      <div className="w-2 sm:w-2.5 flex-1 my-1 bg-slate-100 rounded-full overflow-hidden flex flex-col justify-end">
+                        <div
+                          className="w-full bg-[#6B9E2B] transition-all duration-300"
+                          style={{ height: `${getSectionFill('conversation')}%` }}
+                        ></div>
+                      </div>
+                    </div>
+
+                    {/* Section 3: Listening Comprehension */}
+                    <div
+                      className={`flex-1 bg-white border p-0.5 sm:p-1 flex flex-col items-center justify-between text-[9px] sm:text-[11px] text-slate-800 transition-colors relative ${activeSectionKey === 'listening' ? 'border-2 border-[#6B9E2B] font-bold shadow-xs' : 'border-[#C5C5C5]'
+                        }`}
+                    >
+                      <span className="leading-none pt-0.5 text-center">{SECTION_SHORT_LABELS.listening}</span>
+                      {isSectionCompleted('listening') && (
+                        <Lock className="w-2.5 h-2.5 text-red-500" />
+                      )}
+                      <div className="w-2 sm:w-2.5 flex-1 my-1 bg-slate-100 rounded-full overflow-hidden flex flex-col justify-end">
+                        <div
+                          className="w-full bg-[#6B9E2B] transition-all duration-300"
+                          style={{ height: `${getSectionFill('listening')}%` }}
+                        ></div>
+                      </div>
+                    </div>
+
+                    {/* Section 4: Reading Comprehension */}
+                    <div
+                      className={`flex-1 bg-white border p-0.5 sm:p-1 flex flex-col items-center justify-between text-[9px] sm:text-[11px] text-slate-800 transition-colors relative ${activeSectionKey === 'reading' ? 'border-2 border-[#6B9E2B] font-bold shadow-xs' : 'border-[#C5C5C5]'
+                        }`}
+                    >
+                      <span className="leading-none pt-0.5 text-center">{SECTION_SHORT_LABELS.reading}</span>
+                      {isSectionCompleted('reading') && (
+                        <Lock className="w-2.5 h-2.5 text-red-500" />
+                      )}
+                      <div className="w-2 sm:w-2.5 flex-1 my-1 bg-slate-100 rounded-full overflow-hidden flex flex-col justify-end">
+                        <div
+                          className="w-full bg-[#6B9E2B] transition-all duration-300"
+                          style={{ height: `${getSectionFill('reading')}%` }}
+                        ></div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  {/* Sub-Column 2: Question List for Active Section */}
+                  <div className="flex-1 h-full overflow-y-auto custom-scrollbar flex flex-col gap-1 pr-0.5">
+                    {/* Section 0: Intro Tab */}
+                    {test.is_actual_exam_demo && activeSectionKey === 'intro' && (
+                      <button
+                        type="button"
+                        onClick={() => goToStep(0)}
+                        className={`w-full h-8 text-[11px] font-bold flex items-center justify-center border transition-colors shadow-2xs cursor-pointer ${currentStep === 0
+                            ? 'cbt-chevron-tab'
+                            : 'bg-white text-slate-800 border-[#CCCCCC] hover:bg-slate-50'
+                          }`}
+                      >
+                        Intro
+                      </button>
+                    )}
+
+                    {/* Dynamic Question Step Tabs for Active Section (Starting from 1 in each section) */}
+                    {(() => {
+                      const activeSectionSteps = steps.filter((s) => s.section === activeSectionKey);
+                      return activeSectionSteps.map((step, sectionIdx) => {
+                        const globalStepNum = steps.indexOf(step) + 1;
+                        const sectionStepNum = sectionIdx + 1;
+
+                        const isAnswered = step.questions.every(
+                          (q) => answers[`q${q.id}`] !== undefined && answers[`q${q.id}`] !== null
+                        );
+                        const isActive = currentStep === globalStepNum;
+                        const isLocked = isSectionCompleted(step.section);
+
+                        return (
+                          <button
+                            key={globalStepNum}
+                            type="button"
+                            onClick={() => goToStep(globalStepNum)}
+                            disabled={isLocked}
+                            className={`w-full h-7 sm:h-8 text-xs font-black flex items-center justify-between px-1.5 transition-all shadow-2xs relative disabled:opacity-50 cursor-pointer ${isActive
+                                ? 'cbt-chevron-tab'
+                                : 'cbt-tab-green opacity-90 hover:opacity-100'
+                              }`}
+                          >
+                            <span className="flex items-center gap-0.5">
+                              <span>{sectionStepNum}</span>
+                            </span>
+                            {isAnswered && <span className="text-[10px] font-extrabold text-amber-300">✓</span>}
+                          </button>
+                        );
+                      });
+                    })()}
+                  </div>
+                </>
+              )}
+            </aside>
+
+
+            {/* Right Main Canvas Area */}
+            <main className="flex-1 min-h-0 bg-white h-full overflow-y-auto p-3 sm:p-6 text-slate-900 font-sans">
+
+              {/* SECTION 0: INTRO CANVAS (Demo only) */}
+              {test.is_actual_exam_demo && currentStep === 0 && (
+                <div className="max-w-4xl mx-auto space-y-4 animate-fade-in">
+                  <div className="border-2 border-black p-4 sm:p-6 bg-slate-50 space-y-4">
+                    <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 border-b border-slate-300 pb-2">
+                      Welcome to Japan Foundation Test for Basic Japanese (JFT-Basic) CBT Simulation
+                    </h2>
+                    <p className="text-xs sm:text-sm leading-relaxed text-slate-800">
+                      This independent practice CBT simulator mirrors the real exam interface and 4-section flow so you can get familiar with the system before test day.
+                    </p>
+
+                    <div className="pt-4">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          pauseAllAudio();
+                          setCurrentStep(1);
+                        }}
+                        className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white font-extrabold px-6 py-2.5 rounded shadow-sm text-sm active:scale-95 cursor-pointer"
+                      >
+                        Start Examination &gt;
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* SECTIONS 1..4 QUESTION CANVASES */}
+              {currentStep > 0 && currentStepData && (
+                <div className="max-w-4xl mx-auto space-y-4 pb-12 sm:pb-0 animate-fade-in">
+                  {/* Official Light-Blue Prompt Box Container */}
+                  <div className="bg-[#EBF6FF] border border-[#C5E1F5] p-4 sm:p-6 rounded-xs space-y-3 shadow-2xs">
+                    {currentStepData.group?.instruction && (
+                      <div
+                        className="text-sm sm:text-base text-slate-900 font-medium leading-relaxed"
+                        dangerouslySetInnerHTML={{ __html: renderUnderline(currentStepData.group.instruction) }}
+                      />
+                    )}
+                    {!currentStepData.group && currentStepData.questions[0]?.resolved_instruction && (
+                      <div
+                        className="text-sm sm:text-base text-slate-900 font-medium leading-relaxed"
+                        dangerouslySetInnerHTML={{
+                          __html: renderUnderline(currentStepData.questions[0].resolved_instruction),
+                        }}
+                      />
+                    )}
+                    {!currentStepData.group && currentStepData.questions[0]?.prompt && (
+                      <div
+                        className="text-lg sm:text-2xl font-bold text-slate-950 leading-relaxed font-sans tracking-wide"
+                        dangerouslySetInnerHTML={{ __html: formatPrompt(currentStepData.questions[0].prompt) }}
+                      />
+                    )}
+                  </div>
+
+                  {/* Translation Helper Button */}
+                  <div className="flex items-center gap-2.5 my-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowLanguageModal(true)}
+                      className="inline-flex items-center justify-between gap-3 text-xs font-semibold bg-[#F5F5F5] hover:bg-[#EAEAEA] border border-[#A0A0A0] text-slate-900 px-3 py-1.5 rounded-xs shadow-2xs cursor-pointer active:scale-98"
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <Globe className="w-3.5 h-3.5 text-slate-600" />
+                        <span>Your Language</span>
+                      </span>
+                      <ExternalLink className="w-3 h-3 text-slate-500" />
+                    </button>
+                  </div>
+
+
+                  {/* Shared Group Image or Standalone Question Image */}
+                  {currentStepData.group?.image_url ? (
+                    <div className="my-3 sm:my-4 flex justify-start">
+                      <ZoomableImage
+                        src={currentStepData.group.image_url}
+                        alt="Shared passage illustration"
+                        className="max-h-64 sm:max-h-96 w-auto object-contain rounded border border-slate-300 shadow-xs"
+                        caption="Passage Illustration"
+                      />
+                    </div>
+                  ) : currentStepData.questions[0]?.image_url ? (
+                    <div className="my-3 sm:my-4 flex justify-start">
+                      <ZoomableImage
+                        src={currentStepData.questions[0].image_url}
+                        alt="Question illustration"
+                        className="max-h-56 sm:max-h-80 w-auto object-contain rounded border border-slate-200 shadow-xs"
+                        caption="Question Illustration"
+                      />
+                    </div>
+                  ) : null}
+
+                  {/* Shared Group Audio or Standalone Question Audio */}
+                  {currentStepData.group?.audio_url ? (
+                    <div className="my-3 sm:my-4 p-3 bg-slate-900 text-white rounded-xl max-w-md shadow-xs">
+                      <audio
+                        controls
+                        controlsList="nodownload noplaybackrate"
+                        onContextMenu={(e) => e.preventDefault()}
+                        src={currentStepData.group.audio_url}
+                        className="w-full h-9"
+                      ></audio>
+                    </div>
+                  ) : currentStepData.questions[0]?.audio_url ? (
+                    <div className="my-3 sm:my-4 p-3 bg-slate-900 text-white rounded-xl max-w-md shadow-xs">
+                      <audio
+                        controls
+                        controlsList="nodownload noplaybackrate"
+                        onContextMenu={(e) => e.preventDefault()}
+                        src={currentStepData.questions[0].audio_url}
+                        className="w-full h-9"
+                      ></audio>
+                    </div>
+                  ) : null}
+
+                  {/* Sub-Questions List & Options */}
+                  <div className="space-y-6 pt-2">
+                    {currentStepData.questions.map((question, qIdx) => (
+                      <div key={question.id} className="space-y-3 bg-slate-50/70 p-4 rounded-xl border border-slate-200/80 shadow-2xs">
+                        {currentStepData.group && question.prompt && (
+                          <div className="text-base sm:text-lg font-bold text-slate-950 leading-relaxed font-sans border-b border-slate-200/60 pb-2">
+                            {currentStepData.questions.length > 1 && (
+                              <span className="inline-block bg-[#6B9E2B] text-white text-xs px-2 py-0.5 rounded font-extrabold mr-2">
+                                Question {qIdx + 1}
+                              </span>
+                            )}
+                            <span dangerouslySetInnerHTML={{ __html: formatPrompt(question.prompt) }} />
+                          </div>
+                        )}
+
+                        {/* Choice Boxes OR Typing Input Field */}
+                        {question.type === 'typing' || question.type === 'audio_typing' ? (
+                          /* Typing Input Field for Prometric SSW Skill Test */
+                          <div className="space-y-3 pt-2">
+                            <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
+                              <Keyboard className="w-4 h-4 text-emerald-600" />
+                              <span>解答入力欄 (Type your answer below):</span>
+                            </div>
+                            <input
+                              type="text"
+                              value={answers[`q${question.id}`] || ''}
+                              onChange={(e) => {
+                                if (isSectionCompleted(activeSectionKey)) return;
+                                setAnswers((prev) => ({
+                                  ...prev,
+                                  [`q${question.id}`]: e.target.value,
+                                }));
+                              }}
+                              disabled={isSectionCompleted(activeSectionKey)}
+                              placeholder="ひらがな、カタカナ、またはローマ字で入力してください..."
+                              className="w-full max-w-lg px-4 py-3 text-base sm:text-lg font-bold bg-white border-2 border-slate-300 focus:border-[#6B9E2B] focus:ring-2 focus:ring-[#6B9E2B]/30 rounded-lg outline-none transition-all shadow-inner disabled:bg-slate-100 disabled:text-slate-500"
+                            />
+                            <p className="text-[11px] text-slate-500 italic">
+                              ※入力後、次の問題へ進むと入力した解答が自動保存されます。
+                            </p>
+                          </div>
+                        ) : (
+                          /* Choice Boxes for Multiple Choice */
+                          <div className="space-y-3 pt-1">
+                            {question.options.map((option) => {
+                              const isSelected = answers[`q${question.id}`] === option.id;
+                              const isLocked = isSectionCompleted(question.section);
+
+                              return (
+                                <label
+                                  key={option.id}
+                                  onClick={() => handleSelectOption(question.id, option.id)}
+                                  className={`cbt-choice-box block relative rounded-xl transition-all ${isLocked ? 'pointer-events-none opacity-80' : 'cursor-pointer'
+                                    }`}
+                                  style={
+                                    isSelected
+                                      ? { backgroundColor: '#FFE6D5', borderColor: '#D97706', borderWidth: '2px' }
+                                      : {}
+                                  }
+                                >
+                                  <input
+                                    type="radio"
+                                    name={`question_${question.id}`}
+                                    value={option.id}
+                                    checked={isSelected}
+                                    onChange={() => handleSelectOption(question.id, option.id)}
+                                    className="sr-only"
+                                  />
+                                  <div className="w-full h-full font-bold flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                                    {option.image_url && (
+                                      <ZoomableImage
+                                        src={option.image_url}
+                                        alt="Option illustration"
+                                        className="max-h-28 sm:max-h-36 w-auto object-contain rounded border border-slate-300 bg-white p-1 flex-shrink-0"
+                                        stopLabelPropagation={true}
+                                      />
+                                    )}
+                                    {option.label && <span className="leading-snug">{option.label}</span>}
+                                  </div>
+                                </label>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </main>
+          </div>
+
+          {/* ==========================================
+           BOTTOM CONTROL FOOTER: BLACK BAR
+           ========================================== */}
+          <footer className="bg-black text-white min-h-[3.25rem] py-2 px-3 sm:px-4 flex items-center justify-between border-t border-black text-xs font-bold flex-shrink-0 select-none z-30 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-lg">
+
+            {/* Left: CBT Control */}
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] sm:text-xs text-slate-400 font-mono hidden xs:inline">CBT Control</span>
+            </div>
+
+            {/* Right Action Controls */}
+            <div className="flex items-center gap-2">
+              {/* Flag Button */}
+              <button
+                type="button"
+                onClick={() => toggleFlag(currentStep)}
+                className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-lg flex items-center gap-1.5 shadow-xs text-xs font-extrabold active:scale-95 whitespace-nowrap cursor-pointer"
+              >
+                <Flag className="w-3.5 h-3.5 fill-current" />
+                <span>{flagged[`q${currentStep}`] ? 'Flagged' : 'Flag'}</span>
+              </button>
+
+
+              {/* Back Button */}
+              <button
+                type="button"
+                onClick={prevStep}
+                disabled={
+                  isSkillTest
+                    ? (sswPhase === 1
+                      ? phase1Steps.indexOf(currentStepData) <= 0
+                      : phase2Steps.indexOf(currentStepData) <= 0)
+                    : (currentStep === 0 ||
+                      (getFirstStepForSection(activeSectionKey) !== null &&
+                        currentStep === getFirstStepForSection(activeSectionKey)))
+                }
+                className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white px-3.5 py-2 sm:px-4 sm:py-1.5 rounded-lg flex items-center gap-1 disabled:opacity-40 shadow-xs text-xs font-extrabold active:scale-95 whitespace-nowrap cursor-pointer"
+              >
+                &lt; Back
+              </button>
+
+              {/* Next Button / Phase Transition / Submit Button */}
+              {(() => {
+                if (isSkillTest) {
+                  if (sswPhase === 1 && phase2Steps.length > 0) {
+                    const isLastInPhase1 = phase1Steps.indexOf(currentStepData) === phase1Steps.length - 1;
+                    return (
+                      <button
+                        type="button"
+                        onClick={nextStep}
+                        className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white px-4 py-2 sm:px-5 sm:py-1.5 rounded-lg flex items-center gap-1 shadow-xs text-xs font-extrabold active:scale-95 whitespace-nowrap cursor-pointer"
+                      >
+                        <span>{isLastInPhase1 ? 'Next Sec >' : 'Next >'}</span>
+                      </button>
+                    );
+                  } else {
+                    // In Phase 2 (or only 1 phase total in SSW)
+                    const isLastInPhase2 =
+                      currentStep === totalSteps ||
+                      (phase2Steps.length > 0 && phase2Steps.indexOf(currentStepData) === phase2Steps.length - 1);
+
+                    if (!isLastInPhase2) {
+                      return (
+                        <button
+                          type="button"
+                          onClick={nextStep}
+                          className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white px-4 py-2 sm:px-5 sm:py-1.5 rounded-lg flex items-center gap-1 shadow-xs text-xs font-extrabold active:scale-95 whitespace-nowrap cursor-pointer"
+                        >
+                          <span>Next &gt;</span>
+                        </button>
+                      );
+                    } else {
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => setShowUnansweredModal(true)}
+                          className="bg-[#F59E0B] hover:bg-[#D97706] text-black font-black px-4 py-2 sm:px-5 sm:py-1.5 rounded-lg flex items-center gap-1 shadow-xs text-xs active:scale-95 whitespace-nowrap cursor-pointer"
+                        >
+                          Finish &gt;
+                        </button>
+                      );
+                    }
+                  }
+                }
+
+                // JFT logic (100% UNTOUCHED):
+                return (
+                  <>
+                    {currentStep < totalSteps && (
+                      <button
+                        type="button"
+                        onClick={nextStep}
+                        className="bg-[#6B9E2B] hover:bg-[#5A8226] text-white px-4 py-2 sm:px-5 sm:py-1.5 rounded-lg flex items-center gap-1 shadow-xs text-xs font-extrabold active:scale-95 whitespace-nowrap cursor-pointer"
+                      >
+                        <span>
+                          {currentStep === 0
+                            ? 'Start Exam >'
+                            : currentStep === getLastStepForSection(activeSectionKey)
+                              ? 'Finish Sec >'
+                              : 'Next >'}
+                        </span>
+                      </button>
+                    )}
+
+                    {currentStep === totalSteps && (
+                      <button
+                        type="button"
+                        onClick={() => setShowUnansweredModal(true)}
+                        className="bg-[#F59E0B] hover:bg-[#D97706] text-black font-black px-4 py-2 sm:px-5 sm:py-1.5 rounded-lg flex items-center gap-1 shadow-xs text-xs active:scale-95 whitespace-nowrap cursor-pointer"
+                      >
+                        Finish &gt;
+                      </button>
+                    )}
+                  </>
+                );
+              })()}
+            </div>
+          </footer>
+
+          {/* =========================================================================
+           MULTI-LANGUAGE TRANSLATION MODAL OVERLAY (10 LANGUAGES)
+           ========================================================================= */}
+          {showLanguageModal && (
+            <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-2 sm:p-4 bg-black/60 animate-fade-in">
+              <div className="bg-white max-w-2xl sm:max-w-3xl w-full border-2 border-black shadow-2xl overflow-hidden font-sans text-slate-900">
+                {/* Modal Black Title Bar */}
+                <div className="bg-black text-white px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between select-none">
+                  <h3 className="text-xs sm:text-sm font-bold tracking-wide">Your Language Instructions</h3>
+                  <button
+                    type="button"
+                    onClick={() => setShowLanguageModal(false)}
+                    className="text-white hover:text-amber-300 font-bold text-base px-2 py-0.5 cursor-pointer"
+                  >
+                    ✖
+                  </button>
+                </div>
+
+                {/* Multi-Language Translation Table */}
+                <div className="p-0 overflow-x-auto max-h-[75vh]">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <tbody>
+                      {LANGUAGES_LIST.map((langItem) => {
+                        const text =
+                          currentQuestionTranslations[langItem.key] ||
+                          (langItem.altKey && currentQuestionTranslations[langItem.altKey]) ||
+                          '—';
+                        return (
+                          <tr key={langItem.key} className="border-b border-slate-300 hover:bg-slate-50">
+                            <td className="w-28 sm:w-40 p-2 sm:p-3 font-bold text-slate-900 bg-slate-100 border-r border-slate-300 align-top">
+                              {langItem.label}
+                            </td>
+                            <td className="p-2 sm:p-3 text-slate-800 leading-relaxed align-top">{text}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Footer Close Action */}
+                <div className="p-2.5 sm:p-3 bg-slate-100 border-t border-slate-300 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setShowLanguageModal(false)}
+                    className="bg-black hover:bg-slate-800 text-white text-xs font-bold px-4 py-1.5 sm:px-5 sm:py-2 rounded cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* =========================================================================
+           SSW PHASE 1 -> PHASE 2 TRANSITION CONFIRMATION MODAL
+           ========================================================================= */}
+          {showPhaseTransitionModal && (
+            <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-3 sm:p-4 bg-black/60 animate-fade-in backdrop-blur-xs">
+              <div className="bg-white max-w-lg w-full rounded-xl shadow-2xl border border-slate-300 overflow-hidden font-sans">
+                {/* Modal Header */}
+                <div className="bg-[#466928] text-white px-5 py-3 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <AlertTriangle className="w-5 h-5 text-amber-300" />
+                    <h3 className="text-sm sm:text-base font-extrabold tracking-wide">
+                      セクション終了の確認 (Section 1 Completion)
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowPhaseTransitionModal(false)}
+                    className="text-white hover:text-amber-200 font-bold text-lg leading-none cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                {/* Modal Body */}
+                <div className="p-5 sm:p-6 space-y-4 text-slate-800">
+                  <div className="space-y-2">
+                    <h4 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
+                      第1部（音声・入力試験）を終了し、<br className="hidden sm:inline" />第2部（専門・実技試験）へ進みますか？
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Are you sure you want to complete Section 1 (Audio &amp; Typing) and proceed to Section 2 (Practical Knowledge)?
+                    </p>
+                  </div>
+
+                  {/* Status Banner */}
+                  <div className={`p-3.5 rounded-lg border text-xs sm:text-sm font-semibold flex items-center gap-3 ${phase1UnansweredCount > 0
+                      ? 'bg-amber-50 border-amber-300 text-amber-900'
+                      : 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                    }`}>
+                    {phase1UnansweredCount > 0 ? (
+                      <>
+                        <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0" />
+                        <div>
+                          <span>第1部の未解答問題が </span>
+                          <strong className="text-amber-700 font-black">{phase1UnansweredCount}問</strong>
+                          <span> あります。（解答済み: {phase1AnsweredCount}/{phase1TotalQuestions}問）</span>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <span className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center font-black text-xs flex-shrink-0">✓</span>
+                        <div>
+                          <span>第1部のすべての問題（全</span>
+                          <strong className="text-emerald-700 font-black">{phase1TotalQuestions}問</strong>
+                          <span>）に解答済みです。</span>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Warning Notice */}
+                  <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800 space-y-1">
+                    <p className="font-bold flex items-center gap-1.5 text-rose-900">
+                      <Lock className="w-3.5 h-3.5 text-rose-600" />
+                      <span>重要：次のセクションへ進んだ後の制限</span>
+                    </p>
+                    <p className="leading-relaxed">
+                      次のセクションへ進むと、第1部の問題に戻って確認や解答の変更を行うことはできません。
+                      (Once you advance to Section 2, you cannot return to Section 1.)
+                    </p>
+                  </div>
+                </div>
+
+                {/* Modal Actions */}
+                <div className="px-5 py-3.5 bg-slate-100 border-t border-slate-200 flex flex-col sm:flex-row gap-2 sm:gap-3 justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setShowPhaseTransitionModal(false)}
+                    className="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm rounded-lg border border-slate-300 transition-all cursor-pointer shadow-xs"
+                  >
+                    前の画面に戻る (Return to Review)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={proceedToPhase2}
+                    className="w-full sm:w-auto px-5 py-2.5 bg-[#6B9E2B] hover:bg-[#5A8226] text-white font-extrabold text-xs sm:text-sm rounded-lg transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
+                  >
+                    <span>次のセクションへ進む (Proceed to Section 2)</span>
+                    <span>&gt;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* =========================================================================
+           UNANSWERED QUESTIONS ALERT MODAL
+           ========================================================================= */}
+          {showUnansweredModal && (
+            <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-3 sm:p-4 bg-black/50 animate-fade-in">
+              <div className="bg-white max-w-md w-full p-4 sm:p-6 space-y-3 sm:space-y-4 shadow-2xl border border-slate-400 font-sans">
+                <div className="space-y-1.5 sm:space-y-2">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">Finish Exam &amp; Submit</h3>
+                  {totalQuestions - answeredCount > 0 ? (
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      You have{' '}
+                      <span className="font-bold text-red-600">{totalQuestions - answeredCount}</span>{' '}
+                      unanswered question(s) remaining out of{' '}
+                      <span className="font-bold">{totalQuestions}</span> total questions. Do you want to finish and submit your exam results now?
+                    </p>
+                  ) : (
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      You have answered all <span className="font-bold text-emerald-600">{totalQuestions}</span> questions! Are you sure you want to finish and submit your exam results now?
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex gap-2 sm:gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowUnansweredModal(false)}
+                    className="flex-1 py-2 bg-slate-200 text-slate-800 font-bold text-xs hover:bg-slate-300 rounded cursor-pointer"
+                  >
+                    Return to Exam
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleManualSubmit}
+                    className="flex-1 py-2 bg-[#6B9E2B] text-white font-bold text-xs hover:bg-[#5A8226] rounded cursor-pointer"
+                  >
+                    Finish &amp; Submit
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Global Animated Evaluation Loading Overlay */}
+          <GlobalLoader
+            visible={Boolean(loadingOverlayText)}
+            title={loadingOverlayText || 'Evaluating Exam Results...'}
+            subtitle="Submitting your answers, calculating simulated practice scores and performance breakdown..."
+          />
+        </div>
+      </ExamSecurityGuard>
     </>
   );
 }

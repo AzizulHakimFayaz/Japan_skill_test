@@ -127,13 +127,13 @@ const COUNTRY_LOOKUP = {
     code: 'IN',
     name: 'India',
     flag: '🇮🇳',
-    accent: 'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-500/20 dark:text-orange-300 dark:border-orange-500/30',
+    accent: 'bg-theme-surface text-japan-red border-theme-border dark:bg-japan-red/20 dark:text-amber-400 dark:border-japan-red/30',
   },
   in: {
     code: 'IN',
     name: 'India',
     flag: 'IN',
-    accent: 'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-500/20 dark:text-orange-300 dark:border-orange-500/30',
+    accent: 'bg-theme-surface text-japan-red border-theme-border dark:bg-japan-red/20 dark:text-amber-400 dark:border-japan-red/30',
   },
 };
 
@@ -161,13 +161,13 @@ function getTierBadge(level) {
   if (level >= 15) {
     return {
       name: 'GRANDMASTER',
-      style: 'bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-950/80 dark:text-purple-300 dark:border-purple-500/50',
+      style: 'bg-theme-surface text-theme-ink border-theme-border dark:bg-slate-900/80 dark:text-theme-coral dark:border-theme-ink/50',
     };
   }
   if (level >= 10) {
     return {
       name: 'DIAMOND',
-      style: 'bg-cyan-100 text-cyan-800 border-cyan-200 dark:bg-cyan-950/80 dark:text-cyan-300 dark:border-cyan-500/50',
+      style: 'bg-theme-surface text-theme-ink border-theme-border dark:bg-slate-900/80 dark:text-theme-coral dark:border-theme-ink/50',
     };
   }
   if (level >= 6) {
@@ -276,7 +276,7 @@ export default function GameZoneRanksPage() {
   return (
     <div className="flex flex-col gap-4 sm:gap-6 max-w-5xl mx-auto pb-24 sm:pb-16 px-1 sm:px-0">
       {/* ── 1. Cyber Arcade Top Banner (Clean in Light, Cyber in Dark) ── */}
-      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-white dark:bg-gradient-to-br dark:from-[#0c1328] dark:via-[#090e1c] dark:to-[#060a14] border border-slate-200/90 dark:border-cyan-500/30 p-4 sm:p-7 shadow-xs dark:shadow-2xl transition-colors">
+      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-white dark:bg-gradient-to-br dark:from-[#0c1328] dark:via-[#090e1c] dark:to-[#060a14] border border-slate-200/90 dark:border-theme-ink/30 p-4 sm:p-7 shadow-xs dark:shadow-2xl transition-colors">
         {/* Glow Radiance */}
         <div className="absolute -top-12 -right-12 w-48 sm:w-64 h-48 sm:h-64 bg-amber-400/10 dark:bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute -bottom-10 -left-10 w-44 sm:w-60 h-44 sm:h-60 bg-rose-500/10 dark:bg-rose-600/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -287,7 +287,7 @@ export default function GameZoneRanksPage() {
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Link
                 href="/game-zone"
-                className="text-[11px] font-black text-slate-700 dark:text-cyan-400 hover:text-japan-red dark:hover:text-cyan-300 flex items-center gap-1 transition-colors px-2 py-1 rounded-lg bg-slate-100 dark:bg-cyan-950/60 border border-slate-200 dark:border-cyan-500/40"
+                className="text-[11px] font-black text-slate-700 dark:text-theme-coral hover:text-japan-red dark:hover:text-theme-coral flex items-center gap-1 transition-colors px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-theme-ink/40"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>ARCADE HUB</span>
@@ -301,7 +301,7 @@ export default function GameZoneRanksPage() {
             {/* Title with Japanese Arcade Vibe */}
             <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5 drop-shadow-xs">
               <Trophy className="w-7 h-7 sm:w-9 sm:h-9 text-amber-500 fill-amber-500/20 shrink-0 drop-shadow-[0_0_12px_rgba(251,191,36,0.6)]" />
-              <span className="bg-gradient-to-r from-slate-900 via-rose-700 to-amber-600 dark:from-amber-300 dark:via-rose-300 dark:to-cyan-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-slate-900 via-rose-700 to-amber-600 dark:from-amber-300 dark:via-rose-300 dark:to-japan-red bg-clip-text text-transparent">
                 HALL OF CHAMPIONS
               </span>
             </h1>
@@ -315,12 +315,12 @@ export default function GameZoneRanksPage() {
                 <Crown className="w-3.5 h-3.5" />
                 <span>{leaderboard[0]?.full_name || 'Champion'} #1</span>
               </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 text-[11px] font-black text-slate-800 dark:text-cyan-400">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 text-[11px] font-black text-slate-800 dark:text-theme-coral">
                 <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                 <span>{leaderboard[0]?.xp || 2450} Max XP</span>
               </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 text-[11px] font-black text-orange-600 dark:text-orange-400">
-                <Flame className="w-3.5 h-3.5 fill-orange-500 text-orange-500" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 text-[11px] font-black text-japan-red dark:text-amber-400">
+                <Flame className="w-3.5 h-3.5 fill-orange-500 text-japan-red" />
                 <span>{leaderboard[0]?.streak || 14}d Streak</span>
               </div>
             </div>
@@ -340,7 +340,7 @@ export default function GameZoneRanksPage() {
       </div>
 
       {/* ── 2. Top 3 Championship Podium (Dual Theme Compatible) ── */}
-      <div className="relative rounded-2xl sm:rounded-3xl bg-white dark:bg-gradient-to-b dark:from-[#0b1226] dark:via-[#080d1d] dark:to-[#050811] border border-slate-200/90 dark:border-cyan-500/25 p-3.5 sm:p-6 shadow-xs dark:shadow-xl overflow-hidden transition-colors">
+      <div className="relative rounded-2xl sm:rounded-3xl bg-white dark:bg-gradient-to-b dark:from-[#0b1226] dark:via-[#080d1d] dark:to-[#050811] border border-slate-200/90 dark:border-theme-ink/25 p-3.5 sm:p-6 shadow-xs dark:shadow-xl overflow-hidden transition-colors">
         {/* Neon Stage Spotlight */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 sm:w-96 h-28 bg-amber-400/10 dark:bg-amber-400/15 rounded-full blur-2xl pointer-events-none"></div>
 
@@ -359,10 +359,10 @@ export default function GameZoneRanksPage() {
             <div className="flex flex-col items-center text-center">
               {/* Badge & Avatar */}
               <div className="mb-1.5 flex flex-col items-center">
-                <span className="text-[11px] sm:text-xs font-black text-slate-600 dark:text-cyan-300 mb-1">
+                <span className="text-[11px] sm:text-xs font-black text-slate-600 dark:text-theme-coral mb-1">
                   #2
                 </span>
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-slate-200 via-slate-300 to-slate-400 dark:from-slate-300 dark:via-cyan-200 dark:to-slate-400 p-0.5 shadow-md shadow-slate-300/30 dark:shadow-cyan-500/20 flex items-center justify-center">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-slate-200 via-slate-300 to-slate-400 dark:from-slate-300 dark:via-theme-wash dark:to-slate-400 p-0.5 shadow-md shadow-slate-300/30 dark:shadow-slate-900/20 flex items-center justify-center">
                   <div className="w-full h-full rounded-[14px] bg-slate-50 dark:bg-[#0c1429] flex items-center justify-center text-base sm:text-xl font-black">
                     🥈
                   </div>
@@ -383,22 +383,22 @@ export default function GameZoneRanksPage() {
                 </p>
 
                 <div className="mt-1 flex items-center justify-center gap-1 flex-wrap">
-                  <span className="px-1.5 py-0.2 rounded-md bg-slate-100 dark:bg-cyan-950/80 border border-slate-200 dark:border-cyan-500/40 text-slate-700 dark:text-cyan-300 text-[9px] font-black">
+                  <span className="px-1.5 py-0.2 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-theme-ink/40 text-slate-700 dark:text-theme-coral text-[9px] font-black">
                     Lv. {top3[1].level}
                   </span>
                   <span className="text-amber-600 dark:text-amber-400 font-black text-[10px] sm:text-xs">
                     {top3[1].xp} XP
                   </span>
                 </div>
-                <div className="text-[9px] text-orange-600 dark:text-orange-400 font-bold mt-0.5">
+                <div className="text-[9px] text-japan-red dark:text-amber-400 font-bold mt-0.5">
                   🔥 {top3[1].streak}d
                 </div>
               </div>
 
               {/* Pedestal Base */}
-              <div className="w-full h-16 sm:h-24 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-slate-200 via-slate-100 to-white dark:from-cyan-950/70 dark:via-slate-900 dark:to-[#050811] border-t-2 border-x border-slate-300 dark:border-cyan-400/60 flex flex-col items-center justify-center shadow-xs">
-                <span className="text-xl sm:text-3xl font-black text-slate-500 dark:text-cyan-300/70">2</span>
-                <span className="text-[8px] sm:text-[9px] font-black text-slate-700 dark:text-cyan-400 uppercase tracking-widest">
+              <div className="w-full h-16 sm:h-24 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-slate-200 via-slate-100 to-white dark:from-slate-900/70 dark:via-slate-900 dark:to-[#050811] border-t-2 border-x border-slate-300 dark:border-theme-ink/60 flex flex-col items-center justify-center shadow-xs">
+                <span className="text-xl sm:text-3xl font-black text-slate-500 dark:text-theme-coral/70">2</span>
+                <span className="text-[8px] sm:text-[9px] font-black text-slate-700 dark:text-theme-coral uppercase tracking-widest">
                   SILVER
                 </span>
               </div>
@@ -445,7 +445,7 @@ export default function GameZoneRanksPage() {
                     ⚡ {top3[0].xp} XP
                   </span>
                 </div>
-                <div className="text-[9px] text-orange-600 dark:text-orange-400 font-black mt-0.5 flex items-center justify-center gap-1">
+                <div className="text-[9px] text-japan-red dark:text-amber-400 font-black mt-0.5 flex items-center justify-center gap-1">
                   <span>🔥 {top3[0].streak}d</span>
                   <span>•</span>
                   <span>✅ {top3[0].mastered}w</span>
@@ -467,11 +467,11 @@ export default function GameZoneRanksPage() {
             <div className="flex flex-col items-center text-center">
               {/* Badge & Avatar */}
               <div className="mb-1.5 flex flex-col items-center">
-                <span className="text-[11px] sm:text-xs font-black text-orange-600 dark:text-orange-400 mb-1">
+                <span className="text-[11px] sm:text-xs font-black text-japan-red dark:text-amber-400 mb-1">
                   #3
                 </span>
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-400 to-amber-600 dark:from-amber-600 dark:via-orange-500 dark:to-amber-700 p-0.5 shadow-md shadow-orange-300/30 dark:shadow-orange-500/20 flex items-center justify-center">
-                  <div className="w-full h-full rounded-[14px] bg-orange-50 dark:bg-[#0c1429] flex items-center justify-center text-base sm:text-xl font-black">
+                  <div className="w-full h-full rounded-[14px] bg-theme-surface dark:bg-[#0c1429] flex items-center justify-center text-base sm:text-xl font-black">
                     🥉
                   </div>
                 </div>
@@ -491,22 +491,22 @@ export default function GameZoneRanksPage() {
                 </p>
 
                 <div className="mt-1 flex items-center justify-center gap-1 flex-wrap">
-                  <span className="px-1.5 py-0.2 rounded-md bg-orange-50 dark:bg-orange-950/80 border border-orange-200 dark:border-orange-500/40 text-orange-700 dark:text-orange-300 text-[9px] font-black">
+                  <span className="px-1.5 py-0.2 rounded-md bg-theme-surface dark:bg-orange-950/80 border border-theme-border dark:border-japan-red/40 text-japan-red dark:text-amber-400 text-[9px] font-black">
                     Lv. {top3[2].level}
                   </span>
                   <span className="text-amber-600 dark:text-amber-400 font-black text-[10px] sm:text-xs">
                     {top3[2].xp} XP
                   </span>
                 </div>
-                <div className="text-[9px] text-orange-600 dark:text-orange-400 font-bold mt-0.5">
+                <div className="text-[9px] text-japan-red dark:text-amber-400 font-bold mt-0.5">
                   🔥 {top3[2].streak}d
                 </div>
               </div>
 
               {/* Pedestal Base */}
-              <div className="w-full h-12 sm:h-20 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-orange-200/90 via-orange-100 to-orange-50 dark:from-orange-950/70 dark:via-slate-900 dark:to-[#050811] border-t-2 border-x border-orange-300 dark:border-orange-500/60 flex flex-col items-center justify-center shadow-xs">
-                <span className="text-xl sm:text-3xl font-black text-orange-600 dark:text-orange-400/70">3</span>
-                <span className="text-[8px] sm:text-[9px] font-black text-orange-800 dark:text-orange-400 uppercase tracking-widest">
+              <div className="w-full h-12 sm:h-20 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-orange-200/90 via-orange-100 to-orange-50 dark:from-orange-950/70 dark:via-slate-900 dark:to-[#050811] border-t-2 border-x border-theme-border dark:border-japan-red/60 flex flex-col items-center justify-center shadow-xs">
+                <span className="text-xl sm:text-3xl font-black text-japan-red dark:text-amber-400/70">3</span>
+                <span className="text-[8px] sm:text-[9px] font-black text-orange-800 dark:text-amber-400 uppercase tracking-widest">
                   BRONZE
                 </span>
               </div>
@@ -516,7 +516,7 @@ export default function GameZoneRanksPage() {
       </div>
 
       {/* ── 3. Candidate Arena Status Bar (Integrated Theme) ── */}
-      <div className="rounded-2xl bg-white dark:bg-gradient-to-r dark:from-[#0d162e] dark:via-[#091024] dark:to-[#0c1630] border border-slate-200/90 dark:border-cyan-500/35 p-3 sm:p-4 shadow-xs dark:shadow-xl flex items-center justify-between gap-2.5 transition-colors">
+      <div className="rounded-2xl bg-white dark:bg-gradient-to-r dark:from-[#0d162e] dark:via-[#091024] dark:to-[#0c1630] border border-slate-200/90 dark:border-theme-ink/35 p-3 sm:p-4 shadow-xs dark:shadow-xl flex items-center justify-between gap-2.5 transition-colors">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-amber-400 to-yellow-500 text-slate-950 font-black text-sm sm:text-base flex items-center justify-center shadow-md shadow-amber-500/20 shrink-0">
             🎮
@@ -553,7 +553,7 @@ export default function GameZoneRanksPage() {
       {/* ── 4. League Filters & Instant Search ── */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
         {/* League Mode Tabs */}
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-[#0b1124] rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-[#0b1124] rounded-2xl border border-slate-200/80 dark:border-theme-ink/20 overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('all')}
             className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
@@ -569,7 +569,7 @@ export default function GameZoneRanksPage() {
             onClick={() => setActiveTab('streak')}
             className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
               activeTab === 'streak'
-                ? 'bg-orange-500 text-white shadow-xs'
+                ? 'bg-japan-red text-white shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -597,7 +597,7 @@ export default function GameZoneRanksPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search candidate or country..."
-            className="w-full pl-8.5 pr-3 py-1.5 sm:py-2 rounded-xl bg-white dark:bg-[#0b1124] border border-slate-200 dark:border-cyan-500/20 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-japan-red dark:focus:border-cyan-400 transition-colors"
+            className="w-full pl-8.5 pr-3 py-1.5 sm:py-2 rounded-xl bg-white dark:bg-[#0b1124] border border-slate-200 dark:border-theme-ink/20 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-japan-red dark:focus:border-theme-ink transition-colors"
           />
         </div>
       </div>
@@ -609,7 +609,7 @@ export default function GameZoneRanksPage() {
             <Medal className="w-4 h-4 text-amber-500" />
             <span>Leaderboard Standings ({processedList.length})</span>
           </span>
-          <span className="text-[11px] text-japan-red dark:text-cyan-400 font-bold">Auto-Ranked</span>
+          <span className="text-[11px] text-japan-red dark:text-theme-coral font-bold">Auto-Ranked</span>
         </div>
 
         {/* Player Gaming Cards */}
@@ -627,12 +627,12 @@ export default function GameZoneRanksPage() {
               player.displayRank === 1
                 ? 'border-amber-300 bg-gradient-to-r from-amber-50/80 via-white to-white dark:border-amber-400/60 dark:bg-gradient-to-r dark:from-amber-500/15 dark:via-[#0d162e] dark:to-[#070b14] shadow-xs'
                 : player.displayRank === 2
-                ? 'border-slate-300 bg-gradient-to-r from-slate-50 via-white to-white dark:border-cyan-400/50 dark:bg-gradient-to-r dark:from-cyan-500/15 dark:via-[#0d162e] dark:to-[#070b14] shadow-xs'
+                ? 'border-slate-300 bg-gradient-to-r from-slate-50 via-white to-white dark:border-theme-ink/50 dark:bg-gradient-to-r dark:from-theme-ink/15 dark:via-[#0d162e] dark:to-[#070b14] shadow-xs'
                 : player.displayRank === 3
-                ? 'border-orange-200 bg-gradient-to-r from-orange-50/60 via-white to-white dark:border-orange-500/50 dark:bg-gradient-to-r dark:from-orange-500/15 dark:via-[#0d162e] dark:to-[#070b14] shadow-xs'
+                ? 'border-theme-border bg-gradient-to-r from-orange-50/60 via-white to-white dark:border-japan-red/50 dark:bg-gradient-to-r dark:from-japan-red/15 dark:via-[#0d162e] dark:to-[#070b14] shadow-xs'
                 : isMe
-                ? 'border-rose-400 bg-rose-50/40 dark:border-cyan-400/70 dark:bg-[#0d1836]'
-                : 'border-slate-200/90 bg-white hover:border-slate-300 dark:border-slate-800/80 dark:bg-[#0a0f20] dark:hover:border-cyan-500/40 dark:hover:bg-[#0d142c] shadow-xs';
+                ? 'border-rose-400 bg-rose-50/40 dark:border-theme-ink/70 dark:bg-[#0d1836]'
+                : 'border-slate-200/90 bg-white hover:border-slate-300 dark:border-slate-800/80 dark:bg-[#0a0f20] dark:hover:border-theme-ink/40 dark:hover:bg-[#0d142c] shadow-xs';
 
             return (
               <div
@@ -672,7 +672,7 @@ export default function GameZoneRanksPage() {
                           {player.full_name}
                         </span>
                         {isMe && (
-                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-japan-red text-white dark:bg-cyan-400 dark:text-slate-950 shrink-0 shadow-xs">
+                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-japan-red text-white dark:bg-theme-ink dark:text-slate-950 shrink-0 shadow-xs">
                             YOU
                           </span>
                         )}
@@ -714,8 +714,8 @@ export default function GameZoneRanksPage() {
                     </span>
 
                     {/* Daily Streak */}
-                    <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-orange-50 dark:bg-orange-950/60 border border-orange-200 dark:border-orange-500/40 text-orange-600 dark:text-orange-400 text-[10px] font-black">
-                      <Flame className="w-3 h-3 fill-orange-500 text-orange-500" />
+                    <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-theme-surface dark:bg-orange-950/60 border border-theme-border dark:border-japan-red/40 text-japan-red dark:text-amber-400 text-[10px] font-black">
+                      <Flame className="w-3 h-3 fill-orange-500 text-japan-red" />
                       <span>{player.streak}d</span>
                     </span>
 

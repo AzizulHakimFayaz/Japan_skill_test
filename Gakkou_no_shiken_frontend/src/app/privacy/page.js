@@ -162,7 +162,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="bg-white dark:bg-slate-900/80 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 space-y-2 shadow-xs">
-          <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
+          <div className="w-9 h-9 rounded-xl bg-theme-surface dark:bg-slate-900/60 text-theme-ink dark:text-theme-coral flex items-center justify-center font-bold">
             <UserCheck className="w-4 h-4" />
           </div>
           <strong className="text-sm font-bold text-slate-900 dark:text-white block">You Own Your Data</strong>

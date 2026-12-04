@@ -229,7 +229,7 @@ export default function SentenceBuilderPage() {
       {/* 1. Header Bar */}
       <div className="bg-white dark:bg-[#0c1222] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-500 via-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-500 via-theme-ink to-japan-red text-white flex items-center justify-center shadow-md shadow-slate-900/20">
             <BookOpen className="w-6 h-6" />
           </div>
           <div>
@@ -287,7 +287,7 @@ export default function SentenceBuilderPage() {
           {/* Progress Bar */}
           <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-300"
+              className="h-full bg-gradient-to-r from-blue-500 to-japan-red transition-all duration-300"
               style={{
                 width: `${((currentIndex + 1) / SENTENCE_DATA.length) * 100}%`,
               }}
@@ -316,7 +316,7 @@ export default function SentenceBuilderPage() {
                 : feedback === 'wrong'
                 ? 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/20'
                 : activeSlot.length > 0
-                ? 'border-indigo-400/80 bg-indigo-50/20 dark:bg-indigo-950/10'
+                ? 'border-theme-ink/80 bg-theme-surface/20 dark:bg-slate-900/10'
                 : 'border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/30'
             }`}
           >
@@ -329,7 +329,7 @@ export default function SentenceBuilderPage() {
                 <button
                   key={tile.id}
                   onClick={() => handleRemoveTile(tile)}
-                  className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-base sm:text-lg shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                  className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-japan-red text-white font-black text-base sm:text-lg shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 >
                   {tile.text}
                 </button>
@@ -376,7 +376,7 @@ export default function SentenceBuilderPage() {
             disabled={activeSlot.length === 0 || feedback !== null}
             className={`w-full py-4 rounded-2xl text-white font-black text-base shadow-lg transition-all flex items-center justify-center gap-2 ${
               activeSlot.length > 0
-                ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:scale-[1.01] active:scale-[0.99] cursor-pointer'
+                ? 'bg-gradient-to-r from-blue-600 via-theme-ink to-japan-red hover:scale-[1.01] active:scale-[0.99] cursor-pointer'
                 : 'bg-slate-300 dark:bg-slate-800 text-slate-400 cursor-not-allowed opacity-60'
             }`}
           >
@@ -402,7 +402,7 @@ export default function SentenceBuilderPage() {
           </div>
           <button
             onClick={restartGame}
-            className="w-full max-w-sm py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-sm shadow-md flex items-center justify-center gap-2"
+            className="w-full max-w-sm py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-japan-red text-white font-black text-sm shadow-md flex items-center justify-center gap-2"
           >
             <RotateCw className="w-4 h-4" />
             <span>TRY AGAIN</span>
@@ -413,7 +413,7 @@ export default function SentenceBuilderPage() {
       {/* 4. Won View */}
       {gameState === 'won' && (
         <div className="bg-white dark:bg-[#0c1222] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 sm:p-10 shadow-lg text-center flex flex-col items-center justify-center gap-6">
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-blue-500 via-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-xl shadow-indigo-500/25">
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-blue-500 via-theme-ink to-japan-red text-white flex items-center justify-center shadow-xl shadow-slate-900/25">
             <Trophy className="w-10 h-10" />
           </div>
           <div>
@@ -432,14 +432,14 @@ export default function SentenceBuilderPage() {
             </div>
             <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
               <p className="text-[10px] font-extrabold text-slate-400 uppercase">XP Awarded</p>
-              <p className="text-2xl font-black text-indigo-500">+{earnedXP} XP</p>
+              <p className="text-2xl font-black text-theme-ink">+{earnedXP} XP</p>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-md">
             <button
               onClick={restartGame}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-sm shadow-md flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-japan-red text-white font-black text-sm shadow-md flex items-center justify-center gap-2"
             >
               <RotateCw className="w-4 h-4" />
               <span>PLAY AGAIN</span>
@@ -459,7 +459,7 @@ export default function SentenceBuilderPage() {
       {showGuestModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
           <div className="bg-white dark:bg-[#0c1222] border border-blue-500/30 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-indigo-500/25">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-500 to-japan-red text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-slate-900/25">
               <Trophy className="w-8 h-8" />
             </div>
 
@@ -467,7 +467,7 @@ export default function SentenceBuilderPage() {
               Save Your {score} Grammar Points!
             </h3>
             <p className="text-xs sm:text-sm text-center text-slate-600 dark:text-slate-400 mb-6 font-medium leading-relaxed">
-              You earned <span className="font-extrabold text-indigo-500">+{earnedXP} XP</span>! Log in
+              You earned <span className="font-extrabold text-theme-ink">+{earnedXP} XP</span>! Log in
               or register to record your grammar streak and rank on the national Top 3 podium.
             </p>
 

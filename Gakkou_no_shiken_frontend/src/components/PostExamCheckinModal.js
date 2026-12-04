@@ -165,7 +165,7 @@ export default function PostExamCheckinModal({ user, summary, onClose, onComplet
                   className="w-20 h-20 rounded-full object-cover border-3 border-amber-400 shadow-lg"
                 />
               ) : (
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#2C687B] to-slate-900 text-white text-xl font-black flex items-center justify-center border-3 border-amber-400">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-theme-ink to-slate-900 text-white text-xl font-black flex items-center justify-center border-3 border-amber-400">
                   {displayName.slice(0, 2).toUpperCase()}
                 </div>
               )}
@@ -187,7 +187,7 @@ export default function PostExamCheckinModal({ user, summary, onClose, onComplet
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 via-[#152538] to-[#2C687B] text-white text-left space-y-2">
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 via-[#152538] to-theme-ink text-white text-left space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-teal-200">{alumniCard.exam_cohort_label}</span>
                 <span className="font-black text-amber-300">{alumniCard.final_points?.toLocaleString()} pts</span>
@@ -226,7 +226,7 @@ export default function PostExamCheckinModal({ user, summary, onClose, onComplet
         ) : extendedInfo ? (
           /* Success View 2: Extended Exam Date */
           <div className="p-6 text-center space-y-4">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-[#2C687B] dark:text-[#8CC7C4] flex items-center justify-center">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-theme-ink dark:text-theme-coral flex items-center justify-center">
               <Calendar className="w-8 h-8" />
             </div>
             <div>
@@ -265,19 +265,19 @@ export default function PostExamCheckinModal({ user, summary, onClose, onComplet
                     <img
                       src={avatarSrc}
                       alt={displayName}
-                      className="w-14 h-14 rounded-full object-cover border-2 border-[#2C687B] shadow-sm"
+                      className="w-14 h-14 rounded-full object-cover border-2 border-theme-ink shadow-sm"
                     />
                   ) : (
-                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#2C687B] to-slate-900 text-white font-black text-base flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-theme-ink to-slate-900 text-white font-black text-base flex items-center justify-center">
                       {displayName.slice(0, 2).toUpperCase()}
                     </div>
                   )}
-                  <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#2C687B] text-white border-2 border-white dark:border-[#0c1222] flex items-center justify-center">
+                  <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-theme-ink text-white border-2 border-white dark:border-[#0c1222] flex items-center justify-center">
                     <GraduationCap className="w-3.5 h-3.5" />
                   </span>
                 </div>
                 <div className="min-w-0 pr-6">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
                     Post-Exam Check-In ({examDateLabel})
                   </div>
                   <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-tight">
@@ -313,7 +313,7 @@ export default function PostExamCheckinModal({ user, summary, onClose, onComplet
                   }}
                   className={`py-2 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${
                     mode === 'extend'
-                      ? 'bg-[#2C687B] text-white border-[#2C687B] shadow-xs'
+                      ? 'bg-theme-ink text-white border-theme-ink shadow-xs'
                       : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                   }`}
                 >
@@ -482,7 +482,7 @@ export default function PostExamCheckinModal({ user, summary, onClose, onComplet
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#2C687B] hover:bg-[#215160] text-white text-xs font-extrabold cursor-pointer disabled:opacity-60"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-theme-ink hover:bg-[#215160] text-white text-xs font-extrabold cursor-pointer disabled:opacity-60"
                   >
                     {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Calendar className="w-4 h-4" />}
                     <span>Save New Exam Date &amp; Start New Season</span>
@@ -495,7 +495,7 @@ export default function PostExamCheckinModal({ user, summary, onClose, onComplet
                 <Link
                   href="/leaderboard?tab=hall_of_fame"
                   onClick={handleDismiss}
-                  className="font-bold text-[#2C687B] dark:text-[#8CC7C4] hover:underline inline-flex items-center gap-1"
+                  className="font-bold text-theme-ink dark:text-theme-coral hover:underline inline-flex items-center gap-1"
                 >
                   <Award className="w-3.5 h-3.5" /> View Hall of Fame
                 </Link>

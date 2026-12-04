@@ -106,7 +106,7 @@ export default function LearnTopicDetailPage({ params }) {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#060913] flex items-center justify-center p-6">
-        <div className="w-10 h-10 border-4 border-[#DB1A1A] border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-japan-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -114,9 +114,9 @@ export default function LearnTopicDetailPage({ params }) {
   if (!topic) {
     return (
       <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#060913] flex items-center justify-center p-6">
-        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-[#CBE5E3] p-8 text-center space-y-4">
+        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-theme-border p-8 text-center space-y-4">
           <h1 className="text-xl font-black">Topic Not Found</h1>
-          <Link href="/lessons" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#DB1A1A] text-white text-sm font-black">
+          <Link href="/lessons" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red text-white text-sm font-black">
             <ArrowLeft className="w-4 h-4" /> Back to Lessons Hub
           </Link>
         </div>
@@ -132,23 +132,23 @@ export default function LearnTopicDetailPage({ params }) {
     <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#060913] text-slate-900 dark:text-slate-100 pb-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 space-y-6">
         {/* Top Breadcrumb Header Card */}
-        <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 sm:p-8 shadow-xs space-y-4">
+        <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 sm:p-8 shadow-xs space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-            <Link href="/lessons" className="hover:text-[#DB1A1A] transition">
+            <Link href="/lessons" className="hover:text-japan-red transition">
               Learn Japanese
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <button
               type="button"
               onClick={() => setActivePartIdx(null)}
-              className="hover:text-[#DB1A1A] transition cursor-pointer font-extrabold text-slate-800 dark:text-slate-200"
+              className="hover:text-japan-red transition cursor-pointer font-extrabold text-slate-800 dark:text-slate-200"
             >
               {topic.title}
             </button>
             {currentLesson && (
               <>
                 <ChevronRight className="w-3.5 h-3.5" />
-                <span className="text-[#DB1A1A] truncate">
+                <span className="text-japan-red truncate">
                   {isDayCourse ? `Day ${currentLesson.part_number}` : `Part ${currentLesson.part_number}`}
                 </span>
               </>
@@ -166,15 +166,15 @@ export default function LearnTopicDetailPage({ params }) {
                   : `${lessons.length} ${lessons.length === 1 ? 'lesson' : 'lessons'}. Select a ${isDayCourse ? 'day' : 'part'} to start learning.`}
               </p>
             </div>
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] flex items-center justify-center text-2xl font-black text-[#2C687B] shrink-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-theme-surface dark:bg-slate-800 border border-theme-border flex items-center justify-center text-2xl font-black text-theme-ink shrink-0">
               {topic.icon_text || '日'}
             </div>
           </div>
 
           {/* 7-Language Switcher Bar */}
-          <div className="pt-3 border-t border-[#EAF4F4] dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-3 border-t border-theme-surface dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-              <Globe className="w-4 h-4 text-[#DB1A1A] shrink-0 mr-1" />
+              <Globe className="w-4 h-4 text-japan-red shrink-0 mr-1" />
               {STUDY_LANGUAGES.map((l) => (
                 <button
                   key={l.code}
@@ -183,7 +183,7 @@ export default function LearnTopicDetailPage({ params }) {
                   className={`px-2.5 py-1 rounded-xl text-[11px] font-extrabold transition cursor-pointer whitespace-nowrap border ${
                     lang === l.code
                       ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900'
-                      : 'bg-[#FFFFFF] dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700 hover:bg-[#EAF4F4]'
+                      : 'bg-[#FFFFFF] dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700 hover:bg-theme-surface'
                   }`}
                 >
                   {l.flag} {l.label}
@@ -195,9 +195,9 @@ export default function LearnTopicDetailPage({ params }) {
               <button
                 type="button"
                 onClick={() => setShowRomaji((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold cursor-pointer"
               >
-                {showRomaji ? <Eye className="w-3.5 h-3.5 text-[#DB1A1A]" /> : <EyeOff className="w-3.5 h-3.5" />}
+                {showRomaji ? <Eye className="w-3.5 h-3.5 text-japan-red" /> : <EyeOff className="w-3.5 h-3.5" />}
                 <span>Romaji</span>
               </button>
             )}
@@ -205,7 +205,7 @@ export default function LearnTopicDetailPage({ params }) {
 
           {/* 1-TAP HORIZONTAL PART/DAY SWITCHER (when inside a lesson) + QUICK TOPIC SWITCHER */}
           {currentLesson && lessons.length > 1 && (
-            <div className="pt-3 border-t border-[#EAF4F4] dark:border-slate-800 space-y-1.5">
+            <div className="pt-3 border-t border-theme-surface dark:border-slate-800 space-y-1.5">
               <div className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Switch {isDayCourse ? 'Day' : 'Part'} ({lessons.length})
               </div>
@@ -217,8 +217,8 @@ export default function LearnTopicDetailPage({ params }) {
                     onClick={() => setActivePartIdx(idx)}
                     className={`px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition whitespace-nowrap shrink-0 border cursor-pointer ${
                       idx === activePartIdx
-                        ? 'bg-[#DB1A1A] text-white border-[#DB1A1A]'
-                        : 'bg-[#FFFFFF] dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700 hover:bg-[#EAF4F4] dark:hover:bg-slate-700'
+                        ? 'bg-japan-red text-white border-japan-red'
+                        : 'bg-[#FFFFFF] dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700 hover:bg-theme-surface dark:hover:bg-slate-700'
                     }`}
                   >
                     {isDayCourse ? `Day ${l.part_number}` : `Part ${l.part_number}`}
@@ -229,7 +229,7 @@ export default function LearnTopicDetailPage({ params }) {
           )}
 
           {allTopics.length > 1 && (
-            <div className="pt-3 border-t border-[#EAF4F4] dark:border-slate-800 space-y-1.5">
+            <div className="pt-3 border-t border-theme-surface dark:border-slate-800 space-y-1.5">
               <div className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Jump to Another Topic
               </div>
@@ -241,7 +241,7 @@ export default function LearnTopicDetailPage({ params }) {
                     className={`px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition whitespace-nowrap shrink-0 border ${
                       t.slug === slug
                         ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
-                        : 'bg-[#FFFFFF]/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700 hover:bg-[#EAF4F4] dark:hover:bg-slate-700'
+                        : 'bg-[#FFFFFF]/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700 hover:bg-theme-surface dark:hover:bg-slate-700'
                     }`}
                   >
                     {t.icon_text} {t.title}
@@ -267,14 +267,14 @@ export default function LearnTopicDetailPage({ params }) {
                     setActivePartIdx(idx);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="w-full text-left group rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 hover:border-[#8CC7C4] hover:bg-[#FFFFFF]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition flex items-center justify-between gap-4 cursor-pointer"
+                  className="w-full text-left group rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 hover:border-theme-coral hover:bg-[#FFFFFF]/40 p-4 sm:p-5 shadow-2xs hover:shadow-md transition flex items-center justify-between gap-4 cursor-pointer"
                 >
                   <div className="flex items-center gap-4 min-w-0">
                     <div
                       className={`w-12 h-12 rounded-2xl flex flex-col items-center justify-center shrink-0 border ${
                         isDone
                           ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
-                          : 'bg-[#EAF4F4] dark:bg-slate-800 border-[#CBE5E3] text-[#2C687B] dark:text-[#8CC7C4]'
+                          : 'bg-theme-surface dark:bg-slate-800 border-theme-border text-theme-ink dark:text-theme-coral'
                       }`}
                     >
                       <span className="text-[9px] font-black uppercase leading-none">
@@ -285,7 +285,7 @@ export default function LearnTopicDetailPage({ params }) {
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] truncate">
+                        <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white group-hover:text-japan-red truncate">
                           {lesson.title}
                         </h2>
                         {isDone && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
@@ -300,7 +300,7 @@ export default function LearnTopicDetailPage({ params }) {
                     <span className="hidden sm:inline text-xs font-bold text-slate-500">
                       {lesson.word_count} items
                     </span>
-                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#DB1A1A] group-hover:translate-x-0.5 transition" />
+                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-japan-red group-hover:translate-x-0.5 transition" />
                   </div>
                 </button>
               );
@@ -319,14 +319,14 @@ export default function LearnTopicDetailPage({ params }) {
                 <button
                   type="button"
                   onClick={() => setActivePartIdx(null)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#CBE5E3] text-xs font-extrabold hover:bg-[#EAF4F4] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-theme-border text-xs font-extrabold hover:bg-theme-surface cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" /> All {lessons.length} {isDayCourse ? 'Days' : 'Parts'}
                 </button>
               ) : (
                 <Link
                   href="/lessons"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#CBE5E3] text-xs font-extrabold hover:bg-[#EAF4F4]"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-theme-border text-xs font-extrabold hover:bg-theme-surface"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" /> Back to Topics
                 </Link>
@@ -338,7 +338,7 @@ export default function LearnTopicDetailPage({ params }) {
                 className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer border ${
                   completedParts[currentLesson.part_number]
                     ? 'bg-emerald-600 text-white border-emerald-600'
-                    : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-[#CBE5E3] hover:border-emerald-500'
+                    : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-theme-border hover:border-emerald-500'
                 }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -356,7 +356,7 @@ export default function LearnTopicDetailPage({ params }) {
                 return (
                   <div
                     key={w.id}
-                    className="rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-4 flex items-start justify-between gap-3 shadow-2xs hover:border-[#8CC7C4] transition"
+                    className="rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-4 flex items-start justify-between gap-3 shadow-2xs hover:border-theme-coral transition"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex items-baseline gap-2 flex-wrap">
@@ -364,7 +364,7 @@ export default function LearnTopicDetailPage({ params }) {
                           {w.kanji}
                         </span>
                         {w.furigana && w.furigana !== w.kanji && (
-                          <span className="text-xs font-bold text-[#2C687B] dark:text-[#8CC7C4]">
+                          <span className="text-xs font-bold text-theme-ink dark:text-theme-coral">
                             ({w.furigana})
                           </span>
                         )}
@@ -386,8 +386,8 @@ export default function LearnTopicDetailPage({ params }) {
                       aria-label="Listen pronunciation"
                       className={`p-2.5 rounded-xl border shrink-0 transition cursor-pointer ${
                         speakingId === w.id
-                          ? 'bg-[#DB1A1A] text-white border-[#DB1A1A] animate-pulse'
-                          : 'bg-[#FFFFFF] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] border-[#CBE5E3] hover:bg-[#EAF4F4]'
+                          ? 'bg-japan-red text-white border-japan-red animate-pulse'
+                          : 'bg-[#FFFFFF] dark:bg-slate-800 text-theme-ink dark:text-theme-coral border-theme-border hover:bg-theme-surface'
                       }`}
                     >
                       <Volume2 className="w-4 h-4" />
@@ -407,7 +407,7 @@ export default function LearnTopicDetailPage({ params }) {
                     setActivePartIdx((i) => Math.max(0, i - 1));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-[#CBE5E3] text-xs font-black disabled:opacity-40 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-theme-border text-xs font-black disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" /> Previous {isDayCourse ? 'Day' : 'Part'}
                 </button>
@@ -418,7 +418,7 @@ export default function LearnTopicDetailPage({ params }) {
                     setActivePartIdx((i) => Math.min(lessons.length - 1, i + 1));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black disabled:opacity-40 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black disabled:opacity-40 cursor-pointer"
                 >
                   Next {isDayCourse ? 'Day' : 'Part'} <ChevronRight className="w-4 h-4" />
                 </button>

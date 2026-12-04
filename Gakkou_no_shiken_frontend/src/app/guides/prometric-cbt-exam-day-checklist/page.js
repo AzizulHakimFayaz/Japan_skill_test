@@ -175,7 +175,7 @@ export default function PrometricExamDayChecklistPage() {
               <span className="w-6 h-6 rounded-full bg-japan-red text-white flex items-center justify-center text-xs">3</span>
               <span>Biometric Security &amp; Locker Storage</span>
             </h3>
-            <span className="text-xs text-indigo-600 dark:text-indigo-400 font-bold">Check-in Desk</span>
+            <span className="text-xs text-theme-ink dark:text-theme-coral font-bold">Check-in Desk</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
             <div className="space-y-1">

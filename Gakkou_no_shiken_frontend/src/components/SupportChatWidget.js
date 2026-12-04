@@ -268,8 +268,8 @@ export default function SupportChatWidget() {
     if (threadStatus === 'resolved') {
       return {
         label: 'Resolved',
-        dot: 'bg-sky-400',
-        pill: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
+        dot: 'bg-theme-ink',
+        pill: 'bg-theme-ink/15 text-theme-ink dark:text-theme-coral border-theme-ink/30',
       };
     }
     return {
@@ -289,7 +289,7 @@ export default function SupportChatWidget() {
           type="button"
           onClick={handleOpenPopup}
           aria-label="Open Candidate Support Chat"
-          className="group relative flex items-center justify-center sm:gap-2 rounded-full bg-[#DB1A1A] hover:bg-[#B81515] text-white w-11 h-11 sm:w-auto sm:h-auto sm:px-4 sm:py-3 shadow-lg shadow-[#DB1A1A]/30 hover:scale-[1.03] active:scale-95 transition-all duration-200 border border-white/25 cursor-pointer"
+          className="group relative flex items-center justify-center sm:gap-2 rounded-full bg-japan-red hover:bg-japan-redhover text-white w-11 h-11 sm:w-auto sm:h-auto sm:px-4 sm:py-3 shadow-lg shadow-japan-red/30 hover:scale-[1.03] active:scale-95 transition-all duration-200 border border-white/25 cursor-pointer"
         >
           {/* Live Online Dot */}
           <span className="absolute -top-0.5 -left-0.5 sm:static flex h-2.5 w-2.5">
@@ -318,7 +318,7 @@ export default function SupportChatWidget() {
 
           {/* Unread Admin Reply Badge */}
           {unreadCount > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-[#2C687B] text-white font-black text-[10px] flex items-center justify-center shadow-lg ring-2 ring-white dark:ring-slate-900">
+            <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-theme-ink text-white font-black text-[10px] flex items-center justify-center shadow-lg ring-2 ring-white dark:ring-slate-900">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
@@ -338,7 +338,7 @@ export default function SupportChatWidget() {
         {/* Welcome Card & Quick-Help FAQ Chips */}
         <div className="rounded-2xl p-3.5 bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
           <div className="flex items-start gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#E11D48] to-[#9F1239] text-white flex items-center justify-center font-black text-xs shrink-0 shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-japan-red to-[#9F1239] text-white flex items-center justify-center font-black text-xs shrink-0 shadow-xs">
               校
             </div>
             <div className="min-w-0 flex-1">
@@ -371,8 +371,8 @@ export default function SupportChatWidget() {
                     onClick={() => setActiveFaqId(isSelected ? null : faq.id)}
                     className={`text-left text-[11px] font-semibold px-2.5 py-1.5 rounded-xl border transition-all ${
                       isSelected
-                        ? 'bg-[#E11D48] text-white border-[#E11D48] shadow-xs'
-                        : 'bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700 hover:border-[#E11D48]/50'
+                        ? 'bg-japan-red text-white border-japan-red shadow-xs'
+                        : 'bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700 hover:border-japan-red/50'
                     }`}
                   >
                     {faq.question}
@@ -392,7 +392,7 @@ export default function SupportChatWidget() {
         {/* Loading indicator */}
         {loadingHistory && messages.length === 0 && (
           <div className="py-8 text-center">
-            <div className="inline-block w-6 h-6 border-2 border-[#E11D48] border-t-transparent rounded-full animate-spin" />
+            <div className="inline-block w-6 h-6 border-2 border-japan-red border-t-transparent rounded-full animate-spin" />
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
               Loading your conversation history...
             </p>
@@ -450,7 +450,7 @@ export default function SupportChatWidget() {
                   <div
                     className={`${
                       isFullScreen ? 'max-w-[75%] sm:max-w-[65%]' : 'max-w-[85%]'
-                    } rounded-2xl rounded-br-xs px-3.5 py-2.5 bg-gradient-to-r from-[#E11D48] to-[#BE123C] text-white text-xs sm:text-[13px] leading-relaxed shadow-xs whitespace-pre-wrap break-words`}
+                    } rounded-2xl rounded-br-xs px-3.5 py-2.5 bg-gradient-to-r from-japan-red to-japan-redhover text-white text-xs sm:text-[13px] leading-relaxed shadow-xs whitespace-pre-wrap break-words`}
                   >
                     {msg.body}
                   </div>
@@ -458,7 +458,7 @@ export default function SupportChatWidget() {
               ) : (
                 <div className="flex flex-col items-start">
                   <div className="flex items-center gap-1.5 mb-1 px-1">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-sky-600 dark:text-sky-400">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-theme-ink dark:text-theme-coral">
                       🛡️ {msg.sender_name || 'Gakkou Support Team'}
                     </span>
                     <span className="text-[10px] text-slate-400 dark:text-slate-500">
@@ -468,7 +468,7 @@ export default function SupportChatWidget() {
                   <div
                     className={`${
                       isFullScreen ? 'max-w-[75%] sm:max-w-[65%]' : 'max-w-[85%]'
-                    } rounded-2xl rounded-bl-xs px-3.5 py-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-sky-200/80 dark:border-sky-500/30 text-xs sm:text-[13px] leading-relaxed shadow-xs whitespace-pre-wrap break-words`}
+                    } rounded-2xl rounded-bl-xs px-3.5 py-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-theme-border/80 dark:border-theme-ink/30 text-xs sm:text-[13px] leading-relaxed shadow-xs whitespace-pre-wrap break-words`}
                   >
                     {msg.body}
                   </div>
@@ -501,14 +501,14 @@ export default function SupportChatWidget() {
               <Link
                 href="/accounts/login"
                 onClick={handleClose}
-                className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-[#E11D48] to-[#BE123C] text-white font-extrabold text-xs shadow-xs hover:opacity-95 transition"
+                className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-japan-red to-japan-redhover text-white font-extrabold text-xs shadow-xs hover:opacity-95 transition"
               >
                 Sign In to Chat
               </Link>
               <Link
                 href="/accounts/signup"
                 onClick={handleClose}
-                className="py-2 px-3 rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs hover:border-[#E11D48] transition"
+                className="py-2 px-3 rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs hover:border-japan-red transition"
               >
                 Register
               </Link>
@@ -545,14 +545,14 @@ export default function SupportChatWidget() {
               onKeyDown={handleKeyDown}
               maxLength={1000}
               placeholder="Write your message to Gakkou Support... (Press Enter to send)"
-              className="w-full resize-none rounded-xl bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs sm:text-sm px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-[#E11D48] focus:ring-2 focus:ring-[#E11D48]/20 transition max-h-28"
+              className="w-full resize-none rounded-xl bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs sm:text-sm px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-japan-red focus:ring-2 focus:ring-japan-red/20 transition max-h-28"
             />
           </div>
 
           <button
             type="submit"
             disabled={sending || !inputText.trim()}
-            className="shrink-0 h-10 px-4 rounded-xl bg-gradient-to-r from-[#E11D48] to-[#BE123C] text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm hover:opacity-95 disabled:opacity-45 disabled:cursor-not-allowed transition"
+            className="shrink-0 h-10 px-4 rounded-xl bg-gradient-to-r from-japan-red to-japan-redhover text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm hover:opacity-95 disabled:opacity-45 disabled:cursor-not-allowed transition"
           >
             {sending ? (
               <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -576,7 +576,7 @@ export default function SupportChatWidget() {
               <button
                 type="button"
                 onClick={handleToggleFullscreen}
-                className="font-bold text-[#E11D48] dark:text-rose-400 hover:underline"
+                className="font-bold text-japan-red dark:text-rose-400 hover:underline"
               >
                 ⤢ Full Screen & History
               </button>
@@ -597,7 +597,7 @@ export default function SupportChatWidget() {
         {/* Popup Header */}
         <div className="px-4 py-3 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-white flex items-center justify-between border-b border-white/10">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-[#E11D48] to-[#9F1239] flex items-center justify-center font-black text-sm shadow-sm shrink-0">
+            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-japan-red to-[#9F1239] flex items-center justify-center font-black text-sm shadow-sm shrink-0">
               💬
               <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-900" />
             </div>
@@ -659,7 +659,7 @@ export default function SupportChatWidget() {
       {/* Full-Screen Top Navigation Bar */}
       <header className="h-16 px-4 sm:px-6 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E11D48] to-[#9F1239] text-white flex items-center justify-center font-black text-base shadow-sm shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-japan-red to-[#9F1239] text-white flex items-center justify-center font-black text-base shadow-sm shrink-0">
             校
           </div>
           <div className="min-w-0">
@@ -717,7 +717,7 @@ export default function SupportChatWidget() {
                 value={historySearch}
                 onChange={(e) => setHistorySearch(e.target.value)}
                 placeholder="Filter messages..."
-                className="w-full rounded-xl bg-slate-50 dark:bg-slate-800 text-xs px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-[#E11D48]"
+                className="w-full rounded-xl bg-slate-50 dark:bg-slate-800 text-xs px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-japan-red"
               />
               {historySearch && (
                 <button
@@ -748,7 +748,7 @@ export default function SupportChatWidget() {
             </div>
             <div className="flex items-center justify-between text-xs">
               <span className="text-slate-500 dark:text-slate-400">Status:</span>
-              <span className="font-bold text-[#E11D48] dark:text-rose-400">
+              <span className="font-bold text-japan-red dark:text-rose-400">
                 {statusBadgeInfo.label}
               </span>
             </div>
@@ -769,7 +769,7 @@ export default function SupportChatWidget() {
                   key={idx}
                   type="button"
                   onClick={() => setInputText(template)}
-                  className="w-full text-left text-xs p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-[#E11D48] text-slate-700 dark:text-slate-200 transition"
+                  className="w-full text-left text-xs p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-japan-red text-slate-700 dark:text-slate-200 transition"
                 >
                   “{template}”
                 </button>
@@ -787,7 +787,7 @@ export default function SupportChatWidget() {
               value={historySearch}
               onChange={(e) => setHistorySearch(e.target.value)}
               placeholder="🔍 Search your conversation history..."
-              className="w-full rounded-xl bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-[#E11D48]"
+              className="w-full rounded-xl bg-slate-50 dark:bg-slate-800 text-xs px-3 py-2 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-japan-red"
             />
             {historySearch && (
               <button

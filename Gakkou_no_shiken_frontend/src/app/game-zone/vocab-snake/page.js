@@ -410,7 +410,7 @@ export default function VocabSnakePage() {
       {/* 1. Header Bar */}
       <div className="bg-white dark:bg-[#0c1222] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/20">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-japan-red text-white flex items-center justify-center shadow-md shadow-emerald-500/20">
             <Gamepad2 className="w-6 h-6" />
           </div>
           <div>
@@ -493,7 +493,7 @@ export default function VocabSnakePage() {
 
           <button
             onClick={startGame}
-            className="w-full max-w-sm py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-lg shadow-xl shadow-emerald-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full max-w-sm py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-japan-red hover:from-emerald-600 hover:to-teal-700 text-white font-black text-lg shadow-xl shadow-emerald-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Gamepad2 className="w-5 h-5" />
             <span>PLAY SNAKE ARCADE</span>
@@ -639,7 +639,7 @@ export default function VocabSnakePage() {
       {/* GAME OVER SUMMARY */}
       {gameState === 'gameover' && (
         <div className="bg-white dark:bg-[#0c1222] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 sm:p-10 shadow-lg text-center flex flex-col items-center justify-center gap-6">
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-600 text-white flex items-center justify-center shadow-xl shadow-emerald-500/25">
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-japan-red text-white flex items-center justify-center shadow-xl shadow-emerald-500/25">
             <Trophy className="w-10 h-10" />
           </div>
 
@@ -664,7 +664,7 @@ export default function VocabSnakePage() {
             </div>
             <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
               <p className="text-[10px] font-extrabold text-slate-400 uppercase">XP</p>
-              <p className="text-2xl font-black text-indigo-500">+{earnedXP} XP</p>
+              <p className="text-2xl font-black text-theme-ink">+{earnedXP} XP</p>
             </div>
           </div>
 

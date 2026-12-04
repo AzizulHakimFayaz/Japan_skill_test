@@ -226,7 +226,7 @@ function AllTestsContent() {
       cardBorderHover: 'hover:border-japan-red/40 dark:hover:border-rose-500/50',
       cardGlowHover: 'hover:shadow-red-500/10 dark:hover:shadow-[0_0_25px_rgba(220,38,38,0.12)]',
       titleHover: 'group-hover:text-japan-red dark:group-hover:text-rose-400',
-      button: 'bg-gradient-to-r from-japan-red via-rose-600 to-japan-red hover:from-japan-redhover hover:to-red-700 text-white shadow-red-500/20',
+      button: 'bg-gradient-to-r from-japan-red via-rose-600 to-japan-red hover:from-japan-redhover hover:to-japan-redhover text-white shadow-red-500/20',
       badge: 'bg-rose-50 dark:bg-rose-950/70 text-japan-red dark:text-rose-300 border-rose-200/80 dark:border-rose-800/80',
     };
   };

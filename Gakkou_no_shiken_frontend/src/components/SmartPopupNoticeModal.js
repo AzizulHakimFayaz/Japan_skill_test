@@ -81,20 +81,20 @@ export default function SmartPopupNoticeModal() {
       onClick={closeToday}
     >
       <div
-        className="max-w-md w-full rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-[#CBE5E3] dark:border-slate-700 shadow-2xl overflow-hidden"
+        className="max-w-md w-full rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-theme-border dark:border-slate-700 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Accent Strip */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#DB1A1A] via-[#2C687B] to-[#8CC7C4]" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-japan-red via-theme-ink to-theme-coral" />
 
         <div className="p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[#DB1A1A] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-japan-red flex items-center justify-center shrink-0">
                 <Icon className="w-5 h-5" />
               </div>
               <div>
-                <span className="inline-block px-2 py-0.5 rounded-full bg-[#EAF4F4] dark:bg-slate-800 text-[10px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-theme-surface dark:bg-slate-800 text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
                   {popup.popup_type === 'profile_update'
                     ? 'Profile Update'
                     : popup.popup_type === 'exam_alert'
@@ -127,7 +127,7 @@ export default function SmartPopupNoticeModal() {
               <Link
                 href={popup.cta_url}
                 onClick={closeToday}
-                className="w-full py-3 px-4 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs sm:text-sm font-black inline-flex items-center justify-center gap-1.5 transition"
+                className="w-full py-3 px-4 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs sm:text-sm font-black inline-flex items-center justify-center gap-1.5 transition"
               >
                 <span>{popup.cta_label || 'Open Now'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -145,7 +145,7 @@ export default function SmartPopupNoticeModal() {
               <button
                 type="button"
                 onClick={closeForever}
-                className="flex-1 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 hover:text-[#DB1A1A] text-slate-500 dark:text-slate-400 text-xs font-bold cursor-pointer transition"
+                className="flex-1 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 hover:text-japan-red text-slate-500 dark:text-slate-400 text-xs font-bold cursor-pointer transition"
               >
                 Don&apos;t show again
               </button>

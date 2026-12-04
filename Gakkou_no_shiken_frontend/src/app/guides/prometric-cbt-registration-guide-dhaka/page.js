@@ -241,7 +241,7 @@ export default function PrometricRegistrationGuidePage() {
           </div>
 
           <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-sm">
+            <div className="flex items-center gap-2 text-theme-ink dark:text-theme-coral font-bold text-sm">
               <FileText className="w-4 h-4" />
               <span>Option B: Prometric Exam Vouchers</span>
             </div>

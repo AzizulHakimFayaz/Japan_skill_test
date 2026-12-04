@@ -443,7 +443,7 @@ export default function WordMatchPage() {
             priority
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-sky-950/70 via-sky-900/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-900/70 via-slate-900/40 to-transparent"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
 
           <div className="absolute inset-0 p-4 sm:p-6 md:p-8 flex flex-col justify-end text-white">
@@ -592,7 +592,7 @@ export default function WordMatchPage() {
 
             {/* Dynamic Combo Flame Badge */}
             {combo > 1 && (
-              <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-[10px] sm:text-xs font-black shadow-xs animate-combo-bounce flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-japan-redhover text-slate-950 text-[10px] sm:text-xs font-black shadow-xs animate-combo-bounce flex items-center gap-1">
                 <Flame className="w-3.5 h-3.5 fill-slate-950" />
                 <span>{combo}x Combo!</span>
               </span>
@@ -932,7 +932,7 @@ export default function WordMatchPage() {
                   setLives(3);
                   loadRound();
                 }}
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-japan-red to-rose-600 text-white text-sm font-black shadow-md shadow-red-500/25 hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-102"
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-japan-red to-japan-redhover text-white text-sm font-black shadow-md shadow-red-500/25 hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-102"
               >
                 <RotateCw className="w-4 h-4" />
                 <span>Try Again with 3 Hearts</span>

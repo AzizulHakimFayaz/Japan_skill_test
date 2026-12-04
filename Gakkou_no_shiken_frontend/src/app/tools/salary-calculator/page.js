@@ -180,10 +180,10 @@ export default function SalaryCalculatorPage() {
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-indigo-500" />
+                  <Clock className="w-4 h-4 text-theme-ink" />
                   <span>Estimated Monthly Overtime (残業)</span>
                 </span>
-                <span className="text-indigo-600 dark:text-indigo-400 font-mono font-black text-sm">
+                <span className="text-theme-ink dark:text-theme-coral font-mono font-black text-sm">
                   {overtimeHours} Hours/month
                 </span>
               </div>
@@ -194,7 +194,7 @@ export default function SalaryCalculatorPage() {
                 step="5"
                 value={overtimeHours}
                 onChange={(e) => setOvertimeHours(Number(e.target.value))}
-                className="w-full accent-indigo-600 cursor-pointer"
+                className="w-full accent-japan-red cursor-pointer"
               />
               <div className="flex justify-between text-[10px] text-slate-400 font-semibold">
                 <span>0 Hours (No Overtime)</span>
@@ -276,7 +276,7 @@ export default function SalaryCalculatorPage() {
                 <span className="font-mono font-bold text-white">¥{baseSalary.toLocaleString()}</span>
               </div>
               {overtimeHours > 0 && (
-                <div className="flex justify-between text-indigo-300">
+                <div className="flex justify-between text-theme-coral">
                   <span>Overtime Pay ({overtimeHours}h @ 1.25x):</span>
                   <span className="font-mono font-bold">¥{overtimePay.toLocaleString()}</span>
                 </div>

@@ -1236,7 +1236,7 @@ export default function PartnerSchoolDashboardPage() {
   ];
 
   return (
-    <div className="min-h-[85vh] bg-[#F7FAFA] dark:bg-slate-950 rounded-none sm:rounded-[32px] border-y sm:border border-[#CBE5E3] dark:border-slate-800/90 shadow-none sm:shadow-xl overflow-hidden flex flex-col lg:flex-row animate-fade-in mb-24 lg:mb-10">
+    <div className="min-h-[85vh] bg-[#F7FAFA] dark:bg-slate-950 rounded-none sm:rounded-[32px] border-y sm:border border-theme-border dark:border-slate-800/90 shadow-none sm:shadow-xl overflow-hidden flex flex-col lg:flex-row animate-fade-in mb-24 lg:mb-10">
       {/* Toast feedback */}
       {toast && (
         <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-black shadow-2xl flex items-center gap-2 animate-fade-in">
@@ -1246,12 +1246,12 @@ export default function PartnerSchoolDashboardPage() {
       )}
 
       {/* LEFT SIDEBAR */}
-      <aside className="w-full lg:w-64 bg-white dark:bg-slate-900 border-b lg:border-b-0 lg:border-r border-[#CBE5E3] dark:border-slate-800 px-3.5 py-3.5 sm:p-5 flex flex-col justify-between shrink-0">
+      <aside className="w-full lg:w-64 bg-white dark:bg-slate-900 border-b lg:border-b-0 lg:border-r border-theme-border dark:border-slate-800 px-3.5 py-3.5 sm:p-5 flex flex-col justify-between shrink-0">
         <div className="space-y-3.5 lg:space-y-6">
           {/* Academy Brand Header */}
           <div className="flex items-center justify-between lg:justify-start gap-2 sm:gap-3 px-0.5 sm:px-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#DB1A1A] text-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-japan-red text-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
                 {school?.logo_url ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img src={school.logo_url} alt={school.name} className="w-full h-full object-cover" />
@@ -1263,7 +1263,7 @@ export default function PartnerSchoolDashboardPage() {
                 <div className="text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white truncate">
                   {school.flag || '🏫'} {school.name}
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-theme-ink dark:text-theme-coral">
                   Sensei LMS Portal
                 </div>
               </div>
@@ -1271,7 +1271,7 @@ export default function PartnerSchoolDashboardPage() {
 
             <Link
               href="/student-portal"
-              className="lg:hidden px-3 py-1.5 rounded-xl bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] border border-[#CBE5E3] dark:border-slate-700 text-[11px] font-black shrink-0"
+              className="lg:hidden px-3 py-1.5 rounded-xl bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral border border-theme-border dark:border-slate-700 text-[11px] font-black shrink-0"
             >
               Student Portal
             </Link>
@@ -1289,16 +1289,16 @@ export default function PartnerSchoolDashboardPage() {
                   onClick={() => setActiveNav(item.id)}
                   className={`flex items-center justify-between gap-2 px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-xl lg:rounded-2xl text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap shrink-0 border lg:border-0 ${
                     isActive
-                      ? 'bg-[#DB1A1A] text-white border-[#DB1A1A] shadow-xs'
-                      : 'bg-white dark:bg-slate-900 lg:bg-transparent text-slate-600 dark:text-slate-400 border-[#CBE5E3] dark:border-slate-800 hover:bg-[#EAF4F4]/60 dark:hover:bg-slate-800/60'
+                      ? 'bg-japan-red text-white border-japan-red shadow-xs'
+                      : 'bg-white dark:bg-slate-900 lg:bg-transparent text-slate-600 dark:text-slate-400 border-theme-border dark:border-slate-800 hover:bg-theme-surface/60 dark:hover:bg-slate-800/60'
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <Icon className={`w-3.5 h-3.5 lg:w-4 lg:h-4 ${isActive ? 'text-white' : 'text-[#2C687B] dark:text-slate-400'}`} />
+                    <Icon className={`w-3.5 h-3.5 lg:w-4 lg:h-4 ${isActive ? 'text-white' : 'text-theme-ink dark:text-slate-400'}`} />
                     <span>{item.label}</span>
                   </div>
                   {item.badge > 0 ? (
-                    <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${isActive ? 'bg-white text-[#DB1A1A]' : 'bg-[#DB1A1A] text-white'}`}>
+                    <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${isActive ? 'bg-white text-japan-red' : 'bg-japan-red text-white'}`}>
                       {item.badge}
                     </span>
                   ) : item.count !== undefined ? (
@@ -1314,13 +1314,13 @@ export default function PartnerSchoolDashboardPage() {
           {/* Mobile Compact Quick PIN Strip */}
           <div className="flex lg:hidden items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900 text-white text-xs">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-[10px] font-bold uppercase text-[#8CC7C4] shrink-0">Join PIN:</span>
+              <span className="text-[10px] font-bold uppercase text-theme-coral shrink-0">Join PIN:</span>
               <span className="font-mono font-black tracking-widest text-sm">{school.join_code || '------'}</span>
             </div>
             <button
               type="button"
               onClick={() => handleCopy('whatsapp')}
-              className="px-2.5 py-1 rounded-lg bg-[#DB1A1A] text-white text-[11px] font-black shrink-0 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-japan-red text-white text-[11px] font-black shrink-0 cursor-pointer"
             >
               {copiedType === 'whatsapp' ? 'Copied!' : 'Copy PIN'}
             </button>
@@ -1472,9 +1472,9 @@ export default function PartnerSchoolDashboardPage() {
             {/* ROW 1: Horizontal Swipeable KPI Strip on Mobile, 3-Col Grid on Desktop */}
             <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 -mx-3.5 px-3.5 pb-1 md:grid md:grid-cols-3 md:mx-0 md:px-0 md:overflow-visible scrollbar-none">
               {/* Students KPI */}
-              <div className="min-w-[215px] sm:min-w-[240px] md:min-w-0 snap-start rounded-2xl sm:rounded-3xl bg-[#EAF4F4]/80 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 p-4 sm:p-6 flex items-center justify-between gap-3">
+              <div className="min-w-[215px] sm:min-w-[240px] md:min-w-0 snap-start rounded-2xl sm:rounded-3xl bg-theme-surface/80 dark:bg-slate-900 border border-theme-border dark:border-slate-800 p-4 sm:p-6 flex items-center justify-between gap-3">
                 <div className="space-y-0.5 sm:space-y-1">
-                  <span className="text-[11px] sm:text-xs font-bold text-[#2C687B] dark:text-[#8CC7C4]">
+                  <span className="text-[11px] sm:text-xs font-bold text-theme-ink dark:text-theme-coral">
                     Students
                   </span>
                   <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
@@ -1484,13 +1484,13 @@ export default function PartnerSchoolDashboardPage() {
                     {kpis.tested_students} tested • {kpis.pending_students || 0} pending
                   </p>
                 </div>
-                <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-white dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 flex items-center justify-center text-[#2C687B] dark:text-[#8CC7C4] shrink-0">
+                <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-white dark:bg-slate-800 border border-theme-border dark:border-slate-700 flex items-center justify-center text-theme-ink dark:text-theme-coral shrink-0">
                   <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
               </div>
 
               {/* Assigned Exams KPI */}
-              <div className="min-w-[215px] sm:min-w-[240px] md:min-w-0 snap-start rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 p-4 sm:p-6 flex items-center justify-between gap-3">
+              <div className="min-w-[215px] sm:min-w-[240px] md:min-w-0 snap-start rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 p-4 sm:p-6 flex items-center justify-between gap-3">
                 <div className="space-y-0.5 sm:space-y-1">
                   <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-300">
                     Assigned Exams
@@ -1502,7 +1502,7 @@ export default function PartnerSchoolDashboardPage() {
                     {kpis.total_attempts} completed attempts
                   </p>
                 </div>
-                <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 flex items-center justify-center text-[#DB1A1A] shrink-0">
+                <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-theme-surface dark:bg-slate-800 flex items-center justify-center text-japan-red shrink-0">
                   <ClipboardCheck className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
               </div>
@@ -1510,7 +1510,7 @@ export default function PartnerSchoolDashboardPage() {
               {/* Pass Rate KPI */}
               <div className="min-w-[215px] sm:min-w-[240px] md:min-w-0 snap-start rounded-2xl sm:rounded-3xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50 p-4 sm:p-6 flex items-center justify-between gap-3">
                 <div className="space-y-0.5 sm:space-y-1">
-                  <span className="text-[11px] sm:text-xs font-bold text-[#DB1A1A] dark:text-rose-300">
+                  <span className="text-[11px] sm:text-xs font-bold text-japan-red dark:text-rose-300">
                     Pass Rate
                   </span>
                   <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
@@ -1520,7 +1520,7 @@ export default function PartnerSchoolDashboardPage() {
                     Avg Score: {kpis.avg_scaled_score}/250
                   </p>
                 </div>
-                <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-[#DB1A1A]/10 flex items-center justify-center text-[#DB1A1A] shrink-0">
+                <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-japan-red/10 flex items-center justify-center text-japan-red shrink-0">
                   <Award className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
               </div>

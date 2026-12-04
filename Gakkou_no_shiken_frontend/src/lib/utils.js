@@ -61,7 +61,7 @@ export function getCategoryChipClass(category) {
   if (category === 'skill') {
     return 'bg-amber-50 text-amber-700 border border-amber-100';
   }
-  return 'bg-indigo-50 text-indigo-700 border border-indigo-100';
+  return 'bg-theme-surface text-theme-ink border border-theme-border';
 }
 
 export const COUNTRY_FLAG_MAP = {

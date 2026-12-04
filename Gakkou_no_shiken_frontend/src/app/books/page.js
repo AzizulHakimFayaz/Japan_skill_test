@@ -118,7 +118,7 @@ export default function BooksLibraryPage() {
               <Compass className="w-4 h-4 text-rose-400" /> Page-Synced Navigation
             </span>
             <span className="flex items-center gap-1.5">
-              <Languages className="w-4 h-4 text-sky-400" /> 15+ Languages Available
+              <Languages className="w-4 h-4 text-theme-coral" /> 15+ Languages Available
             </span>
           </div>
         </div>

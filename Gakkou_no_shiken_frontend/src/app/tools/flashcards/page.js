@@ -123,12 +123,12 @@ export default function FlashcardsPage() {
   const getCategoryColor = (cat) => {
     const colors = {
       daily: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
-      care: 'text-pink-400 bg-pink-500/10 border-pink-500/20',
+      care: 'text-theme-coral bg-theme-ink/10 border-theme-ink/20',
       food: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
       work: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
       health: 'text-red-400 bg-red-500/10 border-red-500/20',
-      jlpt: 'text-violet-400 bg-violet-500/10 border-violet-500/20',
-      visa: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+      jlpt: 'text-theme-coral bg-theme-ink/10 border-theme-ink/20',
+      visa: 'text-theme-coral bg-theme-ink/10 border-theme-ink/20',
     };
     return colors[cat] || 'text-slate-400 bg-slate-500/10 border-slate-500/20';
   };

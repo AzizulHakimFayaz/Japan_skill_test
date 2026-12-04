@@ -25,7 +25,7 @@ export default function SectionPracticeModal({ isOpen, onClose, testId, testTitl
         titleKey: 'sec_conversation',
         desc: 'Everyday conversations, workplace dialogues & particle grammar.',
         icon: MessageSquare,
-        color: 'text-indigo-600 bg-indigo-50 dark:bg-indigo-950/80 border-indigo-200 dark:border-indigo-800',
+        color: 'text-theme-ink bg-theme-surface dark:bg-slate-900/80 border-theme-border dark:border-slate-700',
         time: '15 Mins',
         items: '12 Questions',
       },
@@ -73,7 +73,7 @@ export default function SectionPracticeModal({ isOpen, onClose, testId, testTitl
 
         {/* Modal Header */}
         <div className="space-y-1 text-center pr-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[10px] font-black uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-surface dark:bg-slate-900/80 text-theme-ink dark:text-theme-coral border border-theme-border dark:border-slate-700 text-[10px] font-black uppercase tracking-wider">
             <Target className="w-3 h-3" />
             <span>Targeted Section Practice</span>
           </div>

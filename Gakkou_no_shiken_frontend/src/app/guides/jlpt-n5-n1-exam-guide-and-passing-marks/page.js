@@ -48,7 +48,7 @@ export default function JlptExamGuidePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <header className="space-y-4 border-b border-slate-200 dark:border-slate-800 pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] text-xs font-black uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral text-xs font-black uppercase tracking-wider">
           <GraduationCap className="w-3.5 h-3.5" />
           <span>JLPT Complete Blueprint • 2026</span>
         </div>
@@ -61,7 +61,7 @@ export default function JlptExamGuidePage() {
         <div className="flex flex-wrap gap-3 pt-1">
           <Link
             href="/jlpt"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-sm font-extrabold shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-sm font-extrabold shadow-sm"
           >
             <span>Practice Free JLPT Mock Tests</span>
             <ArrowRight className="w-4 h-4" />
@@ -96,7 +96,7 @@ export default function JlptExamGuidePage() {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-semibold text-slate-800 dark:text-slate-200">
               {LEVELS.map((r) => (
                 <tr key={r.level}>
-                  <td className="p-3.5 font-black text-[#DB1A1A]">{r.level}</td>
+                  <td className="p-3.5 font-black text-japan-red">{r.level}</td>
                   <td className="p-3.5">{r.cefr}</td>
                   <td className="p-3.5 font-black">{r.pass}</td>
                   <td className="p-3.5">{r.kanji}</td>
@@ -113,7 +113,7 @@ export default function JlptExamGuidePage() {
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
           <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <Award className="w-4 h-4 text-[#DB1A1A]" />
+            <Award className="w-4 h-4 text-japan-red" />
             Sectional Pass Rule (Don&apos;t Miss This!)
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -122,7 +122,7 @@ export default function JlptExamGuidePage() {
         </div>
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
           <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#2C687B]" />
+            <Clock className="w-4 h-4 text-theme-ink" />
             How to Prepare Effectively
           </h3>
           <ul className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
@@ -132,7 +132,7 @@ export default function JlptExamGuidePage() {
         </div>
       </section>
 
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-[#2C687B] to-[#DB1A1A] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="p-6 rounded-3xl bg-gradient-to-r from-theme-ink to-theme-ink text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-lg font-black">Ready to test your JLPT level right now?</h3>
           <p className="text-xs sm:text-sm text-white/90 mt-1">

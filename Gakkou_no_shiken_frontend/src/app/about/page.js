@@ -159,7 +159,7 @@ const ECOSYSTEM_CARDS = [
     href: '/game-zone',
     icon: Gamepad2,
     badge: '8 Games & 80 Units',
-    color: 'from-purple-500/10 via-purple-500/5 to-transparent border-purple-200 dark:border-purple-900/60 text-purple-600 dark:text-purple-400',
+    color: 'from-theme-ink/10 via-theme-ink/5 to-transparent border-theme-border dark:border-slate-700/60 text-theme-ink dark:text-theme-coral',
     btnText: 'Explore Practice',
   },
 ];
@@ -207,7 +207,7 @@ export default async function AboutPage() {
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-[#0c1222] border border-slate-800/80 p-6 sm:p-12 lg:p-16 shadow-2xl text-white">
         {/* Subtle glowing ambient circles */}
         <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-japan-red/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-indigo-600/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-theme-ink/15 blur-3xl" />
 
         <div className="relative z-10 max-w-3xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-black uppercase tracking-wider shadow-xs">
@@ -226,7 +226,7 @@ export default async function AboutPage() {
           <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               href="/#mock-tests"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white text-xs sm:text-sm font-black shadow-lg shadow-red-500/25 transition-all transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white text-xs sm:text-sm font-black shadow-lg shadow-red-500/25 transition-all transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
             >
               <span>Take Free Mock Test</span>
               <ArrowRight className="w-4 h-4" />
@@ -473,7 +473,7 @@ export default async function AboutPage() {
               <div className="space-y-2 pt-1">
                 <Link
                   href="/#mock-tests"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-black text-xs rounded-xl shadow-lg shadow-red-500/30 transition-all active:scale-95"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-black text-xs rounded-xl shadow-lg shadow-red-500/30 transition-all active:scale-95"
                 >
                   <span>Browse Mock Tests</span>
                   <ArrowRight className="w-3.5 h-3.5" />

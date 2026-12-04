@@ -39,7 +39,7 @@ export default function GlobalLoader({
       <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center p-4 bg-slate-950/85 backdrop-blur-xl animate-fade-in select-none">
         {/* Ambient Background Light Orbs */}
         <div className="absolute w-72 h-72 rounded-full bg-red-600/20 blur-3xl animate-pulse pointer-events-none"></div>
-        <div className="absolute w-80 h-80 rounded-full bg-indigo-600/15 blur-3xl animate-pulse pointer-events-none"></div>
+        <div className="absolute w-80 h-80 rounded-full bg-theme-ink/15 blur-3xl animate-pulse pointer-events-none"></div>
 
         <div className="relative z-10 max-w-sm w-full bg-slate-900/90 border border-slate-800/90 rounded-3xl p-8 shadow-2xl shadow-slate-950 text-center backdrop-blur-md flex flex-col items-center">
           {/* Animated Badge with Spinning Ring */}

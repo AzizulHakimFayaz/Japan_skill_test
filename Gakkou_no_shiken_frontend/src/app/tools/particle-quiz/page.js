@@ -260,7 +260,7 @@ export default function ParticleQuizPage() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-japan-red to-rose-600 text-white font-black text-xs sm:text-sm shadow-md hover:from-japan-redhover hover:to-rose-700 active:scale-95 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-japan-red to-japan-redhover text-white font-black text-xs sm:text-sm shadow-md hover:from-japan-redhover hover:to-japan-redhover active:scale-95 transition-all cursor-pointer"
                 >
                   <span>{currentIdx < QUIZ_QUESTIONS.length - 1 ? 'Next Question' : 'View Results'}</span>
                   <ArrowRight className="w-4 h-4" />

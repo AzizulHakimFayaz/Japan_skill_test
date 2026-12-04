@@ -40,7 +40,7 @@ const GUIDES = [
       'Exact JLPT N5, N4, N3, N2 & N1 passing scores out of 180, sectional minimums, kanji & vocabulary targets, study hours, and free online mock test roadmap.',
     readTime: '7 min read',
     icon: Award,
-    badgeColor: 'bg-[#EAF4F4] text-[#2C687B] border-[#CBE5E3] dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-900/40',
+    badgeColor: 'bg-theme-surface text-theme-ink border-theme-border dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-900/40',
   },
   {
     slug: 'jft-basic-vs-jlpt-n4-which-exam-should-you-take',
@@ -80,7 +80,7 @@ const GUIDES = [
       'Understand how Item Response Theory (IRT) calculates your scaled score between 10 and 250 points, why 200 points is the passing mark, and section weighting.',
     readTime: '7 min read',
     icon: Award,
-    badgeColor: 'bg-indigo-50 text-indigo-600 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-400 dark:border-indigo-900/40',
+    badgeColor: 'bg-theme-surface text-theme-ink border-theme-border dark:bg-slate-900/60 dark:text-theme-coral dark:border-slate-700/40',
   },
   {
     slug: 'jft-basic-exam-guide',
@@ -100,7 +100,7 @@ const GUIDES = [
       'Complete syllabus and study guide for the 2 mandatory eldercare Prometric tests: Nursing Care Skills Evaluation and Nursing Care Japanese Language Evaluation.',
     readTime: '9 min read',
     icon: Heart,
-    badgeColor: 'bg-pink-50 text-pink-700 border-pink-200 dark:bg-pink-950/60 dark:text-pink-400 dark:border-pink-900/40',
+    badgeColor: 'bg-theme-surface text-theme-ink border-theme-border dark:bg-slate-900/60 dark:text-theme-coral dark:border-slate-700/40',
   },
   {
     slug: 'ssw-food-service-restaurant-exam-guide',
@@ -130,7 +130,7 @@ const GUIDES = [
       'Detailed blueprint of Japan’s Specified Skilled Worker visa program, sector quotas, mandatory language + technical tests, and application roadmap.',
     readTime: '9 min read',
     icon: FileCheck2,
-    badgeColor: 'bg-indigo-50 text-indigo-600 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-400 dark:border-indigo-900/40',
+    badgeColor: 'bg-theme-surface text-theme-ink border-theme-border dark:bg-slate-900/60 dark:text-theme-coral dark:border-slate-700/40',
   },
   {
     slug: 'jft-basic-30-day-study-plan',
@@ -150,7 +150,7 @@ const GUIDES = [
       'Clear sentence-by-sentence explanations resolving the most confusing particle pairs in Japanese grammar: は vs が, に vs で, を, へ, から, and まで.',
     readTime: '8 min read',
     icon: Sparkles,
-    badgeColor: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-400 dark:border-purple-900/40',
+    badgeColor: 'bg-theme-surface text-theme-ink border-theme-border dark:bg-slate-900/60 dark:text-theme-coral dark:border-slate-700/40',
   },
   {
     slug: 'jft-basic-listening-comprehension-strategy',
@@ -160,7 +160,7 @@ const GUIDES = [
       'Master Section 3 where audio plays only once. Learn the 5-second question preview technique, conversational pivot traps, and daily shadowing routines.',
     readTime: '8 min read',
     icon: Headphones,
-    badgeColor: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-400 dark:border-sky-900/40',
+    badgeColor: 'bg-theme-surface text-theme-ink border-theme-border dark:bg-slate-900/60 dark:text-theme-coral dark:border-slate-700/40',
   },
   {
     slug: 'prometric-cbt-exam-day-checklist',

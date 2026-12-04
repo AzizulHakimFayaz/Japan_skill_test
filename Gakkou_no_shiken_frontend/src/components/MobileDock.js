@@ -38,10 +38,10 @@ export default function MobileDock() {
         <Link
           href="/"
           className={`flex flex-col items-center justify-center gap-0.5 py-1 transition-all ${
-            isHome ? 'text-japan-red dark:text-rose-400 font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
+            isHome ? 'text-japan-red dark:text-japan-red font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
           }`}
         >
-          <div className={`p-1 rounded-xl transition-all ${isHome ? 'bg-rose-50 dark:bg-rose-950/60 text-japan-red dark:text-rose-400' : ''}`}>
+          <div className={`p-1 rounded-xl transition-all ${isHome ? 'bg-theme-surface dark:bg-theme-surface text-japan-red dark:text-japan-red' : ''}`}>
             <Home className="w-5 h-5" />
           </div>
           <span className="text-[10px] leading-tight">Home</span>
@@ -51,10 +51,10 @@ export default function MobileDock() {
         <Link
           href="/tools"
           className={`flex flex-col items-center justify-center gap-0.5 py-1 transition-all ${
-            isTools ? 'text-japan-red dark:text-rose-400 font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
+            isTools ? 'text-japan-red dark:text-japan-red font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
           }`}
         >
-          <div className={`p-1 rounded-xl transition-all ${isTools ? 'bg-rose-50 dark:bg-rose-950/60 text-japan-red dark:text-rose-400' : ''}`}>
+          <div className={`p-1 rounded-xl transition-all ${isTools ? 'bg-theme-surface dark:bg-theme-surface text-japan-red dark:text-japan-red' : ''}`}>
             <Sparkles className="w-5 h-5" />
           </div>
           <span className="text-[10px] leading-tight">Tools</span>
@@ -64,10 +64,10 @@ export default function MobileDock() {
         <Link
           href="/game-zone"
           className={`flex flex-col items-center justify-center gap-0.5 py-1 transition-all ${
-            isGameZone ? 'text-japan-red dark:text-rose-400 font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
+            isGameZone ? 'text-japan-red dark:text-japan-red font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
           }`}
         >
-          <div className={`p-1 rounded-xl transition-all ${isGameZone ? 'bg-rose-50 dark:bg-rose-950/60 text-japan-red dark:text-rose-400' : ''}`}>
+          <div className={`p-1 rounded-xl transition-all ${isGameZone ? 'bg-theme-surface dark:bg-theme-surface text-japan-red dark:text-japan-red' : ''}`}>
             <Gamepad2 className="w-5 h-5" />
           </div>
           <span className="text-[10px] leading-tight">Game Zone</span>
@@ -91,10 +91,10 @@ export default function MobileDock() {
           <Link
             href={profileHref}
             className={`flex flex-col items-center justify-center gap-0.5 py-1 transition-all ${
-              isProfile ? 'text-japan-red dark:text-rose-400 font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
+              isProfile ? 'text-japan-red dark:text-japan-red font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
             }`}
           >
-            <div className={`p-1 rounded-xl transition-all ${isProfile ? 'bg-rose-50 dark:bg-rose-950/60 text-japan-red dark:text-rose-400' : ''}`}>
+            <div className={`p-1 rounded-xl transition-all ${isProfile ? 'bg-theme-surface dark:bg-theme-surface text-japan-red dark:text-japan-red' : ''}`}>
               <User className="w-5 h-5" />
             </div>
             <span className="text-[10px] leading-tight truncate max-w-[50px]">{user.username || 'Account'}</span>
@@ -103,10 +103,10 @@ export default function MobileDock() {
           <Link
             href="/accounts/login"
             className={`flex flex-col items-center justify-center gap-0.5 py-1 transition-all ${
-              isProfile ? 'text-japan-red dark:text-rose-400 font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
+              isProfile ? 'text-japan-red dark:text-japan-red font-black' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
             }`}
           >
-            <div className={`p-1 rounded-xl transition-all ${isProfile ? 'bg-rose-50 dark:bg-rose-950/60 text-japan-red dark:text-rose-400' : ''}`}>
+            <div className={`p-1 rounded-xl transition-all ${isProfile ? 'bg-theme-surface dark:bg-theme-surface text-japan-red dark:text-japan-red' : ''}`}>
               <LogIn className="w-5 h-5" />
             </div>
             <span className="text-[10px] leading-tight">Sign In</span>

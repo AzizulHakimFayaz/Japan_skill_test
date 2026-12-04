@@ -24,11 +24,11 @@ export default function StudyQuestBanner() {
     return (
       <div className="rounded-2xl bg-white/90 dark:bg-slate-950/75 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/90 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/60 text-japan-red flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-theme-surface dark:bg-theme-surface border border-theme-border dark:border-theme-border text-japan-red flex items-center justify-center shrink-0">
             <Trophy className="w-5 h-5" />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
+            <div className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
               <Sparkles className="w-3 h-3" /> Guided Study Quests &amp; Leaderboard
             </div>
             <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight">
@@ -77,7 +77,7 @@ export default function StudyQuestBanner() {
           onClick={openQuestDrawer}
           className="flex items-center gap-3 text-left group cursor-pointer min-w-0 flex-1"
         >
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#DB1A1A] to-rose-600 text-white flex items-center justify-center shadow-sm shadow-red-500/20 shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-japan-red to-japan-redhover text-white flex items-center justify-center shadow-sm shadow-japan-red/20 shrink-0">
             <GamificationIcon name={summary.points.tier?.icon_name} className="w-5 h-5" />
           </div>
 
@@ -93,7 +93,7 @@ export default function StudyQuestBanner() {
                 <Flame className="w-3.5 h-3.5" /> {summary.points.study_streak || 0}d streak
               </span>
               {summary.ranks?.weekly_rank && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2C687B] dark:text-[#8CC7C4]">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-theme-ink dark:text-theme-coral">
                   <Trophy className="w-3.5 h-3.5" /> Weekly #{summary.ranks.weekly_rank}
                 </span>
               )}
@@ -102,7 +102,7 @@ export default function StudyQuestBanner() {
             <div className="mt-1.5 flex items-center gap-2.5">
               <div className="flex-1 max-w-xs h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#DB1A1A] to-[#2C687B] transition-all duration-300"
+                  className="h-full rounded-full bg-gradient-to-r from-japan-red to-theme-ink transition-all duration-300"
                   style={{ width: `${starterPct < 100 ? starterPct : summary.points.tier_progress_pct || 0}%` }}
                 />
               </div>
@@ -157,7 +157,7 @@ export default function StudyQuestBanner() {
           ) : nextTask?.href ? (
             <Link
               href={nextTask.href}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2C687B] hover:bg-[#215160] text-white text-xs font-extrabold shadow-xs transition-colors"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-theme-ink hover:bg-[#215160] text-white text-xs font-extrabold shadow-xs transition-colors"
             >
               <span>Next: {nextTask.cta}</span>
               <ArrowRight className="w-3.5 h-3.5" />

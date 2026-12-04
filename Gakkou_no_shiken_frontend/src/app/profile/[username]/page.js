@@ -279,7 +279,7 @@ export default function CandidatePublicProfilePage({ params: paramsPromise }) {
                 </Link>
                 <Link
                   href="/"
-                  className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-extrabold px-6 py-3 rounded-2xl transition-all shadow-lg shadow-red-500/25 text-xs sm:text-sm active:scale-95 flex items-center gap-1.5"
+                  className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-extrabold px-6 py-3 rounded-2xl transition-all shadow-lg shadow-red-500/25 text-xs sm:text-sm active:scale-95 flex items-center gap-1.5"
                 >
                   <span>Take Exam</span>
                   <ArrowRight className="w-4 h-4" />
@@ -637,7 +637,7 @@ export default function CandidatePublicProfilePage({ params: paramsPromise }) {
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="px-6 py-2.5 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white text-xs font-extrabold rounded-xl shadow-md shadow-red-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white text-xs font-extrabold rounded-xl shadow-md shadow-red-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
                 >
                   {savingProfile ? 'Saving...' : 'Save Profile Changes'}
                 </button>

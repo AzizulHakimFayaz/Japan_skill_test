@@ -77,7 +77,7 @@ export default function ForgotPasswordPage() {
 
               <Link
                 href="/accounts/login"
-                className="w-full py-3.5 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-extrabold rounded-2xl text-xs transition-all shadow-lg shadow-red-500/20 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-extrabold rounded-2xl text-xs transition-all shadow-lg shadow-red-500/20 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Return to Candidate Sign In</span>
@@ -117,7 +117,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={submitting || !email}
-              className="w-full py-4 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-extrabold rounded-2xl text-sm transition-all shadow-lg shadow-red-500/20 active:scale-95 cursor-pointer disabled:opacity-50 mt-2"
+              className="w-full py-4 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-extrabold rounded-2xl text-sm transition-all shadow-lg shadow-red-500/20 active:scale-95 cursor-pointer disabled:opacity-50 mt-2"
             >
               {submitting ? 'Sending Recovery Link...' : 'Send Password Reset Link'}
             </button>

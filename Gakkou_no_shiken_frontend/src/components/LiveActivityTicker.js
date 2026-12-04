@@ -40,7 +40,7 @@ export default function LiveActivityTicker() {
       },
       {
         icon: Sparkles,
-        color: 'text-indigo-600 bg-indigo-50 dark:bg-indigo-950/80 border-indigo-200 dark:border-indigo-800',
+        color: 'text-theme-ink bg-theme-surface dark:bg-slate-900/80 border-theme-border dark:border-slate-700',
         tag: '2026 CBT',
         title: 'Full Prometric Diagnostic Released',
         desc: 'Realistic 47-question timed practice test with instant score breakdown is available now.',

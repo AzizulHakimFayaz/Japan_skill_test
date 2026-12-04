@@ -24,9 +24,9 @@ const LIVE_TICKER_ITEMS = [
   { text: "🇧🇩 Bangladesh's 1st CBT Platform", tag: 'FIRST IN BD', color: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
   { text: 'JFT-Basic 2026 Format', tag: 'EXAM-STYLE', color: 'bg-rose-500/15 text-rose-300 border-rose-500/30' },
   { text: 'Prometric 60-Min CBT Timer', tag: 'REALISTIC', color: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
-  { text: '10-Language Instant Helper', tag: 'IN-TEST', color: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30' },
+  { text: '10-Language Instant Helper', tag: 'IN-TEST', color: 'bg-theme-ink/15 text-theme-coral border-theme-ink/30' },
   { text: '200/250 A2 Passing Standard', tag: 'BENCHMARK', color: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
-  { text: '12 SSW Industry Sectors', tag: 'CAREER', color: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' },
+  { text: '12 SSW Industry Sectors', tag: 'CAREER', color: 'bg-theme-ink/15 text-theme-coral border-theme-ink/30' },
 ];
 
 const LANG_LIST = ['English', 'বাংলা', 'Tiếng Việt', 'Bahasa Indo', 'မြန်မာ', 'नेपाली', 'ภาษาไทย', '中文', 'Монгол', 'ភាសាខ្មែរ'];
@@ -87,7 +87,7 @@ export default function InteractiveFeatureShowcase() {
           <div className="relative overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-lg shadow-slate-200/50 dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] hover:border-japan-red/40 dark:hover:border-rose-600/60 transition-all duration-300 flex flex-col justify-between space-y-3 sm:space-y-4 hover-lift group h-full">
           <div className="space-y-2 sm:space-y-3">
             <div className="flex items-center justify-between">
-              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-japan-red to-rose-600 text-white flex items-center justify-center shadow-md shadow-red-500/25 group-hover:scale-110 transition-transform">
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-japan-red to-japan-redhover text-white flex items-center justify-center shadow-md shadow-red-500/25 group-hover:scale-110 transition-transform">
                 <Headphones className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-rose-50 dark:bg-rose-950/80 text-japan-red dark:text-rose-300 border border-rose-200 dark:border-rose-800/80 text-[9px] sm:text-[10px] font-black uppercase tracking-wider">
@@ -120,7 +120,7 @@ export default function InteractiveFeatureShowcase() {
               <span className="w-0.5 sm:w-1 bg-rose-400 rounded-full animate-bounce [animation-delay:0ms] h-2 sm:h-3"></span>
               <span className="w-0.5 sm:w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:150ms] h-3.5 sm:h-5"></span>
               <span className="w-0.5 sm:w-1 bg-rose-500 rounded-full animate-bounce [animation-delay:300ms] h-1.5 sm:h-2.5"></span>
-              <span className="w-0.5 sm:w-1 bg-indigo-400 rounded-full animate-bounce [animation-delay:100ms] h-3 sm:h-4"></span>
+              <span className="w-0.5 sm:w-1 bg-theme-ink rounded-full animate-bounce [animation-delay:100ms] h-3 sm:h-4"></span>
               <span className="w-0.5 sm:w-1 bg-emerald-400 rounded-full animate-bounce [animation-delay:250ms] h-2 sm:h-3.5"></span>
             </div>
           </div>
@@ -129,14 +129,14 @@ export default function InteractiveFeatureShowcase() {
 
       {/* Hub 2: 10-Language Instant Lens with Rotating Indicator */}
         <ScrollReveal variant="up" delay={150} duration={700} className="h-full">
-          <div className="relative overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-lg shadow-slate-200/50 dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] hover:border-indigo-500/40 dark:hover:border-indigo-600/60 transition-all duration-300 flex flex-col justify-between space-y-3 sm:space-y-4 hover-lift group h-full">
+          <div className="relative overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-lg shadow-slate-200/50 dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] hover:border-theme-ink/40 dark:hover:border-theme-ink/60 transition-all duration-300 flex flex-col justify-between space-y-3 sm:space-y-4 hover-lift group h-full">
             <div className="space-y-2 sm:space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-indigo-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-110 transition-transform">
+                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-theme-ink to-theme-ink text-white flex items-center justify-center shadow-md shadow-slate-900/25 group-hover:scale-110 transition-transform">
                   <Languages className="w-4 h-4 sm:w-6 sm:h-6" />
                 </div>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/80 text-[9px] sm:text-[10px] font-black uppercase tracking-wider">
-                  <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-indigo-600 dark:text-indigo-400" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-theme-surface dark:bg-slate-900/80 text-theme-ink dark:text-theme-coral border border-theme-border dark:border-slate-700/80 text-[9px] sm:text-[10px] font-black uppercase tracking-wider">
+                  <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-theme-ink dark:text-theme-coral" />
                   <span>10 Langs</span>
                 </span>
               </div>
@@ -155,7 +155,7 @@ export default function InteractiveFeatureShowcase() {
             <div className="bg-slate-950 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 border border-slate-800 flex items-center justify-between shadow-inner">
               <span className="text-[10px] sm:text-[11px] font-medium text-slate-400">Native:</span>
               <div className="flex items-center gap-1 sm:gap-2">
-                <div className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-lg sm:rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-black text-[10px] sm:text-xs shadow-md animate-pulse">
+                <div className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-lg sm:rounded-xl bg-gradient-to-r from-theme-ink to-theme-ink text-white font-black text-[10px] sm:text-xs shadow-md animate-pulse">
                   {LANG_LIST[activeLangIndex]}
                 </div>
               </div>

@@ -108,13 +108,13 @@ export default function AboutDynamicStats({ initialStats }) {
           </span>
         </div>
         <div className="flex items-center gap-2 bg-white/5 px-3 py-2 rounded-xl border border-white/5">
-          <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
+          <Sparkles className="w-4 h-4 text-theme-coral shrink-0" />
           <span>
             <strong className="text-white font-bold">{stats.total_lessons || 80}</strong> Structured Lessons
           </span>
         </div>
         <div className="flex items-center gap-2 bg-white/5 px-3 py-2 rounded-xl border border-white/5">
-          <Users className="w-4 h-4 text-purple-400 shrink-0" />
+          <Users className="w-4 h-4 text-theme-coral shrink-0" />
           <span>
             <strong className="text-white font-bold">100%</strong> Free Practice Mock Tests
           </span>

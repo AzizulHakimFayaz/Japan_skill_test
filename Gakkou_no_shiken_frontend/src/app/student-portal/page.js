@@ -111,11 +111,11 @@ function formatDuration(mins) {
 function UnenrolledNoticeCard({ title, message, compact = false }) {
   return (
     <div
-      className={`rounded-2xl bg-[#EAF4F4]/55 dark:bg-slate-900/80 border border-dashed border-[#8CC7C4] dark:border-slate-700 text-center ${
+      className={`rounded-2xl bg-theme-surface/55 dark:bg-slate-900/80 border border-dashed border-theme-coral dark:border-slate-700 text-center ${
         compact ? 'p-5 space-y-2.5' : 'p-8 sm:p-10 space-y-3.5'
       }`}
     >
-      <div className="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[#2C687B] dark:text-[#8CC7C4] flex items-center justify-center mx-auto shadow-2xs">
+      <div className="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-theme-ink dark:text-theme-coral flex items-center justify-center mx-auto shadow-2xs">
         <Building2 className="w-5 h-5" />
       </div>
       <div className="space-y-1 max-w-md mx-auto">
@@ -130,19 +130,19 @@ function UnenrolledNoticeCard({ title, message, compact = false }) {
       <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
         <Link
           href="/partners"
-          className="px-4 py-2 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black transition inline-flex items-center gap-1.5"
+          className="px-4 py-2 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black transition inline-flex items-center gap-1.5"
         >
           <Building2 className="w-3.5 h-3.5" /> Browse Partner Academies
         </Link>
         <Link
           href="/lessons"
-          className="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[#2C687B] dark:text-[#8CC7C4] hover:bg-[#EAF4F4] text-xs font-black transition"
+          className="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-theme-ink dark:text-theme-coral hover:bg-theme-surface text-xs font-black transition"
         >
           Explore Free Lessons
         </Link>
         <Link
           href="/jft-basic"
-          className="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-black transition"
+          className="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-black transition"
         >
           Free JFT Mock Tests
         </Link>
@@ -554,7 +554,7 @@ export default function StudentPortalPage() {
     return (
       <div className="min-h-[80vh] bg-[#FFFFFF] dark:bg-[#060913] flex items-center justify-center p-6">
         <div className="text-center space-y-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[#DB1A1A] mx-auto" />
+          <Loader2 className="w-8 h-8 animate-spin text-japan-red mx-auto" />
           <p className="text-sm font-black text-slate-700 dark:text-slate-300">Loading Student Portal...</p>
         </div>
       </div>
@@ -565,12 +565,12 @@ export default function StudentPortalPage() {
   if (!portal?.authenticated) {
     return (
       <div className="min-h-[80vh] bg-[#FFFFFF] dark:bg-[#060913] flex items-center justify-center p-6">
-        <div className="max-w-lg w-full rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-[#CBE5E3] dark:border-slate-800 p-8 text-center space-y-5 shadow-lg">
-          <div className="w-16 h-16 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] text-[#DB1A1A] flex items-center justify-center mx-auto">
+        <div className="max-w-lg w-full rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-theme-border dark:border-slate-800 p-8 text-center space-y-5 shadow-lg">
+          <div className="w-16 h-16 rounded-2xl bg-theme-surface dark:bg-slate-800 border border-theme-border text-japan-red flex items-center justify-center mx-auto">
             <GraduationCap className="w-8 h-8" />
           </div>
           <div className="space-y-2">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#EAF4F4] dark:bg-slate-800 text-[11px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
+            <span className="inline-block px-3 py-1 rounded-full bg-theme-surface dark:bg-slate-800 text-[11px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
               Gakkou Student Portal
             </span>
             <h1 className="text-2xl font-black text-slate-900 dark:text-white">
@@ -583,13 +583,13 @@ export default function StudentPortalPage() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/accounts/login?next=/student-portal"
-              className="px-6 py-3 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-sm font-black inline-flex items-center gap-2 transition"
+              className="px-6 py-3 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-sm font-black inline-flex items-center gap-2 transition"
             >
               <LogIn className="w-4 h-4" /> Sign In
             </Link>
             <Link
               href="/accounts/signup"
-              className="px-6 py-3 rounded-xl bg-[#EAF4F4] hover:bg-[#CBE5E3]/70 text-[#2C687B] text-sm font-black transition"
+              className="px-6 py-3 rounded-xl bg-theme-surface hover:bg-theme-border/70 text-theme-ink text-sm font-black transition"
             >
               Create Free Account
             </Link>
@@ -615,7 +615,7 @@ export default function StudentPortalPage() {
       {/* Toast Notification */}
       {toast && (
         <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-black shadow-2xl flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#8CC7C4]" />
+          <CheckCircle2 className="w-4 h-4 text-theme-coral" />
           <span>{toast}</span>
         </div>
       )}
@@ -627,12 +627,12 @@ export default function StudentPortalPage() {
           onClick={() => setActiveNoteModal(null)}
         >
           <div
-            className="max-w-xl w-full rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-6 space-y-4 shadow-2xl"
+            className="max-w-xl w-full rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-6 space-y-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="px-2.5 py-0.5 rounded-md bg-[#EAF4F4] text-[#2C687B] text-[10px] font-black uppercase">
+                <span className="px-2.5 py-0.5 rounded-md bg-theme-surface text-theme-ink text-[10px] font-black uppercase">
                   {activeNoteModal.category_label}
                 </span>
                 <h3 className="text-lg font-black text-slate-900 dark:text-white mt-1">
@@ -655,7 +655,7 @@ export default function StudentPortalPage() {
                 href={activeNoteModal.external_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black"
               >
                 Open Attached Resource <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -671,20 +671,20 @@ export default function StudentPortalPage() {
         <aside
           className={`${
             mobileMenuOpen ? 'fixed inset-y-0 left-0 z-40 flex' : 'hidden lg:flex'
-          } w-64 shrink-0 bg-[#FFFFFF] dark:bg-[#0b1120] border-r border-[#CBE5E3] dark:border-slate-800 flex-col justify-between p-5`}
+          } w-64 shrink-0 bg-[#FFFFFF] dark:bg-[#0b1120] border-r border-theme-border dark:border-slate-800 flex-col justify-between p-5`}
         >
           <div className="space-y-6">
             {/* Portal Brand */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-[#DB1A1A] text-white flex items-center justify-center font-black shadow-sm">
+                <div className="w-10 h-10 rounded-2xl bg-japan-red text-white flex items-center justify-center font-black shadow-sm">
                   <GraduationCap className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="text-sm font-black text-slate-900 dark:text-white leading-tight">
                     Gakkou Portal
                   </div>
-                  <div className="text-[10px] font-bold text-[#2C687B] dark:text-[#8CC7C4]">
+                  <div className="text-[10px] font-bold text-theme-ink dark:text-theme-coral">
                     {isEnrolled && school ? school.name : 'Student Workspace'}
                   </div>
                 </div>
@@ -713,14 +713,14 @@ export default function StudentPortalPage() {
                     }}
                     className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
                       active
-                        ? 'bg-[#EAF4F4] dark:bg-slate-800 text-[#DB1A1A] border-l-4 border-[#DB1A1A]'
+                        ? 'bg-theme-surface dark:bg-slate-800 text-japan-red border-l-4 border-japan-red'
                         : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
                     <span className="truncate">{item.label}</span>
                     {item.id === 'notices' && (portal.notices || []).length > 0 && (
-                      <span className="ml-auto px-1.5 py-0.5 rounded-full bg-[#DB1A1A] text-white text-[10px] font-black">
+                      <span className="ml-auto px-1.5 py-0.5 rounded-full bg-japan-red text-white text-[10px] font-black">
                         {portal.notices.length}
                       </span>
                     )}
@@ -731,11 +731,11 @@ export default function StudentPortalPage() {
           </div>
 
           {/* Bottom Academy Status Card */}
-          <div className="rounded-2xl bg-[#EAF4F4]/70 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 p-4 space-y-2.5 mt-6">
+          <div className="rounded-2xl bg-theme-surface/70 dark:bg-slate-900 border border-theme-border dark:border-slate-800 p-4 space-y-2.5 mt-6">
             {isEnrolled && school ? (
               <>
-                <div className="flex items-center gap-2 text-[#2C687B] dark:text-[#8CC7C4] text-[11px] font-black uppercase">
-                  <ShieldCheck className="w-4 h-4 text-[#DB1A1A]" /> Connected Academy
+                <div className="flex items-center gap-2 text-theme-ink dark:text-theme-coral text-[11px] font-black uppercase">
+                  <ShieldCheck className="w-4 h-4 text-japan-red" /> Connected Academy
                 </div>
                 <div className="text-xs font-black text-slate-900 dark:text-white leading-snug">
                   {school.name}
@@ -756,7 +756,7 @@ export default function StudentPortalPage() {
                 </p>
                 <Link
                   href="/partners"
-                  className="block text-center w-full py-2 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black transition"
+                  className="block text-center w-full py-2 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black transition"
                 >
                   Browse Academies
                 </Link>
@@ -772,7 +772,7 @@ export default function StudentPortalPage() {
           {/* Top Portal Header */}
           <header className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-[10px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4] lg:hidden truncate">
+              <div className="text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral lg:hidden truncate">
                 {isEnrolled && school ? school.name : 'Gakkou Student Portal'}
               </div>
               <h1 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white leading-tight truncate">
@@ -788,28 +788,28 @@ export default function StudentPortalPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search courses or notes..."
-                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 text-xs font-semibold outline-none focus:border-[#DB1A1A]"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 text-xs font-semibold outline-none focus:border-japan-red"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setActiveTab('notices')}
-                className="hidden sm:inline-flex relative p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-[#DB1A1A] cursor-pointer"
+                className="hidden sm:inline-flex relative p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-japan-red cursor-pointer"
                 title="Academy Notices"
               >
                 <Bell className="w-4 h-4" />
                 {(portal.notices || []).length > 0 && (
-                  <span className="w-2 h-2 rounded-full bg-[#DB1A1A] absolute top-2 right-2" />
+                  <span className="w-2 h-2 rounded-full bg-japan-red absolute top-2 right-2" />
                 )}
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab('profile')}
-                className="flex items-center gap-2 p-1 sm:pl-1.5 sm:pr-3 sm:py-1 rounded-full bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 cursor-pointer"
+                className="flex items-center gap-2 p-1 sm:pl-1.5 sm:pr-3 sm:py-1 rounded-full bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 cursor-pointer"
               >
-                <div className="w-7 h-7 rounded-full bg-[#2C687B] text-white text-[11px] font-black flex items-center justify-center shrink-0 overflow-hidden">
+                <div className="w-7 h-7 rounded-full bg-theme-ink text-white text-[11px] font-black flex items-center justify-center shrink-0 overflow-hidden">
                   {student.avatar_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={student.avatar_url} alt={student.full_name} className="w-full h-full object-cover" />
@@ -836,8 +836,8 @@ export default function StudentPortalPage() {
                   onClick={() => switchTab(item.id)}
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border transition cursor-pointer shrink-0 ${
                     active
-                      ? 'bg-[#DB1A1A] text-white border-[#DB1A1A] shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-800'
+                      ? 'bg-japan-red text-white border-japan-red shadow-xs'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-800'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -845,7 +845,7 @@ export default function StudentPortalPage() {
                   {item.id === 'notices' && (portal.notices || []).length > 0 && (
                     <span
                       className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
-                        active ? 'bg-white text-[#DB1A1A]' : 'bg-[#DB1A1A] text-white'
+                        active ? 'bg-white text-japan-red' : 'bg-japan-red text-white'
                       }`}
                     >
                       {portal.notices.length}
@@ -873,7 +873,7 @@ export default function StudentPortalPage() {
               {/* Center Main Column */}
               <div className="xl:col-span-8 space-y-6">
                 {/* Welcome Hero Banner */}
-                <div className="rounded-3xl bg-gradient-to-r from-[#2C687B] via-[#2C687B] to-[#DB1A1A] text-white p-6 sm:p-7 shadow-md relative overflow-hidden">
+                <div className="rounded-3xl bg-gradient-to-r from-theme-ink via-theme-ink to-japan-red text-white p-6 sm:p-7 shadow-md relative overflow-hidden">
                   <div className="relative z-10 max-w-lg space-y-2">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-black uppercase tracking-wider">
                       <Sparkles className="w-3 h-3" />{' '}
@@ -893,10 +893,10 @@ export default function StudentPortalPage() {
                 {/* Stats Row: Horizontal Swipe Carousel on Mobile, 2-Col Grid on Desktop */}
                 <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:grid md:grid-cols-2 md:gap-5 md:mx-0 md:px-0 md:overflow-visible scrollbar-none">
                   {/* Learning Time Donut */}
-                  <div className="min-w-[82vw] sm:min-w-[300px] md:min-w-0 snap-center rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-4 sm:p-5 space-y-3 sm:space-y-4">
+                  <div className="min-w-[82vw] sm:min-w-[300px] md:min-w-0 snap-center rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-4 sm:p-5 space-y-3 sm:space-y-4">
                     <div className="flex items-center justify-between">
                       <h3 className="text-sm font-black text-slate-900 dark:text-white">Learning Time</h3>
-                      <span className="text-[11px] font-bold text-[#2C687B] dark:text-[#8CC7C4]">All Time</span>
+                      <span className="text-[11px] font-bold text-theme-ink dark:text-theme-coral">All Time</span>
                     </div>
                     <div className="flex items-center justify-center py-2">
                       <div className="relative w-32 h-32">
@@ -932,16 +932,16 @@ export default function StudentPortalPage() {
                         </div>
                       </div>
                     </div>
-                    <div className="grid grid-cols-3 gap-2 text-center pt-1 border-t border-[#EAF4F4] dark:border-slate-800">
+                    <div className="grid grid-cols-3 gap-2 text-center pt-1 border-t border-theme-surface dark:border-slate-800">
                       <div>
                         <div className="text-[10px] font-bold text-slate-400">Video</div>
-                        <div className="text-xs font-black text-[#DB1A1A]">
+                        <div className="text-xs font-black text-japan-red">
                           {formatDuration(stats.time_breakdown?.video || 0)}
                         </div>
                       </div>
                       <div>
                         <div className="text-[10px] font-bold text-slate-400">Mock Tests</div>
-                        <div className="text-xs font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                        <div className="text-xs font-black text-theme-ink dark:text-theme-coral">
                           {formatDuration(stats.time_breakdown?.mock_tests || 0)}
                         </div>
                       </div>
@@ -955,10 +955,10 @@ export default function StudentPortalPage() {
                   </div>
 
                   {/* My Activity Weekly Wave Chart */}
-                  <div className="min-w-[82vw] sm:min-w-[300px] md:min-w-0 snap-center rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-4 sm:p-5 space-y-3">
+                  <div className="min-w-[82vw] sm:min-w-[300px] md:min-w-0 snap-center rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-4 sm:p-5 space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-sm font-black text-slate-900 dark:text-white">My Activity</h3>
-                      <span className="text-[11px] font-bold text-[#2C687B] dark:text-[#8CC7C4]">Last 7 Days</span>
+                      <span className="text-[11px] font-bold text-theme-ink dark:text-theme-coral">Last 7 Days</span>
                     </div>
                     <svg viewBox={`0 0 ${waveChart.width} ${waveChart.height}`} className="w-full h-32">
                       <path
@@ -987,21 +987,21 @@ export default function StudentPortalPage() {
                         </g>
                       ))}
                     </svg>
-                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 pt-1 border-t border-[#EAF4F4] dark:border-slate-800">
-                      <span>Avg Score: <strong className="text-[#DB1A1A]">{stats.avg_score_pct || 0}%</strong></span>
-                      <span>Streak: <strong className="text-[#2C687B] dark:text-[#8CC7C4]">{student.game_streak || 0}d</strong></span>
+                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 pt-1 border-t border-theme-surface dark:border-slate-800">
+                      <span>Avg Score: <strong className="text-japan-red">{stats.avg_score_pct || 0}%</strong></span>
+                      <span>Streak: <strong className="text-theme-ink dark:text-theme-coral">{student.game_streak || 0}d</strong></span>
                     </div>
                   </div>
                 </div>
 
                 {/* Assigned Academy Mock Exams (if Sensei assigned exams) */}
                 {isEnrolled && (portal.assigned_exams || []).length > 0 && (
-                  <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 space-y-3">
+                  <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-sm font-black text-slate-900 dark:text-white">
                         Assigned Academy Mock Exams ({portal.assigned_exams.length})
                       </h3>
-                      <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#EAF4F4] text-[#2C687B]">
+                      <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-theme-surface text-theme-ink">
                         From Sensei
                       </span>
                     </div>
@@ -1009,7 +1009,7 @@ export default function StudentPortalPage() {
                       {portal.assigned_exams.map((ex) => (
                         <div
                           key={ex.id}
-                          className="p-3.5 rounded-2xl bg-[#EAF4F4]/45 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 flex items-center justify-between gap-3"
+                          className="p-3.5 rounded-2xl bg-theme-surface/45 dark:bg-slate-900 border border-theme-border dark:border-slate-800 flex items-center justify-between gap-3"
                         >
                           <div className="min-w-0">
                             <div className="text-xs font-black text-slate-900 dark:text-white truncate">
@@ -1023,7 +1023,7 @@ export default function StudentPortalPage() {
                           </div>
                           <Link
                             href={`/test/${ex.test_id}`}
-                            className="px-3 py-1.5 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-[11px] font-black shrink-0"
+                            className="px-3 py-1.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-[11px] font-black shrink-0"
                           >
                             Start Exam →
                           </Link>
@@ -1034,7 +1034,7 @@ export default function StudentPortalPage() {
                 )}
 
                 {/* My Courses List Card */}
-                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 space-y-4">
+                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-sm font-black text-slate-900 dark:text-white">My Courses</h3>
                     <div className="flex items-center gap-1.5 text-xs font-extrabold">
@@ -1045,7 +1045,7 @@ export default function StudentPortalPage() {
                           onClick={() => setCourseFilter(f)}
                           className={`px-2.5 py-1 rounded-lg capitalize cursor-pointer ${
                             courseFilter === f
-                              ? 'bg-[#EAF4F4] dark:bg-slate-800 text-[#DB1A1A]'
+                              ? 'bg-theme-surface dark:bg-slate-800 text-japan-red'
                               : 'text-slate-500 hover:text-slate-800'
                           }`}
                         >
@@ -1070,10 +1070,10 @@ export default function StudentPortalPage() {
                       {filteredCourses.slice(0, 5).map((course) => (
                         <div
                           key={course.id}
-                          className="rounded-2xl bg-[#F9FCFC] dark:bg-slate-900/70 border border-[#CBE5E3]/80 dark:border-slate-800 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                          className="rounded-2xl bg-[#F9FCFC] dark:bg-slate-900/70 border border-theme-border/80 dark:border-slate-800 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-11 h-11 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 text-[#DB1A1A] flex items-center justify-center shrink-0">
+                            <div className="w-11 h-11 rounded-2xl bg-theme-surface dark:bg-slate-800 text-japan-red flex items-center justify-center shrink-0">
                               <Video className="w-5 h-5" />
                             </div>
                             <div className="min-w-0">
@@ -1088,13 +1088,13 @@ export default function StudentPortalPage() {
 
                           <div className="flex items-center gap-4 shrink-0">
                             <div className="w-28 space-y-1">
-                              <div className="flex justify-between text-[10px] font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                              <div className="flex justify-between text-[10px] font-black text-theme-ink dark:text-theme-coral">
                                 <span>Progress</span>
                                 <span>{course.progress_pct}%</span>
                               </div>
-                              <div className="h-1.5 rounded-full bg-[#EAF4F4] dark:bg-slate-800 overflow-hidden">
+                              <div className="h-1.5 rounded-full bg-theme-surface dark:bg-slate-800 overflow-hidden">
                                 <div
-                                  className="h-full rounded-full bg-[#DB1A1A]"
+                                  className="h-full rounded-full bg-japan-red"
                                   style={{ width: `${course.progress_pct}%` }}
                                 />
                               </div>
@@ -1102,7 +1102,7 @@ export default function StudentPortalPage() {
                             <button
                               type="button"
                               onClick={() => openCoursePlayer(course)}
-                              className="px-3.5 py-2 rounded-xl border border-[#CBE5E3] dark:border-slate-700 hover:bg-[#DB1A1A] hover:text-white hover:border-[#DB1A1A] text-xs font-black text-[#2C687B] dark:text-[#8CC7C4] transition cursor-pointer"
+                              className="px-3.5 py-2 rounded-xl border border-theme-border dark:border-slate-700 hover:bg-japan-red hover:text-white hover:border-japan-red text-xs font-black text-theme-ink dark:text-theme-coral transition cursor-pointer"
                             >
                               View Course
                             </button>
@@ -1117,7 +1117,7 @@ export default function StudentPortalPage() {
               {/* Right Rail: Calendar + Upcoming Tasks + Recent Exam Scores */}
               <div className="xl:col-span-4 space-y-5">
                 {/* Mini Calendar */}
-                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 space-y-3">
+                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       {calendarData.monthLabel}
@@ -1126,20 +1126,20 @@ export default function StudentPortalPage() {
                       <button
                         type="button"
                         onClick={() => setCalMonth(new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1))}
-                        className="p-1 rounded-lg hover:bg-[#EAF4F4] text-slate-500 cursor-pointer"
+                        className="p-1 rounded-lg hover:bg-theme-surface text-slate-500 cursor-pointer"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
                       <button
                         type="button"
                         onClick={() => setCalMonth(new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1))}
-                        className="p-1 rounded-lg hover:bg-[#EAF4F4] text-slate-500 cursor-pointer"
+                        className="p-1 rounded-lg hover:bg-theme-surface text-slate-500 cursor-pointer"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
-                  <div className="grid grid-cols-7 text-center text-[10px] font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                  <div className="grid grid-cols-7 text-center text-[10px] font-black text-theme-ink dark:text-theme-coral">
                     {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
                       <div key={d} className="py-1">{d}</div>
                     ))}
@@ -1151,15 +1151,15 @@ export default function StudentPortalPage() {
                           key={cell.iso}
                           className={`py-1.5 rounded-xl relative ${
                             cell.iso === calendarData.todayIso
-                              ? 'bg-[#DB1A1A] text-white font-black'
+                              ? 'bg-japan-red text-white font-black'
                               : cell.hasEvent
-                              ? 'bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] font-black'
+                              ? 'bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral font-black'
                               : 'text-slate-700 dark:text-slate-300'
                           }`}
                         >
                           {cell.day}
                           {cell.hasEvent && cell.iso !== calendarData.todayIso && (
-                            <span className="w-1 h-1 rounded-full bg-[#DB1A1A] absolute bottom-0.5 left-1/2 -translate-x-1/2" />
+                            <span className="w-1 h-1 rounded-full bg-japan-red absolute bottom-0.5 left-1/2 -translate-x-1/2" />
                           )}
                         </div>
                       ) : (
@@ -1170,13 +1170,13 @@ export default function StudentPortalPage() {
                 </div>
 
                 {/* Upcoming Tasks & Classes */}
-                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 space-y-3">
+                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-black text-slate-900 dark:text-white">Upcoming Schedule</h3>
                     <button
                       type="button"
                       onClick={() => setActiveTab('schedule')}
-                      className="text-[11px] font-extrabold text-[#DB1A1A] cursor-pointer"
+                      className="text-[11px] font-extrabold text-japan-red cursor-pointer"
                     >
                       See all
                     </button>
@@ -1190,9 +1190,9 @@ export default function StudentPortalPage() {
                       {(portal.schedule || []).slice(0, 3).map((ev) => (
                         <div
                           key={ev.id}
-                          className="p-3 rounded-2xl bg-[#EAF4F4]/50 dark:bg-slate-900 border border-[#CBE5E3]/70 dark:border-slate-800 flex items-center gap-3"
+                          className="p-3 rounded-2xl bg-theme-surface/50 dark:bg-slate-900 border border-theme-border/70 dark:border-slate-800 flex items-center gap-3"
                         >
-                          <div className="w-9 h-9 rounded-xl bg-[#2C687B] text-white flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-theme-ink text-white flex items-center justify-center shrink-0">
                             <Calendar className="w-4 h-4" />
                           </div>
                           <div className="min-w-0 flex-1">
@@ -1210,7 +1210,7 @@ export default function StudentPortalPage() {
                           key={tk.id}
                           className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 flex items-center gap-3"
                         >
-                          <div className="w-9 h-9 rounded-xl bg-[#DB1A1A]/10 text-[#DB1A1A] flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-japan-red/10 text-japan-red flex items-center justify-center shrink-0">
                             <Clock className="w-4 h-4" />
                           </div>
                           <div className="min-w-0 flex-1">
@@ -1228,13 +1228,13 @@ export default function StudentPortalPage() {
                 </div>
 
                 {/* Recent Mock Exam Scores (Replaces Payment History) */}
-                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 space-y-3">
+                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-black text-slate-900 dark:text-white">Recent Exam Scores</h3>
                     <button
                       type="button"
                       onClick={() => switchTab('results')}
-                      className="text-[11px] font-extrabold text-[#DB1A1A] cursor-pointer"
+                      className="text-[11px] font-extrabold text-japan-red cursor-pointer"
                     >
                       See all
                     </button>
@@ -1242,7 +1242,7 @@ export default function StudentPortalPage() {
                   {(portal.recent_exams || []).length === 0 ? (
                     <p className="text-xs text-slate-500">
                       No mock exams attempted yet. Try a{' '}
-                      <Link href="/jft-basic" className="text-[#DB1A1A] font-bold underline">
+                      <Link href="/jft-basic" className="text-japan-red font-bold underline">
                         JFT-Basic Mock Test
                       </Link>
                       !
@@ -1253,12 +1253,12 @@ export default function StudentPortalPage() {
                         <Link
                           key={ex.id}
                           href={ex.href}
-                          className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 hover:bg-[#EAF4F4]/60 transition"
+                          className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 hover:bg-theme-surface/60 transition"
                         >
                           <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
                             {ex.title}
                           </span>
-                          <span className="text-xs font-black text-[#2C687B] dark:text-[#8CC7C4] shrink-0">
+                          <span className="text-xs font-black text-theme-ink dark:text-theme-coral shrink-0">
                             {ex.score_label}
                           </span>
                         </Link>
@@ -1286,7 +1286,7 @@ export default function StudentPortalPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedCourseId(null)}
-                    className="inline-flex items-center gap-1.5 text-xs font-black text-[#2C687B] dark:text-[#8CC7C4] hover:text-[#DB1A1A] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-black text-theme-ink dark:text-theme-coral hover:text-japan-red cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" /> Back to My Courses
                   </button>
@@ -1295,11 +1295,11 @@ export default function StudentPortalPage() {
                     {/* Left: Video Player + Info Tabs */}
                     <div className="xl:col-span-8 space-y-5">
                       {/* Video Player Box */}
-                      <div className="rounded-3xl bg-slate-950 overflow-hidden border border-[#CBE5E3] dark:border-slate-800 shadow-lg">
+                      <div className="rounded-3xl bg-slate-950 overflow-hidden border border-theme-border dark:border-slate-800 shadow-lg">
                         <div className="aspect-video w-full bg-slate-950 flex items-center justify-center">
                           {!activeLesson || activeLesson.video_type === 'none' ? (
                             <div className="text-center text-slate-400 p-6 space-y-2">
-                              <Video className="w-10 h-10 mx-auto text-[#8CC7C4]" />
+                              <Video className="w-10 h-10 mx-auto text-theme-coral" />
                               <p className="text-xs font-bold">
                                 {activeLesson
                                   ? 'No video attached to this lesson yet — read the lesson notes below.'
@@ -1328,12 +1328,12 @@ export default function StudentPortalPage() {
                             />
                           ) : (
                             <div className="text-center p-6 space-y-3">
-                              <Video className="w-10 h-10 text-[#8CC7C4] mx-auto" />
+                              <Video className="w-10 h-10 text-theme-coral mx-auto" />
                               <a
                                 href={activeLesson.embed_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#DB1A1A] text-white text-xs font-black"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red text-white text-xs font-black"
                               >
                                 Open Video Lesson <ExternalLink className="w-4 h-4" />
                               </a>
@@ -1343,7 +1343,7 @@ export default function StudentPortalPage() {
                       </div>
 
                       {/* Lesson Title + Complete Toggle */}
-                      <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 sm:p-6 space-y-5">
+                      <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 sm:p-6 space-y-5">
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                           <div>
                             <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
@@ -1362,7 +1362,7 @@ export default function StudentPortalPage() {
                               className={`px-4 py-2 rounded-xl text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0 transition ${
                                 activeLesson.is_completed
                                   ? 'bg-emerald-600 text-white'
-                                  : 'bg-[#DB1A1A] hover:bg-[#B81515] text-white'
+                                  : 'bg-japan-red hover:bg-japan-redhover text-white'
                               }`}
                             >
                               <CheckCircle2 className="w-4 h-4" />
@@ -1372,7 +1372,7 @@ export default function StudentPortalPage() {
                         </div>
 
                         {/* Sub-Tabs: Overview | Resources | Discussion */}
-                        <div className="flex items-center gap-5 border-b border-[#EAF4F4] dark:border-slate-800 text-xs font-extrabold">
+                        <div className="flex items-center gap-5 border-b border-theme-surface dark:border-slate-800 text-xs font-extrabold">
                           {[
                             { id: 'overview', label: 'Overview' },
                             { id: 'resources', label: 'Lesson Resources' },
@@ -1384,7 +1384,7 @@ export default function StudentPortalPage() {
                               onClick={() => setPlayerSubTab(t.id)}
                               className={`pb-2.5 border-b-2 transition cursor-pointer ${
                                 playerSubTab === t.id
-                                  ? 'border-[#DB1A1A] text-[#DB1A1A]'
+                                  ? 'border-japan-red text-japan-red'
                                   : 'border-transparent text-slate-500 hover:text-slate-800'
                               }`}
                             >
@@ -1396,8 +1396,8 @@ export default function StudentPortalPage() {
                         {playerSubTab === 'overview' && (
                           <div className="space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                             {activeLesson?.description && (
-                              <div className="p-4 rounded-2xl bg-[#EAF4F4]/50 dark:bg-slate-900 border border-[#CBE5E3]/70 dark:border-slate-800">
-                                <div className="text-xs font-black text-[#2C687B] dark:text-[#8CC7C4] mb-1">
+                              <div className="p-4 rounded-2xl bg-theme-surface/50 dark:bg-slate-900 border border-theme-border/70 dark:border-slate-800">
+                                <div className="text-xs font-black text-theme-ink dark:text-theme-coral mb-1">
                                   Lesson Notes
                                 </div>
                                 <p className="whitespace-pre-wrap">{activeLesson.description}</p>
@@ -1417,7 +1417,7 @@ export default function StudentPortalPage() {
                                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                   {selectedCourse.outcomes.map((o, idx) => (
                                     <li key={idx} className="flex items-start gap-2 text-xs">
-                                      <CheckCircle2 className="w-4 h-4 text-[#2C687B] shrink-0 mt-0.5" />
+                                      <CheckCircle2 className="w-4 h-4 text-theme-ink shrink-0 mt-0.5" />
                                       <span>{o}</span>
                                     </li>
                                   ))}
@@ -1442,10 +1442,10 @@ export default function StudentPortalPage() {
                                 href={activeLesson.resource_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-between p-4 rounded-2xl bg-[#EAF4F4]/60 dark:bg-slate-900 border border-[#CBE5E3] hover:border-[#DB1A1A] transition"
+                                className="flex items-center justify-between p-4 rounded-2xl bg-theme-surface/60 dark:bg-slate-900 border border-theme-border hover:border-japan-red transition"
                               >
                                 <div className="flex items-center gap-3">
-                                  <FileText className="w-5 h-5 text-[#DB1A1A]" />
+                                  <FileText className="w-5 h-5 text-japan-red" />
                                   <div>
                                     <div className="text-xs font-black text-slate-900 dark:text-white">
                                       Attached Lesson Worksheet / PDF
@@ -1455,7 +1455,7 @@ export default function StudentPortalPage() {
                                     </div>
                                   </div>
                                 </div>
-                                <ExternalLink className="w-4 h-4 text-[#2C687B]" />
+                                <ExternalLink className="w-4 h-4 text-theme-ink" />
                               </a>
                             ) : (
                               <p className="text-xs text-slate-500 py-4 text-center">
@@ -1473,12 +1473,12 @@ export default function StudentPortalPage() {
                                 value={discussionInput}
                                 onChange={(e) => setDiscussionInput(e.target.value)}
                                 placeholder="Ask your Sensei or classmates a question..."
-                                className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-[#DB1A1A]"
+                                className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
                               />
                               <button
                                 type="submit"
                                 disabled={postingDiscussion}
-                                className="px-4 py-2.5 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                                className="px-4 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
                               >
                                 <Send className="w-3.5 h-3.5" /> Post
                               </button>
@@ -1501,8 +1501,8 @@ export default function StudentPortalPage() {
                                         <span
                                           className={`px-1.5 py-0.5 rounded text-[9px] uppercase ${
                                             d.author_role === 'sensei'
-                                              ? 'bg-[#DB1A1A] text-white'
-                                              : 'bg-[#EAF4F4] text-[#2C687B]'
+                                              ? 'bg-japan-red text-white'
+                                              : 'bg-theme-surface text-theme-ink'
                                           }`}
                                         >
                                           {d.author_role}
@@ -1526,7 +1526,7 @@ export default function StudentPortalPage() {
 
                     {/* Right: Course Content Accordion */}
                     <div className="xl:col-span-4">
-                      <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 space-y-4 sticky top-6">
+                      <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 space-y-4 sticky top-6">
                         <div>
                           <h3 className="text-base font-black text-slate-900 dark:text-white">
                             Course Content
@@ -1542,14 +1542,14 @@ export default function StudentPortalPage() {
                             return (
                               <div
                                 key={mod.id}
-                                className="rounded-2xl border border-[#CBE5E3]/80 dark:border-slate-800 overflow-hidden"
+                                className="rounded-2xl border border-theme-border/80 dark:border-slate-800 overflow-hidden"
                               >
                                 <button
                                   type="button"
                                   onClick={() =>
                                     setExpandedModules((p) => ({ ...p, [mod.id]: !isOpen }))
                                   }
-                                  className="w-full px-3.5 py-3 bg-[#EAF4F4]/50 dark:bg-slate-900 flex items-center justify-between gap-2 text-left cursor-pointer"
+                                  className="w-full px-3.5 py-3 bg-theme-surface/50 dark:bg-slate-900 flex items-center justify-between gap-2 text-left cursor-pointer"
                                 >
                                   <div className="min-w-0">
                                     <div className="text-xs font-black text-slate-900 dark:text-white truncate">
@@ -1560,9 +1560,9 @@ export default function StudentPortalPage() {
                                     </div>
                                   </div>
                                   {isOpen ? (
-                                    <ChevronDown className="w-4 h-4 text-[#2C687B] shrink-0" />
+                                    <ChevronDown className="w-4 h-4 text-theme-ink shrink-0" />
                                   ) : (
-                                    <ChevronRight className="w-4 h-4 text-[#2C687B] shrink-0" />
+                                    <ChevronRight className="w-4 h-4 text-theme-ink shrink-0" />
                                   )}
                                 </button>
 
@@ -1577,14 +1577,14 @@ export default function StudentPortalPage() {
                                           onClick={() => setActiveLessonId(les.id)}
                                           className={`w-full text-left px-3 py-2.5 rounded-xl flex items-start gap-2.5 transition cursor-pointer ${
                                             isCur
-                                              ? 'bg-[#EAF4F4] dark:bg-slate-800 border border-[#8CC7C4]'
+                                              ? 'bg-theme-surface dark:bg-slate-800 border border-theme-coral'
                                               : 'hover:bg-slate-50 dark:hover:bg-slate-900'
                                           }`}
                                         >
                                           {les.is_completed ? (
                                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                                           ) : isCur ? (
-                                            <PlayCircle className="w-4 h-4 text-[#DB1A1A] shrink-0 mt-0.5" />
+                                            <PlayCircle className="w-4 h-4 text-japan-red shrink-0 mt-0.5" />
                                           ) : (
                                             <Circle className="w-4 h-4 text-slate-300 shrink-0 mt-0.5" />
                                           )}
@@ -1592,7 +1592,7 @@ export default function StudentPortalPage() {
                                             <div
                                               className={`text-xs font-bold leading-snug ${
                                                 isCur
-                                                  ? 'text-[#DB1A1A]'
+                                                  ? 'text-japan-red'
                                                   : 'text-slate-800 dark:text-slate-200'
                                               }`}
                                             >
@@ -1635,7 +1635,7 @@ export default function StudentPortalPage() {
                           className={`px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap border cursor-pointer ${
                             courseCatFilter === cat.id
                               ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900'
-                              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700'
+                              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-theme-border dark:border-slate-700'
                           }`}
                         >
                           {cat.label}
@@ -1645,8 +1645,8 @@ export default function StudentPortalPage() {
                   </div>
 
                   {filteredCourses.length === 0 ? (
-                    <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] p-10 text-center space-y-2">
-                      <BookOpen className="w-10 h-10 text-[#8CC7C4] mx-auto" />
+                    <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border p-10 text-center space-y-2">
+                      <BookOpen className="w-10 h-10 text-theme-coral mx-auto" />
                       <h3 className="text-base font-black">No Courses Published Yet</h3>
                       <p className="text-xs text-slate-500">
                         Your Sensei at <strong>{school?.name}</strong> hasn&apos;t uploaded courses here yet.
@@ -1658,19 +1658,19 @@ export default function StudentPortalPage() {
                         <div
                           key={course.id}
                           onClick={() => openCoursePlayer(course)}
-                          className="group rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 hover:border-[#DB1A1A] p-5 shadow-2xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-4"
+                          className="group rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 hover:border-japan-red p-5 shadow-2xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-4"
                         >
                           <div className="space-y-3">
                             <div className="flex items-center justify-between">
-                              <div className="w-11 h-11 rounded-2xl bg-[#EAF4F4] dark:bg-slate-800 text-[#DB1A1A] flex items-center justify-center group-hover:bg-[#DB1A1A] group-hover:text-white transition">
+                              <div className="w-11 h-11 rounded-2xl bg-theme-surface dark:bg-slate-800 text-japan-red flex items-center justify-center group-hover:bg-japan-red group-hover:text-white transition">
                                 <Play className="w-5 h-5" />
                               </div>
-                              <span className="px-2.5 py-1 rounded-lg bg-[#EAF4F4] dark:bg-slate-800 text-[10px] font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                              <span className="px-2.5 py-1 rounded-lg bg-theme-surface dark:bg-slate-800 text-[10px] font-black text-theme-ink dark:text-theme-coral">
                                 {course.level_badge}
                               </span>
                             </div>
                             <div>
-                              <h3 className="text-base font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] transition">
+                              <h3 className="text-base font-black text-slate-900 dark:text-white group-hover:text-japan-red transition">
                                 {course.title}
                               </h3>
                               <p className="text-xs font-semibold text-slate-500 mt-0.5">
@@ -1684,16 +1684,16 @@ export default function StudentPortalPage() {
                             </div>
                           </div>
 
-                          <div className="space-y-1.5 pt-2 border-t border-[#EAF4F4] dark:border-slate-800">
+                          <div className="space-y-1.5 pt-2 border-t border-theme-surface dark:border-slate-800">
                             <div className="flex items-center justify-between text-[11px] font-black">
-                              <span className={course.status === 'completed' ? 'text-emerald-600' : 'text-[#2C687B] dark:text-[#8CC7C4]'}>
+                              <span className={course.status === 'completed' ? 'text-emerald-600' : 'text-theme-ink dark:text-theme-coral'}>
                                 {course.status === 'completed' ? '✓ Completed' : `${course.progress_pct}% Complete`}
                               </span>
-                              <span className="text-[#DB1A1A]">Watch →</span>
+                              <span className="text-japan-red">Watch →</span>
                             </div>
-                            <div className="h-1.5 rounded-full bg-[#EAF4F4] dark:bg-slate-800 overflow-hidden">
+                            <div className="h-1.5 rounded-full bg-theme-surface dark:bg-slate-800 overflow-hidden">
                               <div
-                                className={`h-full rounded-full ${course.status === 'completed' ? 'bg-emerald-500' : 'bg-[#DB1A1A]'}`}
+                                className={`h-full rounded-full ${course.status === 'completed' ? 'bg-emerald-500' : 'bg-japan-red'}`}
                                 style={{ width: `${course.progress_pct}%` }}
                               />
                             </div>
@@ -1714,14 +1714,14 @@ export default function StudentPortalPage() {
             <div className="space-y-5 sm:space-y-6">
               {/* 4 CBT KPIs (Horizontal Swipe Strip on Mobile, 4-Col Grid on Desktop) */}
               <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 -mx-3.5 px-3.5 pb-1 md:grid md:grid-cols-4 md:mx-0 md:px-0 md:overflow-visible scrollbar-none">
-                <div className="min-w-[165px] md:min-w-0 snap-start rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-4 space-y-1">
+                <div className="min-w-[165px] md:min-w-0 snap-start rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-4 space-y-1">
                   <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Exams</span>
                   <div className="text-2xl font-black text-slate-900 dark:text-white">
                     {resultsData?.total_attempts ?? stats.total_attempts ?? 0}
                   </div>
                   <div className="text-[11px] font-semibold text-slate-500">Completed CBT</div>
                 </div>
-                <div className="min-w-[165px] md:min-w-0 snap-start rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-4 space-y-1">
+                <div className="min-w-[165px] md:min-w-0 snap-start rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-4 space-y-1">
                   <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Pass Rate</span>
                   <div className="text-2xl font-black text-emerald-600">
                     {resultsData?.pass_rate ?? 0}%
@@ -1730,9 +1730,9 @@ export default function StudentPortalPage() {
                     {resultsData?.passed_attempts ?? 0} of {resultsData?.total_attempts ?? 0} passed
                   </div>
                 </div>
-                <div className="min-w-[165px] md:min-w-0 snap-start rounded-2xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-4 space-y-1">
+                <div className="min-w-[165px] md:min-w-0 snap-start rounded-2xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-4 space-y-1">
                   <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Max Score</span>
-                  <div className="text-2xl font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                  <div className="text-2xl font-black text-theme-ink dark:text-theme-coral">
                     {resultsData?.highest_scaled_score ?? 0}
                     <span className="text-xs font-bold text-slate-400"> / 250</span>
                   </div>
@@ -1741,8 +1741,8 @@ export default function StudentPortalPage() {
                   </div>
                 </div>
                 <div className="min-w-[165px] md:min-w-0 snap-start rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-800/60 p-4 space-y-1">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#DB1A1A]">CEFR Level</span>
-                  <div className="text-2xl font-black text-[#DB1A1A]">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-japan-red">CEFR Level</span>
+                  <div className="text-2xl font-black text-japan-red">
                     {resultsData?.highest_level || 'Below A1'}
                   </div>
                   <div className="text-[11px] font-semibold text-slate-500">JFT Standard</div>
@@ -1751,9 +1751,9 @@ export default function StudentPortalPage() {
 
               {/* Cumulative 4-Section JFT Diagnostic Breakdown */}
               {(resultsData?.section_stats || []).length > 0 && (
-                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 sm:p-6 space-y-4">
+                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 sm:p-6 space-y-4">
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-[#DB1A1A]">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-japan-red">
                       Diagnostic Analysis
                     </span>
                     <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
@@ -1767,7 +1767,7 @@ export default function StudentPortalPage() {
                     {resultsData.section_stats.map((sec) => (
                       <div
                         key={sec.key}
-                        className="p-4 rounded-2xl bg-[#F9FCFC] dark:bg-slate-900 border border-[#CBE5E3]/80 dark:border-slate-800 space-y-2"
+                        className="p-4 rounded-2xl bg-[#F9FCFC] dark:bg-slate-900 border border-theme-border/80 dark:border-slate-800 space-y-2"
                       >
                         <div className="flex items-center justify-between">
                           <div>
@@ -1776,13 +1776,13 @@ export default function StudentPortalPage() {
                             </div>
                             <div className="text-[11px] font-semibold text-slate-400">{sec.name_ja}</div>
                           </div>
-                          <span className="text-base font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                          <span className="text-base font-black text-theme-ink dark:text-theme-coral">
                             {sec.pct}%
                           </span>
                         </div>
-                        <div className="h-2 rounded-full bg-[#EAF4F4] dark:bg-slate-800 overflow-hidden">
+                        <div className="h-2 rounded-full bg-theme-surface dark:bg-slate-800 overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-[#DB1A1A] transition-all"
+                            className="h-full rounded-full bg-japan-red transition-all"
                             style={{ width: `${sec.pct}%` }}
                           />
                         </div>
@@ -1797,8 +1797,8 @@ export default function StudentPortalPage() {
               )}
 
               {/* Full Exam Attempt History */}
-              <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 overflow-hidden">
-                <div className="p-5 sm:p-6 border-b border-[#EAF4F4] dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 overflow-hidden">
+                <div className="p-5 sm:p-6 border-b border-theme-surface dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
                       Exam Attempt History
@@ -1807,7 +1807,7 @@ export default function StudentPortalPage() {
                   </div>
                   <Link
                     href="/jft-basic"
-                    className="px-4 py-2 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black inline-flex items-center gap-1.5"
                   >
                     Take New Mock Exam <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -1815,7 +1815,7 @@ export default function StudentPortalPage() {
 
                 {(resultsData?.attempts || []).length === 0 ? (
                   <div className="p-10 text-center space-y-3">
-                    <FileText className="w-10 h-10 text-[#8CC7C4] mx-auto" />
+                    <FileText className="w-10 h-10 text-theme-coral mx-auto" />
                     <h3 className="text-sm font-black text-slate-900 dark:text-white">
                       No Exam Attempts Recorded Yet
                     </h3>
@@ -1828,7 +1828,7 @@ export default function StudentPortalPage() {
                     {/* Desktop Table */}
                     <div className="hidden sm:block overflow-x-auto">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-[#EAF4F4]/60 dark:bg-slate-900 text-[#2C687B] dark:text-[#8CC7C4] uppercase text-[10px] font-black border-b border-[#CBE5E3] dark:border-slate-800">
+                        <thead className="bg-theme-surface/60 dark:bg-slate-900 text-theme-ink dark:text-theme-coral uppercase text-[10px] font-black border-b border-theme-border dark:border-slate-800">
                           <tr>
                             <th className="px-5 py-3.5">Exam Title</th>
                             <th className="px-5 py-3.5">Date</th>
@@ -1838,9 +1838,9 @@ export default function StudentPortalPage() {
                             <th className="px-5 py-3.5 text-right">Scorecard</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#EAF4F4] dark:divide-slate-800">
+                        <tbody className="divide-y divide-theme-surface dark:divide-slate-800">
                           {resultsData.attempts.map((a) => (
-                            <tr key={a.id} className="hover:bg-[#EAF4F4]/30 dark:hover:bg-slate-900/60">
+                            <tr key={a.id} className="hover:bg-theme-surface/30 dark:hover:bg-slate-900/60">
                               <td className="px-5 py-3.5 font-black text-slate-900 dark:text-white">
                                 {a.test_title}
                               </td>
@@ -1854,7 +1854,7 @@ export default function StudentPortalPage() {
                               <td className="px-5 py-3.5 font-mono font-black text-slate-900 dark:text-white">
                                 {a.scaled_score} <span className="text-slate-400 font-normal">/ 250</span>
                               </td>
-                              <td className="px-5 py-3.5 font-extrabold text-[#DB1A1A]">
+                              <td className="px-5 py-3.5 font-extrabold text-japan-red">
                                 {a.assessment_level}
                               </td>
                               <td className="px-5 py-3.5">
@@ -1863,7 +1863,7 @@ export default function StudentPortalPage() {
                                     <Check className="w-3 h-3" /> PASS
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 text-[#DB1A1A] border border-rose-200 text-[10px] font-black">
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 text-japan-red border border-rose-200 text-[10px] font-black">
                                     <X className="w-3 h-3" /> NO PASS
                                   </span>
                                 )}
@@ -1871,7 +1871,7 @@ export default function StudentPortalPage() {
                               <td className="px-5 py-3.5 text-right">
                                 <Link
                                   href={`/attempt/${a.id}`}
-                                  className="text-xs font-black text-[#DB1A1A] hover:underline inline-flex items-center gap-1"
+                                  className="text-xs font-black text-japan-red hover:underline inline-flex items-center gap-1"
                                 >
                                   View Scorecard <ArrowRight className="w-3 h-3" />
                                 </Link>
@@ -1883,7 +1883,7 @@ export default function StudentPortalPage() {
                     </div>
 
                     {/* Mobile Cards */}
-                    <div className="sm:hidden divide-y divide-[#EAF4F4] dark:divide-slate-800">
+                    <div className="sm:hidden divide-y divide-theme-surface dark:divide-slate-800">
                       {resultsData.attempts.map((a) => (
                         <div key={a.id} className="p-4 space-y-2">
                           <div className="flex items-start justify-between gap-2">
@@ -1903,7 +1903,7 @@ export default function StudentPortalPage() {
                               className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
                                 a.passed
                                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                  : 'bg-rose-50 text-[#DB1A1A] border border-rose-200'
+                                  : 'bg-rose-50 text-japan-red border border-rose-200'
                               }`}
                             >
                               {a.passed ? 'PASS' : 'NO PASS'}
@@ -1915,7 +1915,7 @@ export default function StudentPortalPage() {
                             </span>
                             <Link
                               href={`/attempt/${a.id}`}
-                              className="text-xs font-black text-[#DB1A1A] inline-flex items-center gap-1"
+                              className="text-xs font-black text-japan-red inline-flex items-center gap-1"
                             >
                               Scorecard <ArrowRight className="w-3 h-3" />
                             </Link>
@@ -1933,7 +1933,7 @@ export default function StudentPortalPage() {
               TAB 3: RESOURCES (Sensei Notes & PDFs)
              ================================================================= */}
           {activeTab === 'resources' && (
-            <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 sm:p-6 space-y-5">
+            <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-base font-black text-slate-900 dark:text-white">My Academy Resources</h2>
@@ -1943,7 +1943,7 @@ export default function StudentPortalPage() {
                 </div>
                 <Link
                   href="/books"
-                  className="px-3.5 py-2 rounded-xl bg-[#EAF4F4] text-[#2C687B] text-xs font-black"
+                  className="px-3.5 py-2 rounded-xl bg-theme-surface text-theme-ink text-xs font-black"
                 >
                   Free Gakkou Textbooks →
                 </Link>
@@ -1956,7 +1956,7 @@ export default function StudentPortalPage() {
                 />
               ) : (
                 <>
-                  <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-[#EAF4F4] dark:border-slate-800">
+                  <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-theme-surface dark:border-slate-800">
                     {[
                       { id: 'all', label: 'All Resources' },
                       { id: 'vocabulary', label: 'Vocabulary & Kanji' },
@@ -1971,7 +1971,7 @@ export default function StudentPortalPage() {
                         onClick={() => setResourceCat(c.id)}
                         className={`pb-2 px-2 text-xs font-extrabold whitespace-nowrap border-b-2 cursor-pointer ${
                           resourceCat === c.id
-                            ? 'border-[#DB1A1A] text-[#DB1A1A]'
+                            ? 'border-japan-red text-japan-red'
                             : 'border-transparent text-slate-500'
                         }`}
                       >
@@ -1985,15 +1985,15 @@ export default function StudentPortalPage() {
                       No resources uploaded in this category yet.
                     </p>
                   ) : (
-                    <div className="divide-y divide-[#EAF4F4] dark:divide-slate-800">
+                    <div className="divide-y divide-theme-surface dark:divide-slate-800">
                       {filteredResources.map((res) => (
                         <div
                           key={res.id}
                           onClick={() => setActiveNoteModal(res)}
-                          className="py-3.5 px-2 hover:bg-[#EAF4F4]/40 dark:hover:bg-slate-900 rounded-xl flex items-center justify-between gap-3 cursor-pointer transition"
+                          className="py-3.5 px-2 hover:bg-theme-surface/40 dark:hover:bg-slate-900 rounded-xl flex items-center justify-between gap-3 cursor-pointer transition"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-9 h-9 rounded-xl bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] flex items-center justify-center shrink-0">
+                            <div className="w-9 h-9 rounded-xl bg-theme-surface dark:bg-slate-800 text-theme-ink flex items-center justify-center shrink-0">
                               <FileText className="w-4 h-4" />
                             </div>
                             <div className="min-w-0">
@@ -2005,7 +2005,7 @@ export default function StudentPortalPage() {
                               </div>
                             </div>
                           </div>
-                          <span className="text-xs font-black text-[#DB1A1A] shrink-0">Open →</span>
+                          <span className="text-xs font-black text-japan-red shrink-0">Open →</span>
                         </div>
                       ))}
                     </div>
@@ -2021,7 +2021,7 @@ export default function StudentPortalPage() {
           {activeTab === 'schedule' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-7 space-y-5">
-                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 space-y-4">
+                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 space-y-4">
                   <h2 className="text-base font-black text-slate-900 dark:text-white">
                     Academy Live Classes &amp; Exam Schedule
                   </h2>
@@ -2040,10 +2040,10 @@ export default function StudentPortalPage() {
                       {portal.schedule.map((ev) => (
                         <div
                           key={ev.id}
-                          className="p-4 rounded-2xl bg-[#EAF4F4]/50 dark:bg-slate-900 border-l-4 border-[#DB1A1A] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                          className="p-4 rounded-2xl bg-theme-surface/50 dark:bg-slate-900 border-l-4 border-japan-red flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
                           <div>
-                            <span className="text-[10px] font-black uppercase text-[#2C687B] dark:text-[#8CC7C4]">
+                            <span className="text-[10px] font-black uppercase text-theme-ink dark:text-theme-coral">
                               {ev.event_type_label}
                             </span>
                             <div className="text-sm font-black text-slate-900 dark:text-white">
@@ -2059,7 +2059,7 @@ export default function StudentPortalPage() {
                               href={ev.meeting_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-4 py-2 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black inline-flex items-center gap-1.5 shrink-0"
+                              className="px-4 py-2 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black inline-flex items-center gap-1.5 shrink-0"
                             >
                               Join Class <ExternalLink className="w-3.5 h-3.5" />
                             </a>
@@ -2073,7 +2073,7 @@ export default function StudentPortalPage() {
 
               {/* Right: Personal Study Planner (Works for everyone!) */}
               <div className="lg:col-span-5 space-y-5">
-                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 space-y-4">
+                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 space-y-4">
                   <h3 className="text-sm font-black text-slate-900 dark:text-white">
                     Personal Study Tasks
                   </h3>
@@ -2084,7 +2084,7 @@ export default function StudentPortalPage() {
                       value={newTaskTitle}
                       onChange={(e) => setNewTaskTitle(e.target.value)}
                       placeholder="e.g. Practice 20 Kanji & JFT Listening"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                     />
                     <div className="flex gap-2">
                       <input
@@ -2092,11 +2092,11 @@ export default function StudentPortalPage() {
                         value={newTaskTime}
                         onChange={(e) => setNewTaskTime(e.target.value)}
                         placeholder="08:00 PM"
-                        className="w-28 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                        className="w-28 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                       />
                       <button
                         type="submit"
-                        className="flex-1 py-2 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="flex-1 py-2 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Plus className="w-4 h-4" /> Add New Task
                       </button>
@@ -2138,7 +2138,7 @@ export default function StudentPortalPage() {
               TAB 5: ACADEMY NOTICES
              ================================================================= */}
           {activeTab === 'notices' && (
-            <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 sm:p-6 space-y-4">
+            <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5 sm:p-6 space-y-4">
               <h2 className="text-base font-black text-slate-900 dark:text-white">
                 Academy Announcements &amp; Sensei Notices
               </h2>
@@ -2159,12 +2159,12 @@ export default function StudentPortalPage() {
                       className={`p-4 rounded-2xl border ${
                         nt.priority === 'urgent'
                           ? 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800'
-                          : 'bg-[#EAF4F4]/40 dark:bg-slate-900 border-[#CBE5E3] dark:border-slate-800'
+                          : 'bg-theme-surface/40 dark:bg-slate-900 border-theme-border dark:border-slate-800'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-sm font-black text-slate-900 dark:text-white">{nt.title}</h3>
-                        <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 text-[#2C687B]">
+                        <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 text-theme-ink">
                           {nt.priority}
                         </span>
                       </div>
@@ -2184,10 +2184,10 @@ export default function StudentPortalPage() {
           {activeTab === 'profile' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Left Summary Card */}
-              <div className="lg:col-span-4 rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-6 text-center space-y-5">
+              <div className="lg:col-span-4 rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-6 text-center space-y-5">
                 <div className="space-y-2.5">
                   <div className="relative w-24 h-24 mx-auto">
-                    <div className="w-24 h-24 rounded-full bg-[#2C687B] text-white text-2xl font-black flex items-center justify-center overflow-hidden border-4 border-[#EAF4F4] dark:border-slate-800 shadow-md">
+                    <div className="w-24 h-24 rounded-full bg-theme-ink text-white text-2xl font-black flex items-center justify-center overflow-hidden border-4 border-theme-surface dark:border-slate-800 shadow-md">
                       {student.avatar_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -2202,7 +2202,7 @@ export default function StudentPortalPage() {
                     <label
                       htmlFor="portal-avatar-input"
                       title="Upload profile photo (auto-compressed WebP)"
-                      className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#DB1A1A] hover:bg-[#B81515] text-white flex items-center justify-center shadow-md cursor-pointer border-2 border-white dark:border-slate-900 transition"
+                      className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-japan-red hover:bg-japan-redhover text-white flex items-center justify-center shadow-md cursor-pointer border-2 border-white dark:border-slate-900 transition"
                     >
                       {avatarBusy ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -2222,7 +2222,7 @@ export default function StudentPortalPage() {
                   <div className="flex items-center justify-center gap-2">
                     <label
                       htmlFor="portal-avatar-input"
-                      className="text-[11px] font-extrabold text-[#2C687B] dark:text-[#8CC7C4] hover:text-[#DB1A1A] cursor-pointer"
+                      className="text-[11px] font-extrabold text-theme-ink dark:text-theme-coral hover:text-japan-red cursor-pointer"
                     >
                       {student.avatar_url ? 'Change Photo' : 'Upload Photo'}
                     </label>
@@ -2241,14 +2241,14 @@ export default function StudentPortalPage() {
                     )}
                   </div>
                   <h2 className="text-lg font-black text-slate-900 dark:text-white">{student.full_name}</h2>
-                  <span className="inline-block px-3 py-0.5 rounded-full bg-[#EAF4F4] dark:bg-slate-800 text-[11px] font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-theme-surface dark:bg-slate-800 text-[11px] font-black text-theme-ink dark:text-theme-coral">
                     {isEnrolled && school ? school.name : 'Independent Learner'}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div className="p-3 rounded-2xl bg-[#EAF4F4]/60 dark:bg-slate-900">
-                    <div className="text-xl font-black text-[#2C687B] dark:text-[#8CC7C4]">
+                  <div className="p-3 rounded-2xl bg-theme-surface/60 dark:bg-slate-900">
+                    <div className="text-xl font-black text-theme-ink dark:text-theme-coral">
                       {stats.courses_in_progress || 0}
                     </div>
                     <div className="text-[10px] font-bold text-slate-500">Courses Ongoing</div>
@@ -2261,15 +2261,15 @@ export default function StudentPortalPage() {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#EAF4F4] dark:border-slate-800 space-y-2 text-left">
+                <div className="pt-3 border-t border-theme-surface dark:border-slate-800 space-y-2 text-left">
                   <div className="text-xs font-black text-slate-900 dark:text-white">Achievements</div>
                   <div className="flex items-center justify-around py-2">
                     <div className="text-center">
-                      <Award className="w-6 h-6 text-[#DB1A1A] mx-auto" />
+                      <Award className="w-6 h-6 text-japan-red mx-auto" />
                       <span className="text-[10px] font-bold text-slate-500">Lv.{student.game_level || 1}</span>
                     </div>
                     <div className="text-center">
-                      <Sparkles className="w-6 h-6 text-[#2C687B] mx-auto" />
+                      <Sparkles className="w-6 h-6 text-theme-ink mx-auto" />
                       <span className="text-[10px] font-bold text-slate-500">{student.game_xp || 0} XP</span>
                     </div>
                     <div className="text-center">
@@ -2280,11 +2280,11 @@ export default function StudentPortalPage() {
                 </div>
 
                 {/* Quick Public Profile & Leaderboard Links */}
-                <div className="pt-3 border-t border-[#EAF4F4] dark:border-slate-800 flex flex-col gap-2">
+                <div className="pt-3 border-t border-theme-surface dark:border-slate-800 flex flex-col gap-2">
                   {student.username && (
                     <Link
                       href={`/profile/${encodeURIComponent(student.username)}`}
-                      className="w-full py-2.5 px-3 rounded-xl bg-[#EAF4F4] dark:bg-slate-800 hover:bg-[#CBE5E3]/70 text-[#2C687B] dark:text-[#8CC7C4] text-xs font-black inline-flex items-center justify-center gap-1.5 transition"
+                      className="w-full py-2.5 px-3 rounded-xl bg-theme-surface dark:bg-slate-800 hover:bg-theme-border/70 text-theme-ink dark:text-theme-coral text-xs font-black inline-flex items-center justify-center gap-1.5 transition"
                     >
                       <Eye className="w-3.5 h-3.5" /> View Public Profile ↗
                     </Link>
@@ -2301,7 +2301,7 @@ export default function StudentPortalPage() {
               {/* Right Edit Form (Unified Candidate Profile Settings) */}
               <form
                 onSubmit={handleSaveProfile}
-                className="lg:col-span-8 rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-6 space-y-4"
+                className="lg:col-span-8 rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-6 space-y-4"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-base font-black text-slate-900 dark:text-white">Profile Settings</h3>
@@ -2314,7 +2314,7 @@ export default function StudentPortalPage() {
                       type="text"
                       value={profUsername}
                       onChange={(e) => setProfUsername(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div>
@@ -2323,7 +2323,7 @@ export default function StudentPortalPage() {
                       type="text"
                       value={profFirst}
                       onChange={(e) => setProfFirst(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div>
@@ -2332,7 +2332,7 @@ export default function StudentPortalPage() {
                       type="text"
                       value={profLast}
                       onChange={(e) => setProfLast(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div>
@@ -2340,7 +2340,7 @@ export default function StudentPortalPage() {
                     <select
                       value={profTargetExam}
                       onChange={(e) => setProfTargetExam(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                     >
                       {TARGET_EXAM_OPTIONS.map((o) => (
                         <option key={o.value} value={o.value}>{o.label}</option>
@@ -2352,7 +2352,7 @@ export default function StudentPortalPage() {
                     <select
                       value={profJpLevel}
                       onChange={(e) => setProfJpLevel(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                     >
                       {JAPANESE_LEVEL_OPTIONS.map((o) => (
                         <option key={o.value} value={o.value}>{o.label}</option>
@@ -2365,7 +2365,7 @@ export default function StudentPortalPage() {
                       type="date"
                       value={profExamDate}
                       onChange={(e) => setProfExamDate(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div>
@@ -2374,7 +2374,7 @@ export default function StudentPortalPage() {
                       type="text"
                       value={profCountry}
                       onChange={(e) => setProfCountry(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                     />
                   </div>
                   <div>
@@ -2383,7 +2383,7 @@ export default function StudentPortalPage() {
                       type="text"
                       value={profLocation}
                       onChange={(e) => setProfLocation(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                     />
                   </div>
                 </div>
@@ -2393,13 +2393,13 @@ export default function StudentPortalPage() {
                     rows={3}
                     value={profBio}
                     onChange={(e) => setProfBio(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={profSaving}
-                  className="px-6 py-2.5 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black cursor-pointer disabled:opacity-50"
                 >
                   {profSaving ? 'Saving...' : 'Save Profile'}
                 </button>
@@ -2425,7 +2425,7 @@ export default function StudentPortalPage() {
                     className={`w-full text-left p-4 rounded-2xl border text-xs font-black cursor-pointer transition ${
                       settingsSubTab === s.id
                         ? 'bg-japan-red text-white border-japan-red'
-                        : 'bg-white dark:bg-[#0f1629] text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-800'
+                        : 'bg-white dark:bg-[#0f1629] text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-800'
                     }`}
                   >
                     {s.label}
@@ -2433,7 +2433,7 @@ export default function StudentPortalPage() {
                 ))}
               </div>
 
-              <div className="md:col-span-8 rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-6 space-y-5">
+              <div className="md:col-span-8 rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-6 space-y-5">
                 {settingsSubTab === 'appearance' ? (
                   <div className="space-y-6">
                     <div>
@@ -2546,7 +2546,7 @@ export default function StudentPortalPage() {
                               : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:border-slate-300'
                           }`}
                         >
-                          <Moon className="w-4 h-4 text-indigo-400" />
+                          <Moon className="w-4 h-4 text-theme-coral" />
                           <span>Midnight Dark</span>
                           {theme === 'dark' && <Check className="w-3.5 h-3.5 ml-auto text-japan-red" />}
                         </button>
@@ -2566,7 +2566,7 @@ export default function StudentPortalPage() {
                     ].map((opt) => (
                       <div
                         key={opt.key}
-                        className="flex items-center justify-between py-2.5 border-b border-[#EAF4F4] dark:border-slate-800"
+                        className="flex items-center justify-between py-2.5 border-b border-theme-surface dark:border-slate-800"
                       >
                         <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
                           {opt.label}
@@ -2575,7 +2575,7 @@ export default function StudentPortalPage() {
                           type="button"
                           onClick={() => savePref({ [opt.key]: !prefs[opt.key] })}
                           className={`w-11 h-6 rounded-full transition cursor-pointer p-0.5 ${
-                            prefs[opt.key] ? 'bg-[#DB1A1A]' : 'bg-slate-300 dark:bg-slate-700'
+                            prefs[opt.key] ? 'bg-japan-red' : 'bg-slate-300 dark:bg-slate-700'
                           }`}
                         >
                           <div
@@ -2600,8 +2600,8 @@ export default function StudentPortalPage() {
                           onClick={() => savePref({ studyLang: l.code })}
                           className={`p-3 rounded-xl border text-xs font-extrabold cursor-pointer transition ${
                             prefs.studyLang === l.code
-                              ? 'bg-[#DB1A1A] text-white border-[#DB1A1A]'
-                              : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700'
+                              ? 'bg-japan-red text-white border-japan-red'
+                              : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700'
                           }`}
                         >
                           {l.label}

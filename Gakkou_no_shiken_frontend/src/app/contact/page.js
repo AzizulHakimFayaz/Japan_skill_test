@@ -186,7 +186,7 @@ export default function ContactPage() {
           {/* Location & Organization Overview */}
           <div className="bg-white dark:bg-slate-900/90 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-xl space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-theme-surface dark:bg-slate-900/60 text-theme-ink dark:text-theme-coral flex items-center justify-center">
                 <Building2 className="w-5 h-5" />
               </div>
               <div>
@@ -209,7 +209,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-theme-ink shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-slate-900 dark:text-white block">Japan Liaison</strong>
                   <span>Shinjuku-ku, Tokyo, Japan</span>
@@ -235,7 +235,7 @@ export default function ContactPage() {
                   href="https://www.instagram.com/gakkou.no.shiken/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-50 dark:hover:bg-pink-950/50 text-slate-700 dark:text-slate-300 hover:text-pink-600 text-xs font-bold transition-colors flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-theme-surface dark:hover:bg-slate-900/50 text-slate-700 dark:text-slate-300 hover:text-theme-ink text-xs font-bold transition-colors flex items-center gap-1.5"
                 >
                   <span>Instagram</span>
                   <ExternalLink className="w-3 h-3" />

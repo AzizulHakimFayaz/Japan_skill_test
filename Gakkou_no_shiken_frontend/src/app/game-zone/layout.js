@@ -75,7 +75,7 @@ export default function GameZoneLayout({ children }) {
       {/* Mobile Top Bar */}
       <div className="lg:hidden sticky top-14 z-30 bg-white/95 dark:bg-[#0b101e]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex items-center justify-between shadow-xs">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-japan-red to-rose-500 text-white flex items-center justify-center shadow-xs">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-japan-red to-japan-redhover text-white flex items-center justify-center shadow-xs">
             <Gamepad2 className="w-4 h-4" />
           </div>
           <div>
@@ -218,7 +218,7 @@ export default function GameZoneLayout({ children }) {
                 </div>
                 <div className="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-japan-red to-rose-500 rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-japan-red to-japan-redhover rounded-full transition-all duration-500"
                     style={{ width: `${progressPercent}%` }}
                   ></div>
                 </div>
@@ -233,10 +233,10 @@ export default function GameZoneLayout({ children }) {
                 {/* Streak */}
                 <div className="flex items-center justify-between text-slate-700 dark:text-slate-300">
                   <span className="flex items-center gap-1.5">
-                    <Flame className="w-4 h-4 text-orange-500 fill-orange-500 animate-pulse" />
+                    <Flame className="w-4 h-4 text-japan-red fill-orange-500 animate-pulse" />
                     <span>Streak</span>
                   </span>
-                  <span className="font-black text-orange-500">{progress.streak} days</span>
+                  <span className="font-black text-japan-red">{progress.streak} days</span>
                 </div>
 
                 {/* Mastered */}

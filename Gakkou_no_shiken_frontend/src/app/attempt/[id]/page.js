@@ -156,7 +156,7 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
                 ? 'bg-emerald-950/90 text-emerald-100 border-emerald-500/50 backdrop-blur-md'
                 : exportNotice.type === 'error'
                 ? 'bg-rose-950/90 text-rose-100 border-rose-500/50 backdrop-blur-md'
-                : 'bg-slate-900/90 text-slate-100 border-indigo-500/50 backdrop-blur-md'
+                : 'bg-slate-900/90 text-slate-100 border-theme-ink/50 backdrop-blur-md'
             }`}
           >
             {exportNotice.type === 'success' ? (
@@ -164,7 +164,7 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
             ) : exportNotice.type === 'error' ? (
               <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
             ) : (
-              <Loader2 className="w-5 h-5 text-indigo-400 animate-spin shrink-0" />
+              <Loader2 className="w-5 h-5 text-theme-coral animate-spin shrink-0" />
             )}
             <p className="text-xs font-bold leading-snug">{exportNotice.message}</p>
           </div>
@@ -220,7 +220,7 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
           <button
             onClick={handleExportPdf}
             disabled={isExporting}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white text-xs font-extrabold rounded-xl transition-all shadow-md shadow-red-500/20 active:scale-95 cursor-pointer disabled:opacity-50"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white text-xs font-extrabold rounded-xl transition-all shadow-md shadow-red-500/20 active:scale-95 cursor-pointer disabled:opacity-50"
           >
             {isExporting ? (
               <>
@@ -320,7 +320,7 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
               />
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 flex flex-col items-center justify-center text-slate-500 p-3 text-center">
-                <div className="w-16 h-16 rounded-full bg-[#2C687B] text-white font-black text-2xl flex items-center justify-center mb-2">
+                <div className="w-16 h-16 rounded-full bg-theme-ink text-white font-black text-2xl flex items-center justify-center mb-2">
                   {candidateDisplayName.replace(/^@/, '').slice(0, 1).toUpperCase()}
                 </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -589,10 +589,10 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
       </div>
 
       {/* PDF Export Banner Directly Below Scorecard (no-print) */}
-      <div className="no-print bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-500/30 rounded-3xl p-5 sm:p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+      <div className="no-print bg-gradient-to-r from-slate-900 via-slate-900 to-slate-900 border border-theme-ink/30 rounded-3xl p-5 sm:p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1 text-center sm:text-left">
           <div className="flex items-center justify-center sm:justify-start gap-2">
-            <FileText className="w-4 h-4 text-indigo-400" />
+            <FileText className="w-4 h-4 text-theme-coral" />
             <strong className="text-sm font-extrabold text-white">Save Your Practice Score Report</strong>
           </div>
           <p className="text-xs text-slate-300">
@@ -604,7 +604,7 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
           <button
             onClick={handleExportPdf}
             disabled={isExporting}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-5 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white text-xs font-black rounded-xl transition-all shadow-lg shadow-red-500/25 active:scale-95 cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-5 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white text-xs font-black rounded-xl transition-all shadow-lg shadow-red-500/25 active:scale-95 cursor-pointer disabled:opacity-50"
           >
             {isExporting ? (
               <>

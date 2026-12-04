@@ -233,7 +233,7 @@ export default function WordRushPage() {
             className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-md transition-all duration-300 ${
               isFever
                 ? 'bg-gradient-to-tr from-amber-500 via-rose-500 to-red-600 animate-pulse shadow-amber-500/30'
-                : 'bg-gradient-to-tr from-amber-500 to-orange-600 shadow-orange-500/20'
+                : 'bg-gradient-to-tr from-amber-500 to-japan-redhover shadow-orange-500/20'
             }`}
           >
             <Zap className="w-6 h-6" />
@@ -421,7 +421,7 @@ export default function WordRushPage() {
                   ? 'bg-red-500'
                   : timeLeft <= 25
                   ? 'bg-amber-500'
-                  : 'bg-gradient-to-r from-amber-400 to-orange-500'
+                  : 'bg-gradient-to-r from-amber-400 to-japan-redhover'
               }`}
               style={{ width: `${(timeLeft / RUSH_TIME_LIMIT) * 100}%` }}
             />
@@ -554,7 +554,7 @@ export default function WordRushPage() {
             </div>
             <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
               <p className="text-[10px] font-extrabold text-slate-400 uppercase">XP Awarded</p>
-              <p className="text-2xl font-black text-indigo-500">+{earnedXP} XP</p>
+              <p className="text-2xl font-black text-theme-ink">+{earnedXP} XP</p>
             </div>
           </div>
 
@@ -562,7 +562,7 @@ export default function WordRushPage() {
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-md">
             <button
               onClick={startGame}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-black text-sm shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-japan-redhover hover:from-amber-600 hover:to-orange-700 text-white font-black text-sm shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <RotateCw className="w-4 h-4" />
               <span>PLAY AGAIN</span>

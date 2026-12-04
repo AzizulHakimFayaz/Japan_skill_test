@@ -55,7 +55,7 @@ export default function JlptDhakaRegistrationPage() {
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
           <h2 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-[#DB1A1A]" />
+            <Calendar className="w-4 h-4 text-japan-red" />
             Annual Exam Schedule
           </h2>
           <ul className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -87,7 +87,7 @@ export default function JlptDhakaRegistrationPage() {
         </div>
         <Link
           href="/jlpt"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white font-black text-sm shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white font-black text-sm shrink-0"
         >
           <span>Start JLPT Practice</span>
           <ArrowRight className="w-4 h-4" />

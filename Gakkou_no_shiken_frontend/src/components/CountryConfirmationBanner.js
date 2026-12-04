@@ -150,7 +150,7 @@ export default function CountryConfirmationBanner() {
               <button
                 onClick={handleConfirm}
                 disabled={submitting}
-                className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-japan-red to-rose-600 hover:from-japan-redhover hover:to-rose-700 text-white font-extrabold rounded-xl text-xs transition-all shadow-md shadow-red-500/25 active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-japan-redhover hover:to-japan-redhover text-white font-extrabold rounded-xl text-xs transition-all shadow-md shadow-red-500/25 active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>{submitting ? 'Saving...' : 'Confirm'}</span>

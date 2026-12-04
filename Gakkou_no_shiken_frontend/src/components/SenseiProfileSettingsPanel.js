@@ -217,7 +217,7 @@ export default function SenseiProfileSettingsPanel({
 
   if (mode === 'settings') {
     return (
-      <div className="bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 rounded-3xl p-5 sm:p-7 space-y-6">
+      <div className="bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 rounded-3xl p-5 sm:p-7 space-y-6">
         <div>
           <div className="flex items-center gap-2">
             <Palette className="w-5 h-5 text-japan-red" />
@@ -317,7 +317,7 @@ export default function SenseiProfileSettingsPanel({
                   : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:border-slate-300'
               }`}
             >
-              <Moon className="w-4 h-4 text-indigo-400" />
+              <Moon className="w-4 h-4 text-theme-coral" />
               <span>Midnight Dark</span>
               {theme === 'dark' && <Check className="w-3.5 h-3.5 ml-auto text-japan-red" />}
             </button>
@@ -339,14 +339,14 @@ export default function SenseiProfileSettingsPanel({
       {school && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Academy Logo Uploader */}
-          <div className="lg:col-span-4 bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 rounded-3xl p-6 flex flex-col items-center text-center space-y-4 self-start">
+          <div className="lg:col-span-4 bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 rounded-3xl p-6 flex flex-col items-center text-center space-y-4 self-start">
             <div className="relative">
-              <div className="w-28 h-28 rounded-full ring-4 ring-[#CBE5E3] dark:ring-slate-700 bg-slate-900 text-white font-black text-3xl flex items-center justify-center overflow-hidden shadow-md">
+              <div className="w-28 h-28 rounded-full ring-4 ring-theme-border dark:ring-slate-700 bg-slate-900 text-white font-black text-3xl flex items-center justify-center overflow-hidden shadow-md">
                 {schoolLogoPreview ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img src={schoolLogoPreview} alt={schoolName} className="w-full h-full object-cover" />
                 ) : (
-                  <Building2 className="w-10 h-10 text-[#8CC7C4]" />
+                  <Building2 className="w-10 h-10 text-theme-coral" />
                 )}
               </div>
               <label className="absolute bottom-0 right-0 w-9 h-9 rounded-full bg-japan-red hover:bg-japan-redhover text-white flex items-center justify-center shadow-lg cursor-pointer transition">
@@ -362,7 +362,7 @@ export default function SenseiProfileSettingsPanel({
             </div>
 
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#2C687B] dark:text-[#8CC7C4]">
+              <span className="text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
                 Academy / LPK Photo
               </span>
               <h3 className="text-lg font-black text-slate-900 dark:text-white mt-0.5">
@@ -391,10 +391,10 @@ export default function SenseiProfileSettingsPanel({
           {/* Academy Details Form */}
           <form
             onSubmit={handleSaveSchoolProfile}
-            className="lg:col-span-8 bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 rounded-3xl p-6 space-y-4"
+            className="lg:col-span-8 bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 rounded-3xl p-6 space-y-4"
           >
             <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-              <Building2 className="w-5 h-5 text-[#2C687B] dark:text-[#8CC7C4]" />
+              <Building2 className="w-5 h-5 text-theme-ink dark:text-theme-coral" />
               <h2 className="text-base font-black text-slate-900 dark:text-white">
                 Academy / Training Center Profile
               </h2>
@@ -410,7 +410,7 @@ export default function SenseiProfileSettingsPanel({
                   required
                   value={schoolName}
                   onChange={(e) => setSchoolName(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-bold outline-none focus:border-japan-red"
+                  className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-bold outline-none focus:border-japan-red"
                 />
               </div>
 
@@ -421,7 +421,7 @@ export default function SenseiProfileSettingsPanel({
                   value={schoolCountry}
                   onChange={(e) => setSchoolCountry(e.target.value)}
                   placeholder="e.g. Bangladesh"
-                  className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
+                  className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
                 />
               </div>
 
@@ -434,7 +434,7 @@ export default function SenseiProfileSettingsPanel({
                     value={schoolCity}
                     onChange={(e) => setSchoolCity(e.target.value)}
                     placeholder="e.g. Dhaka, Chattogram"
-                    className="w-full h-11 pl-8 pr-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
+                    className="w-full h-11 pl-8 pr-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
                   />
                 </div>
               </div>
@@ -446,7 +446,7 @@ export default function SenseiProfileSettingsPanel({
                   value={contactPerson}
                   onChange={(e) => setContactPerson(e.target.value)}
                   placeholder="e.g. Rahim Sensei"
-                  className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
+                  className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
                 />
               </div>
 
@@ -459,7 +459,7 @@ export default function SenseiProfileSettingsPanel({
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
                     placeholder="+880 17..."
-                    className="w-full h-11 pl-8 pr-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
+                    className="w-full h-11 pl-8 pr-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
                   />
                 </div>
               </div>
@@ -473,7 +473,7 @@ export default function SenseiProfileSettingsPanel({
                     value={websiteUrl}
                     onChange={(e) => setWebsiteUrl(e.target.value)}
                     placeholder="https://facebook.com/youracademy"
-                    className="w-full h-11 pl-8 pr-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
+                    className="w-full h-11 pl-8 pr-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
                   />
                 </div>
               </div>
@@ -486,7 +486,7 @@ export default function SenseiProfileSettingsPanel({
                   value={welcomeMsg}
                   onChange={(e) => setWelcomeMsg(e.target.value)}
                   placeholder="Welcome to our Japanese CBT Training Batch!"
-                  className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
+                  className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
                 />
               </div>
             </div>
@@ -506,9 +506,9 @@ export default function SenseiProfileSettingsPanel({
           SECTION 2: SENSEI PERSONAL ACCOUNT PROFILE
          =================================================================== */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-4 bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 rounded-3xl p-6 flex flex-col items-center text-center space-y-4 self-start">
+        <div className="lg:col-span-4 bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 rounded-3xl p-6 flex flex-col items-center text-center space-y-4 self-start">
           <div className="relative">
-            <div className="w-24 h-24 rounded-full ring-4 ring-[#CBE5E3] dark:ring-slate-700 bg-gradient-to-tr from-[#2C687B] to-japan-red text-white font-black text-2xl flex items-center justify-center overflow-hidden shadow-md">
+            <div className="w-24 h-24 rounded-full ring-4 ring-theme-border dark:ring-slate-700 bg-gradient-to-tr from-theme-ink to-theme-ink text-white font-black text-2xl flex items-center justify-center overflow-hidden shadow-md">
               {avatarUrl ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={avatarUrl} alt={displayName} className="w-full h-full object-cover" />
@@ -562,7 +562,7 @@ export default function SenseiProfileSettingsPanel({
 
         <form
           onSubmit={handleSaveProfile}
-          className="lg:col-span-8 bg-white dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-800 rounded-3xl p-6 space-y-4"
+          className="lg:col-span-8 bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 rounded-3xl p-6 space-y-4"
         >
           <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
             <User className="w-5 h-5 text-japan-red" />
@@ -578,7 +578,7 @@ export default function SenseiProfileSettingsPanel({
                 type="text"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
               />
             </div>
             <div>
@@ -587,7 +587,7 @@ export default function SenseiProfileSettingsPanel({
                 type="text"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
               />
             </div>
             <div>
@@ -596,7 +596,7 @@ export default function SenseiProfileSettingsPanel({
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-mono font-bold outline-none focus:border-japan-red"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-mono font-bold outline-none focus:border-japan-red"
               />
             </div>
             <div>
@@ -605,7 +605,7 @@ export default function SenseiProfileSettingsPanel({
                 type="text"
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
+                className="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
               />
             </div>
           </div>
@@ -617,7 +617,7 @@ export default function SenseiProfileSettingsPanel({
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="Share your teaching experience, JLPT/JFT specialization, or academy focus..."
-              className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
+              className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-semibold outline-none focus:border-japan-red"
             />
           </div>
 

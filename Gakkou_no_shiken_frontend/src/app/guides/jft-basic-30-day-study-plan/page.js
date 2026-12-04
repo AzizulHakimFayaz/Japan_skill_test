@@ -148,7 +148,7 @@ export default function JftThirtyDayStudyPlanPage() {
         </div>
         <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
           <span className="text-xs font-black uppercase tracking-wider text-slate-400">Core Text</span>
-          <div className="text-2xl font-black text-indigo-600">Irodori A1 &amp; A2</div>
+          <div className="text-2xl font-black text-theme-ink">Irodori A1 &amp; A2</div>
           <p className="text-xs text-slate-500">Official Japan Foundation coursebooks.</p>
         </div>
       </section>
@@ -184,7 +184,7 @@ export default function JftThirtyDayStudyPlanPage() {
             <h3 className="font-bold text-base text-slate-900 dark:text-white">
               Week 2 (Days 8–14): Daily Situations &amp; Practical Vocabulary
             </h3>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">Vocabulary</span>
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-theme-surface text-theme-ink dark:bg-slate-900/60 dark:text-theme-coral">Vocabulary</span>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Cover the core communicative topics in <em>Irodori Starter (A1)</em> and <em>Elementary 1 (A2)</em>:
