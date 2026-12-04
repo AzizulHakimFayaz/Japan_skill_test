@@ -358,8 +358,9 @@ function SignupForm() {
   // ==========================================
   if (step === 'otp') {
     return (
-      <div className="bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 rounded-[30px] p-3 sm:p-4 shadow-2xl dark:shadow-[0_0_45px_rgba(0,0,0,0.55)] grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch animate-scale-up">
-        <div className="lg:col-span-6 p-4 sm:p-8 flex flex-col justify-center space-y-6">
+      <div className="min-h-[100dvh] w-full bg-white dark:bg-[#060913] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-6 xl:col-span-5 relative flex flex-col justify-center px-5 py-8 sm:px-10 lg:px-12">
+          <div className="w-full max-w-[440px] mx-auto space-y-6">
           <div className="text-center space-y-3">
           <div
             className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto shadow-xs border ${
@@ -449,8 +450,9 @@ function SignupForm() {
             <span>{resendCooldown > 0 ? `Resend Code (${resendCooldown}s)` : 'Resend Code'}</span>
           </button>
         </div>
+          </div>
         </div>
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 xl:col-span-7 flex">
           <AuthSplitShowcase role={role} variant="desktop" />
         </div>
       </div>
@@ -463,9 +465,20 @@ function SignupForm() {
   const isSchool = role === 'school';
 
   return (
-    <div className="bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 rounded-[28px] p-3 sm:p-4 lg:p-5 shadow-2xl dark:shadow-[0_0_45px_rgba(0,0,0,0.55)] grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-      {/* LEFT COLUMN: Form + Compact Mobile/Tablet Preview */}
-      <div className="lg:col-span-6 xl:col-span-5 p-2 sm:p-5 xl:p-7 space-y-5 flex flex-col justify-center">
+    <div className="min-h-[100dvh] w-full bg-white dark:bg-[#060913] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      {/* LEFT COLUMN: Full-Height Scrollable Form + Compact Mobile/Tablet Preview */}
+      <div className="lg:col-span-6 xl:col-span-5 relative flex flex-col justify-center px-5 py-6 sm:px-10 sm:py-10 lg:px-12 xl:px-14">
+        <div className="mb-5 lg:mb-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Home</span>
+          </Link>
+        </div>
+
+        <div className="w-full max-w-[460px] mx-auto space-y-5">
         <AuthSplitShowcase role={role} variant="mobile" />
       {/* 1. Candidate vs School Role Switcher Tabs */}
       <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/70">
@@ -1137,9 +1150,10 @@ function SignupForm() {
           <Link href="/privacy" className="hover:underline">Privacy Policy</Link>
         </div>
       </div>
+        </div>
       </div>
 
-      {/* RIGHT COLUMN (Desktop): Full-Height Showcase Canvas */}
+      {/* RIGHT COLUMN (Desktop): Full-Height Edge-to-Edge Showcase Canvas */}
       <div className="lg:col-span-6 xl:col-span-7 flex">
         <AuthSplitShowcase role={role} variant="desktop" />
       </div>
@@ -1149,8 +1163,8 @@ function SignupForm() {
 
 export default function SignupPage() {
   return (
-    <div className="w-full max-w-[1440px] mx-auto py-3 sm:py-6 animate-fade-in-up">
-      <Suspense fallback={<div className="p-8 text-center text-sm font-bold text-slate-500">Loading registration portal...</div>}>
+    <div className="w-full min-h-[100dvh]">
+      <Suspense fallback={<div className="min-h-[100dvh] flex items-center justify-center p-8 text-sm font-bold text-slate-500">Loading registration portal...</div>}>
         <SignupForm />
       </Suspense>
     </div>

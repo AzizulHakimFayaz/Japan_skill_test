@@ -15,6 +15,7 @@ import {
   KeyRound,
   AlertTriangle,
   ArrowRight,
+  ArrowLeft,
 } from 'lucide-react';
 
 function LoginForm() {
@@ -106,8 +107,21 @@ function LoginForm() {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 rounded-[28px] p-3 sm:p-4 lg:p-5 shadow-2xl dark:shadow-[0_0_45px_rgba(0,0,0,0.55)] grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch lg:min-h-[680px]">
-      <div className="lg:col-span-6 xl:col-span-5 p-2 sm:p-6 xl:p-8 flex flex-col justify-center space-y-5">
+    <div className="min-h-[100dvh] w-full bg-white dark:bg-[#060913] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      {/* LEFT COLUMN: Full-Height Centered Form */}
+      <div className="lg:col-span-6 xl:col-span-5 relative flex flex-col justify-center px-5 py-6 sm:px-10 sm:py-10 lg:px-12 xl:px-14">
+        {/* Subtle Top-Left Back to Home Link */}
+        <div className="mb-5 lg:mb-0 lg:absolute lg:top-6 lg:left-8">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Home</span>
+          </Link>
+        </div>
+
+        <div className="w-full max-w-[440px] mx-auto space-y-5">
         <AuthSplitShowcase role={role} variant="mobile" />
       {/* 1. Candidate vs School Role Switcher */}
       <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/70">
@@ -377,9 +391,10 @@ function LoginForm() {
           <Link href="/privacy" className="hover:underline">Privacy Policy</Link>
         </div>
       </div>
+        </div>
       </div>
 
-      {/* RIGHT COLUMN (Desktop): Full-Height Split-Screen Visual Showcase */}
+      {/* RIGHT COLUMN (Desktop): Full-Height Edge-to-Edge Split Showcase */}
       <div className="lg:col-span-6 xl:col-span-7 flex">
         <AuthSplitShowcase role={role} variant="desktop" />
       </div>
@@ -389,8 +404,8 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="w-full max-w-[1440px] mx-auto py-3 sm:py-6 animate-fade-in-up">
-      <Suspense fallback={<div className="text-center p-8 text-slate-500">Loading login portal...</div>}>
+    <div className="w-full min-h-[100dvh]">
+      <Suspense fallback={<div className="min-h-[100dvh] flex items-center justify-center p-8 text-sm font-bold text-slate-500">Loading login portal...</div>}>
         <LoginForm />
       </Suspense>
     </div>

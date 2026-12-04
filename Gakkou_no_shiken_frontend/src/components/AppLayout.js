@@ -10,9 +10,14 @@ import SupportChatWidget from './SupportChatWidget';
 export default function AppLayout({ children }) {
   const pathname = usePathname();
   const isQuizPage = pathname?.startsWith('/test/') || pathname?.startsWith('/ssw-test/');
+  const isAuthPage =
+    pathname === '/accounts/login' ||
+    pathname === '/accounts/signup' ||
+    pathname === '/accounts/forgot-password' ||
+    pathname === '/accounts/reset-password';
   const isHomePage = pathname === '/';
 
-  if (isQuizPage) {
+  if (isQuizPage || isAuthPage) {
     return <>{children}</>;
   }
 

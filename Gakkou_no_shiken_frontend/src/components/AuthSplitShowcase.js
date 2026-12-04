@@ -139,7 +139,7 @@ export default function AuthSplitShowcase({ role = 'candidate', variant = 'deskt
   // =========================================================================
   return (
     <div
-      className={`hidden lg:flex relative flex-col justify-between overflow-hidden rounded-[22px] p-8 xl:p-12 text-white select-none w-full min-h-[640px] h-full ${
+      className={`hidden lg:flex relative flex-col justify-between overflow-hidden p-8 xl:p-12 2xl:p-16 text-white select-none w-full min-h-[100dvh] lg:sticky lg:top-0 lg:h-[100dvh] ${
         isSchool
           ? 'bg-gradient-to-br from-[#0F172A] via-[#1B2B44] to-[#0B1220]'
           : 'bg-gradient-to-br from-[#0E2E38] via-[#205566] to-[#0A1F26]'
