@@ -747,22 +747,22 @@ export default function Navbar() {
           {/* Sleek Off-Canvas Left Drawer */}
           <aside
             aria-label="Mobile Navigation Menu"
-            className="fixed inset-y-0 left-0 w-[285px] sm:w-[320px] max-w-[82vw] h-screen bg-white dark:bg-[#070b16] border-r border-slate-200/90 dark:border-slate-800/90 shadow-2xl z-50 flex flex-col animate-in slide-in-from-left duration-200"
+            className="fixed inset-y-0 left-0 w-[300px] sm:w-[330px] max-w-[86vw] h-[100dvh] bg-white dark:bg-[#070b16] border-r border-slate-200/90 dark:border-slate-800/90 shadow-2xl z-50 flex flex-col animate-in slide-in-from-left duration-200"
           >
             {/* Drawer Header */}
-            <div className="p-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50/80 dark:bg-slate-900/60">
-              <div className="flex items-center gap-2 min-w-0">
+            <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800/90 flex items-center justify-between shrink-0 bg-slate-50/80 dark:bg-slate-900/60">
+              <div className="flex items-center gap-2.5 min-w-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/img/logo.png"
                   alt="Gakkou No Shiken"
-                  className="h-6 w-auto object-contain shrink-0"
+                  className="h-7 w-auto object-contain shrink-0"
                 />
                 <div className="min-w-0">
-                  <div className="text-xs font-black text-slate-900 dark:text-white truncate leading-none">
+                  <div className="text-[13px] font-black text-slate-900 dark:text-white truncate leading-none">
                     Gakkou No <span className="text-japan-red">Shiken</span>
                   </div>
-                  <span className="text-[9px] font-bold text-japan-red leading-none block mt-0.5">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 leading-none block mt-1">
                     CBT 2026 Portal
                   </span>
                 </div>
@@ -771,272 +771,409 @@ export default function Navbar() {
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="p-1 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Drawer Scrollable Navigation Links */}
-            <div className="flex-1 overflow-y-auto p-2.5 space-y-0.5 overscroll-contain">
-              <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                Main Portal
-              </div>
-
-              <Link
-                href="/"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <Home className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>{t('home')}</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              </Link>
-
-              <Link
-                href="/jft-basic"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>{t('jft_basic')}</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              </Link>
-
-              <Link
-                href="/jlpt"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>JLPT Mock Tests (N5–N1)</span>
-                </span>
-                <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-rose-50 text-japan-red dark:bg-rose-950/60 dark:text-rose-300">
-                  New
-                </span>
-              </Link>
-
-              <Link
-                href="/ssw-skill-test"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>{t('ssw_skills')}</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              </Link>
-
-              <Link
-                href="/lessons"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>Curriculum &amp; Lessons</span>
-                </span>
-                <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-rose-50 text-japan-red dark:bg-rose-950/60 dark:text-rose-300">
-                  80 Lessons
-                </span>
-              </Link>
-
-              <Link
-                href="/books"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>PDF Books &amp; Audio</span>
-                </span>
-                <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
-                  New
-                </span>
-              </Link>
-
-              <Link
-                href="/tools"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>Candidate Tools</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              </Link>
-
-              <Link
-                href="/guides/jft-basic-exam-guide"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>CBT Exam Guides</span>
-                </span>
-                <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-japan-red/10 text-japan-red dark:bg-rose-950/60 dark:text-rose-300">
-                  3 Guides
-                </span>
-              </Link>
-
-              <Link
-                href="/game-zone"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-300 bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <Gamepad2 className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>Game Zone (Arcade)</span>
-                </span>
-                <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-japan-red text-white">8 Games</span>
-              </Link>
-
-              <Link
-                href="/leaderboard"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300 bg-amber-50/60 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-950/50 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>{t('leaderboard')}</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-amber-600" />
-              </Link>
-
-              <div className="pt-2 pb-1 px-2 text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                Resources &amp; Support
-              </div>
-
-              <Link
-                href="/notices"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>Notices &amp; Materials</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              </Link>
-
-              <Link
-                href="/partners"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900 hover:text-slate-700 dark:hover:text-slate-300 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-slate-700 shrink-0" />
-                  <span>Schools &amp; LPKs (Partner Free)</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              </Link>
-
-              {isAuthenticated && user?.owned_partner_school?.slug ? (
-                <Link
-                  href={`/partner/${encodeURIComponent(user.owned_partner_school.slug)}`}
-                  onClick={() => setOpen(false)}
-                  className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#DB1A1A] bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 transition-all flex items-center justify-between"
-                >
-                  <span className="flex items-center gap-2">
-                    <GraduationCap className="w-4 h-4 text-[#DB1A1A] shrink-0" />
-                    <span>Sensei Portal</span>
-                  </span>
-                  <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-[#DB1A1A] text-white">
-                    Sensei
-                  </span>
-                </Link>
-              ) : (
-                <Link
-                  href="/student-portal"
-                  onClick={() => setOpen(false)}
-                  className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#2C687B] dark:text-[#8CC7C4] bg-[#EAF4F4]/70 dark:bg-slate-900 hover:bg-[#EAF4F4] transition-all flex items-center justify-between"
-                >
-                  <span className="flex items-center gap-2">
-                    <GraduationCap className="w-4 h-4 text-[#DB1A1A] shrink-0" />
-                    <span>Student Portal</span>
-                  </span>
-                  <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-white dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] border border-[#CBE5E3] dark:border-slate-700">
-                    LMS
-                  </span>
-                </Link>
-              )}
-
-              <Link
-                href="/how-it-works"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <HelpCircle className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>Exam Guide</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              </Link>
-
-              <Link
-                href="/about"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <Info className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>About Us</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              </Link>
-
-              <Link
-                href="/contact"
-                onClick={() => setOpen(false)}
-                className="px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-slate-900 hover:text-japan-red dark:hover:text-rose-400 transition-all flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-japan-red shrink-0" />
-                  <span>Contact &amp; Support</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              </Link>
-            </div>
-
-            {/* Drawer Footer Account Area */}
-            <div className="p-3 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-slate-50/60 dark:bg-slate-900/40">
-              {isAuthenticated && user ? (
-                <div className="flex items-center justify-between gap-2">
+            {/* Drawer Scrollable Navigation Zones */}
+            <div className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-4 overscroll-contain">
+              {/* Zone 1: Quick Access 2x2 Grid */}
+              <div>
+                <div className="px-1 mb-2 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                  Quick Access
+                </div>
+                <div className="grid grid-cols-2 gap-2">
                   <Link
-                    href="/student-portal?tab=profile"
+                    href="/"
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-2 min-w-0"
+                    className={`p-2.5 rounded-2xl border transition-all flex items-center gap-2.5 ${
+                      isActive('/')
+                        ? 'bg-rose-50/90 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        : 'bg-slate-50/80 dark:bg-slate-900/60 border-slate-200/70 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                    }`}
                   >
-                    <div className="w-8 h-8 rounded-xl bg-japan-red text-white text-xs font-black flex items-center justify-center shrink-0">
-                      {user.username?.slice(0, 1).toUpperCase()}
-                    </div>
+                    <span className="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center shrink-0">
+                      <Home className="w-4 h-4 text-japan-red" />
+                    </span>
                     <div className="min-w-0">
-                      <strong className="text-xs font-extrabold text-slate-900 dark:text-white truncate block">
-                        {user.username}
-                      </strong>
-                      <span className="text-[10px] text-japan-red font-bold">My Profile</span>
+                      <div className="text-xs font-extrabold truncate leading-tight">{t('home')}</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">Overview</div>
                     </div>
                   </Link>
 
-                  <button
-                    onClick={() => {
-                      logout();
-                      setOpen(false);
-                    }}
-                    className="text-[11px] font-bold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors shadow-2xs flex items-center gap-1 cursor-pointer shrink-0"
+                  {isAuthenticated && user?.owned_partner_school?.slug ? (
+                    <Link
+                      href={`/partner/${encodeURIComponent(user.owned_partner_school.slug)}`}
+                      onClick={() => setOpen(false)}
+                      className={`p-2.5 rounded-2xl border transition-all flex items-center gap-2.5 ${
+                        pathname.startsWith('/partner/')
+                          ? 'bg-[#DB1A1A] text-white border-[#DB1A1A] shadow-xs'
+                          : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200/80 dark:border-rose-900/60 text-[#DB1A1A] dark:text-rose-300 hover:bg-rose-100/80'
+                      }`}
+                    >
+                      <span
+                        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                          pathname.startsWith('/partner/')
+                            ? 'bg-white/20 text-white'
+                            : 'bg-white dark:bg-slate-800 border border-rose-200/70 dark:border-rose-900/50 text-[#DB1A1A]'
+                        }`}
+                      >
+                        <GraduationCap className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-extrabold truncate leading-tight">Sensei</div>
+                        <div
+                          className={`text-[10px] truncate mt-0.5 ${
+                            pathname.startsWith('/partner/') ? 'text-rose-100' : 'text-rose-700/80 dark:text-rose-300/80'
+                          }`}
+                        >
+                          Academy LMS
+                        </div>
+                      </div>
+                    </Link>
+                  ) : (
+                    <Link
+                      href="/student-portal"
+                      onClick={() => setOpen(false)}
+                      className={`p-2.5 rounded-2xl border transition-all flex items-center gap-2.5 ${
+                        pathname.startsWith('/student-portal')
+                          ? 'bg-[#2C687B] text-white border-[#2C687B] shadow-xs'
+                          : 'bg-[#EAF4F4]/70 dark:bg-slate-900/70 border-[#CBE5E3] dark:border-slate-800 text-[#2C687B] dark:text-[#8CC7C4] hover:bg-[#EAF4F4]'
+                      }`}
+                    >
+                      <span
+                        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                          pathname.startsWith('/student-portal')
+                            ? 'bg-white/20 text-white'
+                            : 'bg-white dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[#2C687B] dark:text-[#8CC7C4]'
+                        }`}
+                      >
+                        <GraduationCap className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-extrabold truncate leading-tight">Portal</div>
+                        <div
+                          className={`text-[10px] truncate mt-0.5 ${
+                            pathname.startsWith('/student-portal') ? 'text-teal-100' : 'text-slate-500 dark:text-slate-400'
+                          }`}
+                        >
+                          Student LMS
+                        </div>
+                      </div>
+                    </Link>
+                  )}
+
+                  <Link
+                    href="/game-zone"
+                    onClick={() => setOpen(false)}
+                    className={`p-2.5 rounded-2xl border transition-all flex items-center gap-2.5 ${
+                      pathname.startsWith('/game-zone')
+                        ? 'bg-rose-50/90 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        : 'bg-rose-50/45 dark:bg-rose-950/20 border-rose-100 dark:border-rose-950/60 text-slate-800 dark:text-slate-200 hover:bg-rose-50/80'
+                    }`}
                   >
-                    <LogOut className="w-3 h-3" />
-                    <span>{t('sign_out')}</span>
-                  </button>
+                    <span className="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 border border-rose-100 dark:border-rose-900/60 flex items-center justify-center shrink-0">
+                      <Gamepad2 className="w-4 h-4 text-japan-red" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-extrabold truncate leading-tight">Game Zone</div>
+                      <div className="text-[10px] text-rose-600/90 dark:text-rose-400 font-semibold truncate mt-0.5">8 Games</div>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/leaderboard"
+                    onClick={() => setOpen(false)}
+                    className={`p-2.5 rounded-2xl border transition-all flex items-center gap-2.5 ${
+                      isActive('/leaderboard')
+                        ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300'
+                        : 'bg-amber-50/45 dark:bg-amber-950/20 border-amber-100 dark:border-amber-950/60 text-slate-800 dark:text-slate-200 hover:bg-amber-50/80'
+                    }`}
+                  >
+                    <span className="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 border border-amber-200/70 dark:border-amber-900/60 flex items-center justify-center shrink-0">
+                      <Trophy className="w-4 h-4 text-amber-500" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-extrabold truncate leading-tight">{t('leaderboard')}</div>
+                      <div className="text-[10px] text-amber-700/90 dark:text-amber-400 font-semibold truncate mt-0.5">Ranks &amp; Fame</div>
+                    </div>
+                  </Link>
                 </div>
+              </div>
+
+              {/* Zone 2: Mock Exams (Grouped Card) */}
+              <div>
+                <div className="px-1 mb-2 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                  Mock Exams
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 divide-y divide-slate-200/70 dark:divide-slate-800/80 overflow-hidden">
+                  <Link
+                    href="/jft-basic"
+                    onClick={() => setOpen(false)}
+                    className={`px-3 py-2.5 flex items-center justify-between gap-2.5 transition-colors ${
+                      isActive('/jft-basic')
+                        ? 'bg-rose-50/80 dark:bg-rose-950/30 text-japan-red'
+                        : 'text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center shrink-0">
+                        <BookOpen className="w-3.5 h-3.5 text-japan-red" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="text-xs font-extrabold block truncate leading-tight">{t('jft_basic')}</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">A1–A2 CBT Mock Tests</span>
+                      </span>
+                    </span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  </Link>
+
+                  <Link
+                    href="/jlpt"
+                    onClick={() => setOpen(false)}
+                    className={`px-3 py-2.5 flex items-center justify-between gap-2.5 transition-colors ${
+                      pathname.startsWith('/jlpt')
+                        ? 'bg-rose-50/80 dark:bg-rose-950/30 text-japan-red'
+                        : 'text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center shrink-0">
+                        <GraduationCap className="w-3.5 h-3.5 text-japan-red" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="text-xs font-extrabold flex items-center gap-1.5 leading-tight">
+                          <span className="truncate">JLPT Mock Tests</span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-japan-red shrink-0" />
+                        </span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">N5 to N1 Official Format</span>
+                      </span>
+                    </span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  </Link>
+
+                  <Link
+                    href="/ssw-skill-test"
+                    onClick={() => setOpen(false)}
+                    className={`px-3 py-2.5 flex items-center justify-between gap-2.5 transition-colors ${
+                      isActive('/ssw-skill-test')
+                        ? 'bg-rose-50/80 dark:bg-rose-950/30 text-japan-red'
+                        : 'text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center shrink-0">
+                        <Layers className="w-3.5 h-3.5 text-[#2C687B] dark:text-[#8CC7C4]" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="text-xs font-extrabold block truncate leading-tight">{t('ssw_skills')}</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 block truncate mt-0.5">Specified Skilled Worker</span>
+                      </span>
+                    </span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Zone 3: Study Suite 2x2 Grid */}
+              <div>
+                <div className="px-1 mb-2 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                  Study Suite
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    href="/lessons"
+                    onClick={() => setOpen(false)}
+                    className={`p-2.5 rounded-xl border transition-all ${
+                      pathname.startsWith('/lessons')
+                        ? 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <GraduationCap className="w-4 h-4 text-japan-red shrink-0" />
+                      <span className="text-xs font-extrabold truncate">Lessons</span>
+                    </div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">80 Curriculum Units</div>
+                  </Link>
+
+                  <Link
+                    href="/books"
+                    onClick={() => setOpen(false)}
+                    className={`p-2.5 rounded-xl border transition-all ${
+                      pathname.startsWith('/books')
+                        ? 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <BookOpen className="w-4 h-4 text-[#2C687B] dark:text-[#8CC7C4] shrink-0" />
+                      <span className="text-xs font-extrabold truncate">PDF Books</span>
+                    </div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">Textbooks &amp; Audio</div>
+                  </Link>
+
+                  <Link
+                    href="/tools"
+                    onClick={() => setOpen(false)}
+                    className={`p-2.5 rounded-xl border transition-all ${
+                      pathname.startsWith('/tools')
+                        ? 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+                      <span className="text-xs font-extrabold truncate">Study Tools</span>
+                    </div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">Flashcards &amp; Drills</div>
+                  </Link>
+
+                  <Link
+                    href="/guides/jft-basic-exam-guide"
+                    onClick={() => setOpen(false)}
+                    className={`p-2.5 rounded-xl border transition-all ${
+                      pathname.startsWith('/guides')
+                        ? 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/70 text-japan-red'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <FileText className="w-4 h-4 text-slate-600 dark:text-slate-400 shrink-0" />
+                      <span className="text-xs font-extrabold truncate">Exam Guides</span>
+                    </div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">3 CBT Blueprints</div>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Zone 4: Community & Support */}
+              <div>
+                <div className="px-1 mb-2 text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                  Community &amp; Support
+                </div>
+                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/40 divide-y divide-slate-100 dark:divide-slate-800/80 overflow-hidden">
+                  <Link
+                    href="/notices"
+                    onClick={() => setOpen(false)}
+                    className="px-3 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors flex items-center justify-between"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Bell className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
+                      <span>Notices &amp; Materials</span>
+                    </span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                  </Link>
+
+                  <Link
+                    href="/partners"
+                    onClick={() => setOpen(false)}
+                    className="px-3 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors flex items-center justify-between"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <GraduationCap className="w-3.5 h-3.5 text-[#2C687B] dark:text-[#8CC7C4] shrink-0" />
+                      <span>Schools &amp; LPKs</span>
+                    </span>
+                    <span className="text-[10px] font-bold text-[#2C687B] dark:text-[#8CC7C4]">Partner Free</span>
+                  </Link>
+
+                  <Link
+                    href="/how-it-works"
+                    onClick={() => setOpen(false)}
+                    className="px-3 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors flex items-center justify-between"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <HelpCircle className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
+                      <span>How It Works</span>
+                    </span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                  </Link>
+                </div>
+
+                {/* Compact 2-Column Utility Links */}
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  <Link
+                    href="/about"
+                    onClick={() => setOpen(false)}
+                    className="px-3 py-2 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <span>About Us</span>
+                  </Link>
+                  <Link
+                    href="/contact"
+                    onClick={() => setOpen(false)}
+                    className="px-3 py-2 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <span>Contact</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Drawer Footer Account Area */}
+            <div className="p-3 border-t border-slate-100 dark:border-slate-800/90 shrink-0 bg-slate-50/80 dark:bg-slate-900/60">
+              {isAuthenticated && user ? (
+                (() => {
+                  const isSensei = Boolean(user.owned_partner_school?.slug);
+                  const profileHref = isSensei
+                    ? `/partner/${encodeURIComponent(user.owned_partner_school.slug)}?tab=profile`
+                    : '/student-portal?tab=profile';
+                  const rawImg = isSensei
+                    ? user.owned_partner_school?.logo_url || user.avatar_url
+                    : user.avatar_url;
+                  const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+                  const avatarSrc = rawImg
+                    ? rawImg.startsWith('http')
+                      ? rawImg
+                      : `${apiBase.replace(/\/$/, '')}${rawImg.startsWith('/') ? '' : '/'}${rawImg}`
+                    : null;
+
+                  return (
+                    <div className="flex items-center justify-between gap-2">
+                      <Link
+                        href={profileHref}
+                        onClick={() => setOpen(false)}
+                        className="flex items-center gap-2.5 min-w-0 group"
+                      >
+                        {avatarSrc ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={avatarSrc}
+                            alt={user.username || 'Profile'}
+                            className="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-slate-700 bg-white shrink-0"
+                          />
+                        ) : (
+                          <div className="w-9 h-9 rounded-full bg-japan-red text-white text-xs font-black flex items-center justify-center shrink-0">
+                            {user.username?.slice(0, 1).toUpperCase()}
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <strong className="text-xs font-extrabold text-slate-900 dark:text-white group-hover:text-japan-red transition-colors truncate block leading-tight">
+                            {user.username}
+                          </strong>
+                          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block mt-0.5">
+                            {isSensei ? 'Sensei Profile' : 'My Profile'}
+                          </span>
+                        </div>
+                      </Link>
+
+                      <button
+                        onClick={() => {
+                          logout();
+                          setOpen(false);
+                        }}
+                        className="text-[11px] font-bold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 transition-colors flex items-center gap-1 cursor-pointer shrink-0"
+                      >
+                        <LogOut className="w-3 h-3" />
+                        <span>{t('sign_out')}</span>
+                      </button>
+                    </div>
+                  );
+                })()
               ) : (
                 <div className="grid grid-cols-2 gap-2">
                   <Link
