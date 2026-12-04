@@ -32,7 +32,7 @@ export default function MobileDock() {
     pathname?.includes('/signup');
 
   return (
-    <nav aria-label="Mobile Navigation" className="fixed bottom-0 inset-x-0 z-50 sm:hidden bg-white/95 dark:bg-[#060913]/95 backdrop-blur-xl border-t border-slate-200/90 dark:border-slate-800/90 shadow-lg transition-colors duration-300">
+    <nav aria-label="Mobile Navigation" className="fixed bottom-0 inset-x-0 z-50 sm:hidden bg-white/95 dark:bg-[#060913]/95 backdrop-blur-xl border-t border-slate-200/90 dark:border-slate-800/90 shadow-lg transition-colors duration-300 pb-[env(safe-area-inset-bottom)]">
       <div className="grid grid-cols-5 h-14 max-w-lg mx-auto px-1">
         {/* Tab 1: Home */}
         <Link

@@ -710,6 +710,19 @@ u {
   }
 }
 
+/* --- Global Responsive Overflow & Fluid Media Safety --- */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
 /* --- Audio Player: Hide 3-Dot Overflow Menu & Download Button --- */
 audio::-internal-media-controls-download-button,
 audio::-webkit-media-controls-download-button,

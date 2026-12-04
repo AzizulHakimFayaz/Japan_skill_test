@@ -93,7 +93,7 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-[#FFFFFF]/90 dark:bg-[#060913]/90 backdrop-blur-md border-b border-[#CBE5E3] dark:border-slate-800/80 shadow-xs transition-colors duration-300">
-        <nav className="max-w-[1920px] mx-auto px-2.5 sm:px-4 lg:px-6 xl:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
+        <nav className="max-w-[1600px] 2xl:max-w-[1800px] mx-auto px-2.5 sm:px-6 md:px-8 lg:px-6 xl:px-10 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2.5">
         {/* Brand Logo & Mobile Left Extended Menu Button */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 min-w-0">
           {/* Mobile Extended Menu Button */}
@@ -110,18 +110,18 @@ export default function Navbar() {
             <img
               src="/img/logo.png"
               alt="Gakkou No Shiken - JFT & SSW CBT Mock Test"
-              className="h-7 sm:h-9 xl:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-300 filter drop-shadow-sm shrink-0"
+              className="h-7 sm:h-8 xl:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-300 filter drop-shadow-sm shrink-0"
             />
             <div className="flex flex-col justify-center min-w-0">
               <div className="flex items-center gap-1 sm:gap-1.5">
                 <span className="font-black text-[13px] sm:text-base xl:text-lg tracking-tight text-slate-900 dark:text-white leading-none whitespace-nowrap">
                   Gakkou No <span className="text-japan-red">Shiken</span>
                 </span>
-                <span className="hidden sm:inline-flex items-center px-1 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/60 text-japan-red border border-rose-200/80 dark:border-rose-800/60 text-[8px] xl:text-[9px] font-black tracking-wider uppercase whitespace-nowrap">
+                <span className="hidden xl:inline-flex items-center px-1 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/60 text-japan-red border border-rose-200/80 dark:border-rose-800/60 text-[8px] xl:text-[9px] font-black tracking-wider uppercase whitespace-nowrap">
                   CBT 2026
                 </span>
               </div>
-              <div className="mt-0.5 text-[8.5px] sm:text-[10px] xl:text-[11px] font-black text-japan-red tracking-tight leading-none flex items-center gap-1 whitespace-nowrap">
+              <div className="mt-0.5 text-[8.5px] sm:text-[10px] xl:text-[11px] font-black text-japan-red tracking-tight leading-none hidden min-[360px]:flex items-center gap-1 whitespace-nowrap">
                 <span>JFT &amp; SSW Mock Tests</span>
                 <span className="hidden 2xl:inline text-slate-400 dark:text-slate-500 font-bold">• BD&apos;s #1 Portal</span>
               </div>
@@ -130,12 +130,12 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Menu Navigation - Grouped Dropdown Pillars */}
-        <div ref={dropdownRef} className="hidden lg:flex lg:items-center lg:gap-1.5 xl:gap-2.5 shrink-0">
-          <div className="flex items-center gap-1 xl:gap-1.5 shrink-0">
+        <div ref={dropdownRef} className="hidden lg:flex lg:items-center lg:gap-1 xl:gap-2 shrink-0">
+          <div className="flex items-center gap-0.5 xl:gap-1.5 shrink-0">
             {/* 1. HOME DIRECT LINK */}
             <Link
               href="/"
-              className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2.5 xl:px-3 rounded-xl flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+              className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2 xl:px-3 rounded-xl flex items-center gap-1 xl:gap-1.5 whitespace-nowrap shrink-0 ${
                 isActive('/')
                   ? 'text-japan-red bg-red-50/90 dark:bg-red-950/40 shadow-2xs'
                   : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 hover:bg-red-50/50 dark:hover:bg-slate-800/60'
@@ -154,14 +154,14 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'exams' ? null : 'exams')}
-                className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2.5 xl:px-3 rounded-xl flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2 xl:px-3 rounded-xl flex items-center gap-1 xl:gap-1.5 whitespace-nowrap cursor-pointer ${
                   isExamsActive
                     ? 'text-japan-red bg-red-50/90 dark:bg-red-950/40 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 hover:bg-red-50/50 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
-                <span>Exams &amp; Tests</span>
+                <span>Exams<span className="hidden xl:inline"> &amp; Tests</span></span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === 'exams' ? 'rotate-180 text-japan-red' : 'text-slate-400'
@@ -285,14 +285,14 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'learning' ? null : 'learning')}
-                className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2.5 xl:px-3 rounded-xl flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2 xl:px-3 rounded-xl flex items-center gap-1 xl:gap-1.5 whitespace-nowrap cursor-pointer ${
                   isLearningActive
                     ? 'text-japan-red bg-red-50/90 dark:bg-red-950/40 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 hover:bg-red-50/50 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <GraduationCap className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
-                <span>Learning Suite</span>
+                <span>Learning<span className="hidden xl:inline"> Suite</span></span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === 'learning' ? 'rotate-180 text-japan-red' : 'text-slate-400'
@@ -454,14 +454,14 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'tools' ? null : 'tools')}
-                className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2.5 xl:px-3 rounded-xl flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-all duration-200 py-1.5 px-2 xl:px-3 rounded-xl flex items-center gap-1 xl:gap-1.5 whitespace-nowrap cursor-pointer ${
                   isToolsActive
                     ? 'text-japan-red bg-red-50/90 dark:bg-red-950/40 shadow-2xs'
                     : 'text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 hover:bg-red-50/50 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
-                <span>Tools &amp; Guides</span>
+                <span>Tools<span className="hidden xl:inline"> &amp; Guides</span></span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === 'tools' ? 'rotate-180 text-japan-red' : 'text-slate-400'
@@ -687,11 +687,12 @@ export default function Navbar() {
                     href={`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'}/admin/`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    title={t('admin_panel')}
                     className="text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-japan-red dark:hover:text-rose-400 transition-all py-1.5 px-2 rounded-xl hover:bg-red-50/50 dark:hover:bg-slate-800/60 flex items-center gap-1 whitespace-nowrap shrink-0"
                   >
                     <Shield className="w-3.5 h-3.5 text-japan-red shrink-0" />
-                    <span>{t('admin_panel')}</span>
-                    <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
+                    <span className="hidden 2xl:inline">{t('admin_panel')}</span>
+                    <ExternalLink className="w-3 h-3 opacity-60 shrink-0 hidden 2xl:inline" />
                   </a>
                 )}
                 <button
@@ -723,13 +724,36 @@ export default function Navbar() {
           </div>
         </div>
 
-          {/* Mobile Top App Actions (Language / Theme Toggle / Notification) */}
-          <div className="flex items-center gap-1 sm:gap-1.5 lg:hidden shrink-0">
+          {/* Mobile & Tablet Top App Actions (Language / Theme Toggle / Notification / Tablet Portal CTA) */}
+          <div className="flex items-center gap-1 sm:gap-2 lg:hidden shrink-0">
             <LanguageSwitcher compact={true} />
             <ThemeToggle size="compact" />
 
             {/* Mobile Notification Bell */}
             <NotificationBell align="right" compact={true} />
+
+            {/* Tablet Quick Portal / Auth CTA (640px–1023px) */}
+            {isAuthenticated && user ? (
+              <Link
+                href={
+                  user.owned_partner_school?.slug
+                    ? `/partner/${encodeURIComponent(user.owned_partner_school.slug)}`
+                    : '/student-portal'
+                }
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-[#CBE5E3] dark:border-slate-700 bg-[#EAF4F4]/80 dark:bg-slate-900 text-[#2C687B] dark:text-[#8CC7C4] hover:bg-[#EAF4F4] transition-colors whitespace-nowrap"
+              >
+                <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                <span>{user.owned_partner_school?.slug ? 'Sensei LMS' : 'Portal'}</span>
+              </Link>
+            ) : (
+              <Link
+                href="/accounts/login"
+                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-japan-red text-white hover:bg-japan-redhover transition-colors whitespace-nowrap"
+              >
+                <LogIn className="w-3.5 h-3.5 shrink-0" />
+                <span>{t('sign_in')}</span>
+              </Link>
+            )}
           </div>
         </nav>
       </header>

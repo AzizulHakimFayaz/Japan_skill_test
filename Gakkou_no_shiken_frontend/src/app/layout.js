@@ -2,6 +2,12 @@ import './globals.css';
 import Providers from '@/components/Providers';
 import GoogleAdsense from '@/components/GoogleAdsense';
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export const metadata = {
   metadataBase: new URL('https://www.gakkounoshiken.site'),
   alternates: {
@@ -67,7 +73,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full bg-[#FFFFFF] dark:bg-[#060913]">
+    <html lang="en" className="h-full bg-[#FFFFFF] dark:bg-[#060913] overflow-x-clip">
       <head>
         <link rel="icon" type="image/png" href="/img/logo.png?v=5" />
         <link rel="shortcut icon" href="/favicon.ico?v=5" />
@@ -153,7 +159,7 @@ export default function RootLayout({ children }) {
         <meta name="google-adsense-account" content="ca-pub-8435487820435842" />
       </head>
 
-      <body className="flex flex-col min-h-full text-slate-900 dark:text-slate-100 bg-transparent antialiased font-sans selection:bg-[#8CC7C4] selection:text-slate-900 relative overflow-x-hidden transition-colors duration-500">
+      <body className="flex flex-col min-h-full text-slate-900 dark:text-slate-100 bg-transparent antialiased font-sans selection:bg-[#8CC7C4] selection:text-slate-900 relative overflow-x-clip transition-colors duration-500">
         <GoogleAdsense />
         <Providers>{children}</Providers>
       </body>

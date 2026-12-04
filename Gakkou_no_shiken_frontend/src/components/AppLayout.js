@@ -20,7 +20,7 @@ export default function AppLayout({ children }) {
     <>
       <Navbar />
 
-      <main className="flex-grow pt-0 sm:pt-8 pb-24 sm:pb-12 max-w-[1850px] 2xl:max-w-[1920px] w-full mx-auto px-2.5 sm:px-8 lg:px-12 2xl:px-16 relative z-10">
+      <main className="flex-grow pt-3 sm:pt-5 md:pt-6 lg:pt-8 pb-24 sm:pb-12 max-w-[1600px] 2xl:max-w-[1800px] w-full mx-auto px-3 sm:px-6 md:px-8 lg:px-10 xl:px-12 overflow-x-clip relative z-10">
         {children}
       </main>
 
