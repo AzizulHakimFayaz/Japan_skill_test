@@ -15,9 +15,11 @@ export default function AppLayout({ children }) {
     pathname === '/accounts/signup' ||
     pathname === '/accounts/forgot-password' ||
     pathname === '/accounts/reset-password';
+  const isPortalPage =
+    pathname?.startsWith('/student-portal') || pathname?.startsWith('/partner/');
   const isHomePage = pathname === '/';
 
-  if (isQuizPage || isAuthPage) {
+  if (isQuizPage || isAuthPage || isPortalPage) {
     return <>{children}</>;
   }
 

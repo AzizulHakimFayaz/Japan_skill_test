@@ -301,7 +301,7 @@ export default function GameZoneRanksPage() {
             {/* Title with Japanese Arcade Vibe */}
             <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5 drop-shadow-xs">
               <Trophy className="w-7 h-7 sm:w-9 sm:h-9 text-amber-500 fill-amber-500/20 shrink-0 drop-shadow-[0_0_12px_rgba(251,191,36,0.6)]" />
-              <span className="bg-gradient-to-r from-slate-900 via-rose-700 to-amber-600 dark:from-amber-300 dark:via-rose-300 dark:to-japan-red bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-slate-900 via-japan-red to-amber-600 dark:from-amber-300 dark:via-rose-300 dark:to-japan-red bg-clip-text text-transparent">
                 HALL OF CHAMPIONS
               </span>
             </h1>
@@ -657,7 +657,7 @@ export default function GameZoneRanksPage() {
 
                     {/* Avatar */}
                     <div className="relative shrink-0">
-                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-japan-red via-rose-500 to-amber-500 text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-xs">
+                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-japan-red via-japan-red to-amber-500 text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-xs">
                         {player.username.charAt(0).toUpperCase()}
                       </div>
                       <span className="absolute -bottom-1 -right-1 text-[10px] leading-none">

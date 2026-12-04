@@ -29,7 +29,7 @@ export default function GlobalError({ error, reset }) {
                   reset();
                 }
               }}
-              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-red-700 hover:to-rose-700 text-white font-extrabold px-6 py-3.5 rounded-2xl transition-all shadow-md text-xs cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-japan-red to-japan-redhover hover:from-red-700 hover:to-japan-redhover text-white font-extrabold px-6 py-3.5 rounded-2xl transition-all shadow-md text-xs cursor-pointer"
             >
               <RotateCw className="w-4 h-4" />
               <span>Reload Portal</span>

@@ -47,6 +47,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/components/AuthContext';
 import { useTheme, COLOR_THEMES } from '@/components/ThemeContext';
+import ThemeToggle from '@/components/ThemeToggle';
 import {
   getStudentPortal,
   getMyResults,
@@ -564,8 +565,16 @@ export default function StudentPortalPage() {
   // Guest / Not Logged In State
   if (!portal?.authenticated) {
     return (
-      <div className="min-h-[80vh] bg-[#FFFFFF] dark:bg-[#060913] flex items-center justify-center p-6">
-        <div className="max-w-lg w-full rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-theme-border dark:border-slate-800 p-8 text-center space-y-5 shadow-lg">
+      <div className="min-h-[100dvh] bg-[#F7FAFA] dark:bg-[#060913] flex items-center justify-center p-6">
+        <div className="max-w-lg w-full space-y-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:bg-theme-surface transition"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-japan-red" />
+            <span>Back to Home</span>
+          </Link>
+          <div className="w-full rounded-3xl bg-white dark:bg-[#0f1629] border-2 border-theme-border dark:border-slate-800 p-8 text-center space-y-5 shadow-lg">
           <div className="w-16 h-16 rounded-2xl bg-theme-surface dark:bg-slate-800 border border-theme-border text-japan-red flex items-center justify-center mx-auto">
             <GraduationCap className="w-8 h-8" />
           </div>
@@ -593,6 +602,7 @@ export default function StudentPortalPage() {
             >
               Create Free Account
             </Link>
+          </div>
           </div>
         </div>
       </div>
@@ -664,16 +674,28 @@ export default function StudentPortalPage() {
         </div>
       )}
 
-      <div className="max-w-[1440px] mx-auto flex min-h-screen">
+      <div className="w-full flex min-h-[100dvh] bg-[#F7FAFA] dark:bg-[#060913]">
         {/* ===================================================================
             LEFT SIDEBAR (Desktop Sticky + Mobile Drawer)
            =================================================================== */}
         <aside
           className={`${
             mobileMenuOpen ? 'fixed inset-y-0 left-0 z-40 flex' : 'hidden lg:flex'
-          } w-64 shrink-0 bg-[#FFFFFF] dark:bg-[#0b1120] border-r border-theme-border dark:border-slate-800 flex-col justify-between p-5`}
+          } w-64 lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-y-auto shrink-0 bg-[#FFFFFF] dark:bg-[#0b1120] border-r border-theme-border dark:border-slate-800 flex-col justify-between p-5`}
         >
-          <div className="space-y-6">
+          <div className="space-y-5">
+            {/* Top Back-to-Home & Theme Controls */}
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-theme-border/60 dark:border-slate-800">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-theme-wash dark:bg-slate-800 hover:bg-theme-surface dark:hover:bg-slate-700 border border-theme-border dark:border-slate-700 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-japan-red shrink-0" />
+                <span>Back to Home</span>
+              </Link>
+              <ThemeToggle size="compact" />
+            </div>
+
             {/* Portal Brand */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -781,6 +803,17 @@ export default function StudentPortalPage() {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/"
+                className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-japan-red shrink-0" />
+                <span>Home</span>
+              </Link>
+              <div className="lg:hidden">
+                <ThemeToggle size="compact" />
+              </div>
+
               <div className="relative hidden sm:block w-56">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input

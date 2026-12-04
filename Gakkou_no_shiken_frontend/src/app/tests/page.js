@@ -188,7 +188,7 @@ function AllTestsContent() {
     if (isScheduled) {
       return {
         isFree: false,
-        topBar: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-rose-500',
+        topBar: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-japan-redhover',
         cardBorderHover: 'hover:border-amber-500/50 dark:hover:border-amber-400/50',
         cardGlowHover: 'hover:shadow-amber-500/15 dark:hover:shadow-[0_0_25px_rgba(245,158,11,0.2)]',
         titleHover: 'group-hover:text-amber-600 dark:group-hover:text-amber-400',
@@ -222,11 +222,11 @@ function AllTestsContent() {
     }
     return {
       isFree: false,
-      topBar: 'bg-gradient-to-r from-japan-red via-rose-500 to-rose-600',
+      topBar: 'bg-gradient-to-r from-japan-red via-japan-red to-japan-redhover',
       cardBorderHover: 'hover:border-japan-red/40 dark:hover:border-rose-500/50',
       cardGlowHover: 'hover:shadow-red-500/10 dark:hover:shadow-[0_0_25px_rgba(220,38,38,0.12)]',
       titleHover: 'group-hover:text-japan-red dark:group-hover:text-rose-400',
-      button: 'bg-gradient-to-r from-japan-red via-rose-600 to-japan-red hover:from-japan-redhover hover:to-japan-redhover text-white shadow-red-500/20',
+      button: 'bg-gradient-to-r from-japan-red via-japan-red to-japan-red hover:from-japan-redhover hover:to-japan-redhover text-white shadow-red-500/20',
       badge: 'bg-rose-50 dark:bg-rose-950/70 text-japan-red dark:text-rose-300 border-rose-200/80 dark:border-rose-800/80',
     };
   };
@@ -308,7 +308,7 @@ function AllTestsContent() {
                   key={`exclusive-${test.id}`}
                   className="group relative flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800/80 shadow-sm hover:shadow-xl hover:border-slate-400 dark:hover:border-slate-500 transition-all duration-300 overflow-hidden"
                 >
-                  <div className="h-1.5 w-full bg-gradient-to-r from-slate-800 via-slate-800 to-rose-500" />
+                  <div className="h-1.5 w-full bg-gradient-to-r from-slate-800 via-slate-800 to-japan-redhover" />
                   <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -354,7 +354,7 @@ function AllTestsContent() {
                         <button
                           type="button"
                           onClick={(e) => handleStartExamClick(e, test)}
-                          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm bg-gradient-to-r from-slate-900 to-rose-600 hover:from-slate-900 hover:to-rose-700 text-white shadow-md shadow-slate-500/20 active:scale-95 transition-all cursor-pointer"
+                          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm bg-gradient-to-r from-slate-900 to-japan-redhover hover:from-slate-900 hover:to-japan-redhover text-white shadow-md shadow-slate-500/20 active:scale-95 transition-all cursor-pointer"
                         >
                           <span>{t('start_exam')}</span>
                           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

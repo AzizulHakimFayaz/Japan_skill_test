@@ -103,7 +103,7 @@ export default function BooksLibraryPage() {
           </div>
 
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-            Read Books with <span className="text-transparent bg-clip-text bg-linear-to-r from-rose-400 to-amber-300">Synchronized Audio</span> &amp; Key Topics
+            Read Books with <span className="text-transparent bg-clip-text bg-linear-to-r from-japan-red to-amber-300">Synchronized Audio</span> &amp; Key Topics
           </h1>
 
           <p className="text-sm sm:text-base text-slate-300 font-medium leading-relaxed">

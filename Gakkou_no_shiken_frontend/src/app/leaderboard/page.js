@@ -31,7 +31,7 @@ import { useGamification } from '@/components/GamificationContext';
 
 const AVATAR_TONES = [
   'from-slate-800 to-slate-800',
-  'from-rose-500 to-red-400',
+  'from-japan-red to-red-400',
   'from-emerald-500 to-slate-800',
   'from-slate-800 to-slate-800',
   'from-red-600 to-red-400',

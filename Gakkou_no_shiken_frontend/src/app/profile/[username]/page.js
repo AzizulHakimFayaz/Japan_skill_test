@@ -171,7 +171,7 @@ export default function CandidatePublicProfilePage({ params: paramsPromise }) {
                     ? 'bg-gradient-to-tr from-slate-300 via-slate-100 to-slate-400 text-slate-950 border-slate-200 shadow-slate-400/40'
                     : rank === 3
                     ? 'bg-gradient-to-tr from-amber-700 via-amber-600 to-amber-800 text-white border-amber-500 shadow-amber-700/40'
-                    : 'bg-gradient-to-tr from-japan-red via-rose-600 to-amber-500 text-white border-white/20 shadow-red-500/30'
+                    : 'bg-gradient-to-tr from-japan-red via-japan-red to-amber-500 text-white border-white/20 shadow-red-500/30'
                 }`}
               >
                 {full_name.slice(0, 1).toUpperCase()}

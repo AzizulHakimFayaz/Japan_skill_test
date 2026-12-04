@@ -271,7 +271,7 @@ export default function PartnerInviteBanner() {
 
       <div className="fixed z-[75] inset-x-4 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md max-w-sm w-full mx-auto sm:mx-0 bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl animate-fade-in-up max-h-[90dvh] overflow-y-auto">
         <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-theme-ink/15 to-rose-500/15 dark:from-theme-ink/25 dark:to-rose-500/25 border border-theme-border dark:border-slate-700/60 flex items-center justify-center shrink-0 text-theme-ink dark:text-theme-coral">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-theme-ink/15 to-japan-redhover/15 dark:from-theme-ink/25 dark:to-japan-redhover/25 border border-theme-border dark:border-slate-700/60 flex items-center justify-center shrink-0 text-theme-ink dark:text-theme-coral">
             <GraduationCap className="w-5 h-5" />
           </div>
 
@@ -412,7 +412,7 @@ export default function PartnerInviteBanner() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-theme-ink to-theme-ink hover:from-theme-ink hover:to-rose-700 text-white text-xs font-extrabold shadow-md shadow-slate-900/20 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-theme-ink to-theme-ink hover:from-theme-ink hover:to-japan-redhover text-white text-xs font-extrabold shadow-md shadow-slate-900/20 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <UserCheck className="w-3.5 h-3.5" />
                     <span>{submitting ? 'Linking...' : `Link Account to ${schoolInfo.name}`}</span>

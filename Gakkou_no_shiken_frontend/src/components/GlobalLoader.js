@@ -32,7 +32,7 @@ export default function GlobalLoader({
     <>
       {/* Top Loading Progress Line */}
       <div className="fixed top-0 left-0 right-0 h-1.5 z-[10000] pointer-events-none">
-        <div className="h-full w-full bg-gradient-to-r from-red-600 via-rose-400 via-amber-400 to-red-600 animate-shimmer-bar"></div>
+        <div className="h-full w-full bg-gradient-to-r from-red-600 via-rose-400 via-amber-400 to-japan-redhover animate-shimmer-bar"></div>
       </div>
 
       {/* Full Screen Glassmorphic Loading Screen */}
@@ -45,10 +45,10 @@ export default function GlobalLoader({
           {/* Animated Badge with Spinning Ring */}
           <div className="relative w-20 h-20 mb-6 flex items-center justify-center">
             {/* Pulsing outer ring */}
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-red-600 to-rose-500 blur-md opacity-60 animate-pulse-ring"></div>
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-red-600 to-japan-redhover blur-md opacity-60 animate-pulse-ring"></div>
 
             {/* Spinning outer gradient border */}
-            <div className="absolute -inset-1.5 rounded-3xl bg-gradient-to-tr from-red-600 via-amber-500 to-rose-500 animate-spin-ring opacity-80"></div>
+            <div className="absolute -inset-1.5 rounded-3xl bg-gradient-to-tr from-red-600 via-amber-500 to-japan-redhover animate-spin-ring opacity-80"></div>
 
             {/* Center Icon Box with Official Logo */}
             <div className="relative w-16 h-16 rounded-2xl bg-white/95 border border-slate-700/80 flex items-center justify-center p-2.5 shadow-xl overflow-hidden">
@@ -69,7 +69,7 @@ export default function GlobalLoader({
 
           {/* Shimmering Progress Bar */}
           <div className="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden mb-4 border border-slate-700/50">
-            <div className="h-full w-full rounded-full bg-gradient-to-r from-red-600 via-rose-400 via-amber-400 to-red-600 animate-shimmer-bar"></div>
+            <div className="h-full w-full rounded-full bg-gradient-to-r from-red-600 via-rose-400 via-amber-400 to-japan-redhover animate-shimmer-bar"></div>
           </div>
 
           {/* Status Ticker & Pulse Dots */}

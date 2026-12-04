@@ -133,7 +133,7 @@ export default function GameZoneLayout({ children }) {
             <div className="bg-white dark:bg-[#0c1222] border border-slate-200/80 dark:border-slate-800/90 rounded-3xl p-3.5 sm:p-4 shadow-sm flex flex-col gap-4">
               {/* Header */}
               <div className="flex items-center gap-2.5 px-2 py-1">
-                <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-japan-red via-rose-500 to-amber-500 text-white flex items-center justify-center shadow-md shadow-red-500/20">
+                <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-japan-red via-japan-red to-amber-500 text-white flex items-center justify-center shadow-md shadow-red-500/20">
                   <Gamepad2 className="w-5 h-5" />
                 </div>
                 <div>

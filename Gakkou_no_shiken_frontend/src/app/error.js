@@ -57,7 +57,7 @@ export default function GlobalPageError({ error, reset }) {
                 reset();
               }
             }}
-            className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-japan-red via-rose-600 to-japan-red hover:from-red-700 hover:to-red-800 text-white font-extrabold px-6 py-3.5 rounded-2xl transition-all shadow-md shadow-red-500/20 active:scale-95 text-xs cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-japan-red via-japan-red to-japan-red hover:from-red-700 hover:to-japan-redhover text-white font-extrabold px-6 py-3.5 rounded-2xl transition-all shadow-md shadow-red-500/20 active:scale-95 text-xs cursor-pointer"
           >
             <RotateCw className="w-4 h-4 animate-spin-once" />
             <span>Reload Page</span>

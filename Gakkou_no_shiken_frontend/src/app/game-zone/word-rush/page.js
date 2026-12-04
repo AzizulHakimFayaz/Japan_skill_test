@@ -232,7 +232,7 @@ export default function WordRushPage() {
           <div
             className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-md transition-all duration-300 ${
               isFever
-                ? 'bg-gradient-to-tr from-amber-500 via-rose-500 to-red-600 animate-pulse shadow-amber-500/30'
+                ? 'bg-gradient-to-tr from-amber-500 via-japan-red to-japan-redhover animate-pulse shadow-amber-500/30'
                 : 'bg-gradient-to-tr from-amber-500 to-japan-redhover shadow-orange-500/20'
             }`}
           >
@@ -280,7 +280,7 @@ export default function WordRushPage() {
       {gameState === 'ready' && (
         <div className="bg-gradient-to-b from-white to-slate-50 dark:from-[#0c1222] dark:to-[#070b14] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 sm:p-10 shadow-sm text-center flex flex-col items-center justify-center gap-6 min-h-[460px]">
           <div className="relative">
-            <div className="w-24 h-24 rounded-3xl bg-gradient-to-tr from-amber-500 via-orange-500 to-red-500 text-white flex items-center justify-center shadow-2xl shadow-orange-500/30 animate-bounce">
+            <div className="w-24 h-24 rounded-3xl bg-gradient-to-tr from-amber-500 via-orange-500 to-japan-redhover text-white flex items-center justify-center shadow-2xl shadow-orange-500/30 animate-bounce">
               <Zap className="w-12 h-12" />
             </div>
             <div className="absolute -bottom-2 -right-2 px-2.5 py-1 rounded-full bg-slate-900 text-amber-400 text-xs font-black border border-amber-400/40 flex items-center gap-1 shadow-md">
@@ -324,7 +324,7 @@ export default function WordRushPage() {
           {/* Start CTA */}
           <button
             onClick={startGame}
-            className="w-full max-w-sm py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-600 hover:to-red-600 text-white font-black text-lg shadow-xl shadow-orange-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full max-w-sm py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-japan-redhover hover:from-amber-600 hover:to-japan-redhover text-white font-black text-lg shadow-xl shadow-orange-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Zap className="w-5 h-5" />
             <span>START 60s BLITZ</span>
@@ -385,14 +385,14 @@ export default function WordRushPage() {
             <div
               className={`rounded-2xl p-3 border flex items-center gap-3 transition-all ${
                 combo >= 5
-                  ? 'bg-gradient-to-r from-amber-500/15 to-red-500/15 border-amber-500/40 shadow-xs'
+                  ? 'bg-gradient-to-r from-amber-500/15 to-japan-redhover/15 border-amber-500/40 shadow-xs'
                   : 'bg-white dark:bg-[#0c1222] border-slate-200/90 dark:border-slate-800/90'
               }`}
             >
               <div
                 className={`w-10 h-10 rounded-xl flex items-center justify-center font-black ${
                   combo >= 5
-                    ? 'bg-gradient-to-tr from-amber-500 to-red-500 text-white animate-bounce'
+                    ? 'bg-gradient-to-tr from-amber-500 to-japan-redhover text-white animate-bounce'
                     : 'bg-rose-500/10 text-rose-500'
                 }`}
               >
@@ -525,7 +525,7 @@ export default function WordRushPage() {
       {/* GAME OVER SUMMARY */}
       {gameState === 'gameover' && (
         <div className="bg-white dark:bg-[#0c1222] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 sm:p-10 shadow-lg text-center flex flex-col items-center justify-center gap-6">
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-500 text-white flex items-center justify-center shadow-xl shadow-orange-500/25">
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-500 via-orange-500 to-japan-redhover text-white flex items-center justify-center shadow-xl shadow-orange-500/25">
             <Trophy className="w-10 h-10" />
           </div>
 
@@ -582,7 +582,7 @@ export default function WordRushPage() {
       {showGuestModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
           <div className="bg-white dark:bg-[#0c1222] border border-amber-500/30 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-red-500 text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-orange-500/25">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 via-japan-red to-japan-redhover text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-orange-500/25">
               <Trophy className="w-8 h-8" />
             </div>
 

@@ -130,15 +130,15 @@ export default function LeaderboardPodiumShowcase() {
   };
 
   return (
-    <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-amber-50/40 via-white to-red-50/20 dark:from-slate-900/95 dark:via-slate-950/90 dark:to-slate-900/95 border border-amber-200/80 dark:border-amber-500/20 p-2.5 sm:p-6 lg:p-8 shadow-xl shadow-amber-900/5 dark:shadow-[0_0_40px_rgba(0,0,0,0.6)] transition-all">
+    <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-amber-50/40 via-white to-theme-wash/40 dark:from-slate-900/95 dark:via-slate-950/90 dark:to-slate-900/95 border border-amber-200/80 dark:border-amber-500/20 p-2.5 sm:p-6 lg:p-8 shadow-xl shadow-amber-900/5 dark:shadow-[0_0_40px_rgba(0,0,0,0.6)] transition-all">
       {/* Decorative ambient background glows */}
-      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-gradient-to-b from-amber-400/15 via-rose-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-gradient-to-b from-amber-400/15 via-japan-red/10 to-transparent rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-slate-900/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* 1. Header Bar: Badge, Title & Grind Callout */}
       <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-4 border-b border-slate-200/80 dark:border-slate-800/80 pb-3 sm:pb-6 mb-3 sm:mb-8">
         <div className="space-y-1 sm:space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-400/40 dark:border-amber-500/30 text-[9px] sm:text-xs font-black uppercase tracking-wider shadow-2xs">
+          <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-400/40 dark:border-amber-500/30 text-[9px] sm:text-xs font-black uppercase tracking-wider shadow-2xs">
             <Crown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-500 shrink-0 animate-pulse" />
             <span>National CBT Leaderboard • Top 3 Podium</span>
             <span className="w-1.5 h-1.5 rounded-full bg-japan-red animate-ping" />
@@ -186,7 +186,7 @@ export default function LeaderboardPodiumShowcase() {
 
           <button
             onClick={handleGrindScroll}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-xl bg-gradient-to-r from-japan-red via-rose-600 to-japan-red hover:from-rose-600 hover:to-red-700 text-white font-black text-[11px] sm:text-sm shadow-md shadow-red-500/25 hover:shadow-lg active:scale-95 transition-all cursor-pointer group whitespace-nowrap"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white font-black text-[11px] sm:text-sm shadow-md shadow-japan-red/25 hover:shadow-lg active:scale-95 transition-all cursor-pointer group whitespace-nowrap"
           >
             <Swords className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:rotate-12 transition-transform" />
             <span>Give Mock Test &amp; Grind!</span>
@@ -290,8 +290,8 @@ export default function LeaderboardPodiumShowcase() {
               <div className="flex flex-col items-center space-y-1 sm:space-y-2.5">
                 <span className="inline-flex items-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 border border-amber-300 text-[8px] sm:text-[11px] font-black uppercase tracking-wider shadow-xs sm:shadow-md shadow-amber-500/20 truncate max-w-full">
                   <Crown className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-current shrink-0" />
-                  <span className="hidden xs:inline">Gold Champion 👑</span>
-                  <span className="xs:hidden">#1 Gold 👑</span>
+                  <span className="hidden xs:inline">Gold Champion</span>
+                  <span className="xs:hidden">#1 Gold</span>
                 </span>
 
                 {/* Avatar with Sparkle */}
@@ -424,7 +424,7 @@ export default function LeaderboardPodiumShowcase() {
       {/* 3. Motivational "Grind & Take A Place" Banner Ribbon (Compact & Fits Mobile Screen) */}
       <div className="relative z-10 rounded-xl sm:rounded-2xl bg-gradient-to-r from-slate-900 via-japan-navy to-slate-950 text-white p-2.5 sm:p-5 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-4 shadow-md">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 w-full md:w-auto">
-          <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-2xl bg-gradient-to-tr from-amber-500 to-rose-600 text-slate-950 font-black flex items-center justify-center shrink-0 shadow-sm sm:shadow-md">
+          <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-2xl bg-gradient-to-tr from-amber-400 to-amber-600 text-slate-950 font-black flex items-center justify-center shrink-0 shadow-sm sm:shadow-md">
             <Flame className="w-4 h-4 sm:w-6 sm:h-6 text-white animate-bounce" />
           </div>
 
@@ -433,7 +433,7 @@ export default function LeaderboardPodiumShowcase() {
               <strong className="text-[11px] sm:text-sm font-black text-amber-300">
                 Want your name on this podium?
               </strong>
-              <span className="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[8px] sm:text-[10px] font-black uppercase">
+              <span className="px-1.5 py-0.2 rounded bg-japan-red/20 text-theme-coral border border-japan-red/30 text-[8px] sm:text-[10px] font-black uppercase">
                 Live Rating
               </span>
             </div>

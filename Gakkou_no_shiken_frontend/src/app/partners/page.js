@@ -445,7 +445,7 @@ export default function PartnersPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-slate-900 to-japan-red hover:from-slate-900 hover:to-rose-700 text-white font-black text-sm shadow-lg shadow-slate-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all"
+                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-slate-900 to-japan-red hover:from-slate-900 hover:to-japan-redhover text-white font-black text-sm shadow-lg shadow-slate-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all"
               >
                 <Send className="w-4 h-4" />
                 <span>{submitting ? 'Submitting Application...' : 'Submit Free Partnership Application'}</span>

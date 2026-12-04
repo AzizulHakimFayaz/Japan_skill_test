@@ -187,7 +187,7 @@ export default function ThreeLivesPage() {
       {/* 1. Header Bar */}
       <div className="bg-white dark:bg-[#0c1222] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-red-600 via-rose-600 to-japan-red text-white flex items-center justify-center shadow-md shadow-red-500/20">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-red-600 via-japan-red to-japan-red text-white flex items-center justify-center shadow-md shadow-red-500/20">
             <Heart className="w-6 h-6 fill-white" />
           </div>
           <div>
@@ -230,7 +230,7 @@ export default function ThreeLivesPage() {
       {/* 2. Ready View */}
       {gameState === 'ready' && (
         <div className="bg-gradient-to-b from-white to-slate-50 dark:from-[#0c1222] dark:to-[#070b14] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 sm:p-10 shadow-sm text-center flex flex-col items-center justify-center gap-6 min-h-[440px]">
-          <div className="w-24 h-24 rounded-3xl bg-gradient-to-tr from-red-600 via-rose-600 to-japan-red text-white flex items-center justify-center shadow-2xl shadow-red-500/30 animate-pulse">
+          <div className="w-24 h-24 rounded-3xl bg-gradient-to-tr from-red-600 via-japan-red to-japan-red text-white flex items-center justify-center shadow-2xl shadow-red-500/30 animate-pulse">
             <Heart className="w-12 h-12 fill-white" />
           </div>
 
@@ -246,7 +246,7 @@ export default function ThreeLivesPage() {
 
           <button
             onClick={startGame}
-            className="w-full max-w-sm py-4 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-japan-red hover:from-red-700 hover:to-japan-red text-white font-black text-lg shadow-xl shadow-red-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full max-w-sm py-4 rounded-2xl bg-gradient-to-r from-red-600 via-japan-red to-japan-red hover:from-red-700 hover:to-japan-red text-white font-black text-lg shadow-xl shadow-red-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Zap className="w-5 h-5 fill-white" />
             <span>START SURVIVAL</span>

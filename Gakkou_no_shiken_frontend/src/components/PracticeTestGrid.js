@@ -216,7 +216,7 @@ export default function PracticeTestGrid({
     if (isScheduled) {
       return {
         isFree: false,
-        topBar: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-rose-500',
+        topBar: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-japan-redhover',
         cardBorderHover: 'hover:border-amber-500/50 dark:hover:border-amber-400/50',
         cardGlowHover: 'hover:shadow-amber-500/15 dark:hover:shadow-[0_0_25px_rgba(245,158,11,0.2)]',
         titleHover: 'group-hover:text-amber-600 dark:group-hover:text-amber-400',

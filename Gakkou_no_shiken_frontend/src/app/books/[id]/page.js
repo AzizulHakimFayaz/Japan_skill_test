@@ -810,7 +810,7 @@ export default function InteractiveBookReaderPage() {
               {/* Progress Bar */}
               <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-linear-to-r from-rose-500 to-amber-400 transition-all duration-150"
+                  className="h-full bg-linear-to-r from-japan-red to-amber-400 transition-all duration-150"
                   style={{
                     width: `${audioDuration > 0 ? (audioProgress / audioDuration) * 100 : 0}%`,
                   }}

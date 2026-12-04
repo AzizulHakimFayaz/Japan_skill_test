@@ -160,7 +160,7 @@ export default function NoticesPage() {
               <span>Candidate Bulletin &amp; Study Hub</span>
             </div>
             <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-              Exam Notices &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-japan-red via-rose-500 to-amber-500">PDF Study Materials</span>
+              Exam Notices &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-japan-red via-japan-red to-amber-500">PDF Study Materials</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed font-normal">
               Download JFT-Basic &amp; SSW vocabulary cheat-sheets, exam center seat alerts, mock test announcements, and syllabus study guidelines.
@@ -257,7 +257,7 @@ export default function NoticesPage() {
                     <button
                       type="button"
                       onClick={(e) => handleDownloadPdf(e, pinnedNotice)}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-japan-red via-rose-600 to-amber-600 hover:from-rose-600 hover:to-amber-500 text-white font-black text-xs sm:text-sm shadow-xl shadow-rose-600/30 active:scale-95 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-japan-red via-japan-red to-amber-600 hover:from-japan-red hover:to-amber-500 text-white font-black text-xs sm:text-sm shadow-xl shadow-rose-600/30 active:scale-95 transition-all cursor-pointer"
                     >
                       <FileDown className="w-4 h-4" />
                       <span>Download {pinnedNotice.file_size_text || 'PDF Material'}</span>

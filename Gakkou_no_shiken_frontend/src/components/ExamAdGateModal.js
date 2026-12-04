@@ -250,7 +250,7 @@ export default function ExamAdGateModal({
         {/* Video Player Progress Scrubber Bar */}
         <div className="w-full h-1.5 bg-slate-800 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-amber-400 via-rose-500 to-emerald-500 transition-all duration-1000 ease-linear"
+            className="h-full bg-gradient-to-r from-amber-400 via-japan-red to-emerald-500 transition-all duration-1000 ease-linear"
             style={{ width: `${progressPercent}%` }}
           />
         </div>

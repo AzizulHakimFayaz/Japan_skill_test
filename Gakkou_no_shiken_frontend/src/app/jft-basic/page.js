@@ -93,7 +93,7 @@ export default function JftBasicPage() {
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
             Japan Foundation Test for{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-japan-red to-rose-300">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-japan-red via-japan-red to-rose-300">
               Basic Japanese
             </span>{' '}
             (JFT-Basic)

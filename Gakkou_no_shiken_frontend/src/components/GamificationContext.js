@@ -327,7 +327,7 @@ export function GamificationProvider({ children }) {
               className={`relative px-6 pt-5 pb-4 text-center ${
                 celebration.mode === 'top_rank'
                   ? 'bg-gradient-to-b from-amber-50/90 to-transparent dark:from-amber-500/10'
-                  : 'bg-gradient-to-b from-rose-50/80 to-transparent dark:from-rose-500/10'
+                  : 'bg-gradient-to-b from-rose-50/80 to-transparent dark:from-japan-red/10'
               }`}
             >
               <button

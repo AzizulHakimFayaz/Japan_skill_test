@@ -118,7 +118,7 @@ export default function PreExamAudioCheck({ isOpen, onClose, testId, testTitle, 
       waveActive: 'bg-gradient-to-t from-japan-red to-amber-400',
       playBtn: isPlaying ? 'bg-amber-500 text-slate-950 hover:bg-amber-400' : 'bg-japan-red hover:bg-rose-700 text-white',
       sliderAccent: 'accent-japan-red',
-      proceedBtn: 'bg-gradient-to-r from-japan-red via-rose-600 to-japan-red hover:from-japan-redhover hover:to-japan-redhover text-white shadow-red-500/25',
+      proceedBtn: 'bg-gradient-to-r from-japan-red via-japan-red to-japan-red hover:from-japan-redhover hover:to-japan-redhover text-white shadow-red-500/25',
     };
   };
 

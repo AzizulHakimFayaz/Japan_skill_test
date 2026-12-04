@@ -799,7 +799,7 @@ export default function WordMatchPage() {
 
           <button
             onClick={handleCheckAnswer}
-            className="flex-1 max-w-sm flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-japan-red via-rose-600 to-rose-700 hover:from-red-600 hover:to-rose-800 text-white text-xs sm:text-sm md:text-base font-black shadow-lg shadow-red-500/25 hover:shadow-xl hover:shadow-red-500/35 transition-all transform active:scale-98 cursor-pointer"
+            className="flex-1 max-w-sm flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-japan-red via-japan-red to-japan-redhover hover:from-red-600 hover:to-japan-redhover text-white text-xs sm:text-sm md:text-base font-black shadow-lg shadow-red-500/25 hover:shadow-xl hover:shadow-red-500/35 transition-all transform active:scale-98 cursor-pointer"
           >
             <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[3]" />
             <span>Check Answer</span>

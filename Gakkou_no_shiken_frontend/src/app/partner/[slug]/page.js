@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/components/AuthContext';
 import SenseiCourseStudio from '@/components/SenseiCourseStudio';
 import SenseiProfileSettingsPanel from '@/components/SenseiProfileSettingsPanel';
+import ThemeToggle from '@/components/ThemeToggle';
 import {
   getPartnerDashboard,
   getPartnerDashboardCsvUrl,
@@ -51,18 +52,20 @@ import {
   Calendar,
   User,
   Settings,
+  ArrowLeft,
+  Home,
 } from 'lucide-react';
 
 const NOTE_CATEGORY_META = {
-  vocab: { label: 'Vocabulary & Kanji', icon: '🈯', bg: 'bg-slate-100 dark:bg-slate-950/70 text-slate-800 dark:text-slate-300' },
-  grammar: { label: 'Grammar & Expression', icon: '📘', bg: 'bg-slate-100 dark:bg-slate-950/70 text-slate-800 dark:text-slate-300' },
-  listening: { label: 'Listening & Audio Tips', icon: '🎧', bg: 'bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300' },
-  ssw: { label: 'SSW / Tokutei Ginou', icon: '🏢', bg: 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300' },
-  routine: { label: 'Class Routine & Syllabus', icon: '🗓️', bg: 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300' },
-  general: { label: 'General Study Material', icon: '📄', bg: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300' },
+  vocab: { label: 'Vocabulary & Kanji', bg: 'bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral' },
+  grammar: { label: 'Grammar & Expression', bg: 'bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral' },
+  listening: { label: 'Listening & Audio Tips', bg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300' },
+  ssw: { label: 'SSW / Tokutei Ginou', bg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' },
+  routine: { label: 'Class Routine & Syllabus', bg: 'bg-theme-surface dark:bg-slate-800 text-japan-red' },
+  general: { label: 'General Study Material', bg: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300' },
 };
 
-const SECTION_RING_COLORS = ['#7C3AED', '#F59E0B', '#10B981', '#EC4899'];
+const SECTION_RING_COLORS = ['var(--gns-accent)', 'var(--gns-secondary)', '#0F172A', '#64748B'];
 
 export default function PartnerSchoolDashboardPage() {
   const params = useParams();
@@ -570,8 +573,15 @@ export default function PartnerSchoolDashboardPage() {
     // Strict Gate: Uninvited, Pending, or Rejected users CANNOT see inside the Student Classroom Portal
     if (!isApprovedMember) {
       return (
-        <div className="max-w-xl mx-auto py-10 px-4 animate-fade-in">
-          <div className="bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+        <div className="max-w-xl mx-auto py-10 px-4 animate-fade-in space-y-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:bg-theme-surface transition"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-japan-red" />
+            <span>Back to Home</span>
+          </Link>
+          <div className="bg-white dark:bg-slate-900 border-2 border-theme-border dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
             {classroomLoading ? (
               <div className="py-10 text-center space-y-3">
                 <RefreshCw className="w-7 h-7 text-slate-700 animate-spin mx-auto" />
@@ -781,6 +791,13 @@ export default function PartnerSchoolDashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/"
+              className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold flex items-center gap-1.5"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Home</span>
+            </Link>
             <button
               type="button"
               onClick={fetchClassroom}
@@ -1111,8 +1128,15 @@ export default function PartnerSchoolDashboardPage() {
     }
 
     return (
-      <div className="max-w-xl mx-auto py-10 px-4 animate-fade-in">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div className="max-w-xl mx-auto py-10 px-4 animate-fade-in space-y-4">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:bg-theme-surface transition"
+        >
+          <ArrowLeft className="w-3.5 h-3.5 text-japan-red" />
+          <span>Back to Home</span>
+        </Link>
+        <div className="bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
           <div className="flex items-center gap-3.5">
             <div className="w-13 h-13 rounded-2xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 shrink-0">
               <GraduationCap className="w-7 h-7" />
@@ -1236,20 +1260,32 @@ export default function PartnerSchoolDashboardPage() {
   ];
 
   return (
-    <div className="min-h-[85vh] bg-[#F7FAFA] dark:bg-slate-950 rounded-none sm:rounded-[32px] border-y sm:border border-theme-border dark:border-slate-800/90 shadow-none sm:shadow-xl overflow-hidden flex flex-col lg:flex-row animate-fade-in mb-24 lg:mb-10">
+    <div className="min-h-[100dvh] w-full bg-[#F7FAFA] dark:bg-slate-950 flex flex-col lg:flex-row animate-fade-in">
       {/* Toast feedback */}
       {toast && (
-        <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-black shadow-2xl flex items-center gap-2 animate-fade-in">
+        <div className="fixed bottom-6 right-4 sm:right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-black shadow-2xl flex items-center gap-2 animate-fade-in">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
           <span>{toast}</span>
         </div>
       )}
 
       {/* LEFT SIDEBAR */}
-      <aside className="w-full lg:w-64 bg-white dark:bg-slate-900 border-b lg:border-b-0 lg:border-r border-theme-border dark:border-slate-800 px-3.5 py-3.5 sm:p-5 flex flex-col justify-between shrink-0">
-        <div className="space-y-3.5 lg:space-y-6">
+      <aside className="w-full lg:w-64 lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-y-auto bg-white dark:bg-slate-900 border-b lg:border-b-0 lg:border-r border-theme-border dark:border-slate-800 px-3.5 py-3.5 sm:p-5 flex flex-col justify-between shrink-0">
+        <div className="space-y-3.5 lg:space-y-5">
+          {/* Top Back-to-Home & Theme Controls */}
+          <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-theme-border/60 dark:border-slate-800">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-theme-wash dark:bg-slate-800 hover:bg-theme-surface dark:hover:bg-slate-700 border border-theme-border dark:border-slate-700 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-japan-red shrink-0" />
+              <span>Back to Home</span>
+            </Link>
+            <ThemeToggle size="compact" />
+          </div>
+
           {/* Academy Brand Header */}
-          <div className="flex items-center justify-between lg:justify-start gap-2 sm:gap-3 px-0.5 sm:px-2">
+          <div className="flex items-center justify-between lg:justify-start gap-2 sm:gap-3 px-0.5 sm:px-1">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-japan-red text-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
                 {school?.logo_url ? (
@@ -1261,7 +1297,7 @@ export default function PartnerSchoolDashboardPage() {
               </div>
               <div className="min-w-0">
                 <div className="text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white truncate">
-                  {school.flag || '🏫'} {school.name}
+                  {school.name}
                 </div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-theme-ink dark:text-theme-coral">
                   Sensei LMS Portal
@@ -1508,19 +1544,19 @@ export default function PartnerSchoolDashboardPage() {
               </div>
 
               {/* Pass Rate KPI */}
-              <div className="min-w-[215px] sm:min-w-[240px] md:min-w-0 snap-start rounded-2xl sm:rounded-3xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50 p-4 sm:p-6 flex items-center justify-between gap-3">
+              <div className="min-w-[215px] sm:min-w-[240px] md:min-w-0 snap-start rounded-2xl sm:rounded-3xl bg-theme-wash dark:bg-slate-900 border border-theme-border dark:border-slate-800 p-4 sm:p-6 flex items-center justify-between gap-3">
                 <div className="space-y-0.5 sm:space-y-1">
-                  <span className="text-[11px] sm:text-xs font-bold text-japan-red dark:text-rose-300">
+                  <span className="text-[11px] sm:text-xs font-bold text-japan-red">
                     Pass Rate
                   </span>
                   <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
                     {kpis.pass_rate_pct}%
                   </div>
-                  <p className="text-[11px] font-semibold text-slate-700 dark:text-rose-200">
+                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                     Avg Score: {kpis.avg_scaled_score}/250
                   </p>
                 </div>
-                <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-japan-red/10 flex items-center justify-center text-japan-red shrink-0">
+                <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-theme-surface dark:bg-slate-800 flex items-center justify-center text-japan-red shrink-0">
                   <Award className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
               </div>
@@ -1897,7 +1933,7 @@ export default function PartnerSchoolDashboardPage() {
                       <span className="text-sm font-black text-slate-900 dark:text-white">
                         Total Exams
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-300 text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-theme-surface dark:bg-slate-800 text-japan-red text-[10px] font-black">
                         {kpis.pass_rate_pct}% Pass
                       </span>
                     </div>
@@ -1909,7 +1945,7 @@ export default function PartnerSchoolDashboardPage() {
                       <button
                         type="button"
                         onClick={() => setActiveNav('attempts')}
-                        className="font-extrabold text-slate-700 dark:text-slate-300 hover:underline cursor-pointer"
+                        className="font-extrabold text-theme-ink dark:text-theme-coral hover:underline cursor-pointer"
                       >
                         view details
                       </button>
@@ -1917,25 +1953,25 @@ export default function PartnerSchoolDashboardPage() {
                   </div>
 
                   {/* Smart Anti-Leak Gate Card */}
-                  <div className="bg-gradient-to-br from-slate-800 to-slate-800 dark:from-slate-900/50 dark:to-slate-900/50 border border-slate-200/70 dark:border-slate-800/70 rounded-3xl p-5 shadow-2xs flex flex-col justify-between space-y-3">
+                  <div className="bg-slate-900 dark:bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-2xs flex flex-col justify-between space-y-3 text-white">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-theme-coral">
                         Smart Link Protection
                       </span>
-                      <ShieldCheck className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+                      <ShieldCheck className="w-4 h-4 text-theme-coral" />
                     </div>
                     <div>
-                      <div className="text-sm font-black text-slate-900 dark:text-white">
-                        Join PIN: <span className="font-mono text-slate-800 dark:text-slate-300">{school.join_code}</span>
+                      <div className="text-sm font-black text-white">
+                        Join PIN: <span className="font-mono text-theme-coral">{school.join_code}</span>
                       </div>
-                      <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
+                      <p className="text-[11px] text-slate-300 mt-0.5">
                         Stop outsiders from using leaked student links.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setActiveNav('security')}
-                      className="self-start px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] font-black cursor-pointer"
+                      className="self-start px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-[11px] font-black cursor-pointer transition"
                     >
                       Configure Gate
                     </button>

@@ -177,7 +177,7 @@ export default function KanjiHunterPage() {
       {/* 1. Header Bar */}
       <div className="bg-white dark:bg-[#0c1222] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-theme-ink via-rose-500 to-red-600 text-white flex items-center justify-center shadow-md shadow-slate-900/20">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-theme-ink via-japan-red to-japan-redhover text-white flex items-center justify-center shadow-md shadow-slate-900/20">
             <Crosshair className="w-6 h-6" />
           </div>
           <div>
@@ -221,7 +221,7 @@ export default function KanjiHunterPage() {
       {/* 2. Ready View */}
       {gameState === 'ready' && (
         <div className="bg-gradient-to-b from-white to-slate-50 dark:from-[#0c1222] dark:to-[#070b14] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 sm:p-10 shadow-sm text-center flex flex-col items-center justify-center gap-6 min-h-[460px]">
-          <div className="w-24 h-24 rounded-3xl bg-gradient-to-tr from-theme-ink via-rose-500 to-red-500 text-white flex items-center justify-center shadow-2xl shadow-rose-500/30 animate-pulse">
+          <div className="w-24 h-24 rounded-3xl bg-gradient-to-tr from-theme-ink via-japan-red to-japan-redhover text-white flex items-center justify-center shadow-2xl shadow-rose-500/30 animate-pulse">
             <Crosshair className="w-12 h-12" />
           </div>
 
@@ -260,7 +260,7 @@ export default function KanjiHunterPage() {
 
           <button
             onClick={startGame}
-            className="w-full max-w-sm py-4 rounded-2xl bg-gradient-to-r from-theme-ink via-rose-500 to-red-500 hover:from-theme-ink hover:to-red-600 text-white font-black text-lg shadow-xl shadow-slate-900/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full max-w-sm py-4 rounded-2xl bg-gradient-to-r from-theme-ink via-japan-red to-japan-redhover hover:from-theme-ink hover:to-japan-redhover text-white font-black text-lg shadow-xl shadow-slate-900/30 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Crosshair className="w-5 h-5" />
             <span>START HUNT (45s)</span>
@@ -381,7 +381,7 @@ export default function KanjiHunterPage() {
       {/* 4. Game Over View */}
       {gameState === 'gameover' && (
         <div className="bg-white dark:bg-[#0c1222] border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 sm:p-10 shadow-lg text-center flex flex-col items-center justify-center gap-6">
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-theme-ink via-rose-500 to-red-500 text-white flex items-center justify-center shadow-xl shadow-slate-900/25">
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-theme-ink via-japan-red to-japan-redhover text-white flex items-center justify-center shadow-xl shadow-slate-900/25">
             <Trophy className="w-10 h-10" />
           </div>
 
@@ -412,7 +412,7 @@ export default function KanjiHunterPage() {
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-md">
             <button
               onClick={startGame}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-theme-ink to-rose-600 hover:from-theme-ink hover:to-rose-700 text-white font-black text-sm shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-theme-ink to-japan-redhover hover:from-theme-ink hover:to-japan-redhover text-white font-black text-sm shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <RotateCw className="w-4 h-4" />
               <span>HUNT AGAIN</span>
@@ -432,7 +432,7 @@ export default function KanjiHunterPage() {
       {showGuestModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
           <div className="bg-white dark:bg-[#0c1222] border border-theme-ink/30 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-theme-ink to-rose-500 text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-slate-900/25">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-theme-ink to-japan-redhover text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-slate-900/25">
               <Trophy className="w-8 h-8" />
             </div>
 

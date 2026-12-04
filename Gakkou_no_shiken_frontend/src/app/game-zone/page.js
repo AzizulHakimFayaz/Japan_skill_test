@@ -102,7 +102,7 @@ const ARCADE_GAMES = [
     icon: Crosshair,
     href: '/game-zone/kanji-hunter',
     tag: 'Kanji Drill',
-    gradient: 'from-theme-ink to-rose-600',
+    gradient: 'from-theme-ink to-japan-redhover',
     xpReward: '+65 XP',
     time: '2 min',
   },
@@ -128,7 +128,7 @@ const ARCADE_GAMES = [
     icon: Heart,
     href: '/game-zone/three-lives',
     tag: 'Endless',
-    gradient: 'from-red-600 to-rose-700',
+    gradient: 'from-red-600 to-japan-redhover',
     xpReward: '+120 XP',
     time: 'Endless',
   },
@@ -203,7 +203,7 @@ export default function GameZoneHomePage() {
             <div className="mt-3 sm:mt-5 flex items-center gap-2 sm:gap-3 flex-wrap">
               <Link
                 href="/game-zone/word-match"
-                className="px-4 py-2 sm:px-6 sm:py-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-japan-red to-japan-redhover hover:from-red-600 hover:to-rose-700 text-white font-black text-xs sm:text-sm shadow-lg shadow-red-500/30 flex items-center gap-1.5 sm:gap-2 hover:scale-102 transition-all cursor-pointer"
+                className="px-4 py-2 sm:px-6 sm:py-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-japan-red to-japan-redhover hover:from-red-600 hover:to-japan-redhover text-white font-black text-xs sm:text-sm shadow-lg shadow-red-500/30 flex items-center gap-1.5 sm:gap-2 hover:scale-102 transition-all cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white" />
                 <span>Play Word Match</span>
@@ -230,7 +230,7 @@ export default function GameZoneHomePage() {
           </div>
           <div className="min-w-0">
             <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight flex items-center gap-1.5 truncate">
-              <span className="bg-gradient-to-r from-slate-900 via-rose-700 to-amber-600 dark:from-amber-300 dark:to-japan-red bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-slate-900 via-japan-red to-amber-600 dark:from-amber-300 dark:to-japan-red bg-clip-text text-transparent">
                 Hall of Champions &amp; Top 3
               </span>
               <span className="text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-500/50 text-japan-red dark:text-rose-300 shrink-0">
