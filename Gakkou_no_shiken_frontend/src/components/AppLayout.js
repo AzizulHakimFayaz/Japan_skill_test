@@ -20,7 +20,7 @@ export default function AppLayout({ children }) {
   const isHomePage = pathname === '/';
 
   if (isQuizPage || isAuthPage || isPortalPage) {
-    return <>{children}</>;
+    return <div className="relative z-10 min-h-[100dvh] w-full">{children}</div>;
   }
 
   return (

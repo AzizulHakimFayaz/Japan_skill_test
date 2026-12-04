@@ -54,6 +54,7 @@ import {
   Settings,
   ArrowLeft,
   Home,
+  Menu,
 } from 'lucide-react';
 
 const NOTE_CATEGORY_META = {
@@ -76,6 +77,7 @@ export default function PartnerSchoolDashboardPage() {
   const [accessKey, setAccessKey] = useState('');
   const [keyInput, setKeyInput] = useState('');
   const [keyReady, setKeyReady] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [actionBusy, setActionBusy] = useState(false);
@@ -1269,23 +1271,92 @@ export default function PartnerSchoolDashboardPage() {
         </div>
       )}
 
-      {/* LEFT SIDEBAR */}
-      <aside className="w-full lg:w-64 lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-y-auto bg-white dark:bg-slate-900 border-b lg:border-b-0 lg:border-r border-theme-border dark:border-slate-800 px-3.5 py-3.5 sm:p-5 flex flex-col justify-between shrink-0">
-        <div className="space-y-3.5 lg:space-y-5">
-          {/* Top Back-to-Home & Theme Controls */}
+      {/* SLIM STICKY MOBILE TOP BAR (< lg) — Left Slide-Over Drawer Trigger */}
+      <header className="lg:hidden sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-theme-border dark:border-slate-800 px-3.5 h-14 flex items-center justify-between gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open Sensei menu"
+            className="p-2 rounded-xl bg-theme-wash dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-slate-700 dark:text-slate-200 active:scale-95 transition cursor-pointer shrink-0"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+          <div className="w-8 h-8 rounded-xl bg-japan-red text-white flex items-center justify-center shrink-0 overflow-hidden">
+            {school?.logo_url ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img src={school.logo_url} alt={school.name} className="w-full h-full object-cover" />
+            ) : (
+              <GraduationCap className="w-4 h-4" />
+            )}
+          </div>
+          <div className="min-w-0">
+            <div className="text-sm font-black text-slate-900 dark:text-white truncate leading-tight">
+              {school.name}
+            </div>
+            <div className="text-[10px] font-bold uppercase tracking-wider text-theme-ink dark:text-theme-coral truncate leading-none mt-0.5">
+              {navItems.find((n) => n.id === activeNav)?.label || 'Sensei LMS'}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-theme-wash dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-xs font-extrabold text-slate-700 dark:text-slate-200"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-japan-red shrink-0" />
+            <span>Home</span>
+          </Link>
+          <ThemeToggle size="compact" />
+        </div>
+      </header>
+
+      {/* MOBILE DRAWER BACKDROP OVERLAY */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden animate-fade-in"
+        />
+      )}
+
+      {/* LEFT SIDEBAR (Desktop Persistent Sticky + Mobile Slide-Over Drawer) */}
+      <aside
+        className={`${
+          mobileMenuOpen
+            ? 'fixed inset-y-0 left-0 z-50 flex w-[285px] max-w-[84vw] h-[100dvh] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-200'
+            : 'hidden lg:flex'
+        } lg:w-64 lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-y-auto bg-white dark:bg-slate-900 border-r border-theme-border dark:border-slate-800 p-4 sm:p-5 flex-col justify-between shrink-0`}
+      >
+        <div className="space-y-4 lg:space-y-5">
+          {/* Top Back-to-Home & Theme / Close Controls */}
           <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-theme-border/60 dark:border-slate-800">
             <Link
               href="/"
+              onClick={() => setMobileMenuOpen(false)}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-theme-wash dark:bg-slate-800 hover:bg-theme-surface dark:hover:bg-slate-700 border border-theme-border dark:border-slate-700 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-japan-red shrink-0" />
               <span>Back to Home</span>
             </Link>
-            <ThemeToggle size="compact" />
+            <div className="flex items-center gap-1.5">
+              <div className="hidden lg:block">
+                <ThemeToggle size="compact" />
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close Sensei menu"
+                className="lg:hidden p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           {/* Academy Brand Header */}
-          <div className="flex items-center justify-between lg:justify-start gap-2 sm:gap-3 px-0.5 sm:px-1">
+          <div className="flex items-center justify-between lg:justify-start gap-2.5 px-0.5 sm:px-1">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-japan-red text-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
                 {school?.logo_url ? (
@@ -1304,17 +1375,10 @@ export default function PartnerSchoolDashboardPage() {
                 </div>
               </div>
             </div>
-
-            <Link
-              href="/student-portal"
-              className="lg:hidden px-3 py-1.5 rounded-xl bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral border border-theme-border dark:border-slate-700 text-[11px] font-black shrink-0"
-            >
-              Student Portal
-            </Link>
           </div>
 
-          {/* Sidebar Nav List */}
-          <nav className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0 -mx-3.5 px-3.5 lg:mx-0 lg:px-0 scrollbar-none">
+          {/* Sidebar Nav List (Vertical in both Mobile Slide Drawer & Desktop Sidebar) */}
+          <nav className="flex flex-col gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeNav === item.id;
@@ -1322,15 +1386,18 @@ export default function PartnerSchoolDashboardPage() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveNav(item.id)}
-                  className={`flex items-center justify-between gap-2 px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-xl lg:rounded-2xl text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap shrink-0 border lg:border-0 ${
+                  onClick={() => {
+                    setActiveNav(item.id);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? 'bg-japan-red text-white border-japan-red shadow-xs'
-                      : 'bg-white dark:bg-slate-900 lg:bg-transparent text-slate-600 dark:text-slate-400 border-theme-border dark:border-slate-800 hover:bg-theme-surface/60 dark:hover:bg-slate-800/60'
+                      ? 'bg-japan-red text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-theme-surface/60 dark:hover:bg-slate-800/60'
                   }`}
                 >
-                  <div className="flex items-center gap-2">
-                    <Icon className={`w-3.5 h-3.5 lg:w-4 lg:h-4 ${isActive ? 'text-white' : 'text-theme-ink dark:text-slate-400'}`} />
+                  <div className="flex items-center gap-2.5">
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-theme-ink dark:text-slate-400'}`} />
                     <span>{item.label}</span>
                   </div>
                   {item.badge > 0 ? (
@@ -1340,31 +1407,16 @@ export default function PartnerSchoolDashboardPage() {
                   ) : item.count !== undefined ? (
                     <span className={`text-[10px] font-bold ${isActive ? 'text-white/90' : 'text-slate-400'}`}>{item.count}</span>
                   ) : (
-                    <ChevronRight className={`w-3.5 h-3.5 hidden lg:block ${isActive ? 'text-white' : 'text-slate-300 dark:text-slate-700'}`} />
+                    <ChevronRight className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-slate-300 dark:text-slate-700'}`} />
                   )}
                 </button>
               );
             })}
           </nav>
-
-          {/* Mobile Compact Quick PIN Strip */}
-          <div className="flex lg:hidden items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900 text-white text-xs">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="text-[10px] font-bold uppercase text-theme-coral shrink-0">Join PIN:</span>
-              <span className="font-mono font-black tracking-widest text-sm">{school.join_code || '------'}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => handleCopy('whatsapp')}
-              className="px-2.5 py-1 rounded-lg bg-japan-red text-white text-[11px] font-black shrink-0 cursor-pointer"
-            >
-              {copiedType === 'whatsapp' ? 'Copied!' : 'Copy PIN'}
-            </button>
-          </div>
         </div>
 
-        {/* Bottom Schoooli Purple Rocket Card: Smart Anti-Leak Class PIN */}
-        <div className="hidden lg:block mt-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 text-white p-5 shadow-xl relative overflow-hidden space-y-3">
+        {/* Bottom Anti-Leak Class PIN Card (Shown in both Mobile Slide Drawer & Desktop Sidebar) */}
+        <div className="mt-6 rounded-3xl bg-slate-900 text-white p-4 sm:p-5 shadow-xl relative overflow-hidden space-y-3">
           <div className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center mx-auto">
             <Rocket className="w-6 h-6 text-amber-300" />
           </div>

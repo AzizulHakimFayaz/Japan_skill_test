@@ -675,25 +675,49 @@ export default function StudentPortalPage() {
       )}
 
       <div className="w-full flex min-h-[100dvh] bg-[#F7FAFA] dark:bg-[#060913]">
+        {/* Mobile Slide-Over Drawer Backdrop Overlay */}
+        {mobileMenuOpen && (
+          <div
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden animate-fade-in"
+          />
+        )}
+
         {/* ===================================================================
-            LEFT SIDEBAR (Desktop Sticky + Mobile Drawer)
+            LEFT SIDEBAR (Desktop Persistent Sticky + Mobile Slide-Over Drawer)
            =================================================================== */}
         <aside
           className={`${
-            mobileMenuOpen ? 'fixed inset-y-0 left-0 z-40 flex' : 'hidden lg:flex'
-          } w-64 lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-y-auto shrink-0 bg-[#FFFFFF] dark:bg-[#0b1120] border-r border-theme-border dark:border-slate-800 flex-col justify-between p-5`}
+            mobileMenuOpen
+              ? 'fixed inset-y-0 left-0 z-50 flex w-[285px] max-w-[84vw] h-[100dvh] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-200'
+              : 'hidden lg:flex'
+          } lg:w-64 lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-y-auto shrink-0 bg-[#FFFFFF] dark:bg-[#0b1120] border-r border-theme-border dark:border-slate-800 flex-col justify-between p-5`}
         >
           <div className="space-y-5">
-            {/* Top Back-to-Home & Theme Controls */}
+            {/* Top Back-to-Home & Theme / Close Controls */}
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-theme-border/60 dark:border-slate-800">
               <Link
                 href="/"
+                onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-theme-wash dark:bg-slate-800 hover:bg-theme-surface dark:hover:bg-slate-700 border border-theme-border dark:border-slate-700 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition"
               >
                 <ArrowLeft className="w-3.5 h-3.5 text-japan-red shrink-0" />
                 <span>Back to Home</span>
               </Link>
-              <ThemeToggle size="compact" />
+              <div className="flex items-center gap-1.5">
+                <div className="hidden lg:block">
+                  <ThemeToggle size="compact" />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close portal menu"
+                  className="lg:hidden p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             {/* Portal Brand */}
@@ -790,16 +814,26 @@ export default function StudentPortalPage() {
         {/* ===================================================================
             MAIN CONTENT AREA
            =================================================================== */}
-        <main className="flex-1 min-w-0 px-3.5 pt-4 pb-24 sm:p-6 lg:p-8 space-y-4 sm:space-y-6">
-          {/* Top Portal Header */}
+        <main className="flex-1 min-w-0 px-3.5 pt-3.5 pb-16 sm:p-6 lg:p-8 space-y-4 sm:space-y-6">
+          {/* Top Portal Header (with Mobile Left Slide-Drawer Trigger) */}
           <header className="flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <div className="text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral lg:hidden truncate">
-                {isEnrolled && school ? school.name : 'Gakkou Student Portal'}
+            <div className="flex items-center gap-2.5 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Open student portal menu"
+                className="lg:hidden p-2 rounded-xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 text-slate-700 dark:text-slate-200 active:scale-95 transition cursor-pointer shrink-0"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <div className="min-w-0">
+                <div className="text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral lg:hidden truncate">
+                  {isEnrolled && school ? school.name : 'Gakkou Student Portal'}
+                </div>
+                <h1 className="text-base sm:text-2xl font-black text-slate-900 dark:text-white leading-tight truncate">
+                  {SIDEBAR_ITEMS.find((i) => i.id === activeTab)?.label || 'Dashboard'}
+                </h1>
               </div>
-              <h1 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white leading-tight truncate">
-                {SIDEBAR_ITEMS.find((i) => i.id === activeTab)?.label || 'Dashboard'}
-              </h1>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
@@ -857,38 +891,6 @@ export default function StudentPortalPage() {
             </div>
           </header>
 
-          {/* Mobile 1-Tap Horizontal Portal Tabs (replaces duplicate hamburger on mobile) */}
-          <nav className="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-1 -mx-3.5 px-3.5 scrollbar-none">
-            {SIDEBAR_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => switchTab(item.id)}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border transition cursor-pointer shrink-0 ${
-                    active
-                      ? 'bg-japan-red text-white border-japan-red shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-800'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span>{item.label}</span>
-                  {item.id === 'notices' && (portal.notices || []).length > 0 && (
-                    <span
-                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
-                        active ? 'bg-white text-japan-red' : 'bg-japan-red text-white'
-                      }`}
-                    >
-                      {portal.notices.length}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
           {/* Pending Academy Approval Banner (if student applied to a school) */}
           {portal.partner_status === 'pending' && school && (
             <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-4 text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center justify-between gap-3">
@@ -934,13 +936,13 @@ export default function StudentPortalPage() {
                     <div className="flex items-center justify-center py-2">
                       <div className="relative w-32 h-32">
                         <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
-                          <circle cx="60" cy="60" r="46" fill="none" stroke="#EAF4F4" strokeWidth="12" />
+                          <circle cx="60" cy="60" r="46" fill="none" stroke="var(--gns-surface-soft, #EAF4F4)" strokeWidth="12" />
                           <circle
                             cx="60"
                             cy="60"
                             r="46"
                             fill="none"
-                            stroke="#DB1A1A"
+                            stroke="var(--gns-accent, #DB1A1A)"
                             strokeWidth="12"
                             strokeDasharray="289"
                             strokeDashoffset={Math.max(40, 289 - Math.min(249, (stats.learning_time_minutes || 15) * 1.2))}
@@ -951,7 +953,7 @@ export default function StudentPortalPage() {
                             cy="60"
                             r="46"
                             fill="none"
-                            stroke="#8CC7C4"
+                            stroke="var(--gns-secondary, #8CC7C4)"
                             strokeWidth="12"
                             strokeDasharray="70 289"
                             strokeLinecap="round"
