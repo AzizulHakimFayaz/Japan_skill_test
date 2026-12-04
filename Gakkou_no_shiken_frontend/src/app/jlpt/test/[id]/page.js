@@ -18,13 +18,13 @@ import {
 } from 'lucide-react';
 
 const EXPLANATION_LANGUAGES = [
-  { code: 'en', label: 'English', flag: '🇺🇸' },
-  { code: 'bn', label: 'বাংলা', flag: '🇧🇩' },
-  { code: 'id', label: 'Indonesia', flag: '🇮🇩' },
-  { code: 'ne', label: 'नेपाली', flag: '🇳🇵' },
-  { code: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
-  { code: 'tl', label: 'Tagalog', flag: '🇵🇭' },
-  { code: 'hi', label: 'हिन्दी', flag: '🇮🇳' },
+  { code: 'en', label: 'English', short: 'EN' },
+  { code: 'bn', label: 'বাংলা', short: 'BN' },
+  { code: 'id', label: 'Indonesia', short: 'ID' },
+  { code: 'ne', label: 'नेपाली', short: 'NE' },
+  { code: 'vi', label: 'Tiếng Việt', short: 'VI' },
+  { code: 'tl', label: 'Tagalog', short: 'TL' },
+  { code: 'hi', label: 'हिन्दी', short: 'HI' },
 ];
 
 function renderHighlighted(text, underline) {
@@ -122,8 +122,8 @@ export default function JlptTestRunnerPage({ params }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#060913] flex items-center justify-center p-6">
-        <div className="text-center space-y-3">
+      <div className="min-h-[60vh] flex items-center justify-center p-6">
+        <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 px-8 py-10 text-center space-y-3 shadow-sm">
           <div className="w-10 h-10 border-4 border-japan-red border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-sm font-bold text-slate-600 dark:text-slate-400">
             Loading JLPT Mock Test...
@@ -135,16 +135,16 @@ export default function JlptTestRunnerPage({ params }) {
 
   if (error || !exam) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#060913] flex items-center justify-center p-6">
-        <div className="max-w-md w-full rounded-3xl bg-white dark:bg-[#0f1629] border border-slate-200 dark:border-slate-800 p-8 text-center space-y-4">
+      <div className="min-h-[60vh] flex items-center justify-center p-4">
+        <div className="max-w-md w-full rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-6 sm:p-8 text-center space-y-4 shadow-sm">
           <AlertCircle className="w-12 h-12 text-japan-red mx-auto" />
-          <h1 className="text-xl font-black text-slate-900 dark:text-white">
+          <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
             Unable to Load JLPT Set
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">{error}</p>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">{error}</p>
           <Link
             href="/jlpt"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red text-white text-sm font-black"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs sm:text-sm font-black transition"
           >
             <ArrowLeft className="w-4 h-4" /> Back to JLPT Hub
           </Link>
@@ -160,54 +160,55 @@ export default function JlptTestRunnerPage({ params }) {
 
   const answeredCount = Object.keys(answers).length;
   const totalQ = (exam.questions || []).length;
+  const progressPct = totalQ > 0 ? Math.round((answeredCount / totalQ) * 100) : 0;
   const hasAnyGradable = Boolean(
     result?.review?.some((q) => q.is_gradable)
   );
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#060913] text-slate-900 dark:text-slate-100 pb-24">
-      {/* Sticky Exam Topbar */}
-      <div className="sticky top-14 sm:top-16 z-30 bg-[#FFFFFF]/95 dark:bg-[#0c1222]/95 backdrop-blur-md border-b border-[#CBE5E3] dark:border-slate-800">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+    <div className="max-w-5xl mx-auto text-slate-900 dark:text-slate-100 pb-10 space-y-5">
+      {/* Sticky Exam Topbar Card (Matching JLPT Hub Design) */}
+      <div className="sticky top-[62px] sm:top-[72px] z-30 rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-[#0c1222]/95 backdrop-blur-md border border-[#CBE5E3] dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="px-3.5 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <Link
               href="/jlpt"
-              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+              className="p-2 rounded-xl bg-[#EAF4F4] dark:bg-slate-800 hover:bg-[#CBE5E3]/70 dark:hover:bg-slate-700 text-[#2C687B] dark:text-[#8CC7C4] transition shrink-0"
               title="Back to JLPT Hub"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-md bg-japan-red text-white text-[11px] font-black">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="px-2 py-0.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] sm:text-[11px] font-black shrink-0">
                   JLPT {exam.level}
                 </span>
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-400 truncate">
+                <span className="px-2 py-0.5 rounded-lg bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] text-[10px] sm:text-[11px] font-bold truncate">
                   {exam.category}
                 </span>
               </div>
-              <h1 className="text-sm sm:text-base font-black truncate">{exam.title}</h1>
+              <h1 className="text-xs sm:text-base font-black truncate mt-0.5">{exam.title}</h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {!result && (
               <>
-                <div className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-black flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-japan-red" />
+                <div className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#EAF4F4]/80 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[11px] sm:text-xs font-black flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-japan-red shrink-0" />
                   <span>{formatTimer(secondsLeft)}</span>
                 </div>
-                <div className="hidden sm:block text-xs font-bold text-slate-500 dark:text-slate-400">
+                <div className="hidden md:block text-xs font-extrabold text-slate-500 dark:text-slate-400">
                   {answeredCount}/{totalQ} Answered
                 </div>
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={handleSubmit}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black shadow-sm cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-[11px] sm:text-xs font-black shadow-xs cursor-pointer disabled:opacity-60 transition"
                 >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>{submitting ? 'Grading...' : 'Submit Exam'}</span>
+                  <Send className="w-3.5 h-3.5 shrink-0" />
+                  <span>{submitting ? 'Grading...' : 'Submit'}</span>
                 </button>
               </>
             )}
@@ -215,18 +216,28 @@ export default function JlptTestRunnerPage({ params }) {
               <button
                 type="button"
                 onClick={handleRetake}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-black cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900 hover:bg-japan-red dark:bg-white dark:hover:bg-japan-red text-white dark:text-slate-900 dark:hover:text-white text-[11px] sm:text-xs font-black cursor-pointer transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Retake Test
               </button>
             )}
           </div>
         </div>
+
+        {/* Slim Live Progress Bar */}
+        {!result && totalQ > 0 && (
+          <div className="h-1 w-full bg-[#EAF4F4] dark:bg-slate-800">
+            <div
+              className="h-full bg-japan-red transition-all duration-300"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        )}
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+      <div className="space-y-4 sm:space-y-5">
         {!exam.is_ready && !result && (
-          <div className="rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-4 flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          <div className="rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-4 flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 shadow-2xs">
             <AlertCircle className="w-5 h-5 text-japan-red shrink-0 mt-0.5" />
             <div>
               <strong>Practice Preview Mode:</strong> Official answer keys and full 7-language explanations for this set are being uploaded. You can still practice all {totalQ} questions and view sentence meanings after submitting.
@@ -236,82 +247,82 @@ export default function JlptTestRunnerPage({ params }) {
 
         {/* RESULT SUMMARY + 7-LANGUAGE EXPLANATION SWITCHER */}
         {result && (
-          <div className="space-y-5">
-            <div className="rounded-3xl bg-[#0B1120] text-white p-6 sm:p-8 shadow-xl border border-slate-800">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-4">
+            <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div className="space-y-2">
                   <span
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase border ${
                       hasAnyGradable
                         ? result.passed
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
-                          : 'bg-red-500/20 text-red-300 border border-red-400/30'
-                        : 'bg-white/10 text-slate-200 border border-white/15'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                          : 'bg-rose-50 dark:bg-rose-950/50 text-japan-red dark:text-rose-300 border-rose-200 dark:border-rose-800'
+                        : 'bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] border-[#CBE5E3] dark:border-slate-700'
                     }`}
                   >
                     <Award className="w-3.5 h-3.5" />
                     {hasAnyGradable
                       ? result.passed
-                        ? 'Passed (≥ 60%)'
+                        ? 'Passed (60%+)'
                         : 'Keep Practicing (< 60%)'
                       : 'Practice Preview Completed'}
                   </span>
 
                   {hasAnyGradable ? (
-                    <h2 className="text-2xl sm:text-3xl font-black">
+                    <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
                       Score: {result.score} / {result.total_questions}{' '}
-                      <span className="text-slate-300">({result.percentage}%)</span>
+                      <span className="text-japan-red">({result.percentage}%)</span>
                     </h2>
                   ) : (
-                    <h2 className="text-2xl sm:text-3xl font-black">
+                    <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
                       {answeredCount} / {totalQ} Questions Practiced
                     </h2>
                   )}
 
-                  <p className="text-xs sm:text-sm text-slate-300">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                     {hasAnyGradable
                       ? 'Review every question below and switch explanations into your preferred language.'
                       : 'Answer keys for this set are being uploaded soon. Review your selected answers and sentence meanings below.'}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-col sm:flex-row gap-2 shrink-0">
                   <Link
                     href="/jlpt"
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#EAF4F4] dark:bg-slate-800 hover:bg-[#CBE5E3]/70 dark:hover:bg-slate-700 text-[#2C687B] dark:text-[#8CC7C4] text-xs font-extrabold transition"
                   >
-                    ← More JLPT Tests
+                    <ArrowLeft className="w-3.5 h-3.5" /> More JLPT Tests
                   </Link>
                   <button
                     type="button"
                     onClick={handleRetake}
-                    className="px-4 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black transition cursor-pointer shadow-xs"
                   >
-                    Retake This Set
+                    <RotateCcw className="w-3.5 h-3.5" /> Retake This Set
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* 7-Language Explanation Bar */}
-            <div className="rounded-2xl bg-white dark:bg-[#0f1629] border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs font-black text-slate-700 dark:text-slate-200">
+            {/* 7-Language Explanation Bar (Swipeable on Mobile, Wrap on Desktop) */}
+            <div className="rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-2xs">
+              <div className="flex items-center gap-2 text-xs font-black text-slate-700 dark:text-slate-200 shrink-0">
                 <Globe className="w-4 h-4 text-japan-red" />
                 <span>Explanation Language:</span>
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap scrollbar-none">
                 {EXPLANATION_LANGUAGES.map((lang) => (
                   <button
                     key={lang.code}
                     type="button"
                     onClick={() => setExpLang(lang.code)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap shrink-0 border ${
                       expLang === lang.code
-                        ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-xs'
+                        : 'bg-[#FFFFFF] dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700 hover:bg-[#EAF4F4] dark:hover:bg-slate-700'
                     }`}
                   >
-                    {lang.flag} {lang.label}
+                    {lang.label}
                   </button>
                 ))}
               </div>
@@ -320,7 +331,7 @@ export default function JlptTestRunnerPage({ params }) {
         )}
 
         {/* QUESTIONS LIST */}
-        <div className="space-y-5">
+        <div className="space-y-4 sm:space-y-5">
           {(result ? result.review : exam.questions || []).map((q, idx) => {
             const passage = q.passage_id ? passagesById[q.passage_id] : null;
             const prevPassageId =
@@ -338,9 +349,9 @@ export default function JlptTestRunnerPage({ params }) {
             return (
               <div key={q.id} className="space-y-3">
                 {showPassage && (
-                  <div className="rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-5">
-                    <div className="flex items-center gap-2 text-xs font-black uppercase text-slate-700 dark:text-slate-300 mb-2">
-                      <BookOpen className="w-4 h-4 text-japan-red" /> Reading Passage
+                  <div className="rounded-2xl sm:rounded-3xl bg-[#EAF4F4]/60 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 p-4 sm:p-5">
+                    <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[11px] font-black uppercase text-[#2C687B] dark:text-[#8CC7C4] mb-3">
+                      <BookOpen className="w-3.5 h-3.5 text-japan-red" /> Reading Passage
                     </div>
                     <p className="text-sm sm:text-base leading-relaxed whitespace-pre-line font-medium text-slate-800 dark:text-slate-200">
                       {passage.body_ja}
@@ -349,12 +360,12 @@ export default function JlptTestRunnerPage({ params }) {
                 )}
 
                 <div
-                  className={`rounded-2xl bg-white dark:bg-[#0f1629] border p-5 sm:p-6 shadow-xs ${
+                  className={`rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0f1629] border p-4 sm:p-6 shadow-2xs transition-colors ${
                     result && q.is_gradable
                       ? q.is_correct
                         ? 'border-emerald-300 dark:border-emerald-800'
-                        : 'border-red-300 dark:border-red-800'
-                      : 'border-slate-200 dark:border-slate-800'
+                        : 'border-rose-300 dark:border-rose-800'
+                      : 'border-[#CBE5E3] dark:border-slate-800'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3 mb-3">
@@ -363,7 +374,7 @@ export default function JlptTestRunnerPage({ params }) {
                         Q{idx + 1}
                       </span>
                       {q.section && (
-                        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                        <span className="px-2 py-0.5 rounded-lg bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#8CC7C4] text-[11px] font-bold">
                           {q.section}
                         </span>
                       )}
@@ -374,7 +385,7 @@ export default function JlptTestRunnerPage({ params }) {
                         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black ${
                           q.is_correct
                             ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
-                            : 'bg-red-50 dark:bg-red-950/60 text-japan-red dark:text-red-300'
+                            : 'bg-rose-50 dark:bg-rose-950/60 text-japan-red dark:text-rose-300'
                         }`}
                       >
                         {q.is_correct ? (
@@ -395,7 +406,7 @@ export default function JlptTestRunnerPage({ params }) {
                         onClick={() =>
                           setOpenHints((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
                         }
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#EAF4F4] dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 text-[#2C687B] dark:text-[#8CC7C4] text-[11px] font-bold hover:bg-[#CBE5E3]/60 dark:hover:bg-slate-700 cursor-pointer transition"
                       >
                         <Lightbulb className="w-3.5 h-3.5 text-japan-red" />
                         <span>{openHints[q.id] ? 'Hide Hint' : 'Hint'}</span>
@@ -414,7 +425,7 @@ export default function JlptTestRunnerPage({ params }) {
                   </p>
 
                   {!result && openHints[q.id] && hintText && (
-                    <div className="mb-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 text-xs text-slate-700 dark:text-slate-300">
+                    <div className="mb-4 rounded-xl bg-[#EAF4F4]/70 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 p-3 text-xs text-slate-700 dark:text-slate-300">
                       <strong>Hint:</strong> {hintText}
                     </div>
                   )}
@@ -429,7 +440,7 @@ export default function JlptTestRunnerPage({ params }) {
                       const isUngradedPick = result && isPicked && !q.answer_index;
 
                       let btnStyle =
-                        'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-slate-400';
+                        'bg-slate-50/80 dark:bg-slate-900 border-[#CBE5E3]/80 dark:border-slate-700 hover:border-japan-red/60 hover:bg-[#EAF4F4]/40';
                       if ((!result && isPicked) || isUngradedPick) {
                         btnStyle =
                           'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-xs';
@@ -438,7 +449,7 @@ export default function JlptTestRunnerPage({ params }) {
                           'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-black';
                       } else if (isWrongPick) {
                         btnStyle =
-                          'bg-red-50 dark:bg-red-950/50 border-japan-red text-red-900 dark:text-red-200';
+                          'bg-rose-50 dark:bg-rose-950/50 border-japan-red text-rose-900 dark:text-rose-200';
                       }
 
                       return (
@@ -457,14 +468,14 @@ export default function JlptTestRunnerPage({ params }) {
                           } ${btnStyle}`}
                         >
                           <span
-                            className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-black shrink-0 ${
+                            className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
                               (!result && isPicked) || isUngradedPick
                                 ? 'bg-japan-red text-white'
                                 : isCorrectOpt
                                 ? 'bg-emerald-600 text-white'
                                 : isWrongPick
                                 ? 'bg-japan-red text-white'
-                                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-[#CBE5E3] dark:border-slate-700'
                             }`}
                           >
                             {optNum}
@@ -479,7 +490,7 @@ export default function JlptTestRunnerPage({ params }) {
 
                   {/* Post-Submission Explanation Box */}
                   {result && (
-                    <div className="mt-4 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-4 space-y-2 text-xs sm:text-sm">
+                    <div className="mt-4 rounded-2xl bg-[#EAF4F4]/50 dark:bg-slate-900/80 border border-[#CBE5E3] dark:border-slate-800 p-4 space-y-2 text-xs sm:text-sm">
                       <div className="flex flex-wrap items-center justify-between gap-2 font-black text-slate-900 dark:text-white">
                         <span>
                           Explanation (
@@ -526,17 +537,18 @@ export default function JlptTestRunnerPage({ params }) {
           })}
         </div>
 
-        {/* Bottom Submit CTA */}
+        {/* Bottom Submit CTA (Responsive Stack on Mobile) */}
         {!result && totalQ > 0 && (
-          <div className="pt-4 flex items-center justify-between rounded-2xl bg-white dark:bg-[#0f1629] border border-slate-200 dark:border-slate-800 p-5">
-            <div className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
-              You have answered <strong>{answeredCount}</strong> of <strong>{totalQ}</strong> questions.
+          <div className="rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0f1629] border border-[#CBE5E3] dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 text-center sm:text-left">
+              You have answered <strong className="text-slate-900 dark:text-white">{answeredCount}</strong> of{' '}
+              <strong className="text-slate-900 dark:text-white">{totalQ}</strong> questions.
             </div>
             <button
               type="button"
               disabled={submitting}
               onClick={handleSubmit}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-sm font-black shadow-md cursor-pointer disabled:opacity-60"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs sm:text-sm font-black shadow-sm cursor-pointer disabled:opacity-60 transition"
             >
               <Send className="w-4 h-4" />
               <span>{submitting ? 'Grading...' : 'Submit & View Explanations'}</span>

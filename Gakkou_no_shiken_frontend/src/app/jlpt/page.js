@@ -29,13 +29,13 @@ import {
 } from 'lucide-react';
 
 const EXPLANATION_LANGUAGES = [
-  { code: 'en', label: 'English', flag: '🇺🇸' },
-  { code: 'bn', label: 'বাংলা', flag: '🇧🇩' },
-  { code: 'id', label: 'Indonesia', flag: '🇮🇩' },
-  { code: 'ne', label: 'नेपाली', flag: '🇳🇵' },
-  { code: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
-  { code: 'tl', label: 'Tagalog', flag: '🇵🇭' },
-  { code: 'hi', label: 'हिन्दी', flag: '🇮🇳' },
+  { code: 'en', label: 'English', short: 'EN' },
+  { code: 'bn', label: 'বাংলা', short: 'BN' },
+  { code: 'id', label: 'Indonesia', short: 'ID' },
+  { code: 'ne', label: 'नेपाली', short: 'NE' },
+  { code: 'vi', label: 'Tiếng Việt', short: 'VI' },
+  { code: 'tl', label: 'Tagalog', short: 'TL' },
+  { code: 'hi', label: 'हिन्दी', short: 'HI' },
 ];
 
 const JLPT_LEVEL_GUIDE = [
@@ -127,7 +127,7 @@ const JLPT_LEVEL_GUIDE = [
     hoursPct: 100,
     goal: 'Comprehend complex academic papers, legal/editorial Japanese, and nuanced native speech effortlessly.',
     career: 'Executive Roles, Translators & Graduate Study',
-    stepAccent: 'border-t-[#DB1A1A]',
+    stepAccent: 'border-t-japan-red',
   },
 ];
 
@@ -143,7 +143,7 @@ function renderHighlightedQuestion(text, underline) {
         <React.Fragment key={idx}>
           {part}
           {idx < parts.length - 1 && (
-            <span className="underline decoration-2 decoration-[#DB1A1A] underline-offset-4 font-black text-[#DB1A1A] dark:text-[#8CC7C4] px-0.5">
+            <span className="underline decoration-2 decoration-japan-red underline-offset-4 font-black text-japan-red dark:text-[#8CC7C4] px-0.5">
               {underline}
             </span>
           )}
@@ -286,19 +286,19 @@ export default function JlptHubPage() {
       <section className="relative overflow-hidden border-b border-[#CBE5E3] dark:border-slate-800 bg-gradient-to-b from-[#EAF4F4]/75 via-[#FFFFFF] to-[#FFFFFF] dark:from-[#120d14] dark:via-[#0a0d17] dark:to-[#060913]">
         {/* Soft Sakura Ambient Orbs */}
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#8CC7C4]/20 dark:bg-[#8CC7C4]/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#CBE5E3]/40 dark:bg-[#DB1A1A]/10 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#CBE5E3]/40 dark:bg-japan-red/10 blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             {/* Left Editorial Intro */}
             <div className="lg:col-span-5 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900 border border-[#CBE5E3] dark:border-slate-700 text-[11px] font-black tracking-wide uppercase text-[#2C687B] dark:text-[#8CC7C4] shadow-2xs">
-                <GraduationCap className="w-3.5 h-3.5 text-[#DB1A1A]" />
+                <GraduationCap className="w-3.5 h-3.5 text-japan-red" />
                 <span>JLPT N5 – N1 Official Mock Hub</span>
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12] text-slate-900 dark:text-white">
-                Find Your <span className="text-[#DB1A1A]">JLPT Level</span> &amp; Master Real Mock Tests
+                Find Your <span className="text-japan-red">JLPT Level</span> &amp; Master Real Mock Tests
               </h1>
 
               <p className="text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -328,7 +328,7 @@ export default function JlptHubPage() {
                   </div>
                 </div>
                 <div className="rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-[#CBE5E3] dark:border-slate-800 px-3 py-2.5 sm:p-3.5 shadow-2xs">
-                  <div className="text-base sm:text-2xl font-black text-[#DB1A1A] leading-tight">
+                  <div className="text-base sm:text-2xl font-black text-japan-red leading-tight">
                     7 Langs
                   </div>
                   <div className="text-[10px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400">
@@ -344,12 +344,12 @@ export default function JlptHubPage() {
                   className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-[#EAF4F4]/60 border border-[#CBE5E3] dark:border-slate-700 text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-200 transition"
                 >
                   <span>Level Guide</span>
-                  <ArrowDown className="w-3.5 h-3.5 text-[#DB1A1A]" />
+                  <ArrowDown className="w-3.5 h-3.5 text-japan-red" />
                 </a>
                 <button
                   type="button"
                   onClick={() => jumpToLevelMocks(selectedLevel)}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-[#DB1A1A] dark:bg-[#DB1A1A] dark:hover:bg-[#B81515] text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-japan-red dark:bg-japan-red dark:hover:bg-japan-redhover text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
                 >
                   <span>Mock Tests</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -394,19 +394,19 @@ export default function JlptHubPage() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#EAF4F4] dark:border-slate-800">
                       <div className="flex items-center justify-between sm:justify-start gap-3 text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">
                         <span className="inline-flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-[#DB1A1A]" /> ~3 Mins
+                          <Clock className="w-3.5 h-3.5 text-japan-red" /> ~3 Mins
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <Globe className="w-3.5 h-3.5 text-[#DB1A1A]" /> 7 Langs
+                          <Globe className="w-3.5 h-3.5 text-japan-red" /> 7 Langs
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#DB1A1A]" /> Free
+                          <CheckCircle2 className="w-3.5 h-3.5 text-japan-red" /> Free
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={handleStartPlacement}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white font-black text-xs sm:text-sm shadow-md shadow-[#DB1A1A]/20 transition cursor-pointer"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-japan-red hover:bg-japan-redhover text-white font-black text-xs sm:text-sm shadow-md shadow-japan-red/20 transition cursor-pointer"
                       >
                         <span>Start Level Check Now</span>
                         <ArrowRight className="w-4 h-4" />
@@ -440,7 +440,7 @@ export default function JlptHubPage() {
 
                         <div className="w-full h-2 rounded-full bg-[#EAF4F4] dark:bg-slate-800 overflow-hidden">
                           <div
-                            className="h-full bg-[#DB1A1A] transition-all duration-300"
+                            className="h-full bg-japan-red transition-all duration-300"
                             style={{
                               width: `${((placementIndex + 1) / placementQuestions.length) * 100}%`,
                             }}
@@ -482,7 +482,7 @@ export default function JlptHubPage() {
                                 <span
                                   className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
                                     isSelected
-                                      ? 'bg-[#DB1A1A] text-white'
+                                      ? 'bg-japan-red text-white'
                                       : 'bg-[#EAF4F4] dark:bg-slate-800 text-slate-800 dark:text-slate-300'
                                   }`}
                                 >
@@ -521,7 +521,7 @@ export default function JlptHubPage() {
                               type="button"
                               disabled={placementState === 'submitting'}
                               onClick={handleSubmitPlacement}
-                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs font-black shadow-md cursor-pointer disabled:opacity-60"
+                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black shadow-md cursor-pointer disabled:opacity-60"
                             >
                               {placementState === 'submitting' ? 'Calculating...' : 'See My Level →'}
                             </button>
@@ -542,7 +542,7 @@ export default function JlptHubPage() {
                         </span>
                         <h3 className="text-xl sm:text-3xl font-black mt-0.5">
                           Recommended:{' '}
-                          <span className="text-[#DB1A1A]">
+                          <span className="text-japan-red">
                             JLPT {placementResult.recommended_level}
                           </span>
                         </h3>
@@ -569,7 +569,7 @@ export default function JlptHubPage() {
                             key={b.level}
                             className={`rounded-xl p-2 border text-center ${
                               isRec
-                                ? 'bg-[#EAF4F4] dark:bg-red-950/40 border-[#DB1A1A]'
+                                ? 'bg-[#EAF4F4] dark:bg-red-950/40 border-japan-red'
                                 : 'bg-[#FFFFFF]/60 dark:bg-slate-900 border-[#CBE5E3] dark:border-slate-800'
                             }`}
                           >
@@ -579,7 +579,7 @@ export default function JlptHubPage() {
                             </div>
                             <div className="w-full h-1.5 rounded-full bg-white dark:bg-slate-700 mt-1 overflow-hidden">
                               <div
-                                className={`h-full ${isRec ? 'bg-[#DB1A1A]' : 'bg-slate-800 dark:bg-slate-300'}`}
+                                className={`h-full ${isRec ? 'bg-japan-red' : 'bg-slate-800 dark:bg-slate-300'}`}
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
@@ -592,14 +592,14 @@ export default function JlptHubPage() {
                       <button
                         type="button"
                         onClick={() => setShowPlacementReview((v) => !v)}
-                        className="text-xs font-extrabold text-slate-700 dark:text-slate-300 hover:text-[#DB1A1A] underline underline-offset-4 cursor-pointer text-left"
+                        className="text-xs font-extrabold text-slate-700 dark:text-slate-300 hover:text-japan-red underline underline-offset-4 cursor-pointer text-left"
                       >
                         {showPlacementReview ? 'Hide Explanations ▲' : 'View 7-Language Explanations ▼'}
                       </button>
                       <button
                         type="button"
                         onClick={() => jumpToLevelMocks(placementResult.recommended_level)}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs sm:text-sm font-black shadow-md cursor-pointer"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs sm:text-sm font-black shadow-md cursor-pointer"
                       >
                         <span>Go to JLPT {placementResult.recommended_level} Tests</span>
                         <ArrowDown className="w-4 h-4" />
@@ -620,7 +620,7 @@ export default function JlptHubPage() {
                                   : 'bg-[#FFFFFF] dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-[#CBE5E3] dark:border-slate-700'
                               }`}
                             >
-                              {lang.flag} {lang.label}
+                              {lang.label}
                             </button>
                           ))}
                         </div>
@@ -636,7 +636,7 @@ export default function JlptHubPage() {
                               {item.is_correct ? (
                                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                               ) : (
-                                <XCircle className="w-4 h-4 text-[#DB1A1A] shrink-0" />
+                                <XCircle className="w-4 h-4 text-japan-red shrink-0" />
                               )}
                             </div>
                             <div className="text-emerald-700 dark:text-emerald-400 font-bold">
@@ -669,11 +669,11 @@ export default function JlptHubPage() {
           <div className="px-5 sm:px-8 pt-6 sm:pt-8 pb-5 border-b border-[#EAF4F4] dark:border-slate-800 flex flex-col lg:flex-row lg:items-end justify-between gap-3">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#CBE5E3] text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
-                <BarChart3 className="w-3.5 h-3.5 text-[#DB1A1A]" /> Step 2 • JLPT Difficulty Roadmap
+                <BarChart3 className="w-3.5 h-3.5 text-japan-red" /> Step 2 • JLPT Difficulty Roadmap
               </span>
               <h2 className="text-xl sm:text-3xl font-black mt-2.5 tracking-tight text-slate-900 dark:text-white">
                 Which Level Is Harder?{' '}
-                <span className="text-[#DB1A1A]">N5 (Start) → N1 (Summit)</span>
+                <span className="text-japan-red">N5 (Start) → N1 (Summit)</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
                 Tap any level to compare Kanji, Vocabulary, and study hours, then jump straight into its mock tests.
@@ -681,8 +681,8 @@ export default function JlptHubPage() {
             </div>
             <div className="flex items-center gap-2.5 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0">
               <span>N5 Easiest</span>
-              <span className="w-20 h-2 rounded-full bg-gradient-to-r from-[#FFFFFF] via-[#CBE5E3] via-[#8CC7C4] to-[#DB1A1A] border border-[#CBE5E3] inline-block" />
-              <span className="text-[#DB1A1A]">N1 Hardest</span>
+              <span className="w-20 h-2 rounded-full bg-gradient-to-r from-[#FFFFFF] via-[#CBE5E3] via-[#8CC7C4] to-japan-red border border-[#CBE5E3] inline-block" />
+              <span className="text-japan-red">N1 Hardest</span>
             </div>
           </div>
 
@@ -698,7 +698,7 @@ export default function JlptHubPage() {
                     onClick={() => setFocusedGuideLevel(item.level)}
                     className={`rounded-2xl py-2.5 px-1 text-center transition-all cursor-pointer border flex flex-col items-center justify-center gap-1 ${
                       isFocused
-                        ? 'bg-[#DB1A1A] text-white border-[#DB1A1A] shadow-md scale-[1.02]'
+                        ? 'bg-japan-red text-white border-japan-red shadow-md scale-[1.02]'
                         : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-[#CBE5E3] dark:border-slate-800'
                     }`}
                   >
@@ -719,7 +719,7 @@ export default function JlptHubPage() {
                             d <= item.rank
                               ? isFocused
                                 ? 'bg-white'
-                                : 'bg-[#DB1A1A]'
+                                : 'bg-japan-red'
                               : isFocused
                               ? 'bg-white/30'
                               : 'bg-[#CBE5E3] dark:bg-slate-700'
@@ -748,7 +748,7 @@ export default function JlptHubPage() {
                     onClick={() => jumpToLevelMocks(item.level)}
                     className={`group relative text-left rounded-t-2xl p-5 transition-all duration-200 cursor-pointer flex flex-col justify-between overflow-hidden border-t-4 border-x ${item.stepHeight} ${
                       isFocused
-                        ? 'bg-[#171316] text-white border-t-[#DB1A1A] border-x-[#171316] shadow-xl'
+                        ? 'bg-[#171316] text-white border-t-japan-red border-x-[#171316] shadow-xl'
                         : `bg-white dark:bg-[#11192e] text-slate-900 dark:text-white ${item.stepAccent} border-x-[#CBE5E3] dark:border-x-slate-800 hover:bg-[#FFFFFF]`
                     }`}
                   >
@@ -773,7 +773,7 @@ export default function JlptHubPage() {
                         </div>
                       </div>
                       {isSummit && (
-                        <span className="px-2 py-0.5 rounded-md bg-[#DB1A1A] text-white text-[9px] font-black uppercase">
+                        <span className="px-2 py-0.5 rounded-md bg-japan-red text-white text-[9px] font-black uppercase">
                           Peak
                         </span>
                       )}
@@ -788,7 +788,7 @@ export default function JlptHubPage() {
                               dot <= item.rank
                                 ? isFocused || isSummit
                                   ? 'bg-[#8CC7C4]'
-                                  : 'bg-[#DB1A1A]'
+                                  : 'bg-japan-red'
                                 : isFocused
                                 ? 'bg-white/15'
                                 : 'bg-[#EAF4F4] dark:bg-slate-800'
@@ -800,7 +800,7 @@ export default function JlptHubPage() {
                         <span className={isFocused ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'}>
                           {overviewLoading ? '...' : `${(stats?.total_sets || 0).toLocaleString()} Sets`}
                         </span>
-                        <span className={isFocused ? 'text-[#8CC7C4] font-black' : 'text-[#DB1A1A] font-black'}>
+                        <span className={isFocused ? 'text-[#8CC7C4] font-black' : 'text-japan-red font-black'}>
                           Open →
                         </span>
                       </div>
@@ -841,7 +841,7 @@ export default function JlptHubPage() {
                 <button
                   type="button"
                   onClick={() => jumpToLevelMocks(focusedGuide.level)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs sm:text-sm font-black shadow-md shadow-[#DB1A1A]/20 transition cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs sm:text-sm font-black shadow-md shadow-japan-red/20 transition cursor-pointer"
                 >
                   <span>Start JLPT {focusedGuide.level} Mock Tests</span>
                   <ArrowRight className="w-4 h-4" />
@@ -880,11 +880,11 @@ export default function JlptHubPage() {
               <div>
                 <div className="flex justify-between text-[11px] sm:text-xs font-extrabold mb-1.5">
                   <span className="text-slate-600 dark:text-slate-400 uppercase">Estimated Study Time</span>
-                  <span className="text-[#DB1A1A] font-black">{focusedGuide.hours}</span>
+                  <span className="text-japan-red font-black">{focusedGuide.hours}</span>
                 </div>
                 <div className="h-2 rounded-full bg-white dark:bg-slate-800 border border-[#CBE5E3]/60 dark:border-slate-700 overflow-hidden">
                   <div
-                    className="h-full bg-[#DB1A1A] rounded-full transition-all duration-300"
+                    className="h-full bg-japan-red rounded-full transition-all duration-300"
                     style={{ width: `${focusedGuide.hoursPct}%` }}
                   />
                 </div>
@@ -907,7 +907,7 @@ export default function JlptHubPage() {
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-[#EAF4F4] dark:border-slate-800">
             <div>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EAF4F4] dark:bg-slate-800 text-[#2C687B] dark:text-[#CBE5E3] text-[10px] sm:text-xs font-black uppercase">
-                <Trophy className="w-3.5 h-3.5 text-[#DB1A1A]" /> Step 3 • JLPT Proper Mock Tests
+                <Trophy className="w-3.5 h-3.5 text-japan-red" /> Step 3 • JLPT Proper Mock Tests
               </span>
               <h2 className="text-xl sm:text-3xl font-black mt-2 text-slate-900 dark:text-white">
                 JLPT {selectedLevel} Mock Test Library
@@ -935,7 +935,7 @@ export default function JlptHubPage() {
                     }}
                     className={`py-2 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-1.5 border ${
                       active
-                        ? 'bg-[#DB1A1A] text-white border-[#DB1A1A] shadow-sm'
+                        ? 'bg-japan-red text-white border-japan-red shadow-sm'
                         : 'bg-[#FFFFFF]/80 dark:bg-slate-800 text-slate-800 dark:text-slate-300 border-[#CBE5E3] dark:border-slate-700 hover:bg-[#EAF4F4]'
                     }`}
                   >
@@ -1003,7 +1003,7 @@ export default function JlptHubPage() {
                     setReadyOnly(e.target.checked);
                     setPage(1);
                   }}
-                  className="rounded text-[#DB1A1A] focus:ring-[#DB1A1A]"
+                  className="rounded text-japan-red focus:ring-japan-red"
                 />
                 <span>Graded Only</span>
               </label>
@@ -1018,7 +1018,7 @@ export default function JlptHubPage() {
                     setPage(1);
                   }}
                   placeholder={`Search ${selectedLevel}...`}
-                  className="pl-8 pr-3 py-2 rounded-xl bg-[#FFFFFF]/70 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 focus:border-[#DB1A1A] focus:bg-white dark:focus:bg-slate-900 text-xs font-semibold outline-none w-full sm:w-44"
+                  className="pl-8 pr-3 py-2 rounded-xl bg-[#FFFFFF]/70 dark:bg-slate-800 border border-[#CBE5E3] dark:border-slate-700 focus:border-japan-red focus:bg-white dark:focus:bg-slate-900 text-xs font-semibold outline-none w-full sm:w-44"
                 />
               </div>
             </div>
@@ -1085,13 +1085,13 @@ export default function JlptHubPage() {
                           )}
                         </div>
 
-                        <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white group-hover:text-[#DB1A1A] transition-colors leading-snug">
+                        <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white group-hover:text-japan-red transition-colors leading-snug">
                           {s.title}
                         </h3>
 
                         <div className="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">
                           <span className="inline-flex items-center gap-1">
-                            <BookOpen className="w-3.5 h-3.5 text-[#DB1A1A]" />
+                            <BookOpen className="w-3.5 h-3.5 text-japan-red" />
                             {s.question_count} Qs
                           </span>
                           <span className="inline-flex items-center gap-1">
@@ -1110,8 +1110,8 @@ export default function JlptHubPage() {
                       <div
                         className={`w-full py-2.5 px-4 rounded-xl text-xs font-black text-center transition flex items-center justify-center gap-1.5 ${
                           s.is_ready
-                            ? 'bg-[#DB1A1A] group-hover:bg-[#B81515] text-white'
-                            : 'bg-slate-900 group-hover:bg-[#DB1A1A] dark:bg-slate-800 text-white'
+                            ? 'bg-japan-red group-hover:bg-japan-redhover text-white'
+                            : 'bg-slate-900 group-hover:bg-japan-red dark:bg-slate-800 text-white'
                         }`}
                       >
                         <span>{s.is_ready ? 'Start Mock Exam' : 'Preview Questions'}</span>
