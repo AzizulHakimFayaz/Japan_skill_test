@@ -117,7 +117,7 @@ export default function Navbar() {
                 <span className="font-black text-[13px] sm:text-base xl:text-lg tracking-tight text-slate-900 dark:text-white leading-none whitespace-nowrap">
                   Gakkou No <span className="text-japan-red">Shiken</span>
                 </span>
-                <span className="hidden xl:inline-flex items-center px-1 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/60 text-japan-red border border-rose-200/80 dark:border-rose-800/60 text-[8px] xl:text-[9px] font-black tracking-wider uppercase whitespace-nowrap">
+                <span className="hidden 2xl:inline-flex items-center px-1 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/60 text-japan-red border border-rose-200/80 dark:border-rose-800/60 text-[8px] xl:text-[9px] font-black tracking-wider uppercase whitespace-nowrap">
                   CBT 2026
                 </span>
               </div>
@@ -161,7 +161,7 @@ export default function Navbar() {
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
-                <span>Exams<span className="hidden xl:inline"> &amp; Tests</span></span>
+                <span>Exams<span className="hidden 2xl:inline"> &amp; Tests</span></span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === 'exams' ? 'rotate-180 text-japan-red' : 'text-slate-400'
@@ -292,7 +292,7 @@ export default function Navbar() {
                 }`}
               >
                 <GraduationCap className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
-                <span>Learning<span className="hidden xl:inline"> Suite</span></span>
+                <span>Learning<span className="hidden 2xl:inline"> Suite</span></span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === 'learning' ? 'rotate-180 text-japan-red' : 'text-slate-400'
@@ -461,7 +461,7 @@ export default function Navbar() {
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
-                <span>Tools<span className="hidden xl:inline"> &amp; Guides</span></span>
+                <span>Tools<span className="hidden 2xl:inline"> &amp; Guides</span></span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === 'tools' ? 'rotate-180 text-japan-red' : 'text-slate-400'
@@ -697,10 +697,12 @@ export default function Navbar() {
                 )}
                 <button
                   onClick={logout}
+                  title={t('sign_out')}
+                  aria-label={t('sign_out')}
                   className="text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1.5 rounded-xl transition-all border border-slate-200 dark:border-slate-700 cursor-pointer flex items-center gap-1 whitespace-nowrap shrink-0"
                 >
                   <LogOut className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden xl:inline">{t('sign_out')}</span>
+                  <span className="hidden 2xl:inline">{t('sign_out')}</span>
                 </button>
               </>
             ) : (
