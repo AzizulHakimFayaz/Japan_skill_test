@@ -81,7 +81,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="space-y-5 sm:space-y-8">
+    <div className="space-y-8 sm:space-y-14 lg:space-y-16">
       {/* Schema.org FAQPage, BreadcrumbList, and WebApplication JSON-LD */}
       <script
         type="application/ld+json"
@@ -105,24 +105,26 @@ export default async function HomePage() {
       {/* 2. Interactive Learning & Game Hub Showcase (Game Zone, Lessons, Tools, Daily Vocab) */}
       <LearningHubShowcase />
 
-      {/* 3. Practice Test Categories & Cards Grid */}
-      <div id="practice-grid" className="space-y-6 sm:space-y-10">
-        <section className="bg-transparent sm:bg-white/85 sm:dark:bg-slate-950/70 sm:backdrop-blur-xl sm:rounded-3xl sm:border sm:border-slate-200/90 sm:dark:border-slate-800/90 sm:p-8 lg:p-10 sm:shadow-lg sm:shadow-slate-200/40 sm:dark:shadow-[0_0_35px_rgba(0,0,0,0.5)] transition-all duration-300">
+      {/* 3. Practice Test Categories & Cards Grid (Editorial sections with hairline dividers) */}
+      <div id="practice-grid" className="space-y-10 sm:space-y-16">
+        <section className="pt-6 sm:pt-10 border-t border-theme-border/80 dark:border-slate-800/80">
           <PracticeTestGrid
             practiceTests={basicTests}
-            title="JFT Tests"
-            subtitle="Beginner-friendly Japanese language evaluation tests."
+            title="JFT-Basic Mock Exams"
+            subtitle="Timed 60-minute Prometric CBT practice tests with listening audio and instant CEFR A2 scorecards."
             catKey="basic"
+            chapterIndex="02"
             seeAllHref="/tests?category=basic"
           />
         </section>
 
-        <section className="bg-transparent sm:bg-white/85 sm:dark:bg-slate-950/70 sm:backdrop-blur-xl sm:rounded-3xl sm:border sm:border-slate-200/90 sm:dark:border-slate-800/90 sm:p-8 lg:p-10 sm:shadow-lg sm:shadow-slate-200/40 sm:dark:shadow-[0_0_35px_rgba(0,0,0,0.5)] transition-all duration-300">
+        <section className="pt-6 sm:pt-10 border-t border-theme-border/80 dark:border-slate-800/80">
           <PracticeTestGrid
             practiceTests={skillTests}
-            title="SSW Skill Tests"
-            subtitle="Technical and workplace skill assessment practice exams."
+            title="SSW Skill Assessments"
+            subtitle="Industry-specific Specified Skilled Worker (Tokutei Ginou) technical and workplace mock exams."
             catKey="skill"
+            chapterIndex="03"
             seeAllHref="/tests?category=skill"
           />
         </section>
@@ -138,17 +140,17 @@ export default async function HomePage() {
       {/* 4. Professional Student Exam Guide & Syllabus Blueprint */}
       <StudentExamGuide />
 
-      {/* 5. Compact Non-Affiliation & Study Guide Notice */}
-      <section className="p-4 sm:p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* 5. Editorial Non-Affiliation & Study Guide Notice */}
+      <section className="pt-6 sm:pt-8 border-t border-theme-border/80 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="max-w-4xl">
-          <strong className="text-slate-800 dark:text-slate-200">Independent Practice Simulator:</strong>{' '}
+          <strong className="text-slate-900 dark:text-slate-100 font-bold">Independent Practice Simulator —</strong>{' '}
           Gakkou No Shiken is an independent study platform built to help candidates get familiar with the JFT-Basic &amp; SSW CBT interface and timing. Not affiliated with The Japan Foundation, Prometric Inc., JAC, or any government agency.
         </p>
-        <div className="flex items-center gap-3 flex-shrink-0 font-bold">
-          <Link href="/guides" className="text-japan-red dark:text-rose-400 hover:underline whitespace-nowrap">
-            Study Guides →
+        <div className="flex items-center gap-4 flex-shrink-0 font-bold">
+          <Link href="/guides" className="text-japan-red dark:text-theme-coral hover:underline whitespace-nowrap">
+            Study Guides
           </Link>
-          <Link href="/disclaimer" className="text-slate-500 dark:text-slate-400 hover:underline whitespace-nowrap">
+          <Link href="/disclaimer" className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:underline whitespace-nowrap">
             Disclaimer
           </Link>
         </div>

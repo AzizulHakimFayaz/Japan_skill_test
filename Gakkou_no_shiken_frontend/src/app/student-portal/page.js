@@ -1722,9 +1722,9 @@ export default function StudentPortalPage() {
                           <div className="space-y-1.5 pt-2 border-t border-theme-surface dark:border-slate-800">
                             <div className="flex items-center justify-between text-[11px] font-black">
                               <span className={course.status === 'completed' ? 'text-emerald-600' : 'text-theme-ink dark:text-theme-coral'}>
-                                {course.status === 'completed' ? '✓ Completed' : `${course.progress_pct}% Complete`}
+                                {course.status === 'completed' ? 'Completed' : `${course.progress_pct}% Complete`}
                               </span>
-                              <span className="text-japan-red">Watch →</span>
+                              <span className="text-japan-red">Watch</span>
                             </div>
                             <div className="h-1.5 rounded-full bg-theme-surface dark:bg-slate-800 overflow-hidden">
                               <div
@@ -1817,7 +1817,7 @@ export default function StudentPortalPage() {
                         </div>
                         <div className="h-2 rounded-full bg-theme-surface dark:bg-slate-800 overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-japan-red transition-all"
+                            className="h-full rounded-full bg-japan-red transition-[color,background-color,border-color,transform]"
                             style={{ width: `${sec.pct}%` }}
                           />
                         </div>
@@ -2494,7 +2494,7 @@ export default function StudentPortalPage() {
                               setColorTheme(ct.id);
                               showToast(`Theme switched to ${ct.name}!`);
                             }}
-                            className={`group text-left rounded-2xl border-2 p-3 transition-all cursor-pointer ${
+                            className={`group text-left rounded-2xl border-2 p-3 transition-[color,background-color,border-color,transform] cursor-pointer ${
                               isSelected
                                 ? 'border-japan-red bg-slate-50/90 dark:bg-slate-800/70 shadow-md'
                                 : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-slate-300 dark:hover:border-slate-700'

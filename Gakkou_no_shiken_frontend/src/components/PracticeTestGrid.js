@@ -38,6 +38,7 @@ export default function PracticeTestGrid({
   title = 'Practice Mock Exams',
   subtitle = 'Realistic exam-style online practice tests to help you get familiar with the CBT interface.',
   catKey = 'basic',
+  chapterIndex = null,
   initialViewMode = 'carousel', // 'carousel' or 'grid'
   showViewToggle = true,
   seeAllHref = null,
@@ -216,12 +217,12 @@ export default function PracticeTestGrid({
     if (isScheduled) {
       return {
         isFree: false,
-        topBar: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-japan-redhover',
-        cardBorderHover: 'hover:border-amber-500/50 dark:hover:border-amber-400/50',
-        cardGlowHover: 'hover:shadow-amber-500/15 dark:hover:shadow-[0_0_25px_rgba(245,158,11,0.2)]',
+        topBar: 'bg-amber-500',
+        cardBorderHover: 'hover:border-amber-500/60 dark:hover:border-amber-400/50',
+        cardGlowHover: 'hover:shadow-md',
         titleHover: 'group-hover:text-amber-600 dark:group-hover:text-amber-400',
-        button: 'bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-slate-950 shadow-amber-500/25',
-        badge: 'bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700 shadow-2xs',
+        button: 'bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-xs',
+        badge: 'bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700',
       };
     }
 
@@ -229,32 +230,21 @@ export default function PracticeTestGrid({
     if (isFree) {
       return {
         isFree: true,
-        topBar: 'bg-gradient-to-r from-theme-border via-theme-coral to-japan-red',
+        topBar: 'bg-theme-ink dark:bg-theme-coral',
         cardBorderHover: 'hover:border-theme-coral dark:hover:border-theme-coral/60',
         cardGlowHover: 'hover:shadow-md',
         titleHover: 'group-hover:text-japan-red dark:group-hover:text-theme-coral',
-        button: 'bg-slate-900 hover:bg-japan-red text-white shadow-sm',
-        badge: 'bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-border border-theme-border dark:border-slate-700 shadow-2xs',
-      };
-    }
-    if (catKey === 'skill') {
-      return {
-        isFree: false,
-        topBar: 'bg-gradient-to-r from-theme-coral to-japan-red',
-        cardBorderHover: 'hover:border-theme-coral dark:hover:border-theme-coral/60',
-        cardGlowHover: 'hover:shadow-md',
-        titleHover: 'group-hover:text-japan-red dark:group-hover:text-theme-coral',
-        button: 'bg-japan-red hover:bg-japan-redhover text-white shadow-sm',
-        badge: 'bg-[#FFFFFF] dark:bg-slate-800 text-theme-ink dark:text-theme-border border-theme-border dark:border-slate-700',
+        button: 'bg-slate-900 hover:bg-japan-red text-white shadow-xs',
+        badge: 'bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-border border-theme-border dark:border-slate-700',
       };
     }
     return {
       isFree: false,
-      topBar: 'bg-gradient-to-r from-theme-coral to-japan-red',
+      topBar: 'bg-japan-red',
       cardBorderHover: 'hover:border-theme-coral dark:hover:border-theme-coral/60',
       cardGlowHover: 'hover:shadow-md',
       titleHover: 'group-hover:text-japan-red dark:group-hover:text-theme-coral',
-      button: 'bg-japan-red hover:bg-japan-redhover text-white shadow-sm',
+      button: 'bg-japan-red hover:bg-japan-redhover text-white shadow-xs',
       badge: 'bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-border border-theme-border dark:border-slate-700',
     };
   };
@@ -267,11 +257,16 @@ export default function PracticeTestGrid({
           {/* Title & Category Badge */}
           <div className="flex items-center gap-3 min-w-0">
             <div className="flex flex-col min-w-0">
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">
+              <div className="flex items-center gap-2.5">
+                {chapterIndex && (
+                  <span className="hidden sm:inline-block font-mono text-xs font-bold text-slate-400 dark:text-slate-500">
+                    {chapterIndex}
+                  </span>
+                )}
+                <h2 className="text-lg sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight truncate">
                   {title}
                 </h2>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-50 dark:bg-rose-950/70 text-japan-red dark:text-rose-400 border border-rose-200 dark:border-rose-800 shrink-0">
+                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-coral border border-theme-border dark:border-slate-700 tabular-nums shrink-0">
                   {tests.length} {t('available_tests')}
                 </span>
               </div>
@@ -289,7 +284,7 @@ export default function PracticeTestGrid({
                 <button
                   type="button"
                   onClick={() => setViewMode('carousel')}
-                  className={`p-1 sm:p-1.5 rounded-lg text-xs font-bold transition-all ${
+                  className={`p-1 sm:p-1.5 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform] ${
                     viewMode === 'carousel'
                       ? 'bg-white dark:bg-slate-900 text-japan-red shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -302,7 +297,7 @@ export default function PracticeTestGrid({
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  className={`p-1 sm:p-1.5 rounded-lg text-xs font-bold transition-all ${
+                  className={`p-1 sm:p-1.5 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform] ${
                     viewMode === 'grid'
                       ? 'bg-white dark:bg-slate-900 text-japan-red shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -321,7 +316,7 @@ export default function PracticeTestGrid({
                 <button
                   onClick={() => handleScroll('left')}
                   disabled={!canScrollLeft}
-                  className={`p-2 rounded-xl border transition-all ${
+                  className={`p-2 rounded-xl border transition-[color,background-color,border-color,box-shadow,transform] ${
                     canScrollLeft
                       ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-50 hover:border-japan-red dark:hover:border-rose-500 shadow-2xs active:scale-95'
                       : 'bg-slate-100 dark:bg-slate-900/40 border-slate-200/50 dark:border-slate-800 text-slate-300 dark:text-slate-700 cursor-not-allowed'
@@ -333,7 +328,7 @@ export default function PracticeTestGrid({
                 <button
                   onClick={() => handleScroll('right')}
                   disabled={!canScrollRight}
-                  className={`p-2 rounded-xl border transition-all ${
+                  className={`p-2 rounded-xl border transition-[color,background-color,border-color,box-shadow,transform] ${
                     canScrollRight
                       ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white hover:bg-slate-50 hover:border-japan-red dark:hover:border-rose-500 shadow-2xs active:scale-95'
                       : 'bg-slate-100 dark:bg-slate-900/40 border-slate-200/50 dark:border-slate-800 text-slate-300 dark:text-slate-700 cursor-not-allowed'
@@ -423,10 +418,10 @@ export default function PracticeTestGrid({
                         isScheduled
                           ? 'border-amber-400/60 dark:border-amber-700/60 shadow-amber-500/10'
                           : 'border-slate-200/90 dark:border-slate-800'
-                      } rounded-2xl sm:rounded-3xl ${cardTheme.cardBorderHover} hover:shadow-xl ${cardTheme.cardGlowHover} transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-xs h-full`}
+                      } rounded-2xl sm:rounded-3xl ${cardTheme.cardBorderHover} hover:shadow-xl ${cardTheme.cardGlowHover} transition-[color,background-color,border-color,box-shadow,transform] duration-300 flex flex-col justify-between overflow-hidden shadow-xs h-full`}
                     >
                       {/* Top Clean Brand Accent Strip */}
-                      <div className={`h-1.5 w-full ${cardTheme.topBar}`}></div>
+                      <div className={`h-1 w-full ${cardTheme.topBar}`}></div>
 
                       <div className="p-3 sm:p-5 flex-grow flex flex-col justify-between space-y-2.5 sm:space-y-4">
                         <div className="space-y-1.5 sm:space-y-2.5">
@@ -434,13 +429,13 @@ export default function PracticeTestGrid({
                           <div className="flex items-center justify-between gap-1.5 flex-wrap">
                             {/* Difficulty Pill or Scheduled Pill */}
                             {isScheduled ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-md sm:rounded-lg text-[9px] sm:text-[11px] font-black bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
-                                <Hourglass className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-600 dark:text-amber-400 animate-pulse" />
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-md sm:rounded-lg text-[9px] sm:text-[11px] font-bold bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
+                                <Hourglass className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-600 dark:text-amber-400" />
                                 <span>{t('scheduled_badge')}</span>
                               </span>
                             ) : test.is_school_exclusive ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-md sm:rounded-lg text-[9px] sm:text-[11px] font-black bg-slate-50 dark:bg-slate-950/80 text-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                                <span>🏫 Exclusive: {test.partner_school_name || 'Partner School'}</span>
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-md sm:rounded-lg text-[9px] sm:text-[11px] font-bold bg-slate-50 dark:bg-slate-950/80 text-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                <span>Exclusive: {test.partner_school_name || 'Partner School'}</span>
                               </span>
                             ) : (
                               <span
@@ -526,7 +521,7 @@ export default function PracticeTestGrid({
                               <button
                                 type="button"
                                 onClick={() => setLeadModal(true)}
-                                className="w-full flex items-center justify-center gap-1.5 py-2 sm:py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-slate-950 shadow-md shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+                                className="w-full flex items-center justify-center gap-1.5 py-2 sm:py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-slate-950 shadow-md shadow-amber-500/20 active:scale-95 transition-[color,background-color,border-color,box-shadow,transform] cursor-pointer"
                               >
                                 <Bell className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                                 <span>{t('remind_me_btn')}</span>
@@ -545,7 +540,7 @@ export default function PracticeTestGrid({
                             <button
                               type="button"
                               onClick={(e) => handleStartExamClick(e, test)}
-                              className={`w-full flex items-center justify-center gap-1.5 sm:gap-2 py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl font-black text-xs sm:text-sm transition-all duration-300 active:scale-95 cursor-pointer shadow-md ${cardTheme.button}`}
+                              className={`w-full flex items-center justify-center gap-1.5 sm:gap-2 py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl font-black text-xs sm:text-sm transition-[color,background-color,border-color,box-shadow,transform] duration-300 active:scale-95 cursor-pointer shadow-md ${cardTheme.button}`}
                             >
                               <span>{t('start_exam')}</span>
                               <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -567,7 +562,7 @@ export default function PracticeTestGrid({
               {/* Progress Track */}
               <div className="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-japan-red to-amber-500 transition-all duration-200 rounded-full"
+                  className="h-full bg-gradient-to-r from-japan-red to-amber-500 transition-[color,background-color,border-color,box-shadow,transform] duration-200 rounded-full"
                   style={{ width: `${Math.max(15, scrollProgress)}%` }}
                 ></div>
               </div>
@@ -599,7 +594,7 @@ export default function PracticeTestGrid({
             <button
               type="button"
               onClick={() => setLeadModal(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl transition-all text-xs shadow-md shadow-amber-500/20 active:scale-95 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl transition-[color,background-color,border-color,box-shadow,transform] text-xs shadow-md shadow-amber-500/20 active:scale-95 cursor-pointer"
             >
               <Bell className="w-4 h-4" />
               <span>{t('get_notified')}</span>

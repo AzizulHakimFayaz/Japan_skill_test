@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   getJlptOverview,
-  getJlptSets,
   getJlptPlacementTest,
   submitJlptPlacementTest,
 } from '@/lib/api';
@@ -15,15 +15,10 @@ import {
   ArrowRight,
   ArrowDown,
   Clock,
-  BookOpen,
-  Search,
   ChevronLeft,
   ChevronRight,
-  Trophy,
   Globe,
   RotateCcw,
-  Layers,
-  Award,
   BarChart3,
   GraduationCap,
 } from 'lucide-react';
@@ -154,7 +149,7 @@ function renderHighlightedQuestion(text, underline) {
 }
 
 export default function JlptHubPage() {
-  const mockSectionRef = useRef(null);
+  const router = useRouter();
 
   const [overview, setOverview] = useState(null);
   const [overviewLoading, setOverviewLoading] = useState(true);
@@ -169,16 +164,7 @@ export default function JlptHubPage() {
   const [showPlacementReview, setShowPlacementReview] = useState(false);
 
   // Section 2: Interactive Difficulty Guide focus
-  const [focusedGuideLevel, setFocusedGuideLevel] = useState('N1');
-
-  // Section 3: Proper Mock Tests state
-  const [selectedLevel, setSelectedLevel] = useState('N1');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [readyOnly, setReadyOnly] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [page, setPage] = useState(1);
-  const [setsData, setSetsData] = useState({ count: 0, total_pages: 1, results: [] });
-  const [setsLoading, setSetsLoading] = useState(true);
+  const [focusedGuideLevel, setFocusedGuideLevel] = useState('N5');
 
   useEffect(() => {
     let active = true;
@@ -190,7 +176,6 @@ export default function JlptHubPage() {
         const levels = data?.levels || [];
         const firstReady = levels.find((l) => l.ready_sets > 0);
         if (firstReady) {
-          setSelectedLevel(firstReady.level);
           setFocusedGuideLevel(firstReady.level);
         }
       })
@@ -203,39 +188,8 @@ export default function JlptHubPage() {
     };
   }, []);
 
-  const fetchSets = useCallback(async () => {
-    setSetsLoading(true);
-    try {
-      const data = await getJlptSets({
-        level: selectedLevel,
-        category: selectedCategory,
-        readyOnly,
-        search: searchTerm.trim(),
-        page,
-        pageSize: 18,
-      });
-      setSetsData(data || { count: 0, total_pages: 1, results: [] });
-    } catch {
-      setSetsData({ count: 0, total_pages: 1, results: [] });
-    } finally {
-      setSetsLoading(false);
-    }
-  }, [selectedLevel, selectedCategory, readyOnly, searchTerm, page]);
-
-  useEffect(() => {
-    const t = setTimeout(fetchSets, 150);
-    return () => clearTimeout(t);
-  }, [fetchSets]);
-
-  const jumpToLevelMocks = (level) => {
-    setSelectedLevel(level);
-    setFocusedGuideLevel(level);
-    setSelectedCategory('all');
-    setPage(1);
-    setReadyOnly(false);
-    setTimeout(() => {
-      mockSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
+  const openLevelLibrary = (level) => {
+    router.push(`/jlpt/${String(level || 'N5').toLowerCase()}`);
   };
 
   const handleStartPlacement = async () => {
@@ -270,39 +224,33 @@ export default function JlptHubPage() {
     levelMap[l.level] = l;
   });
 
-  const activeLevelInfo = levelMap[selectedLevel];
-  const activeCategories = activeLevelInfo?.categories || [];
   const currentPlacementQ = placementQuestions[placementIndex];
   const answeredPlacementCount = Object.keys(placementAnswers).length;
   const focusedGuide =
-    JLPT_LEVEL_GUIDE.find((g) => g.level === focusedGuideLevel) || JLPT_LEVEL_GUIDE[4];
+    JLPT_LEVEL_GUIDE.find((g) => g.level === focusedGuideLevel) || JLPT_LEVEL_GUIDE[0];
   const focusedStats = levelMap[focusedGuide.level];
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#060913] text-slate-900 dark:text-slate-100 pb-24">
+    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#060913] text-slate-900 dark:text-slate-100 pb-20">
       {/* =====================================================================
-          SECTION 1 (TOP): MODERN LIGHT SAKURA HERO + 3-MIN LEVEL CHECKER
+          SECTION 1 (TOP): EDITORIAL JLPT HERO + 3-MIN LEVEL CHECKER
          ===================================================================== */}
-      <section className="relative overflow-hidden border-b border-theme-border dark:border-slate-800 bg-gradient-to-b from-theme-surface/75 via-[#FFFFFF] to-[#FFFFFF] dark:from-[#120d14] dark:via-[#0a0d17] dark:to-[#060913]">
-        {/* Soft Sakura Ambient Orbs */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-theme-coral/20 dark:bg-theme-coral/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-theme-border/40 dark:bg-japan-red/10 blur-3xl pointer-events-none" />
-
+      <section className="relative overflow-hidden border-b border-theme-border dark:border-slate-800 bg-theme-wash/60 dark:bg-[#0a0f1d]">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             {/* Left Editorial Intro */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-[11px] font-black tracking-wide uppercase text-theme-ink dark:text-theme-coral shadow-2xs">
-                <GraduationCap className="w-3.5 h-3.5 text-japan-red" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-theme-ink dark:text-theme-coral">
+                <GraduationCap className="w-4 h-4 text-japan-red" />
                 <span>JLPT N5 – N1 Official Mock Hub</span>
               </div>
 
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12] text-slate-900 dark:text-white">
-                Find Your <span className="text-japan-red">JLPT Level</span> &amp; Master Real Mock Tests
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08] text-slate-950 dark:text-white">
+                Find Your JLPT Level &amp; Master Real Mock Tests
               </h1>
 
               <p className="text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Take our <strong>3-minute diagnostic test</strong>, compare <strong>N5 → N1</strong> difficulty at a glance, and practice authentic JLPT mock exams with <strong>7-language explanations</strong>.
+                Take our <strong>3-minute diagnostic test</strong>, compare <strong>N5 to N1</strong> difficulty at a glance, and open any level&apos;s dedicated mock test library with <strong>7-language explanations</strong>.
               </p>
 
               {/* Compact Modern Stats Bar (Single Clean Row on Mobile & Desktop) */}
@@ -346,14 +294,13 @@ export default function JlptHubPage() {
                   <span>Level Guide</span>
                   <ArrowDown className="w-3.5 h-3.5 text-japan-red" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => jumpToLevelMocks(selectedLevel)}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-japan-red dark:bg-japan-red dark:hover:bg-japan-redhover text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
+                <Link
+                  href={`/jlpt/${focusedGuideLevel.toLowerCase()}`}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-japan-red dark:bg-japan-red dark:hover:bg-japan-redhover text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors cursor-pointer"
                 >
-                  <span>Mock Tests</span>
+                  <span>Browse {focusedGuideLevel} Tests</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </Link>
               </div>
             </div>
 
@@ -440,7 +387,7 @@ export default function JlptHubPage() {
 
                         <div className="w-full h-2 rounded-full bg-theme-surface dark:bg-slate-800 overflow-hidden">
                           <div
-                            className="h-full bg-japan-red transition-all duration-300"
+                            className="h-full bg-japan-red transition-[color,background-color,border-color,transform] duration-300"
                             style={{
                               width: `${((placementIndex + 1) / placementQuestions.length) * 100}%`,
                             }}
@@ -596,14 +543,13 @@ export default function JlptHubPage() {
                       >
                         {showPlacementReview ? 'Hide Explanations ▲' : 'View 7-Language Explanations ▼'}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => jumpToLevelMocks(placementResult.recommended_level)}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs sm:text-sm font-black shadow-md cursor-pointer"
+                      <Link
+                        href={`/jlpt/${String(placementResult.recommended_level || 'N5').toLowerCase()}`}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs sm:text-sm font-black shadow-md transition-colors cursor-pointer"
                       >
-                        <span>Go to JLPT {placementResult.recommended_level} Tests</span>
-                        <ArrowDown className="w-4 h-4" />
-                      </button>
+                        <span>Open JLPT {placementResult.recommended_level} Library</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
                     </div>
 
                     {showPlacementReview && (
@@ -696,7 +642,7 @@ export default function JlptHubPage() {
                     key={item.level}
                     type="button"
                     onClick={() => setFocusedGuideLevel(item.level)}
-                    className={`rounded-2xl py-2.5 px-1 text-center transition-all cursor-pointer border flex flex-col items-center justify-center gap-1 ${
+                    className={`rounded-2xl py-2.5 px-1 text-center transition-[color,background-color,border-color,transform] cursor-pointer border flex flex-col items-center justify-center gap-1 ${
                       isFocused
                         ? 'bg-japan-red text-white border-japan-red shadow-md scale-[1.02]'
                         : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-theme-border dark:border-slate-800'
@@ -745,8 +691,8 @@ export default function JlptHubPage() {
                     key={item.level}
                     type="button"
                     onMouseEnter={() => setFocusedGuideLevel(item.level)}
-                    onClick={() => jumpToLevelMocks(item.level)}
-                    className={`group relative text-left rounded-t-2xl p-5 transition-all duration-200 cursor-pointer flex flex-col justify-between overflow-hidden border-t-4 border-x ${item.stepHeight} ${
+                    onClick={() => openLevelLibrary(item.level)}
+                    className={`group relative text-left rounded-t-2xl p-5 transition-[color,background-color,border-color,transform] duration-200 cursor-pointer flex flex-col justify-between overflow-hidden border-t-4 border-x ${item.stepHeight} ${
                       isFocused
                         ? 'bg-[#171316] text-white border-t-japan-red border-x-[#171316] shadow-xl'
                         : `bg-white dark:bg-[#11192e] text-slate-900 dark:text-white ${item.stepAccent} border-x-theme-border dark:border-x-slate-800 hover:bg-[#FFFFFF]`
@@ -800,8 +746,9 @@ export default function JlptHubPage() {
                         <span className={isFocused ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'}>
                           {overviewLoading ? '...' : `${(stats?.total_sets || 0).toLocaleString()} Sets`}
                         </span>
-                        <span className={isFocused ? 'text-theme-coral font-black' : 'text-japan-red font-black'}>
-                          Open →
+                        <span className={`inline-flex items-center gap-1 ${isFocused ? 'text-theme-coral font-black' : 'text-japan-red font-black'}`}>
+                          <span>Open</span>
+                          <ArrowRight className="w-3 h-3" />
                         </span>
                       </div>
                     </div>
@@ -838,14 +785,13 @@ export default function JlptHubPage() {
               </div>
 
               <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => jumpToLevelMocks(focusedGuide.level)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs sm:text-sm font-black shadow-md shadow-japan-red/20 transition cursor-pointer"
+                <Link
+                  href={`/jlpt/${focusedGuide.level.toLowerCase()}`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs sm:text-sm font-black shadow-md shadow-japan-red/20 transition-colors cursor-pointer"
                 >
                   <span>Start JLPT {focusedGuide.level} Mock Tests</span>
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </Link>
               </div>
             </div>
 
@@ -858,7 +804,7 @@ export default function JlptHubPage() {
                 </div>
                 <div className="h-2 rounded-full bg-white dark:bg-slate-800 border border-theme-border/60 dark:border-slate-700 overflow-hidden">
                   <div
-                    className="h-full bg-slate-900 dark:bg-white rounded-full transition-all duration-300"
+                    className="h-full bg-slate-900 dark:bg-white rounded-full transition-[color,background-color,border-color,transform] duration-300"
                     style={{ width: `${focusedGuide.kanjiPct}%` }}
                   />
                 </div>
@@ -871,7 +817,7 @@ export default function JlptHubPage() {
                 </div>
                 <div className="h-2 rounded-full bg-white dark:bg-slate-800 border border-theme-border/60 dark:border-slate-700 overflow-hidden">
                   <div
-                    className="h-full bg-theme-coral rounded-full transition-all duration-300"
+                    className="h-full bg-theme-coral rounded-full transition-[color,background-color,border-color,transform] duration-300"
                     style={{ width: `${focusedGuide.vocabPct}%` }}
                   />
                 </div>
@@ -884,7 +830,7 @@ export default function JlptHubPage() {
                 </div>
                 <div className="h-2 rounded-full bg-white dark:bg-slate-800 border border-theme-border/60 dark:border-slate-700 overflow-hidden">
                   <div
-                    className="h-full bg-japan-red rounded-full transition-all duration-300"
+                    className="h-full bg-japan-red rounded-full transition-[color,background-color,border-color,transform] duration-300"
                     style={{ width: `${focusedGuide.hoursPct}%` }}
                   />
                 </div>
@@ -894,263 +840,6 @@ export default function JlptHubPage() {
         </div>
       </section>
 
-      {/* =====================================================================
-          SECTION 3 (BOTTOM): JLPT PROPER MOCK TEST LIBRARY (SMART MOBILE UX)
-         ===================================================================== */}
-      <section
-        id="jlpt-mock-tests"
-        ref={mockSectionRef}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 scroll-mt-20"
-      >
-        <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 shadow-sm p-4 sm:p-8">
-          {/* Header & Full-Width 5-Pill Level Selector */}
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-theme-surface dark:border-slate-800">
-            <div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-border text-[10px] sm:text-xs font-black uppercase">
-                <Trophy className="w-3.5 h-3.5 text-japan-red" /> Step 3 • JLPT Proper Mock Tests
-              </span>
-              <h2 className="text-xl sm:text-3xl font-black mt-2 text-slate-900 dark:text-white">
-                JLPT {selectedLevel} Mock Test Library
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                Pick a category below and unlock 7-language explanations right after submitting.
-              </p>
-            </div>
-
-            {/* 5-Column Full-Width Segmented Level Bar on Mobile, Inline on Desktop */}
-            <div className="grid grid-cols-5 lg:flex gap-1.5 sm:gap-2">
-              {JLPT_LEVEL_GUIDE.map((g) => {
-                const info = levelMap[g.level];
-                const active = selectedLevel === g.level;
-                return (
-                  <button
-                    key={g.level}
-                    type="button"
-                    onClick={() => {
-                      setSelectedLevel(g.level);
-                      setFocusedGuideLevel(g.level);
-                      setSelectedCategory('all');
-                      setPage(1);
-                      setReadyOnly(false);
-                    }}
-                    className={`py-2 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-1.5 border ${
-                      active
-                        ? 'bg-japan-red text-white border-japan-red shadow-sm'
-                        : 'bg-[#FFFFFF]/80 dark:bg-slate-800 text-slate-800 dark:text-slate-300 border-theme-border dark:border-slate-700 hover:bg-theme-surface'
-                    }`}
-                  >
-                    <span>{g.level}</span>
-                    {info?.ready_sets > 0 && (
-                      <span
-                        className={`text-[9px] sm:text-[10px] px-1.5 py-0.2 rounded-md font-extrabold ${
-                          active
-                            ? 'bg-white/20 text-white'
-                            : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
-                        }`}
-                      >
-                        {info.ready_sets}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Filter Bar: Horizontal Swipeable Category Strip on Mobile + Search & Toggle */}
-          <div className="py-4 space-y-3 md:space-y-0 md:flex md:items-center md:justify-between md:gap-4">
-            {/* Horizontal Swipeable Strip (No messy 4-row wrapping on mobile!) */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 md:flex-wrap scrollbar-none">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory('all');
-                  setPage(1);
-                }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap shrink-0 border ${
-                  selectedCategory === 'all'
-                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
-                    : 'bg-[#FFFFFF]/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700 hover:bg-theme-surface'
-                }`}
-              >
-                All ({activeLevelInfo?.total_sets || 0})
-              </button>
-              {activeCategories.map((cat) => (
-                <button
-                  key={cat.category}
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory(cat.category);
-                    setPage(1);
-                  }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap shrink-0 border ${
-                    selectedCategory === cat.category
-                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
-                      : 'bg-[#FFFFFF]/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-theme-border dark:border-slate-700 hover:bg-theme-surface'
-                  }`}
-                >
-                  {cat.category} ({readyOnly ? cat.ready_sets : cat.total_sets})
-                </button>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <label className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer select-none bg-[#FFFFFF] dark:bg-slate-800 border border-theme-border dark:border-slate-700 px-2.5 py-2 rounded-xl whitespace-nowrap">
-                <input
-                  type="checkbox"
-                  checked={readyOnly}
-                  onChange={(e) => {
-                    setReadyOnly(e.target.checked);
-                    setPage(1);
-                  }}
-                  className="rounded text-japan-red focus:ring-japan-red"
-                />
-                <span>Graded Only</span>
-              </label>
-
-              <div className="relative flex-1 sm:flex-none">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchTerm}
-                  onChange={(e) => {
-                    setSearchTerm(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder={`Search ${selectedLevel}...`}
-                  className="pl-8 pr-3 py-2 rounded-xl bg-[#FFFFFF]/70 dark:bg-slate-800 border border-theme-border dark:border-slate-700 focus:border-japan-red focus:bg-white dark:focus:bg-slate-900 text-xs font-semibold outline-none w-full sm:w-44"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Mock Test List (Compact Vertical List on Mobile, Clean 3-Col Grid on Desktop) */}
-          {setsLoading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 py-4">
-              {[1, 2, 3, 4, 5, 6].map((n) => (
-                <div
-                  key={n}
-                  className="h-32 sm:h-40 rounded-2xl bg-[#FFFFFF] dark:bg-slate-800/60 animate-pulse"
-                />
-              ))}
-            </div>
-          ) : setsData.results.length === 0 ? (
-            <div className="py-12 text-center space-y-3">
-              <Layers className="w-10 h-10 text-theme-coral mx-auto" />
-              <h3 className="text-base sm:text-lg font-black">No matching JLPT {selectedLevel} sets</h3>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-                {readyOnly
-                  ? `Turn off "Graded Only" to browse all ${activeLevelInfo?.total_sets || 0} ${selectedLevel} practice sets.`
-                  : 'Try clearing your search or switching category.'}
-              </p>
-              {readyOnly && (
-                <button
-                  type="button"
-                  onClick={() => setReadyOnly(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-black cursor-pointer"
-                >
-                  Show All {selectedLevel} Sets
-                </button>
-              )}
-            </div>
-          ) : (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-                {setsData.results.map((s) => {
-                  const mins = Math.max(1, Math.round((s.time_limit_seconds || 1080) / 60));
-                  return (
-                    <Link
-                      key={s.id}
-                      href={`/jlpt/test/${s.id}`}
-                      className="group rounded-2xl border border-theme-border dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-theme-coral hover:bg-[#FFFFFF]/40 dark:hover:border-slate-600 transition p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-2xs hover:shadow-md"
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5">
-                            <span className="px-2 py-0.5 rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black">
-                              {s.level}
-                            </span>
-                            <span className="px-2 py-0.5 rounded-md bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-slate-300 text-[10px] font-extrabold">
-                              {s.category}
-                            </span>
-                          </div>
-                          {s.is_ready ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-black">
-                              <CheckCircle2 className="w-3 h-3" /> Graded
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFFFFF] dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-theme-border dark:border-slate-700 text-[10px] font-bold">
-                              Preview
-                            </span>
-                          )}
-                        </div>
-
-                        <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white group-hover:text-japan-red transition-colors leading-snug">
-                          {s.title}
-                        </h3>
-
-                        <div className="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">
-                          <span className="inline-flex items-center gap-1">
-                            <BookOpen className="w-3.5 h-3.5 text-japan-red" />
-                            {s.question_count} Qs
-                          </span>
-                          <span className="inline-flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5 text-slate-400" />
-                            {mins}m
-                          </span>
-                          {s.user_best_score !== null && (
-                            <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-extrabold">
-                              <Award className="w-3.5 h-3.5" />
-                              Best: {s.user_best_score}/{s.question_count}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <div
-                        className={`w-full py-2.5 px-4 rounded-xl text-xs font-black text-center transition flex items-center justify-center gap-1.5 ${
-                          s.is_ready
-                            ? 'bg-japan-red group-hover:bg-japan-redhover text-white'
-                            : 'bg-slate-900 group-hover:bg-japan-red dark:bg-slate-800 text-white'
-                        }`}
-                      >
-                        <span>{s.is_ready ? 'Start Mock Exam' : 'Preview Questions'}</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-
-              {setsData.total_pages > 1 && (
-                <div className="mt-6 flex items-center justify-between border-t border-theme-surface dark:border-slate-800 pt-4">
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                    Page {setsData.page || page} / {setsData.total_pages}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={page <= 1}
-                      onClick={() => setPage((p) => Math.max(1, p - 1))}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-theme-border dark:border-slate-700 text-xs font-bold disabled:opacity-40 hover:bg-[#FFFFFF] cursor-pointer"
-                    >
-                      <ChevronLeft className="w-4 h-4" /> Prev
-                    </button>
-                    <button
-                      type="button"
-                      disabled={page >= setsData.total_pages}
-                      onClick={() => setPage((p) => Math.min(setsData.total_pages, p + 1))}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-theme-border dark:border-slate-700 text-xs font-bold disabled:opacity-40 hover:bg-[#FFFFFF] cursor-pointer"
-                    >
-                      Next <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      </section>
     </div>
   );
 }

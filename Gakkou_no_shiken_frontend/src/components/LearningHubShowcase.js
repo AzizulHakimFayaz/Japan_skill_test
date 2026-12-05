@@ -239,9 +239,9 @@ export default function LearningHubShowcase() {
   const [activeTab, setActiveTab] = useState('all');
 
   const cardBase =
-    'group relative h-full flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 hover:border-theme-coral hover:bg-[#FFFFFF]/50 dark:hover:bg-slate-800/80 p-5 shadow-2xs hover:shadow-md active:scale-[0.99] transition-all duration-200 cursor-pointer text-left';
+    'group relative h-full flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 hover:border-theme-coral hover:bg-[#FFFFFF]/50 dark:hover:bg-slate-800/80 p-5 shadow-2xs hover:shadow-md active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-200 cursor-pointer text-left';
   const badgeBase =
-    'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-border text-[10px] font-black uppercase tracking-wider border border-theme-border dark:border-slate-700';
+    'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-theme-border text-[11px] font-bold border border-theme-border dark:border-slate-700';
   const ctaPrimary =
     'inline-flex items-center gap-1 text-xs font-black text-white px-3 py-1.5 rounded-lg bg-japan-red group-hover:bg-japan-redhover shadow-2xs transition-colors';
   const ctaInk =
@@ -256,10 +256,18 @@ export default function LearningHubShowcase() {
 
   const renderDesktopCard = (card, isLarge = false) => {
     const Icon = card.icon;
-    const BadgeIcon = card.badgeIcon;
     return (
-      <Link key={card.id} href={card.href} className={cardBase}>
-        <div className={isLarge ? 'space-y-2.5' : 'space-y-2'}>
+      <Link
+        key={card.id}
+        href={card.href}
+        className={`group relative h-full flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 hover:border-japan-red/60 dark:hover:border-theme-coral/60 ${
+          isLarge ? 'p-6' : 'p-4.5'
+        } shadow-2xs hover:shadow-md active:scale-[0.99] transition-[border-color,box-shadow,transform] duration-200 cursor-pointer text-left overflow-hidden`}
+      >
+        {isLarge && (
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-transparent group-hover:bg-japan-red transition-colors duration-200" />
+        )}
+        <div className={isLarge ? 'space-y-3' : 'space-y-2'}>
           <div className="flex items-center justify-between gap-2">
             {card.img ? (
               <div className="w-10 h-10 rounded-xl overflow-hidden border border-theme-border dark:border-slate-700 bg-[#FFFFFF] group-hover:scale-105 transition-transform shrink-0">
@@ -268,57 +276,67 @@ export default function LearningHubShowcase() {
               </div>
             ) : (
               <div
-                className={`${isLarge ? 'w-11 h-11' : 'w-10 h-10'
-                  } rounded-xl flex items-center justify-center group-hover:scale-105 transition-all shrink-0 ${card.iconCls}`}
+                className={`${
+                  isLarge ? 'w-11 h-11' : 'w-9 h-9'
+                } rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shrink-0 ${card.iconCls}`}
               >
-                <Icon className="w-5 h-5" />
+                <Icon className={isLarge ? 'w-5 h-5' : 'w-4 h-4'} />
               </div>
             )}
-            <span className={badgeBase}>
-              {BadgeIcon && <BadgeIcon className="w-2.5 h-2.5 text-japan-red" />}
-              <span>{card.badge}</span>
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              {card.badge}
             </span>
           </div>
           <div>
             <h3
-              className={`${isLarge ? 'text-lg' : 'text-base'
-                } font-black text-slate-900 dark:text-white group-hover:text-japan-red transition-colors leading-tight`}
+              className={`${
+                isLarge ? 'text-lg xl:text-xl' : 'text-[15px]'
+              } font-black text-slate-950 dark:text-white group-hover:text-japan-red dark:group-hover:text-theme-coral transition-colors leading-snug tracking-tight`}
             >
               {card.title}
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1 leading-relaxed line-clamp-2">
+            <p className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1.5 leading-relaxed line-clamp-2">
               {card.desc}
             </p>
           </div>
         </div>
-        <div className="pt-3 mt-3 border-t border-theme-surface dark:border-slate-800 flex items-center justify-between">
-          <span className={card.ctaStyle === 'primary' ? ctaPrimary : ctaInk}>
+        <div className="pt-3.5 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <span
+            className={`inline-flex items-center gap-1.5 text-xs font-extrabold transition-colors ${
+              isLarge
+                ? 'text-japan-red dark:text-theme-coral'
+                : 'text-slate-800 dark:text-slate-200 group-hover:text-japan-red dark:group-hover:text-theme-coral'
+            }`}
+          >
             <span>{card.cta}</span>
-            <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </span>
-          <span className="text-[10px] font-bold text-theme-ink dark:text-theme-coral">{card.meta}</span>
+          <span className="text-[11px] font-mono font-semibold text-slate-400 dark:text-slate-500">
+            {card.meta}
+          </span>
         </div>
       </Link>
     );
   };
 
   return (
-    <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-slate-900 border border-theme-border dark:border-slate-800/90 p-3 sm:p-6 lg:p-7 shadow-sm transition-all">
-      {/* Subtle Corner Glow */}
-      <div className="hidden sm:block absolute -top-24 -right-24 w-72 h-72 bg-theme-surface/60 dark:bg-theme-coral/5 rounded-full blur-3xl pointer-events-none" />
-
+    <section className="relative pt-6 sm:pt-10 border-t border-theme-border/80 dark:border-slate-800/80">
       {/* ===================================================================
           SHARED HEADER + INTERACTIVE PILL FILTER NAVBAR (Refreshes Cards Live!)
          =================================================================== */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border-b border-theme-surface dark:border-slate-800/80 pb-3 sm:pb-3.5 mb-3 sm:mb-5">
-        <div className="space-y-0.5 sm:space-y-1 min-w-0">
-          <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-theme-surface dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
-            <Sparkles className="w-3 h-3 text-japan-red" />
-            <span>Complete Japanese Exam &amp; Study Suite</span>
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-center gap-2.5">
+            <span className="hidden sm:inline-block font-mono text-xs font-bold text-slate-400 dark:text-slate-500">
+              01
+            </span>
+            <h2 className="text-base sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight truncate">
+              Exams, Lessons, Games &amp; Study Tools
+            </h2>
           </div>
-          <h2 className="text-sm sm:text-xl font-black text-slate-900 dark:text-white tracking-tight truncate">
-            Exams, Lessons, Games &amp; Study Tools
-          </h2>
+          <p className="hidden sm:block text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+            Practice tests, JLPT trainers, grammar drills, and partner academy tools in one place.
+          </p>
         </div>
 
         {/* Interactive Category Filter Pill Tabs */}
@@ -336,7 +354,7 @@ export default function LearningHubShowcase() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer border ${isActive
+                className={`px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition-colors whitespace-nowrap cursor-pointer border ${isActive
                     ? 'bg-japan-red text-white border-japan-red shadow-xs'
                     : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-theme-border dark:border-slate-700 hover:bg-theme-surface dark:hover:bg-slate-700'
                   }`}

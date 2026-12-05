@@ -6,7 +6,7 @@ import { ExternalLink, ShieldCheck, Globe, CheckCircle2 } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-white/80 dark:bg-[#060913]/90 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 mt-auto py-6 sm:py-8 lg:py-10 mobile-footer-hide transition-colors duration-300">
+    <footer className="relative z-10 bg-white dark:bg-[#060913] border-t border-slate-200 dark:border-slate-800 mt-auto py-6 sm:py-8 lg:py-10 mobile-footer-hide transition-colors duration-300">
       <div className="max-w-[1760px] 2xl:max-w-[1920px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8 xl:px-10 flex flex-col gap-5 sm:gap-6">
         <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-4 sm:gap-6 text-center lg:text-left">
           <div className="flex items-center gap-2.5 shrink-0">
@@ -119,9 +119,9 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between w-full pt-3 border-t border-slate-100 dark:border-slate-900 gap-2 sm:gap-4 text-center">
-          <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Prometric CBT Simulation Engine Live</span>
+          <span className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 font-semibold bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>Prometric CBT Simulation Engine</span>
           </span>
           <span className="text-[11px] sm:text-xs text-slate-400 dark:text-slate-500">
             &copy; 2026 Gakkou No Shiken. Independent Educational Platform. All rights reserved.

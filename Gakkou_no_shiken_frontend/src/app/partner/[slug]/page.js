@@ -435,11 +435,11 @@ export default function PartnerSchoolDashboardPage() {
     if (typeof navigator === 'undefined' || !navigator.clipboard) return;
     const schoolName = data?.school?.name || slug;
     const joinPin = data?.school?.join_code || '';
-    const pinLine = joinPin ? `\n🔐 *Class Join PIN:* ${joinPin}` : '';
+    const pinLine = joinPin ? `\n*Class Join PIN:* ${joinPin}` : '';
     const text =
       customText ||
       (type === 'whatsapp'
-        ? `🏫 *${schoolName} JFT-Basic & SSW CBT Classroom*\n\n1️⃣ Click the link below & sign in with your *Full Name*:${pinLine}\n👉 ${generatedInviteUrl}\n\n2️⃣ Open your classroom to check Assigned Mock Exams, Sensei Study Notes, and Announcements!`
+        ? `*${schoolName} JFT-Basic & SSW CBT Classroom*\n\n1. Click the link below & sign in with your *Full Name*:${pinLine}\n${generatedInviteUrl}\n\n2. Open your classroom to check Assigned Mock Exams, Sensei Study Notes, and Announcements!`
         : type === 'pin'
         ? joinPin
         : generatedInviteUrl);
@@ -743,7 +743,7 @@ export default function PartnerSchoolDashboardPage() {
 
                     <div>
                       <label className="block text-[11px] font-black uppercase text-slate-800 dark:text-slate-300 mb-1">
-                        🔐 6-Digit Class Invitation PIN (Required) *
+                        6-Digit Class Invitation PIN (Required) *
                       </label>
                       <input
                         type="text"
@@ -761,7 +761,7 @@ export default function PartnerSchoolDashboardPage() {
                       disabled={joinBusy}
                       className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-slate-900 to-slate-900 hover:from-slate-900 hover:to-slate-900 text-white text-xs font-black cursor-pointer disabled:opacity-50 shadow-lg shadow-slate-500/20"
                     >
-                      {joinBusy ? 'Verifying Invitation PIN...' : 'Verify 6-Digit PIN & Join Classroom →'}
+                      {joinBusy ? 'Verifying Invitation PIN...' : 'Verify 6-Digit PIN & Join Classroom'}
                     </button>
                   </form>
                 )}
@@ -782,7 +782,7 @@ export default function PartnerSchoolDashboardPage() {
               <span>Student Classroom Portal</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black flex items-center gap-2">
-              <span>{cSchool?.flag || '🏫'}</span>
+              <GraduationCap className="w-6 h-6 shrink-0" />
               <span>{cSchool?.name || slug}</span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-100">
@@ -887,7 +887,7 @@ export default function PartnerSchoolDashboardPage() {
                               )}
                               {ex.has_attended && (
                                 <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-black">
-                                  ✓ Attendance Verified
+                                  Attendance Verified
                                 </span>
                               )}
                             </div>
@@ -957,7 +957,7 @@ export default function PartnerSchoolDashboardPage() {
                             </div>
                             <div className="min-w-0">
                               <h4 className="text-sm font-black text-slate-900 dark:text-white truncate">
-                                {note.is_pinned ? '📌 ' : ''}
+                                {note.is_pinned ? '[Pinned] ' : ''}
                                 {note.title}
                               </h4>
                               <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1161,7 +1161,7 @@ export default function PartnerSchoolDashboardPage() {
             <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-black text-emerald-800 dark:text-emerald-300">
-                  🎒 You are enrolled as a student in {user.profile.partner_school.name}
+                  Enrolled as a student in {user.profile.partner_school.name}
                 </div>
                 <p className="text-[11px] text-emerald-700 dark:text-emerald-400">
                   Open your Student Classroom to take assigned tests &amp; read Sensei notes.
@@ -1204,7 +1204,7 @@ export default function PartnerSchoolDashboardPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-slate-900 to-slate-900 hover:from-slate-900 hover:to-slate-900 text-white font-black text-sm shadow-lg shadow-slate-500/20 cursor-pointer disabled:opacity-50 transition-all"
+              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-slate-900 to-slate-900 hover:from-slate-900 hover:to-slate-900 text-white font-black text-sm shadow-lg shadow-slate-500/20 cursor-pointer disabled:opacity-50 transition-[color,background-color,border-color,transform]"
             >
               {loading ? 'Unlocking Sensei LMS...' : 'Unlock Sensei Dashboard'}
             </button>
@@ -1390,7 +1390,7 @@ export default function PartnerSchoolDashboardPage() {
                     setActiveNav(item.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-[color,background-color,border-color,transform] cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'bg-japan-red text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:bg-theme-surface/60 dark:hover:bg-slate-800/60'
@@ -1436,7 +1436,7 @@ export default function PartnerSchoolDashboardPage() {
             <button
               type="button"
               onClick={() => handleCopy('whatsapp')}
-              className="w-full py-2 px-3 rounded-xl bg-white text-slate-800 font-black text-xs shadow-sm hover:bg-slate-50 cursor-pointer transition-all"
+              className="w-full py-2 px-3 rounded-xl bg-white text-slate-800 font-black text-xs shadow-sm hover:bg-slate-50 cursor-pointer transition-[color,background-color,border-color,transform]"
             >
               {copiedType === 'whatsapp' ? 'Copied Invite + PIN!' : 'Copy Invite + PIN'}
             </button>
@@ -1698,10 +1698,10 @@ export default function PartnerSchoolDashboardPage() {
                             onClick={() =>
                               handleCopy(
                                 `exam_${ex.id}`,
-                                `📝 *${ex.title}* (${school.name})\n🗓️ ${ex.schedule_label || 'Today'}\n🔐 Room Attendance PIN: *${ex.attendance_pin}*\n👉 Open Classroom: ${origin}/partner/${slug}?mode=classroom`
+                                `*${ex.title}* (${school.name})\nSchedule: ${ex.schedule_label || 'Today'}\nRoom Attendance PIN: *${ex.attendance_pin}*\nOpen Classroom: ${origin}/partner/${slug}?mode=classroom`
                               )
                             }
-                            className={`w-full py-2 px-3 rounded-xl text-[11px] font-black text-white cursor-pointer transition-all ${
+                            className={`w-full py-2 px-3 rounded-xl text-[11px] font-black text-white cursor-pointer transition-[color,background-color,border-color,transform] ${
                               isFirst
                                 ? 'bg-slate-900 hover:bg-slate-700 shadow-sm shadow-slate-500/20'
                                 : 'bg-slate-900 dark:bg-slate-700 hover:opacity-90'
@@ -1892,7 +1892,7 @@ export default function PartnerSchoolDashboardPage() {
                                         : 'border border-slate-300 dark:border-slate-700 text-transparent'
                                     }`}
                                   >
-                                    ✓
+                                    <Check className="w-3 h-3" />
                                   </span>
                                   <div className="w-7 h-7 rounded-full bg-gradient-to-br from-slate-800 to-slate-900 text-white font-black text-[11px] flex items-center justify-center shrink-0">
                                     {(st.full_name || st.username || 'S').slice(0, 1).toUpperCase()}
@@ -2062,7 +2062,7 @@ export default function PartnerSchoolDashboardPage() {
                             </span>
                             <div className={`flex-1 h-9 rounded-full ${capsuleColors.track} p-1 flex items-center justify-between relative overflow-hidden`}>
                               <div
-                                className={`h-full rounded-full ${capsuleColors.fill} text-white px-3 flex items-center gap-2 transition-all duration-500`}
+                                className={`h-full rounded-full ${capsuleColors.fill} text-white px-3 flex items-center gap-2 transition-[color,background-color,border-color,transform] duration-500`}
                                 style={{ width: `${Math.max(32, Math.min(100, item.pct))}%` }}
                               >
                                 <div className="flex -space-x-1.5 shrink-0">
@@ -2123,7 +2123,7 @@ export default function PartnerSchoolDashboardPage() {
                       }
                       className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black cursor-pointer"
                     >
-                      ✓ Approve All Pending ({pendingStudentsList.length})
+                      Approve All Pending ({pendingStudentsList.length})
                     </button>
                   )}
 
@@ -2184,15 +2184,15 @@ export default function PartnerSchoolDashboardPage() {
                           <td className="py-3.5 px-4">
                             {st.partner_status === 'pending' ? (
                               <span className="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-black">
-                                ⏳ PENDING APPROVAL
+                                Pending Approval
                               </span>
                             ) : st.partner_status === 'rejected' ? (
                               <span className="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[10px] font-black">
-                                ⛔ BLOCKED
+                                Blocked
                               </span>
                             ) : (
                               <span className="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-black">
-                                ✓ APPROVED
+                                Approved
                               </span>
                             )}
                           </td>
@@ -2302,7 +2302,7 @@ export default function PartnerSchoolDashboardPage() {
                   <option value="">-- Choose JFT-Basic / SSW Exam --</option>
                   {available_tests.map((t) => (
                     <option key={t.id} value={t.id}>
-                      {t.partner_school_id ? '🏫 [School Exclusive] ' : ''}
+                      {t.partner_school_id ? '[School Exclusive] ' : ''}
                       {t.title}
                     </option>
                   ))}
@@ -2577,7 +2577,7 @@ export default function PartnerSchoolDashboardPage() {
                   checked={notePinned}
                   onChange={(e) => setNotePinned(e.target.checked)}
                 />
-                <span>📌 Pin to top of student library</span>
+                <span>Pin to top of student library</span>
               </label>
 
               <button
@@ -2613,7 +2613,7 @@ export default function PartnerSchoolDashboardPage() {
                           </div>
                           <div className="min-w-0">
                             <h3 className="text-sm font-black text-slate-900 dark:text-white truncate">
-                              {note.is_pinned ? '📌 ' : ''}
+                              {note.is_pinned ? '[Pinned] ' : ''}
                               {note.title}
                             </h3>
                             <p className="text-[11px] text-slate-500">
@@ -2692,7 +2692,7 @@ export default function PartnerSchoolDashboardPage() {
                   >
                     <option value="normal">Normal Notice</option>
                     <option value="important">Important Reminder</option>
-                    <option value="urgent">🚨 Urgent Alert</option>
+                    <option value="urgent">Urgent Alert</option>
                   </select>
                 </div>
                 <div>

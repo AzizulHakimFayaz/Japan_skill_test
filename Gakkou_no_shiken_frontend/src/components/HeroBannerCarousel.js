@@ -278,7 +278,7 @@ export default function HeroBannerCarousel() {
     <section
       ref={heroSectionRef}
       aria-label="Hero Showcase and Live Updates"
-      className="relative space-y-3 lg:space-y-0 lg:pt-10 xl:pt-12 lg:pb-10 xl:pb-12"
+      className="relative space-y-3 lg:space-y-0 lg:pt-12 xl:pt-14 lg:pb-12 xl:pb-14"
       onMouseEnter={() => setIsHovered(true)}
       onMouseMove={handleHeroMouseMove}
       onMouseLeave={handleHeroMouseLeave}
@@ -289,7 +289,7 @@ export default function HeroBannerCarousel() {
       <div
         ref={backdropRef}
         aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-screen overflow-hidden z-0 bg-gradient-to-b from-white via-theme-wash/80 to-white/40 dark:from-[#060a14] dark:via-[#0a1120] dark:to-[#060913] border-b border-theme-border/80 dark:border-slate-800/80 transition-colors duration-500"
+        className="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[100dvw] overflow-hidden z-0 bg-gradient-to-b from-white via-theme-wash/80 to-white/40 dark:from-[#060a14] dark:via-[#0a1120] dark:to-[#060913] border-b border-theme-border/80 dark:border-slate-800/80 transition-colors duration-500"
       >
         {/* Fine 1px Japanese Print Grid Lines (Theme-Adaptive) */}
         <div
@@ -329,71 +329,55 @@ export default function HeroBannerCarousel() {
             LEFT COLUMN (Desktop-Only Editorial Typography & Dual CTA)
            ------------------------------------------------------------------- */}
         <div className="hidden lg:flex lg:col-span-6 flex-col justify-center space-y-6 pr-2 xl:pr-4">
-          {/* Print-Editorial Index Metadata Line */}
+          {/* Editorial Metadata Line */}
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-theme-ink dark:text-theme-coral">
-              <span className="w-2 h-2 rounded-full bg-japan-red animate-pulse" />
-              <span>01 / PROMETRIC CBT SIMULATOR</span>
+            <span className="text-xs font-bold text-theme-ink dark:text-theme-coral">
+              Prometric CBT simulator
             </span>
             <span className="h-px w-8 bg-theme-border dark:bg-slate-700" />
-            <span className="text-[11px] font-bold tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               実戦さながらの模擬試験
             </span>
           </div>
 
           {/* Outcome-Driven Sculpted Headline */}
           <div className="space-y-4">
-            <h1 className="text-[40px] xl:text-[48px] 2xl:text-[54px] font-black tracking-[-0.03em] text-slate-950 dark:text-white leading-[1.06]">
+            <h1 className="text-[42px] xl:text-[52px] 2xl:text-[58px] font-black tracking-[-0.035em] text-slate-950 dark:text-white leading-[1.04]">
               Pass Japan&apos;s CBT Exam
               <br />
-              With Real Test-Day{' '}
-              <span className="text-japan-red">Confidence.</span>
+              With Real Test-Day Confidence.
             </h1>
-            <p className="text-[15px] xl:text-base text-slate-600 dark:text-slate-300 font-medium leading-[1.65] max-w-xl">
+            <p className="text-[15px] xl:text-[17px] text-slate-600 dark:text-slate-300 font-medium leading-[1.65] max-w-xl">
               Experience the exact Prometric CBT environment for JFT-Basic, JLPT (N5–N1), and SSW
               skill exams — with timed sections, native Japanese listening audio, and instant
               250-point CEFR scorecards.
             </p>
           </div>
 
-          {/* Primary Action Zone (Single Solid CTA + Calm Secondary CTA + Micro-Trust) */}
-          <div className="space-y-3 pt-1">
+          {/* Primary Action Zone (Single Solid CTA + Calm Secondary CTA) */}
+          <div className="pt-1">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/jft-basic"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-japan-red hover:bg-japan-redhover text-white font-extrabold text-sm shadow-lg shadow-japan-red/20 active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-japan-red hover:bg-japan-redhover text-white font-extrabold text-sm shadow-lg shadow-japan-red/20 active:scale-[0.98] transition-[background-color,transform]"
               >
                 <span>Start Free CBT Mock Test</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </Link>
               <Link
                 href="/jlpt"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-theme-surface/70 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-theme-border dark:border-slate-700 font-extrabold text-sm transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-theme-surface/70 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-theme-border dark:border-slate-700 font-extrabold text-sm transition-colors"
               >
                 <span>3-Min JLPT Level Check</span>
                 <ArrowRight className="w-4 h-4 text-theme-ink dark:text-theme-coral shrink-0" />
               </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-theme-ink dark:text-theme-coral" />
-                <span>100% Free — no card needed</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-theme-ink dark:text-theme-coral" />
-                <span>7-Language explanations</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-theme-ink dark:text-theme-coral" />
-                <span>Instant 250-pt CEFR report</span>
-              </span>
-            </div>
           </div>
 
-          {/* Hairline-Divided Publication Stats Strip (Japanese Editorial Rhythm) */}
-          <div className="pt-5 border-t border-theme-border/90 dark:border-slate-800 grid grid-cols-4 divide-x divide-theme-border/80 dark:divide-slate-800 max-w-xl">
+          {/* Hairline-Divided Publication Stats Ledger (Japanese Editorial Rhythm) */}
+          <div className="pt-6 border-t border-theme-border/90 dark:border-slate-800 grid grid-cols-4 divide-x divide-theme-border/80 dark:divide-slate-800 max-w-xl">
             <div className="pr-3">
-              <div className="text-xl xl:text-2xl font-black text-slate-950 dark:text-white tracking-tight leading-none">
+              <div className="text-xl xl:text-2xl font-black text-slate-950 dark:text-white tracking-tight leading-none tabular-nums">
                 32,800+
               </div>
               <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1.5">
@@ -401,7 +385,7 @@ export default function HeroBannerCarousel() {
               </div>
             </div>
             <div className="px-3">
-              <div className="text-xl xl:text-2xl font-black text-slate-950 dark:text-white tracking-tight leading-none">
+              <div className="text-xl xl:text-2xl font-black text-slate-950 dark:text-white tracking-tight leading-none tabular-nums">
                 1,935
               </div>
               <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1.5">
@@ -409,7 +393,7 @@ export default function HeroBannerCarousel() {
               </div>
             </div>
             <div className="px-3">
-              <div className="text-xl xl:text-2xl font-black text-japan-red tracking-tight leading-none">
+              <div className="text-xl xl:text-2xl font-black text-japan-red tracking-tight leading-none tabular-nums">
                 7 Langs
               </div>
               <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1.5">
@@ -417,8 +401,8 @@ export default function HeroBannerCarousel() {
               </div>
             </div>
             <div className="pl-3">
-              <div className="text-xl xl:text-2xl font-black text-theme-ink dark:text-theme-coral tracking-tight leading-none">
-                A1 – N1
+              <div className="text-xl xl:text-2xl font-black text-slate-950 dark:text-white tracking-tight leading-none tabular-nums">
+                A1–N1
               </div>
               <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1.5">
                 Full CEFR Scale
@@ -428,31 +412,12 @@ export default function HeroBannerCarousel() {
         </div>
 
         {/* -------------------------------------------------------------------
-            RIGHT COLUMN: ONE UNIFIED ARCHITECTURAL STAGE FRAME (Desktop)
-            Contains: Clean Window Header + Banner Carousel + Docked Account/Notice Bar
+            RIGHT COLUMN: CLEAN PRODUCT STAGE (Desktop & Mobile)
+            Banner Carousel + Docked Account/Notice Bar (Flat — no nested frame)
            ------------------------------------------------------------------- */}
         <div className="lg:col-span-6">
-          <div className="lg:rounded-[28px] lg:bg-white lg:dark:bg-[#0d1424] lg:border lg:border-theme-border lg:dark:border-slate-800 lg:p-3 lg:shadow-[0_20px_60px_-20px_rgba(15,23,42,0.12)] lg:dark:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.65)] lg:space-y-3">
-            {/* Desktop Unified Window Chrome Header */}
-            <div className="hidden lg:flex items-center justify-between px-2 pt-0.5">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700" />
-                </div>
-                <span className="text-[11px] font-mono font-bold text-slate-400 dark:text-slate-500 ml-1">
-                  gakkounoshiken.site · CBT 2026
-                </span>
-              </div>
-
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-theme-surface dark:bg-slate-800/90 border border-theme-border dark:border-slate-700 text-[10px] font-extrabold text-theme-ink dark:text-theme-coral">
-                <span className="w-1.5 h-1.5 rounded-full bg-japan-red animate-pulse" />
-                <span>Prometric Engine Live</span>
-              </span>
-            </div>
-
-            {/* Top: Cleanly Framed Interactive Banner Carousel */}
+          <div className="lg:space-y-3">
+            {/* Top: Interactive Banner Carousel */}
             <div
               className="flex relative overflow-hidden rounded-2xl bg-[#090d16] text-white shadow-md border border-slate-800/80 group select-none flex-col justify-between"
               onTouchStart={handleTouchStart}
@@ -483,7 +448,7 @@ export default function HeroBannerCarousel() {
 
                   {/* Single Clean Left Overlay (Headline + 1 Primary CTA) */}
                   <div className="relative z-10 h-full p-4 sm:p-6 lg:p-7 flex flex-col justify-between">
-                    <div className="hidden sm:inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[10px] font-black uppercase tracking-wider text-theme-coral">
+                    <div className="hidden sm:inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-black/70 border border-white/15 text-[11px] font-bold text-theme-coral">
                       <Sparkles className="w-3 h-3" />
                       <span>{slide.badge_text}</span>
                     </div>
@@ -500,7 +465,7 @@ export default function HeroBannerCarousel() {
                       <div className="pt-0.5 flex items-center gap-2.5">
                         <Link
                           href={slide.primary_btn_url}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-japan-red/25 active:scale-95 transition-all"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-japan-red/25 active:scale-95 transition-[background-color,transform]"
                         >
                           <span>{slide.primary_btn_text}</span>
                           <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -543,7 +508,7 @@ export default function HeroBannerCarousel() {
                     type="button"
                     onClick={() => setCurrentSlide(dotIdx)}
                     aria-label={`Slide ${dotIdx + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    className={`h-1.5 rounded-full transition-[width,background-color] duration-300 cursor-pointer ${
                       currentSlide === dotIdx
                         ? 'w-6 bg-japan-red'
                         : 'w-1.5 bg-white/40 hover:bg-white/75'
@@ -566,7 +531,7 @@ export default function HeroBannerCarousel() {
               <span className="truncate">Official WhatsApp Channel</span>
               <ExternalLink className="w-2.5 h-2.5 shrink-0 hidden sm:inline" />
             </a>
-            <div className="flex items-center gap-2 shrink-0 text-slate-300 font-bold">
+            <div className="flex items-center gap-3 shrink-0 text-slate-300 font-bold">
               <a
                 href="https://www.facebook.com/Gakkou.No.Shiken"
                 target="_blank"
@@ -575,7 +540,6 @@ export default function HeroBannerCarousel() {
               >
                 Facebook
               </a>
-              <span className="text-slate-600">•</span>
               <a
                 href="https://www.instagram.com/gakkou.no.shiken/"
                 target="_blank"
@@ -588,15 +552,15 @@ export default function HeroBannerCarousel() {
           </div>
         </div>
 
-          {/* Bottom (Desktop-Only): Integrated Profile / Quick Launch + Live Notice Footer inside the Same Frame */}
-          <div className="hidden lg:flex flex-col gap-3 rounded-2xl bg-[#F8FCFC] dark:bg-[#090f1d] border border-theme-border/70 dark:border-slate-800/90 p-3.5">
+          {/* Bottom (Desktop-Only): Integrated Profile / Quick Launch + Live Notice Footer */}
+          <div className="hidden lg:flex flex-col gap-3 rounded-2xl bg-white dark:bg-[#0d1424] border border-theme-border dark:border-slate-800 p-3.5 shadow-xs">
             {/* Row 1: Account / Sensei Quick Launch + Quick Resource Pills */}
             <div className="flex items-center justify-between gap-3">
               {isSensei ? (
                 <div className="flex items-center gap-3 min-w-0">
                   {renderRoundAvatar('w-12 h-12 text-base')}
                   <div className="min-w-0">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral block leading-none">
+                    <span className="text-[11px] font-bold text-theme-ink dark:text-theme-coral block leading-none">
                       Sensei LMS
                     </span>
                     <h2 className="text-sm font-black text-slate-900 dark:text-white truncate mt-0.5">
@@ -638,8 +602,8 @@ export default function HeroBannerCarousel() {
                     <img src="/img/logo.png" alt="Gakkou No Shiken" className="w-full h-full object-contain" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral block leading-none">
-                      Free Candidate Portal
+                    <span className="text-[11px] font-bold text-theme-ink dark:text-theme-coral block leading-none">
+                      Free candidate portal
                     </span>
                     <h2 className="text-sm font-black text-slate-900 dark:text-white truncate mt-0.5">
                       Track Scores &amp; Join an Academy

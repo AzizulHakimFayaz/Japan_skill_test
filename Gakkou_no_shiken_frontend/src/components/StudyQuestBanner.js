@@ -22,14 +22,14 @@ export default function StudyQuestBanner() {
 
   if (!user) {
     return (
-      <div className="rounded-2xl bg-white/90 dark:bg-slate-950/75 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/90 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-2xl bg-theme-surface dark:bg-theme-surface border border-theme-border dark:border-theme-border text-japan-red flex items-center justify-center shrink-0">
             <Trophy className="w-5 h-5" />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
-              <Sparkles className="w-3 h-3" /> Guided Study Quests &amp; Leaderboard
+            <div className="inline-flex items-center gap-1 text-xs font-bold text-theme-ink dark:text-theme-coral">
+              <Sparkles className="w-3 h-3" /> Study quests &amp; weekly leaderboard
             </div>
             <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white leading-tight">
               Complete Starter Tasks, Earn Study Points &amp; Enter Top 50
@@ -69,7 +69,7 @@ export default function StudyQuestBanner() {
     : 0;
 
   return (
-    <div className="rounded-2xl bg-white/95 dark:bg-slate-950/80 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/90 p-3.5 sm:p-4 shadow-xs">
+    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-theme-border dark:border-slate-800 p-3.5 sm:p-4 shadow-xs">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         {/* Left: Tier, Points, Streak & Rank Pills */}
         <button
@@ -102,7 +102,7 @@ export default function StudyQuestBanner() {
             <div className="mt-1.5 flex items-center gap-2.5">
               <div className="flex-1 max-w-xs h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-japan-red to-theme-ink transition-all duration-300"
+                  className="h-full rounded-full bg-gradient-to-r from-japan-red to-theme-ink transition-[width] duration-300"
                   style={{ width: `${starterPct < 100 ? starterPct : summary.points.tier_progress_pct || 0}%` }}
                 />
               </div>
