@@ -4,6 +4,7 @@ import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { getLearnTopicDetail, getLearnTopics, trackStudyActivity } from '@/lib/api';
+import LearningPathLessonBar from '@/components/LearningPathLessonBar';
 import {
   ArrowLeft,
   ChevronRight,
@@ -424,6 +425,9 @@ export default function LearnTopicDetailPage({ params }) {
                 </button>
               </div>
             )}
+
+            {/* 30-Day Guided Learning Path Progress Bar */}
+            <LearningPathLessonBar slug={slug} />
           </div>
         )}
       </div>

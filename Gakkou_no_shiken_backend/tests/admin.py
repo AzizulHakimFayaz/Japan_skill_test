@@ -6,7 +6,7 @@ from django.urls import path, reverse
 from django.utils.html import format_html, escape
 from django.utils.safestring import mark_safe
 from django.views.decorators.csrf import csrf_exempt
-from .models import Test, Question, QuestionGroup, AnswerOption, Attempt, Notice, CurriculumLesson, CurriculumVocabulary, CurriculumKanji, ExamBook, BookTopic, HeroBanner, JLPTSet, JLPTPassage, JLPTQuestion, JLPTAttempt, LearnTopic, LearnLesson, LearnWord
+from .models import Test, Question, QuestionGroup, AnswerOption, Attempt, Notice, CurriculumLesson, CurriculumVocabulary, CurriculumKanji, ExamBook, BookTopic, HeroBanner, JLPTSet, JLPTPassage, JLPTQuestion, JLPTAttempt, LearnTopic, LearnLesson, LearnWord, LiveExamSchedule, LiveExamSession, LiveExamRegistration, LiveExamAttempt, LiveExamNotification, LiveExamAnnouncement
 from .utils import import_questions_from_csv, generate_sample_csv_string, generate_sample_ssw_csv_string, export_test_questions_to_csv, generate_test_missing_audio_worker
 from .audio_logger import get_audio_logs, clear_audio_logs, append_audio_log
 from .audio_generator import test_edge_tts_connection, generate_and_save_question_audio_with_details
@@ -1602,6 +1602,170 @@ class LearnWordAdmin(admin.ModelAdmin):
     search_fields = ('kanji', 'furigana', 'romaji', 'meaning_en')
     raw_id_fields = ('lesson',)
     list_per_page = 30
+
+
+# ─── Daily Scheduled Live Exams Admin (JFT-Basic & JLPT) ──────────────
+@admin.register(LiveExamSchedule)
+class LiveExamScheduleAdmin(admin.ModelAdmin):
+    list_display = (
+        'exam_type',
+        'title',
+        'daily_start_time',
+        'timezone_name',
+        'duration_minutes',
+        'questions_per_section',
+        'jlpt_level',
+        'reminder_minutes_before',
+        'is_active',
+    )
+    list_editable = (
+        'daily_start_time',
+        'duration_minutes',
+        'questions_per_section',
+        'jlpt_level',
+        'reminder_minutes_before',
+        'is_active',
+    )
+    ordering = ('exam_type',)
+
+
+@admin.register(LiveExamSession)
+class LiveExamSessionAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'exam_type',
+        'exam_date',
+        'jlpt_level',
+        'title',
+        'live_status_badge',
+        'starts_at',
+        'ends_at',
+        'custom_time_override',
+        'results_announced',
+        'registered_total',
+        'completed_total',
+    )
+    list_filter = ('exam_type', 'exam_date', 'results_announced')
+    search_fields = ('title',)
+    ordering = ('-exam_date', 'starts_at')
+    readonly_fields = ('draft_questions_preview', 'created_at')
+    actions = ['regenerate_random_questions']
+
+    def live_status_badge(self, obj):
+        from django.utils import timezone as dj_tz
+        now = dj_tz.now()
+        if now < obj.starts_at:
+            return format_html('<span style="color:#0284c7;font-weight:700;">DRAFT / UPCOMING</span>')
+        if now < obj.ends_at:
+            return format_html('<span style="color:#dc2626;font-weight:800;">LIVE NOW</span>')
+        return format_html('<span style="color:#16a34a;font-weight:700;">ENDED</span>')
+    live_status_badge.short_description = 'Status'
+
+    def registered_total(self, obj):
+        return obj.registrations.count()
+    registered_total.short_description = 'Registered'
+
+    def completed_total(self, obj):
+        return obj.attempts.filter(is_completed=True).count()
+    completed_total.short_description = 'Submitted'
+
+    def draft_questions_preview(self, obj):
+        """Shows Admin the exact randomized 4-section draft paper that will appear on the website."""
+        sections = (obj.question_payload or {}).get('sections', {})
+        if not sections:
+            return format_html('<em>No questions generated yet.</em>')
+        html_parts = []
+        if obj.exam_type == LiveExamSchedule.ExamType.JFT:
+            all_ids = [qid for ids in sections.values() for qid in ids]
+            q_map = {q.id: q for q in Question.objects.filter(id__in=all_ids)}
+            for sec_key, qids in sections.items():
+                rows = ''.join(
+                    f'<li><strong>#{qid}</strong>: {escape((q_map[qid].prompt or "")[:110])}</li>'
+                    for qid in qids if qid in q_map
+                )
+                html_parts.append(
+                    f'<div style="margin-bottom:12px;">'
+                    f'<div style="font-weight:800;color:#2F5E1E;margin-bottom:4px;">Section: {escape(sec_key)} ({len(qids)} Qs)</div>'
+                    f'<ol style="margin:0;padding-left:20px;font-size:12px;line-height:1.5;">{rows}</ol></div>'
+                )
+        else:
+            all_ids = [qid for ids in sections.values() for qid in ids]
+            q_map = {q.id: q for q in JLPTQuestion.objects.filter(id__in=all_ids)}
+            for sec_key, qids in sections.items():
+                rows = ''.join(
+                    f'<li><strong>#{qid}</strong>: {escape((q_map[qid].question or "")[:110])}</li>'
+                    for qid in qids if qid in q_map
+                )
+                html_parts.append(
+                    f'<div style="margin-bottom:12px;">'
+                    f'<div style="font-weight:800;color:#2F5E1E;margin-bottom:4px;">Section: {escape(sec_key)} ({len(qids)} Qs)</div>'
+                    f'<ol style="margin:0;padding-left:20px;font-size:12px;line-height:1.5;">{rows}</ol></div>'
+                )
+        return mark_safe(
+            '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:14px;max-height:420px;overflow-y:auto;">'
+            + ''.join(html_parts)
+            + '</div>'
+        )
+    draft_questions_preview.short_description = 'Draft Exam Preview (4-Section Randomized Questions Shown on Website)'
+
+    @admin.action(description='Regenerate fresh random 4-section questions for selected upcoming session(s)')
+    def regenerate_random_questions(self, request, queryset):
+        import time as _t
+        from api.live_exam_views import _build_random_question_payload
+        updated = 0
+        for sess in queryset:
+            if sess.attempts.exists():
+                continue
+            # Use a fresh salt via exam_date + current timestamp in jlpt_level/seed
+            sess.question_payload = _build_random_question_payload(
+                sess.schedule,
+                sess.exam_date,
+                sess.jlpt_level,
+                salt=str(int(_t.time())),
+            )
+            sess.save(update_fields=['question_payload'])
+            updated += 1
+        self.message_user(request, f'Regenerated fresh randomized 4-section questions for {updated} session(s).', messages.SUCCESS)
+
+
+@admin.register(LiveExamAnnouncement)
+class LiveExamAnnouncementAdmin(admin.ModelAdmin):
+    list_display = ('id', 'kind', 'title', 'week_key', 'session', 'created_at')
+    list_filter = ('kind', 'created_at')
+    search_fields = ('title', 'message')
+    ordering = ('-created_at',)
+
+
+@admin.register(LiveExamRegistration)
+class LiveExamRegistrationAdmin(admin.ModelAdmin):
+    list_display = ('id', 'session', 'user', 'registered_at', 'registration_notified', 'reminder_10min_sent')
+    list_filter = ('session__exam_type', 'reminder_10min_sent')
+    raw_id_fields = ('session', 'user')
+
+
+@admin.register(LiveExamAttempt)
+class LiveExamAttemptAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'session',
+        'user',
+        'scaled_score',
+        'max_score',
+        'passed',
+        'is_late_entry',
+        'late_by_seconds',
+        'is_completed',
+        'submitted_at',
+    )
+    list_filter = ('session__exam_type', 'passed', 'is_late_entry', 'is_completed')
+    raw_id_fields = ('session', 'user')
+
+
+@admin.register(LiveExamNotification)
+class LiveExamNotificationAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user', 'kind', 'title', 'is_read', 'created_at')
+    list_filter = ('kind', 'is_read')
+    raw_id_fields = ('user', 'session')
 
 
 # ─── Admin site branding ──────────────────────────────────────────────

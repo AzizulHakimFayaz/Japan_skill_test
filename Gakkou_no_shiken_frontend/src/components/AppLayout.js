@@ -9,7 +9,10 @@ import SupportChatWidget from './SupportChatWidget';
 
 export default function AppLayout({ children }) {
   const pathname = usePathname();
-  const isQuizPage = pathname?.startsWith('/test/') || pathname?.startsWith('/ssw-test/');
+  const isQuizPage =
+    pathname?.startsWith('/test/') ||
+    pathname?.startsWith('/ssw-test/') ||
+    pathname?.startsWith('/live-exam/');
   const isAuthPage =
     pathname === '/accounts/login' ||
     pathname === '/accounts/signup' ||

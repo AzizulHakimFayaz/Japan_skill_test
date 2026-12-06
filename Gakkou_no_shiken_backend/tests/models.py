@@ -914,6 +914,247 @@ class LearnWord(models.Model):
         return f"{self.kanji} ({self.meaning_en})"
 
 
+# ─── Daily Scheduled Live Exams (JFT-Basic & JLPT Conducted in JFT CBT UI) ───
+class LiveExamSchedule(models.Model):
+    class ExamType(models.TextChoices):
+        JFT = "jft", "JFT-Basic Live Exam"
+        JLPT = "jlpt", "JLPT Live Exam"
+
+    class JlptLevelMode(models.TextChoices):
+        N5 = "N5", "JLPT N5"
+        N4 = "N4", "JLPT N4"
+        N3 = "N3", "JLPT N3"
+        N2 = "N2", "JLPT N2"
+        N1 = "N1", "JLPT N1"
+        ROTATE = "ROTATE", "Rotate Daily (N5 → N1)"
+
+    exam_type = models.CharField(
+        max_length=16,
+        choices=ExamType.choices,
+        unique=True,
+    )
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True, default="")
+    is_active = models.BooleanField(default=True)
+    daily_start_time = models.TimeField(
+        help_text="Daily exam start time in the schedule's timezone (e.g. 21:00:00 for 9:00 PM)."
+    )
+    timezone_name = models.CharField(
+        max_length=64,
+        default="Asia/Dhaka",
+        help_text="IANA timezone name (e.g. Asia/Dhaka, Asia/Tokyo, UTC).",
+    )
+    duration_minutes = models.PositiveIntegerField(
+        default=60,
+        help_text="Total live exam duration in minutes (e.g. 60 for JFT-Basic, 40 for JLPT).",
+    )
+    questions_per_section = models.PositiveIntegerField(
+        default=10,
+        help_text="Number of random questions drawn from each of the 4 sections (e.g. 10 × 4 = 40 questions).",
+    )
+    jlpt_level = models.CharField(
+        max_length=12,
+        choices=JlptLevelMode.choices,
+        default=JlptLevelMode.N4,
+        help_text="Used only for JLPT Live Exams. Pick a fixed level or ROTATE daily (N5→N1).",
+    )
+    reminder_minutes_before = models.PositiveIntegerField(
+        default=10,
+        help_text="Send pre-exam notification this many minutes before start (default 10).",
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["exam_type"]
+        verbose_name = "Daily Live Exam Schedule"
+        verbose_name_plural = "Daily Live Exam Schedules"
+
+    def __str__(self):
+        return f"{self.title} ({self.daily_start_time.strftime('%H:%M')} {self.timezone_name})"
+
+
+class LiveExamSession(models.Model):
+    schedule = models.ForeignKey(
+        LiveExamSchedule,
+        on_delete=models.CASCADE,
+        related_name="sessions",
+    )
+    exam_type = models.CharField(
+        max_length=16,
+        choices=LiveExamSchedule.ExamType.choices,
+        db_index=True,
+    )
+    exam_date = models.DateField(db_index=True)
+    jlpt_level = models.CharField(max_length=8, blank=True, default="")
+    title = models.CharField(max_length=255)
+    starts_at = models.DateTimeField(db_index=True)
+    ends_at = models.DateTimeField(db_index=True)
+    duration_seconds = models.PositiveIntegerField(default=3600)
+    question_payload = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text="Frozen randomized question IDs per section for this daily live session.",
+    )
+    custom_time_override = models.BooleanField(
+        default=False,
+        help_text="Check this if you manually edited starts_at/ends_at on this specific session so the recurring schedule will not overwrite it.",
+    )
+    results_announced = models.BooleanField(
+        default=False,
+        db_index=True,
+        help_text="Automatically marked True once post-exam top rankings and next-exam notices are broadcast site-wide.",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = (("exam_type", "exam_date"),)
+        ordering = ["-exam_date", "starts_at"]
+        verbose_name = "Live Exam Session"
+        verbose_name_plural = "Live Exam Sessions"
+
+    def __str__(self):
+        return f"{self.title} ({self.exam_date})"
+
+
+class LiveExamRegistration(models.Model):
+    session = models.ForeignKey(
+        LiveExamSession,
+        on_delete=models.CASCADE,
+        related_name="registrations",
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="live_exam_registrations",
+    )
+    registered_at = models.DateTimeField(auto_now_add=True)
+    registration_notified = models.BooleanField(default=False)
+    reminder_10min_sent = models.BooleanField(default=False, db_index=True)
+
+    class Meta:
+        unique_together = (("session", "user"),)
+        ordering = ["-registered_at"]
+        verbose_name = "Live Exam Registration"
+        verbose_name_plural = "Live Exam Registrations"
+
+    def __str__(self):
+        return f"{self.user.username} -> {self.session}"
+
+
+class LiveExamAttempt(models.Model):
+    session = models.ForeignKey(
+        LiveExamSession,
+        on_delete=models.CASCADE,
+        related_name="attempts",
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="live_exam_attempts",
+    )
+    started_at = models.DateTimeField(auto_now_add=True)
+    submitted_at = models.DateTimeField(null=True, blank=True)
+    is_late_entry = models.BooleanField(default=False)
+    late_by_seconds = models.PositiveIntegerField(default=0)
+    answers = models.JSONField(default=dict, blank=True)
+    correct_count = models.PositiveIntegerField(default=0)
+    total_questions = models.PositiveIntegerField(default=0)
+    scaled_score = models.PositiveIntegerField(default=0)
+    max_score = models.PositiveIntegerField(default=250)
+    passed = models.BooleanField(default=False)
+    section_breakdown = models.JSONField(default=dict, blank=True)
+    is_completed = models.BooleanField(default=False, db_index=True)
+
+    class Meta:
+        unique_together = (("session", "user"),)
+        ordering = ["-scaled_score", "submitted_at"]
+        verbose_name = "Live Exam Attempt"
+        verbose_name_plural = "Live Exam Attempts"
+
+    def __str__(self):
+        return f"{self.user.username} — {self.session.title} ({self.scaled_score}/{self.max_score})"
+
+
+class LiveExamNotification(models.Model):
+    class Kind(models.TextChoices):
+        REGISTERED = "registered", "Registration Confirmed"
+        REMINDER_10MIN = "reminder_10min", "10-Minute Reminder"
+        LIVE_NOW = "live_now", "Exam Live Now"
+        RESULTS_READY = "results_ready", "Exam Results & Rank Ready"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="live_exam_notifications",
+    )
+    session = models.ForeignKey(
+        LiveExamSession,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="notifications",
+    )
+    kind = models.CharField(max_length=24, choices=Kind.choices, default=Kind.REGISTERED)
+    title = models.CharField(max_length=255)
+    message = models.TextField()
+    action_url = models.CharField(max_length=255, default="/live-exam")
+    is_read = models.BooleanField(default=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Live Exam Notification"
+        verbose_name_plural = "Live Exam Notifications"
+
+    def __str__(self):
+        return f"[{self.kind}] {self.user.username}: {self.title}"
+
+
+class LiveExamAnnouncement(models.Model):
+    """
+    Platform-wide public announcement broadcast to EVERY user across the site:
+      - live_winners: Top finishers of a completed Daily Live Exam (JFT-Basic or JLPT)
+      - next_exam_open: Immediate notice when the next random Live Exam is prepared & open for registration
+      - weekly_top10: Weekly Top-10 Champions roundup broadcast once every new week
+    """
+
+    class Kind(models.TextChoices):
+        LIVE_WINNERS = "live_winners", "Live Exam Winners"
+        NEXT_EXAM_OPEN = "next_exam_open", "Next Live Exam Open"
+        WEEKLY_TOP10 = "weekly_top10", "Weekly Top 10 Champions"
+
+    kind = models.CharField(max_length=24, choices=Kind.choices, db_index=True)
+    session = models.ForeignKey(
+        LiveExamSession,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="global_announcements",
+    )
+    week_key = models.CharField(
+        max_length=16,
+        blank=True,
+        default="",
+        db_index=True,
+        help_text="ISO week key (e.g. 2026-W49) to prevent duplicate weekly top-10 broadcasts.",
+    )
+    title = models.CharField(max_length=255)
+    message = models.TextField()
+    top_winners = models.JSONField(default=list, blank=True)
+    action_url = models.CharField(max_length=255, default="/live-exam")
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Site-Wide Live Exam & Weekly Announcement"
+        verbose_name_plural = "Site-Wide Live Exam & Weekly Announcements"
+
+    def __str__(self):
+        return f"[{self.kind}] {self.title}"
+
+
+
+
 
 
 

@@ -6,6 +6,7 @@ from . import learn_views
 from . import jft_section_views
 from . import portal_views
 from . import gamification_views
+from . import live_exam_views
 
 urlpatterns = [
     # Tests & Quiz
@@ -130,6 +131,17 @@ urlpatterns = [
     path('gamification/post-exam/', gamification_views.PostExamCheckinAPIView.as_view(), name='api_gamification_post_exam'),
     path('gamification/hall-of-fame/', gamification_views.HallOfFameAPIView.as_view(), name='api_gamification_hall_of_fame'),
     path('gamification/process-post-exam/', gamification_views.ProcessPostExamFollowupsAPIView.as_view(), name='api_gamification_process_post_exam'),
+
+    # Daily Scheduled Live Exams (JFT-Basic & JLPT conducted in JFT CBT UI)
+    path('live-exams/', live_exam_views.LiveExamHubAPIView.as_view(), name='api_live_exams_hub'),
+    path('live-exams/notifications/', live_exam_views.LiveExamNotificationsAPIView.as_view(), name='api_live_exam_notifications'),
+    path('live-exams/notifications/read/', live_exam_views.LiveExamNotificationsReadAPIView.as_view(), name='api_live_exam_notifications_read'),
+    path('live-exams/send-reminders/', live_exam_views.LiveExamSendRemindersAPIView.as_view(), name='api_live_exam_send_reminders'),
+    path('live-exams/<int:pk>/register/', live_exam_views.LiveExamRegisterAPIView.as_view(), name='api_live_exam_register'),
+    path('live-exams/<int:pk>/start/', live_exam_views.LiveExamStartAPIView.as_view(), name='api_live_exam_start'),
+    path('live-exams/<int:pk>/submit/', live_exam_views.LiveExamSubmitAPIView.as_view(), name='api_live_exam_submit'),
+    path('live-exams/<int:pk>/leaderboard/', live_exam_views.LiveExamLeaderboardAPIView.as_view(), name='api_live_exam_leaderboard'),
+    path('live-exams/<int:pk>/results/', live_exam_views.LiveExamResultsAPIView.as_view(), name='api_live_exam_results'),
 ]
 
 

@@ -30,6 +30,8 @@ import {
   Mail,
   Gamepad2,
   GraduationCap,
+  Compass,
+  Radio,
 } from 'lucide-react';
 
 
@@ -172,6 +174,31 @@ export default function Navbar() {
               {activeDropdown === 'exams' && (
                 <div className="absolute top-full left-0 pt-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                   <div className="w-[300px] rounded-2xl bg-white/95 dark:bg-[#0c1222]/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 p-2 shadow-xl shadow-slate-900/10 dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)] space-y-1">
+                    <Link
+                      href="/live-exam"
+                      onClick={() => setActiveDropdown(null)}
+                      className={`flex items-start gap-2.5 p-2 rounded-xl transition-colors ${
+                        pathname.startsWith('/live-exam')
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
+                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
+                      }`}
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-japan-red text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <Radio className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-black leading-tight">Daily Live Exams</span>
+                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-japan-red text-white">
+                            LIVE
+                          </span>
+                        </div>
+                        <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                          Scheduled daily JFT-Basic &amp; JLPT 4-section CBT exams
+                        </p>
+                      </div>
+                    </Link>
+
                     <Link
                       href="/jft-basic"
                       onClick={() => setActiveDropdown(null)}
@@ -350,6 +377,31 @@ export default function Navbar() {
                         </div>
                       </Link>
                     )}
+
+                    <Link
+                      href="/lessons/path"
+                      onClick={() => setActiveDropdown(null)}
+                      className={`flex items-start gap-2.5 p-2 rounded-xl transition-colors ${
+                        isActive('/lessons/path')
+                          ? 'bg-theme-surface dark:bg-slate-800 text-japan-red'
+                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
+                      }`}
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-theme-surface dark:bg-slate-800 text-japan-red border border-theme-border dark:border-slate-700 flex items-center justify-center shrink-0 mt-0.5">
+                        <Compass className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-black leading-tight">30-Day Guided Path</span>
+                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-japan-red text-white">
+                            NEW
+                          </span>
+                        </div>
+                        <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                          Day-by-day roadmap from Hiragana to JFT-Basic &amp; SSW
+                        </p>
+                      </div>
+                    </Link>
 
                     <Link
                       href="/game-zone"
@@ -890,6 +942,66 @@ export default function Navbar() {
                       </div>
                     </Link>
                   )}
+
+                  <Link
+                    href="/live-exam"
+                    onClick={() => setOpen(false)}
+                    className={`p-2.5 rounded-2xl border transition-colors flex items-center gap-2.5 ${
+                      pathname.startsWith('/live-exam')
+                        ? 'bg-japan-red text-white border-japan-red shadow-xs'
+                        : 'bg-theme-wash dark:bg-slate-900 border-theme-border dark:border-slate-800 text-slate-900 dark:text-slate-100 hover:bg-theme-surface'
+                    }`}
+                  >
+                    <span
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                        pathname.startsWith('/live-exam')
+                          ? 'bg-white/20 text-white'
+                          : 'bg-japan-red text-white'
+                      }`}
+                    >
+                      <Radio className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-extrabold truncate leading-tight">Live Exam</div>
+                      <div
+                        className={`text-[10px] font-semibold truncate mt-0.5 ${
+                          pathname.startsWith('/live-exam') ? 'text-white/85' : 'text-japan-red dark:text-theme-coral'
+                        }`}
+                      >
+                        Daily CBT
+                      </div>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/lessons/path"
+                    onClick={() => setOpen(false)}
+                    className={`p-2.5 rounded-2xl border transition-colors flex items-center gap-2.5 ${
+                      pathname.startsWith('/lessons/path')
+                        ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-xs'
+                        : 'bg-theme-wash dark:bg-slate-900 border-theme-border dark:border-slate-800 text-slate-900 dark:text-slate-100 hover:bg-theme-surface'
+                    }`}
+                  >
+                    <span
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                        pathname.startsWith('/lessons/path')
+                          ? 'bg-white/20 text-white dark:text-slate-900'
+                          : 'bg-white dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-japan-red'
+                      }`}
+                    >
+                      <Compass className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-extrabold truncate leading-tight">30-Day Path</div>
+                      <div
+                        className={`text-[10px] font-semibold truncate mt-0.5 ${
+                          pathname.startsWith('/lessons/path') ? 'text-white/80 dark:text-slate-600' : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        Day-by-Day
+                      </div>
+                    </div>
+                  </Link>
 
                   <Link
                     href="/game-zone"

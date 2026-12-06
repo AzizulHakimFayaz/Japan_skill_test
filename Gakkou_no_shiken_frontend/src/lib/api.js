@@ -875,6 +875,52 @@ export async function getHallOfFame(limit = 60) {
   return apiRequest(`/api/gamification/hall-of-fame/?limit=${encodeURIComponent(limit)}`, { cache: 'no-store' });
 }
 
+// ─── Daily Scheduled Live Exams (JFT-Basic & JLPT) ───────────────────────
+export async function getLiveExamsHub() {
+  return apiRequest('/api/live-exams/', { cache: 'no-store' });
+}
+
+export async function registerLiveExam(sessionId) {
+  return apiRequest(`/api/live-exams/${sessionId}/register/`, {
+    method: 'POST',
+    body: JSON.stringify({}),
+  });
+}
+
+export async function startLiveExam(sessionId) {
+  return apiRequest(`/api/live-exams/${sessionId}/start/`, {
+    method: 'POST',
+    body: JSON.stringify({}),
+  });
+}
+
+export async function submitLiveExam(sessionId, answers) {
+  return apiRequest(`/api/live-exams/${sessionId}/submit/`, {
+    method: 'POST',
+    body: JSON.stringify({ answers }),
+  });
+}
+
+export async function getLiveExamLeaderboard(sessionId) {
+  return apiRequest(`/api/live-exams/${sessionId}/leaderboard/`, { cache: 'no-store' });
+}
+
+export async function getLiveExamResults(sessionId) {
+  return apiRequest(`/api/live-exams/${sessionId}/results/`, { cache: 'no-store' });
+}
+
+export async function getLiveExamNotifications() {
+  return apiRequest('/api/live-exams/notifications/', { cache: 'no-store' });
+}
+
+export async function markLiveExamNotificationsRead(id = null) {
+  return apiRequest('/api/live-exams/notifications/read/', {
+    method: 'POST',
+    body: JSON.stringify(id ? { id } : {}),
+  });
+}
+
+
 
 
 

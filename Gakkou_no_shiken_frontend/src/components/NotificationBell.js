@@ -2,7 +2,13 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { getNotices, downloadNoticePdf } from '@/lib/api';
+import {
+  getNotices,
+  downloadNoticePdf,
+  getLiveExamNotifications,
+  markLiveExamNotificationsRead,
+} from '@/lib/api';
+import { useAuth } from './AuthContext';
 import { useGamification } from './GamificationContext';
 import {
   Bell,
@@ -20,17 +26,21 @@ import {
   Calendar,
   Layers,
   ArrowRight,
+  Radio,
 } from 'lucide-react';
 
 export default function NotificationBell({ align = 'right', compact = false }) {
+  const { isAuthenticated } = useAuth();
   const { broadcasts = [] } = useGamification();
   const [isOpen, setIsOpen] = useState(false);
   const [notices, setNotices] = useState([]);
+  const [liveNotifs, setLiveNotifs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [readIds, setReadIds] = useState([]);
   const [readBroadcastIds, setReadBroadcastIds] = useState([]);
   const [activeTab, setActiveTab] = useState('all');
   const dropdownRef = useRef(null);
+  const alertedBrowserIdsRef = useRef(new Set());
 
   // Load read IDs from localStorage
   useEffect(() => {
@@ -72,6 +82,40 @@ export default function NotificationBell({ align = 'right', compact = false }) {
     return () => clearInterval(interval);
   }, []);
 
+  // Poll Daily Live Exam notifications (registration & 10-min pre-exam alerts) every 60s
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setLiveNotifs([]);
+      return;
+    }
+    let active = true;
+    const pollLiveNotifs = () => {
+      getLiveExamNotifications()
+        .then((data) => {
+          if (!active || !data?.notifications) return;
+          setLiveNotifs(data.notifications);
+          // Trigger browser notification for fresh 10-min / live_now alerts when permitted
+          if (typeof window !== 'undefined' && 'Notification' in window && window.Notification.permission === 'granted') {
+            data.notifications.forEach((n) => {
+              if (!n.is_read && (n.kind === 'reminder_10min' || n.kind === 'live_now') && !alertedBrowserIdsRef.current.has(n.id)) {
+                alertedBrowserIdsRef.current.add(n.id);
+                try {
+                  new window.Notification(n.title, { body: n.message });
+                } catch {}
+              }
+            });
+          }
+        })
+        .catch(() => {});
+    };
+    pollLiveNotifs();
+    const timer = setInterval(pollLiveNotifs, 60000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [isAuthenticated]);
+
   // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -111,11 +155,20 @@ export default function NotificationBell({ align = 'right', compact = false }) {
     }
   };
 
+  const markLiveNotifRead = (id) => {
+    setLiveNotifs((prev) => prev.map((n) => (n.id === id ? { ...n, is_read: true } : n)));
+    markLiveExamNotificationsRead(id).catch(() => {});
+  };
+
   const markAllAsRead = () => {
     const allIds = notices.map((n) => n.id);
     const allBIds = broadcasts.map((b) => b.id);
     setReadIds(allIds);
     setReadBroadcastIds(allBIds);
+    if (liveNotifs.some((n) => !n.is_read)) {
+      setLiveNotifs((prev) => prev.map((n) => ({ ...n, is_read: true })));
+      markLiveExamNotificationsRead().catch(() => {});
+    }
     try {
       localStorage.setItem('gakkou_read_notices', JSON.stringify(allIds));
       localStorage.setItem('gakkou_read_rank_broadcasts', JSON.stringify(allBIds));
@@ -139,7 +192,8 @@ export default function NotificationBell({ align = 'right', compact = false }) {
   };
 
   const unreadBroadcastCount = broadcasts.filter((b) => !readBroadcastIds.includes(b.id)).length;
-  const unreadCount = notices.filter((n) => !readIds.includes(n.id)).length + unreadBroadcastCount;
+  const unreadLiveCount = liveNotifs.filter((n) => !n.is_read).length;
+  const unreadCount = notices.filter((n) => !readIds.includes(n.id)).length + unreadBroadcastCount + unreadLiveCount;
 
   const filteredNotices = notices.filter((n) => {
     if (activeTab === 'all') return true;
@@ -284,6 +338,40 @@ export default function NotificationBell({ align = 'right', compact = false }) {
 
           {/* Notices & Top-10 Rank Broadcasts Scrollable List */}
           <div className="max-h-[22rem] sm:max-h-[26rem] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80 custom-scrollbar">
+            {/* Daily Live Exam Notifications (Registration + 10-Min Pre-Exam Alerts) */}
+            {(activeTab === 'all' || activeTab === 'alerts') && liveNotifs.length > 0 && (
+              <>
+                {liveNotifs.slice(0, 5).map((ln) => (
+                  <Link
+                    key={`live-n-${ln.id}`}
+                    href={ln.action_url || '/live-exam'}
+                    onClick={() => {
+                      markLiveNotifRead(ln.id);
+                      setIsOpen(false);
+                    }}
+                    className={`p-3.5 sm:p-4 hover:bg-theme-wash dark:hover:bg-slate-800/60 transition-colors flex items-start gap-3 relative ${
+                      !ln.is_read ? 'bg-rose-50/50 dark:bg-rose-950/20' : ''
+                    }`}
+                  >
+                    {!ln.is_read && (
+                      <span className="absolute top-4 right-4 w-2 h-2 rounded-full bg-japan-red" />
+                    )}
+                    <div className="w-9 h-9 rounded-xl bg-japan-red text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <Radio className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0 flex-1 pr-3">
+                      <div className="text-xs font-black text-slate-900 dark:text-white leading-snug">
+                        {ln.title}
+                      </div>
+                      <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">
+                        {ln.message}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </>
+            )}
+
             {/* Top-10 Leaderboard Broadcasts (shown on 'ranks' tab and at top of 'all' tab) */}
             {(activeTab === 'ranks' || activeTab === 'all') && broadcasts.length > 0 && (
               <>
@@ -292,7 +380,7 @@ export default function NotificationBell({ align = 'right', compact = false }) {
                   return (
                     <Link
                       key={`rank-b-${b.id}`}
-                      href={b.board_type === 'weekly' ? '/leaderboard?tab=weekly' : '/leaderboard'}
+                      href={b.action_url || (b.board_type === 'weekly' ? '/leaderboard?tab=weekly' : '/leaderboard')}
                       onClick={() => {
                         markBroadcastAsRead(b.id);
                         setIsOpen(false);

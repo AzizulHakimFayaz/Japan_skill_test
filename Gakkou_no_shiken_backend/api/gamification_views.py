@@ -99,9 +99,42 @@ class RankBroadcastListAPIView(APIView):
         except (TypeError, ValueError):
             limit = 15
 
+        # Auto-finalize any newly ended Daily Live Exams & weekly Top-10 announcements
+        live_items = []
+        try:
+            from api.live_exam_views import (
+                finalize_ended_live_exams,
+                ensure_weekly_top10_announcement,
+            )
+            from tests.models import LiveExamAnnouncement
+
+            finalize_ended_live_exams()
+            ensure_weekly_top10_announcement()
+            for ann in LiveExamAnnouncement.objects.all()[:6]:
+                live_items.append({
+                    'id': f'live-ann-{ann.id}',
+                    'user_id': None,
+                    'username': 'gakkounoshiken',
+                    'full_name': ann.title,
+                    'avatar_url': None,
+                    'board_type': ann.kind,
+                    'board_label': ann.get_kind_display(),
+                    'rank_position': 1,
+                    'points_snapshot': 0,
+                    'tier_code': 'torii',
+                    'title': ann.title,
+                    'message': ann.message,
+                    'action_url': ann.action_url or '/live-exam',
+                    'created_at': ann.created_at.isoformat(),
+                })
+        except Exception:
+            pass
+
         qs = RankBroadcastNotification.objects.select_related('user', 'user__profile').order_by('-created_at')[:limit]
+        combined = live_items + [serialize_broadcast(b, request=request) for b in qs]
+        combined.sort(key=lambda x: x.get('created_at') or '', reverse=True)
         return Response({
-            'broadcasts': [serialize_broadcast(b, request=request) for b in qs],
+            'broadcasts': combined[:limit],
         }, status=status.HTTP_200_OK)
 
 

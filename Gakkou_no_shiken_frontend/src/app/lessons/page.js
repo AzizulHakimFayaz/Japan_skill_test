@@ -16,6 +16,7 @@ import {
   FileText,
   Sparkles,
   CheckCircle2,
+  Compass,
   X,
 } from 'lucide-react';
 import {
@@ -443,7 +444,39 @@ export default function LessonsHubPage() {
            =================================================================== */}
         {!activePillar && (
           <div className="space-y-6">
-            <div className="text-center max-w-2xl mx-auto space-y-2">
+            {/* NEW FEATURED BANNER: 30-Day Guided Learning Path (Hallmark Editorial Banner) */}
+            <Link
+              href="/lessons/path"
+              className="group block rounded-2xl sm:rounded-3xl bg-theme-wash dark:bg-slate-900 border border-japan-red/40 dark:border-slate-700 hover:border-japan-red p-5 sm:p-7 shadow-xs hover:shadow-md transition-[border-color,box-shadow]"
+            >
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div className="flex items-start gap-4 min-w-0">
+                  <div className="w-12 h-12 rounded-2xl bg-japan-red text-white flex items-center justify-center shrink-0">
+                    <Compass className="w-6 h-6" />
+                  </div>
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-japan-red dark:text-theme-coral">
+                      <span>New · Structured Study Roadmap</span>
+                      <span className="h-3 w-px bg-theme-border dark:bg-slate-700" />
+                      <span className="text-slate-600 dark:text-slate-400">30 Days · 5 Phases · 5 Milestone Tests</span>
+                    </div>
+                    <h2 className="text-lg sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight group-hover:text-japan-red dark:group-hover:text-theme-coral transition-colors">
+                      30-Day Guided Learning Path (Zero to JFT-Basic &amp; SSW Ready)
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                      Not sure where to start? Follow a clear day-by-day schedule showing which lesson to complete each day, when to take N5/N4/JFT-Basic checkpoint tests, and track your progress automatically.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-japan-red group-hover:bg-japan-redhover text-white text-xs sm:text-sm font-extrabold transition-colors shrink-0">
+                  <span>Open 30-Day Path</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+              </div>
+            </Link>
+
+            <div className="text-center max-w-2xl mx-auto space-y-2 pt-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-surface dark:bg-slate-900 border border-theme-border dark:border-slate-700 text-[11px] font-black uppercase tracking-wider text-theme-ink dark:text-theme-coral">
                 {ui.stepBadge}
               </span>
