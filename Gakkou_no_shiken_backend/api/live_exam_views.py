@@ -942,6 +942,39 @@ class LiveExamStartAPIView(APIView):
         session = get_object_or_404(LiveExamSession.objects.select_related("schedule"), pk=pk)
         now_utc = timezone.now()
         timing = _compute_session_status(session, now_utc)
+        is_preview = (
+            str(request.query_params.get("preview", "")).lower() in ("1", "true", "yes")
+            and bool(request.user and request.user.is_staff)
+        )
+
+        if is_preview:
+            steps, section_defs = _build_cbt_steps_for_session(session, request)
+            tz = _resolve_tz(session.schedule.timezone_name)
+            local_start = session.starts_at.astimezone(tz)
+            return Response(
+                {
+                    "already_submitted": False,
+                    "is_admin_preview": True,
+                    "server_now": now_utc.isoformat(),
+                    "session": {
+                        "id": session.id,
+                        "exam_type": session.exam_type,
+                        "jlpt_level": session.jlpt_level,
+                        "title": session.title,
+                        "starts_at": session.starts_at.isoformat(),
+                        "ends_at": session.ends_at.isoformat(),
+                        "local_start_label": local_start.strftime("%I:%M %p"),
+                        "timezone_name": session.schedule.timezone_name,
+                        "duration_seconds": session.duration_seconds,
+                        "remaining_seconds": session.duration_seconds,
+                        "is_late_entry": False,
+                        "late_by_seconds": 0,
+                    },
+                    "sections": section_defs,
+                    "steps": steps,
+                    "saved_answers": {},
+                }
+            )
 
         if timing["status"] in ("upcoming", "starting_soon"):
             return Response(

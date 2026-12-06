@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, useRef, use, useCallback } from 'react';
+import React, { useState, useEffect, useRef, use, useCallback, Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -11,6 +11,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  ExternalLink,
+  Eye,
   Flag,
   Globe,
   Radio,
@@ -20,9 +22,23 @@ import {
   XCircle,
 } from 'lucide-react';
 import { startLiveExam, submitLiveExam, getLiveExamResults } from '@/lib/api';
-import { renderUnderline } from '@/lib/utils';
+import { formatPrompt, renderUnderline } from '@/lib/utils';
+import { useAuth } from '@/components/AuthContext';
 import ExamSecurityGuard from '@/components/ExamSecurityGuard';
 import ZoomableImage from '@/components/ZoomableImage';
+
+const TRANSLATION_LANGUAGES = [
+  { key: 'Bengali', altKey: 'bn', label: 'Bengali (বাংলা)' },
+  { key: 'English', altKey: 'en', label: 'English' },
+  { key: 'Indonesian', altKey: 'id', label: 'Indonesian (Bahasa)' },
+  { key: 'Nepali', altKey: 'ne', label: 'Nepali (नेपाली)' },
+  { key: 'Vietnamese', altKey: 'vi', label: 'Vietnamese (Tiếng Việt)' },
+  { key: 'Tagalog', altKey: 'tl', label: 'Tagalog' },
+  { key: 'Hindi', altKey: 'hi', label: 'Hindi (हिन्दी)' },
+  { key: 'Chinese', altKey: 'zh', label: 'Chinese (中文)' },
+  { key: 'Myanmar', altKey: 'my', label: 'Myanmar (မြန်မာ)' },
+  { key: 'Thai', altKey: 'th', label: 'Thai (ไทย)' },
+];
 
 const REVIEW_LANGUAGES = [
   { code: 'en', label: 'English' },
@@ -48,10 +64,13 @@ function formatLateLabel(secs) {
   return s > 0 ? `${m} min ${s} sec` : `${m} min`;
 }
 
-export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
+function LiveExamCbtRoomInner({ params: paramsPromise }) {
   const params = use(paramsPromise);
   const sessionId = params?.id;
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const isPreviewParam = ['1', 'true', 'yes'].includes((searchParams?.get('preview') || '').toLowerCase());
+  const { user } = useAuth();
 
   const [loading, setLoading] = useState(true);
   const [gateState, setGateState] = useState(null); // { type: 'upcoming'|'ended'|'error', detail, session, resultsHall }
@@ -62,6 +81,8 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
   const [timeLeft, setTimeLeft] = useState(null);
   const [showLateModal, setShowLateModal] = useState(false);
   const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
+  const [showLanguageModal, setShowLanguageModal] = useState(false);
+  const [selectedLangKey, setSelectedLangKey] = useState('English');
   const [submitting, setSubmitting] = useState(false);
   const [resultData, setResultData] = useState(null);
   const [reviewLang, setReviewLang] = useState('en');
@@ -76,7 +97,7 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
     setLoading(true);
     setGateState(null);
     try {
-      const data = await startLiveExam(sessionId);
+      const data = await startLiveExam(sessionId, isPreviewParam);
       if (data?.already_submitted) {
         setResultData({
           result: {
@@ -137,7 +158,7 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
     } finally {
       setLoading(false);
     }
-  }, [sessionId, router]);
+  }, [sessionId, isPreviewParam, router]);
 
   useEffect(() => {
     loadExam();
@@ -164,9 +185,9 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
     }
   }, [sessionId, examData]);
 
-  // Synchronized live countdown clock (auto-submits at 00:00)
+  // Synchronized live countdown clock (auto-submits at 00:00 — paused in Admin Preview)
   useEffect(() => {
-    if (!examData || resultData || timeLeft === null) return;
+    if (!examData || examData.is_admin_preview || resultData || timeLeft === null) return;
     if (timeLeft <= 0) {
       handleFinalSubmit();
       return;
@@ -347,6 +368,15 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Live Exam Arena</span>
             </Link>
+            {gateState.type === 'upcoming' && user?.is_staff && (
+              <Link
+                href={`/live-exam/${sessionId}?preview=1`}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2F5E1E] hover:bg-[#234716] text-white text-xs font-extrabold transition-colors"
+              >
+                <Eye className="w-4 h-4" />
+                <span>Admin Preview CBT UI</span>
+              </Link>
+            )}
             {gateState.type === 'upcoming' && (
               <button
                 type="button"
@@ -587,27 +617,58 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
   }
 
   // =========================================================================
-  // AUTHENTIC PROMETRIC JFT 4-SECTION CBT LIVE EXAM UI (Used for JFT & JLPT)
+  // AUTHENTIC PROMETRIC JFT 4-SECTION CBT LIVE EXAM UI (Matches /test/[id])
   // =========================================================================
   const steps = examData?.steps || [];
   const sections = examData?.sections || [];
   const session = examData?.session || {};
+  const isAdminPreview = Boolean(examData?.is_admin_preview);
   const step = steps[currentStepIdx];
   const question = step?.questions?.[0];
   const totalSteps = steps.length;
   const answeredCount = Object.keys(answers).filter((k) => answers[k] !== null && answers[k] !== undefined).length;
-  const isLowTime = timeLeft !== null && timeLeft <= 300;
+  const isLowTime = !isAdminPreview && timeLeft !== null && timeLeft <= 300;
+  const activeSectionSteps = steps.filter((s) => s.section === step?.section);
+
+  const getTranslationText = (q, langObj) => {
+    if (!q?.translations || typeof q.translations !== 'object') return '';
+    return (
+      q.translations[langObj.key] ||
+      q.translations[langObj.altKey] ||
+      q.translations[langObj.key.toLowerCase()] ||
+      ''
+    );
+  };
 
   return (
-    <div className="min-h-[100dvh] bg-[#F2F2F2] text-[#000000] flex flex-col select-none">
-      <ExamSecurityGuard isActive={true} />
+    <div className="min-h-[100dvh] bg-[#E5E7EB] text-[#000000] flex flex-col select-none">
+      <ExamSecurityGuard isActive={!isAdminPreview} />
 
-      {/* 1. PROMETRIC CBT TOP BAR */}
-      <header className="bg-[#FFFFFF] border-b-2 border-[#CBD5E1] px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
+      {/* 0. ADMIN DRAFT PREVIEW BAR */}
+      {isAdminPreview && (
+        <div className="bg-slate-950 text-white px-4 py-2 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Eye className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>
+              <strong>ADMIN DRAFT PREVIEW MODE:</strong> Viewing exact Prometric JFT CBT UI for{' '}
+              {session.title} (starts at {session.local_start_label} {session.timezone_name}). No attempt is recorded.
+            </span>
+          </div>
+          <Link
+            href="/live-exam"
+            className="px-3 py-1 rounded bg-white text-slate-950 text-[11px] font-black hover:bg-slate-200 transition-colors"
+          >
+            Exit Preview
+          </Link>
+        </div>
+      )}
+
+      {/* 1. OFFICIAL PROMETRIC CBT TOP HEADER */}
+      <header className="bg-[#FFFFFF] border-b-2 border-[#94A3B8] px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#2F5E1E] text-white text-xs font-black shrink-0">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs bg-[#2F5E1E] text-white text-xs font-black shrink-0">
             <Radio className="w-3.5 h-3.5" />
-            <span>LIVE CBT</span>
+            <span>{isAdminPreview ? 'PREVIEW CBT' : 'LIVE CBT'}</span>
           </span>
           <div className="min-w-0">
             <h1 className="text-xs sm:text-sm font-black text-slate-950 truncate">{session.title}</h1>
@@ -617,7 +678,7 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
           </div>
         </div>
 
-        {/* 4-Section Prometric Chevron Tabs (Desktop) */}
+        {/* 4-Section Prometric Tabs (Desktop) */}
         <div className="hidden xl:flex items-center gap-1">
           {sections.map((sec, idx) => {
             const isCurrent = step?.section === sec.key;
@@ -629,7 +690,7 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
                 onClick={() => {
                   if (firstIdxInSec !== -1) setCurrentStepIdx(firstIdxInSec);
                 }}
-                className={`px-4 py-1.5 text-xs font-extrabold cursor-pointer transition-colors ${
+                className={`px-3.5 py-1.5 text-xs font-extrabold cursor-pointer transition-colors ${
                   isCurrent
                     ? 'cbt-tab-green'
                     : 'bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-md'
@@ -641,31 +702,33 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
           })}
         </div>
 
-        {/* Live Synced Countdown Clock + Submit */}
+        {/* Live Synced Countdown Clock + Finish Button */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <div
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 font-mono text-sm font-black tabular-nums ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded border-2 font-mono text-sm font-black tabular-nums ${
               isLowTime
                 ? 'bg-red-50 border-red-600 text-red-700'
-                : 'bg-slate-100 border-slate-400 text-slate-950'
+                : 'bg-[#F8FAFC] border-[#475569] text-slate-950'
             }`}
           >
             <Clock className="w-4 h-4" />
             <span>{formatTimer(timeLeft)}</span>
           </div>
 
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={() => setShowSubmitConfirm(true)}
-            className="px-3.5 py-1.5 rounded-lg bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs sm:text-sm font-black cursor-pointer transition-colors disabled:opacity-60"
-          >
-            {submitting ? 'Submitting...' : 'Finish Exam'}
-          </button>
+          {!isAdminPreview && (
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => setShowSubmitConfirm(true)}
+              className="px-3.5 py-1.5 rounded bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs sm:text-sm font-black cursor-pointer transition-colors disabled:opacity-60"
+            >
+              {submitting ? 'Submitting...' : 'Finish Exam'}
+            </button>
+          )}
         </div>
       </header>
 
-      {/* 2. PERSISTENT LATE-ENTRY WARNING BANNER (When candidate joined mid-exam!) */}
+      {/* 2. PERSISTENT LATE-ENTRY WARNING BANNER */}
       {session.is_late_entry && (
         <div className="bg-[#FEF3C7] border-b-2 border-[#D97706] px-4 py-2 text-xs sm:text-sm font-bold text-[#78350F] flex flex-wrap items-center justify-center gap-2 text-center">
           <AlertTriangle className="w-4 h-4 text-[#B45309] shrink-0" />
@@ -700,64 +763,45 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
         })}
       </div>
 
-      {/* 4. MAIN CBT WORKSPACE (Left Question Grid + Right Question Stage) */}
-      <div className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left: Question Navigator Panel */}
-        <aside className="lg:col-span-3 bg-white border border-slate-300 rounded-xl p-4 space-y-3 order-2 lg:order-1">
-          <div className="flex items-center justify-between text-xs font-black text-slate-800 border-b border-slate-200 pb-2">
-            <span>Question Palette</span>
-            <span className="font-mono text-[#2F5E1E] tabular-nums">
-              {answeredCount}/{totalSteps}
-            </span>
+      {/* 4. AUTHENTIC PROMETRIC SPLIT WORKSPACE (Left Green Chevron Sidebar + Right White Canvas) */}
+      <div className="flex-1 flex flex-col lg:flex-row min-h-0 w-full max-w-[1600px] mx-auto bg-white border-x border-slate-300">
+        {/* LEFT PROMETRIC SIDEBAR: Green Chevron Tabs for Active Section */}
+        <aside className="lg:w-28 xl:w-32 bg-[#F1F5F9] border-b lg:border-b-0 lg:border-r-2 border-slate-300 p-2 sm:p-3 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-y-auto shrink-0 custom-scrollbar">
+          <div className="hidden lg:block text-[10px] font-black text-slate-600 uppercase tracking-wide pb-1.5 border-b border-slate-300 text-center">
+            {step?.section_label?.split(' ')[0] || 'Section'}
           </div>
+          {activeSectionSteps.map((st, secIdx) => {
+            const globalIdx = steps.indexOf(st);
+            const qId = st.questions?.[0]?.id;
+            const isAnswered = answers[qId] !== undefined && answers[qId] !== null;
+            const isFlagged = Boolean(flagged[qId]);
+            const isActive = globalIdx === currentStepIdx;
 
-          <div className="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-1.5">
-            {steps.map((st, idx) => {
-              const qId = st.questions?.[0]?.id;
-              const isAnswered = answers[qId] !== undefined && answers[qId] !== null;
-              const isFlagged = Boolean(flagged[qId]);
-              const isCurrent = idx === currentStepIdx;
-              return (
-                <button
-                  key={st.step_num}
-                  type="button"
-                  onClick={() => setCurrentStepIdx(idx)}
-                  className={`h-8 rounded-md text-xs font-mono font-black border cursor-pointer transition-colors relative ${
-                    isCurrent
-                      ? 'bg-[#2F5E1E] text-white border-[#2F5E1E]'
-                      : isAnswered
-                      ? 'bg-[#DCFCE7] text-[#14532D] border-[#86EFAC]'
-                      : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'
-                  }`}
-                >
-                  {idx + 1}
-                  {isFlagged && (
-                    <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border border-white" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="pt-2 border-t border-slate-200 flex flex-wrap gap-3 text-[11px] font-semibold text-slate-600">
-            <span className="inline-flex items-center gap-1">
-              <span className="w-3 h-3 rounded bg-[#2F5E1E]" /> Current
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="w-3 h-3 rounded bg-[#DCFCE7] border border-[#86EFAC]" /> Answered
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Flagged
-            </span>
-          </div>
+            return (
+              <button
+                key={st.step_num}
+                type="button"
+                onClick={() => setCurrentStepIdx(globalIdx)}
+                className={`min-w-[44px] lg:w-full h-8 text-xs font-black flex items-center justify-between px-2 transition-opacity shadow-2xs relative cursor-pointer shrink-0 ${
+                  isActive ? 'cbt-chevron-tab' : 'cbt-tab-green opacity-90 hover:opacity-100'
+                }`}
+              >
+                <span className="tabular-nums">{secIdx + 1}</span>
+                <span className="flex items-center gap-0.5 pr-1">
+                  {isFlagged && <Flag className="w-2.5 h-2.5 text-amber-300" />}
+                  {isAnswered && <span className="text-[10px] font-extrabold text-amber-200">✓</span>}
+                </span>
+              </button>
+            );
+          })}
         </aside>
 
-        {/* Right: Prometric Question Canvas */}
-        <main className="lg:col-span-9 bg-white border-2 border-slate-300 rounded-xl overflow-hidden order-1 lg:order-2 flex flex-col">
-          {/* Section Header Bar */}
-          <div className="bg-[#2F5E1E] text-white px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-            <span className="text-xs sm:text-sm font-black">
-              {step?.section_label || 'Live CBT Section'} — Question {currentStepIdx + 1}
+        {/* RIGHT PROMETRIC WHITE CANVAS */}
+        <main className="flex-1 min-h-0 bg-white flex flex-col justify-between">
+          {/* Section Bar + Flag */}
+          <div className="bg-[#F8FAFC] border-b border-slate-300 px-4 sm:px-6 py-2 flex items-center justify-between gap-2">
+            <span className="text-xs sm:text-sm font-extrabold text-slate-800">
+              {step?.section_label || 'Live CBT Section'} — Question {currentStepIdx + 1} / {totalSteps}
             </span>
             {question && (
               <button
@@ -765,10 +809,10 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
                 onClick={() =>
                   setFlagged((prev) => ({ ...prev, [question.id]: !prev[question.id] }))
                 }
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border text-xs font-extrabold cursor-pointer transition-colors ${
                   flagged[question.id]
-                    ? 'bg-amber-400 text-slate-950'
-                    : 'bg-white/15 hover:bg-white/25 text-white'
+                    ? 'bg-amber-400 border-amber-600 text-slate-950'
+                    : 'bg-white border-slate-400 hover:bg-slate-100 text-slate-800'
                 }`}
               >
                 <Flag className="w-3.5 h-3.5" />
@@ -779,128 +823,158 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
 
           {/* Question Body */}
           {question ? (
-            <div className="p-4 sm:p-7 space-y-5 flex-1">
-              {/* Shared Passage / Reading Group Box */}
-              {step.group && (
-                <div className="rounded-lg bg-slate-50 border border-slate-300 p-4 space-y-3">
-                  {step.group.instruction && (
-                    <p className="text-sm sm:text-base font-medium leading-relaxed whitespace-pre-line text-slate-900">
-                      {step.group.instruction}
-                    </p>
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+              <div className="max-w-4xl mx-auto space-y-4">
+                {/* OFFICIAL LIGHT-BLUE PROMPT BOX CONTAINER (#EBF6FF) */}
+                <div className="bg-[#EBF6FF] border border-[#C5E1F5] p-4 sm:p-6 rounded-xs space-y-3 shadow-2xs">
+                  {step.group?.instruction && (
+                    <div
+                      className="text-sm sm:text-base text-slate-900 font-medium leading-relaxed whitespace-pre-line"
+                      dangerouslySetInnerHTML={{ __html: renderUnderline(step.group.instruction) }}
+                    />
                   )}
-                  {step.group.image && (
-                    <div className="max-w-lg">
-                      <ZoomableImage src={step.group.image} alt="Passage reference" />
-                    </div>
+                  {question.instruction && (
+                    <div
+                      className="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"
+                      dangerouslySetInnerHTML={{ __html: renderUnderline(question.instruction) }}
+                    />
                   )}
-                  {step.group.audio && (
-                    <audio controls src={step.group.audio} className="w-full max-w-md" />
-                  )}
+                  <div className="text-lg sm:text-2xl font-bold text-slate-950 leading-relaxed tracking-wide">
+                    {question.underline && question.prompt?.includes(question.underline) ? (
+                      question.prompt.split(question.underline).map((part, i, arr) => (
+                        <React.Fragment key={i}>
+                          {part}
+                          {i < arr.length - 1 && (
+                            <u className="font-black text-[#DB1A1A]">{question.underline}</u>
+                          )}
+                        </React.Fragment>
+                      ))
+                    ) : (
+                      <span dangerouslySetInnerHTML={{ __html: formatPrompt(question.prompt || '') }} />
+                    )}
+                  </div>
                 </div>
-              )}
 
-              {/* Question Instruction */}
-              {question.instruction && (
-                <p className="text-xs sm:text-sm font-bold text-slate-600">{question.instruction}</p>
-              )}
-
-              {/* Question Audio / Image */}
-              {question.audio && (
-                <div className="rounded-lg bg-slate-50 border border-slate-300 p-3 max-w-md">
-                  <audio controls src={question.audio} className="w-full" />
+                {/* OFFICIAL "YOUR LANGUAGE" TRANSLATION HELPER BUTTON */}
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowLanguageModal(true)}
+                    className="inline-flex items-center justify-between gap-3 text-xs font-semibold bg-[#F5F5F5] hover:bg-[#EAEAEA] border border-[#A0A0A0] text-slate-900 px-3 py-1.5 rounded-xs shadow-2xs cursor-pointer"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <Globe className="w-3.5 h-3.5 text-slate-600" />
+                      <span>Your Language</span>
+                    </span>
+                    <ExternalLink className="w-3 h-3 text-slate-500" />
+                  </button>
                 </div>
-              )}
-              {question.image && (
-                <div className="max-w-lg">
-                  <ZoomableImage src={question.image} alt="Question visual" />
-                </div>
-              )}
 
-              {/* Main Prompt */}
-              <div className="text-lg sm:text-xl font-bold leading-relaxed text-black">
-                {question.underline && question.prompt?.includes(question.underline)
-                  ? question.prompt.split(question.underline).map((part, i, arr) => (
-                      <React.Fragment key={i}>
-                        {part}
-                        {i < arr.length - 1 && (
-                          <u className="font-black text-[#DB1A1A]">{question.underline}</u>
-                        )}
-                      </React.Fragment>
-                    ))
-                  : renderUnderline(question.prompt)}
-              </div>
+                {/* Shared Passage or Question Image */}
+                {(step.group?.image || question.image) && (
+                  <div className="my-2 flex justify-start">
+                    <ZoomableImage
+                      src={step.group?.image || question.image}
+                      alt="Question visual"
+                      className="max-h-64 sm:max-h-80 w-auto object-contain rounded border border-slate-300 shadow-xs"
+                    />
+                  </div>
+                )}
 
-              {/* Prometric Choice Boxes (.cbt-choice-box) */}
-              <div className="space-y-2.5 pt-2">
-                {(question.options || []).map((opt, idx) => {
-                  const isSelected = String(answers[question.id]) === String(opt.id);
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() =>
-                        setAnswers((prev) => ({
-                          ...prev,
-                          [question.id]: opt.id,
-                        }))
-                      }
-                      className={`cbt-choice-box rounded flex items-center gap-3 ${
-                        isSelected ? 'selected' : ''
-                      }`}
-                    >
-                      <span
-                        className={`w-7 h-7 rounded border border-black flex items-center justify-center text-xs font-black shrink-0 ${
-                          isSelected ? 'bg-[#D97706] text-white border-[#D97706]' : 'bg-slate-100 text-black'
+                {/* Official Dark Audio Player Box */}
+                {(step.group?.audio || question.audio) && (
+                  <div className="my-2 p-3 bg-slate-900 text-white rounded-xl max-w-md shadow-xs">
+                    <audio
+                      controls
+                      controlsList="nodownload noplaybackrate"
+                      onContextMenu={(e) => e.preventDefault()}
+                      src={step.group?.audio || question.audio}
+                      className="w-full h-9"
+                    />
+                  </div>
+                )}
+
+                {/* Official Prometric Choice Boxes (.cbt-choice-box) */}
+                <div className="space-y-2.5 pt-2">
+                  {(question.options || []).map((opt, idx) => {
+                    const isSelected = String(answers[question.id]) === String(opt.id);
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() =>
+                          setAnswers((prev) => ({
+                            ...prev,
+                            [question.id]: opt.id,
+                          }))
+                        }
+                        className={`cbt-choice-box rounded-xs flex items-center gap-3 ${
+                          isSelected ? 'selected' : ''
                         }`}
                       >
-                        {idx + 1}
-                      </span>
-                      <span className="flex-1 text-left">
-                        {opt.label}
-                        {opt.image && (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img src={opt.image} alt={`Option ${idx + 1}`} className="mt-2 max-h-28 object-contain" />
-                        )}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span
+                          className={`w-7 h-7 rounded-xs border border-black flex items-center justify-center text-xs font-black shrink-0 ${
+                            isSelected
+                              ? 'bg-[#D97706] text-white border-[#D97706]'
+                              : 'bg-slate-100 text-black'
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span className="flex-1 text-left">
+                          {opt.label}
+                          {opt.image && (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img src={opt.image} alt={`Option ${idx + 1}`} className="mt-2 max-h-28 object-contain" />
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           ) : (
             <div className="p-8 text-center text-sm text-slate-600">No question available.</div>
           )}
 
-          {/* Bottom CBT Controls */}
-          <div className="bg-slate-100 border-t-2 border-slate-300 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+          {/* Bottom Official Prometric Controls */}
+          <div className="bg-[#F1F5F9] border-t-2 border-slate-300 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
             <button
               type="button"
               disabled={currentStepIdx <= 0}
               onClick={() => setCurrentStepIdx((i) => Math.max(0, i - 1))}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border-2 border-slate-400 text-slate-900 text-xs sm:text-sm font-black disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-white border-2 border-slate-500 text-slate-900 text-xs sm:text-sm font-black disabled:opacity-40 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Previous</span>
             </button>
 
             <span className="text-xs font-bold text-slate-600 hidden sm:inline tabular-nums">
-              {currentStepIdx + 1} / {totalSteps}
+              Step {currentStepIdx + 1} / {totalSteps}
             </span>
 
             {currentStepIdx < totalSteps - 1 ? (
               <button
                 type="button"
                 onClick={() => setCurrentStepIdx((i) => Math.min(totalSteps - 1, i + 1))}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#2F5E1E] hover:bg-[#234716] text-white text-xs sm:text-sm font-black cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-[#2F5E1E] hover:bg-[#234716] text-white text-xs sm:text-sm font-black cursor-pointer transition-colors"
               >
                 <span>Next</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
+            ) : isAdminPreview ? (
+              <Link
+                href="/live-exam"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-slate-900 text-white text-xs sm:text-sm font-black"
+              >
+                <span>End Preview</span>
+              </Link>
             ) : (
               <button
                 type="button"
                 onClick={() => setShowSubmitConfirm(true)}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs sm:text-sm font-black cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-[#DB1A1A] hover:bg-[#B81515] text-white text-xs sm:text-sm font-black cursor-pointer transition-colors"
               >
                 <span>Submit Live Exam</span>
                 <ArrowRight className="w-4 h-4" />
@@ -909,6 +983,54 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
           </div>
         </main>
       </div>
+
+      {/* YOUR LANGUAGE TRANSLATION MODAL */}
+      {showLanguageModal && question && (
+        <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+          <div className="max-w-lg w-full rounded-xl bg-white border-2 border-slate-400 overflow-hidden shadow-xl">
+            <div className="bg-[#2F5E1E] text-white px-4 py-3 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-sm font-black">
+                <Globe className="w-4 h-4" />
+                <span>Your Language — Instruction Helper</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowLanguageModal(false)}
+                className="p-1 rounded hover:bg-white/20 cursor-pointer"
+                aria-label="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 space-y-4">
+              <div className="flex flex-wrap gap-1.5">
+                {TRANSLATION_LANGUAGES.map((l) => (
+                  <button
+                    key={l.key}
+                    type="button"
+                    onClick={() => setSelectedLangKey(l.key)}
+                    className={`px-2.5 py-1 rounded text-xs font-bold border cursor-pointer ${
+                      selectedLangKey === l.key
+                        ? 'bg-[#2F5E1E] text-white border-[#2F5E1E]'
+                        : 'bg-slate-50 text-slate-800 border-slate-300 hover:bg-slate-100'
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+              <div className="rounded-lg bg-[#EBF6FF] border border-[#C5E1F5] p-4 text-sm text-slate-900 leading-relaxed min-h-[72px]">
+                {(() => {
+                  const activeLang =
+                    TRANSLATION_LANGUAGES.find((l) => l.key === selectedLangKey) || TRANSLATION_LANGUAGES[1];
+                  const txt = getTranslationText(question, activeLang);
+                  return txt || 'No translated instruction hint available for this question in the selected language.';
+                })()}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* LATE ENTRY MODAL (Explicit Pop-up when Candidate Enters Mid-Exam) */}
       {showLateModal && session.is_late_entry && (
@@ -982,5 +1104,19 @@ export default function LiveExamCbtRoomPage({ params: paramsPromise }) {
         </div>
       )}
     </div>
+  );
+}
+
+export default function LiveExamCbtRoomPage({ params }) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F2F2F2] flex items-center justify-center p-6">
+          <div className="w-10 h-10 border-4 border-[#2F5E1E] border-t-transparent rounded-full animate-spin" />
+        </div>
+      }
+    >
+      <LiveExamCbtRoomInner params={params} />
+    </Suspense>
   );
 }

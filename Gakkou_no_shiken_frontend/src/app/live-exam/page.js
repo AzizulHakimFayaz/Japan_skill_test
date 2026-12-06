@@ -38,7 +38,7 @@ function formatLateMinutes(seconds) {
 
 export default function LiveExamArenaPage() {
   const router = useRouter();
-  const { isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   const [sessions, setSessions] = useState([]);
   const [recentEnded, setRecentEnded] = useState([]);
@@ -483,6 +483,17 @@ export default function LiveExamArenaPage() {
                         </span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
+                    )}
+
+                    {/* Staff / Admin One-Click Draft CBT Preview */}
+                    {user?.is_staff && !isLive && (
+                      <Link
+                        href={`/live-exam/${sess.id}?preview=1`}
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-[#2F5E1E] text-[#2F5E1E] dark:text-emerald-400 dark:border-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-extrabold transition-colors"
+                      >
+                        <span>Admin: Preview Live CBT Interface Now</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     )}
                   </div>
                 </article>

@@ -1644,12 +1644,25 @@ class LiveExamSessionAdmin(admin.ModelAdmin):
         'results_announced',
         'registered_total',
         'completed_total',
+        'preview_cbt_link',
     )
     list_filter = ('exam_type', 'exam_date', 'results_announced')
     search_fields = ('title',)
     ordering = ('-exam_date', 'starts_at')
-    readonly_fields = ('draft_questions_preview', 'created_at')
+    readonly_fields = ('preview_cbt_link', 'draft_questions_preview', 'created_at')
     actions = ['regenerate_random_questions']
+
+    def preview_cbt_link(self, obj):
+        if not obj or not obj.id:
+            return '-'
+        from accounts.emails import get_frontend_base_url
+        base = get_frontend_base_url()
+        url = f"{base}/live-exam/{obj.id}?preview=1"
+        return format_html(
+            '<a href="{}" target="_blank" style="display:inline-block;background:#2F5E1E;color:#fff;padding:4px 10px;border-radius:6px;font-weight:700;font-size:11px;text-decoration:none;">Preview Live CBT UI</a>',
+            url,
+        )
+    preview_cbt_link.short_description = 'CBT Interface Preview'
 
     def live_status_badge(self, obj):
         from django.utils import timezone as dj_tz

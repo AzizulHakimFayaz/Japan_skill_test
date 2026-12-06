@@ -887,8 +887,9 @@ export async function registerLiveExam(sessionId) {
   });
 }
 
-export async function startLiveExam(sessionId) {
-  return apiRequest(`/api/live-exams/${sessionId}/start/`, {
+export async function startLiveExam(sessionId, preview = false) {
+  const qs = preview ? '?preview=1' : '';
+  return apiRequest(`/api/live-exams/${sessionId}/start/${qs}`, {
     method: 'POST',
     body: JSON.stringify({}),
   });
