@@ -29,19 +29,20 @@ class DailyLiveExamFlowTests(TestCase):
             first_name="Aoi",
         )
 
-        # Seed a global published JFT-Basic test with questions across all 4 sections
+        # Seed a global published JFT-Basic test with 20 questions per section (enough to verify 0% anti-repeat!)
         self.jft_test = Test.objects.create(
             title="Seed JFT Mock",
             category=Test.Category.BASIC,
             is_published=True,
         )
         for sec in ["script_vocab", "conversation", "listening", "reading"]:
-            for i in range(4):
+            for i in range(20):
                 q = Question.objects.create(
                     test=self.jft_test,
                     section=sec,
-                    type=Question.QuestionType.TEXT,
+                    type=Question.QuestionType.AUDIO if sec == "listening" else Question.QuestionType.TEXT,
                     prompt=f"JFT {sec} Q{i + 1}",
+                    audio=f"questions/audio/sample_{i + 1}.mp3" if sec == "listening" else "",
                     order_index=i + 1,
                 )
                 AnswerOption.objects.create(question=q, label="Correct Option", is_correct=True, order_index=1)
@@ -138,6 +139,13 @@ class DailyLiveExamFlowTests(TestCase):
             self.assertGreater(len(payload["steps"]), 0)
             self.assertEqual(len(payload["sections"]), 4)
 
+            # Verify Listening questions actually have non-null audio_url via QuestionQuizSerializer!
+            if sess.exam_type == "jft":
+                listening_steps = [s for s in payload["steps"] if s["section"] == "listening"]
+                self.assertEqual(len(listening_steps), 10)
+                for ls in listening_steps:
+                    self.assertTrue(ls["questions"][0]["audio_url"], "Listening audio_url must not be null!")
+
             # Build answers (pick correct option for first question)
             first_q = payload["steps"][0]["questions"][0]
             ans = {str(first_q["id"]): first_q["options"][0]["id"] if sess.exam_type == "jft" else 2}
@@ -183,3 +191,16 @@ class DailyLiveExamFlowTests(TestCase):
         board_types = [b["board_type"] for b in bc_res.json()["broadcasts"]]
         self.assertIn("live_winners", board_types)
         self.assertIn("next_exam_open", board_types)
+
+        # 6. Anti-Repeat Verification: Tomorrow's auto-generated JFT Live Exam has ZERO overlap with Today's!
+        next_id = res_json["next_session"]["id"]
+        next_sess = LiveExamSession.objects.get(id=next_id)
+        today_ids = {qid for qlist in jft_sess.question_payload["sections"].values() for qid in qlist}
+        tomorrow_ids = {qid for qlist in next_sess.question_payload["sections"].values() for qid in qlist}
+        self.assertEqual(len(today_ids), 40)
+        self.assertEqual(len(tomorrow_ids), 40)
+        self.assertEqual(
+            today_ids & tomorrow_ids,
+            set(),
+            "Tomorrow's randomized Live Exam must NOT repeat exact questions from today!",
+        )

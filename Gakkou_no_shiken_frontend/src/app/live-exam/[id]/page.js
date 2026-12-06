@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { startLiveExam, submitLiveExam, getLiveExamResults } from '@/lib/api';
 import { useAuth } from '@/components/AuthContext';
-import JftCbtInterface from '@/components/JftCbtInterface';
+import OfficialCbtQuizEngine from '@/components/OfficialCbtQuizEngine';
 
 const REVIEW_LANGUAGES = [
   { code: 'en', label: 'English' },
@@ -556,21 +556,43 @@ function LiveExamCbtRoomInner({ params: paramsPromise }) {
   }
 
   // =========================================================================
-  // SINGLE FIXED OFFICIAL JFT CBT INTERFACE (Same UI as Mock Tests!)
+  // EXACT SAME SINGLE JFT CBT ENGINE AS /test/[id] (Zero Duplicate UI!)
   // =========================================================================
   const session = examData?.session || {};
   const isAdminPreview = Boolean(examData?.is_admin_preview);
+  const steps = examData?.steps || [];
+  const totalQ = steps.reduce((acc, s) => acc + (s.questions?.length || 0), 0);
+
+  const customLabels = {};
+  const customShorts = {};
+  (examData?.sections || []).forEach((s) => {
+    customLabels[s.key] = s.name;
+    customShorts[s.key] = s.short;
+  });
+
+  const externalQuizData = {
+    test: {
+      id: session.id,
+      title: session.title || 'Daily Live Exam',
+      category: 'basic',
+      is_published: !isAdminPreview,
+      is_actual_exam_demo: false,
+      time_limit_seconds: session.remaining_seconds ?? 3600,
+    },
+    steps,
+    total_steps: steps.length,
+    total_questions: totalQ,
+  };
 
   return (
     <>
-      <JftCbtInterface
-        title={session.title || 'Daily Live Exam'}
-        user={user}
-        steps={examData?.steps || []}
-        sections={examData?.sections || null}
+      <OfficialCbtQuizEngine
+        externalQuizData={externalQuizData}
         initialTimeSeconds={session.remaining_seconds ?? 3600}
         initialAnswers={examData?.saved_answers || {}}
-        isPreview={isAdminPreview}
+        customSectionLabels={Object.keys(customLabels).length > 0 ? customLabels : null}
+        customSectionShortLabels={Object.keys(customShorts).length > 0 ? customShorts : null}
+        isAdminPreview={isAdminPreview}
         exitPreviewHref="/live-exam"
         lateEntryBanner={
           session.is_late_entry && !isAdminPreview
@@ -581,8 +603,7 @@ function LiveExamCbtRoomInner({ params: paramsPromise }) {
               }
             : null
         }
-        isSubmitting={submitting}
-        onSubmitAnswers={handleCbtSubmit}
+        onCustomSubmit={handleCbtSubmit}
       />
 
       {/* EXPLICIT LATE ENTRY NOTICE MODAL (Dismissible overlay over the fixed JFT CBT UI) */}

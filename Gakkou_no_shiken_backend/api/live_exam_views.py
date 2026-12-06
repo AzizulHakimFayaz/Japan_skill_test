@@ -48,7 +48,11 @@ from tests.models import (
     Question,
     Test,
 )
-from .serializers import get_absolute_media_url
+from .serializers import (
+    QuestionGroupSerializer,
+    QuestionQuizSerializer,
+    get_absolute_media_url,
+)
 
 JFT_SECTION_DEFS = [
     {"key": "script_vocab", "name": "Script and Vocabulary", "short": "Scri..."},
@@ -124,17 +128,72 @@ def _pick_jlpt_level_for_date(schedule: LiveExamSchedule, exam_date: datetime.da
     return schedule.jlpt_level or "N4"
 
 
+def _get_recent_used_question_ids(exam_type: str, before_date: datetime.date, lookback_sessions: int = 7):
+    """
+    Returns (prev_day_ids, recent_week_ids) from previous LiveExamSessions of the same exam_type
+    so today's automated random draw never repeats exact questions from the previous exam.
+    """
+    past_sessions = list(
+        LiveExamSession.objects.filter(exam_type=exam_type, exam_date__lt=before_date)
+        .order_by("-exam_date")[:lookback_sessions]
+    )
+    prev_day_ids = set()
+    recent_week_ids = set()
+    for idx, ps in enumerate(past_sessions):
+        sec_map = (ps.question_payload or {}).get("sections", {})
+        ids = {qid for qlist in sec_map.values() for qid in qlist}
+        recent_week_ids.update(ids)
+        if idx == 0:
+            prev_day_ids.update(ids)
+    return prev_day_ids, recent_week_ids
+
+
+def _draw_anti_repeat(pool_ids: list, count: int, rng: random.Random, prev_day_ids: set, recent_week_ids: set, already_chosen: set) -> list:
+    """
+    Draws `count` randomized IDs strictly avoiding `prev_day_ids` (exact previous exam)
+    and preferring questions unused in the last 7 live exams (`recent_week_ids`).
+    """
+    # Tier 1: Completely fresh (not in last 7 sessions, not already chosen)
+    tier1 = [qid for qid in pool_ids if qid not in recent_week_ids and qid not in already_chosen]
+    rng.shuffle(tier1)
+    chosen = tier1[:count]
+
+    # Tier 2: Not in immediately previous exam (strictly prevents yesterday's exact question repeating!)
+    if len(chosen) < count:
+        chosen_set = set(chosen)
+        tier2 = [
+            qid for qid in pool_ids
+            if qid not in prev_day_ids and qid not in already_chosen and qid not in chosen_set
+        ]
+        rng.shuffle(tier2)
+        chosen.extend(tier2[: count - len(chosen)])
+
+    # Tier 3: Safety fallback only when the total DB pool itself is smaller than count
+    if len(chosen) < count:
+        chosen_set = set(chosen)
+        tier3 = [qid for qid in pool_ids if qid not in already_chosen and qid not in chosen_set]
+        rng.shuffle(tier3)
+        chosen.extend(tier3[: count - len(chosen)])
+
+    return chosen
+
+
 def _build_random_question_payload(
     schedule: LiveExamSchedule,
     exam_date: datetime.date,
     jlpt_level: str,
     salt: str = "",
 ) -> dict:
-    """Draws fresh randomized question IDs from all 4 sections and freezes them for the day's live session."""
+    """
+    Draws fresh randomized question IDs from all 4 sections with strict anti-repeat
+    against previous Live Exam sessions, and freezes them for the day's live session.
+    """
     per_sec = max(1, int(schedule.questions_per_section or 10))
     seed_str = f"gns-live-{schedule.exam_type}-{exam_date.isoformat()}-{jlpt_level}-{salt}"
     rng = random.Random(seed_str)
+    prev_day_ids, recent_week_ids = _get_recent_used_question_ids(schedule.exam_type, exam_date)
     sections_payload = {}
+    used_ids = set()
 
     if schedule.exam_type == LiveExamSchedule.ExamType.JFT:
         for sec in JFT_SECTION_DEFS:
@@ -147,18 +206,17 @@ def _build_random_question_payload(
                 ).values_list("id", flat=True)
             )
             if not pool_ids:
-                # Fallback to any published JFT question if a section pool is small
                 pool_ids = list(
                     Question.objects.filter(
                         test__category=Test.Category.BASIC,
                         test__is_published=True,
                     ).values_list("id", flat=True)
                 )
-            rng.shuffle(pool_ids)
-            sections_payload[sec["key"]] = pool_ids[:per_sec]
+            chosen = _draw_anti_repeat(pool_ids, per_sec, rng, prev_day_ids, recent_week_ids, used_ids)
+            used_ids.update(chosen)
+            sections_payload[sec["key"]] = chosen
     else:
         # JLPT 4-section draw: Vocabulary, Kanji, Grammar, Reading
-        used_ids = set()
         fallback_pool = list(
             JLPTQuestion.objects.filter(
                 jlpt_set__level=jlpt_level,
@@ -181,16 +239,19 @@ def _build_random_question_payload(
                     jlpt_set__is_published=True,
                     jlpt_set__is_ready=True,
                     jlpt_set__category__icontains=sec["category_match"],
-                )
-                .exclude(id__in=used_ids)
-                .values_list("id", flat=True)
+                ).values_list("id", flat=True)
             )
-            rng.shuffle(cat_ids)
-            chosen = cat_ids[:per_sec]
+            chosen = _draw_anti_repeat(cat_ids, per_sec, rng, prev_day_ids, recent_week_ids, used_ids)
             if len(chosen) < per_sec:
-                extras = [qid for qid in fallback_pool if qid not in used_ids and qid not in chosen]
-                rng.shuffle(extras)
-                chosen.extend(extras[: per_sec - len(chosen)])
+                extra = _draw_anti_repeat(
+                    fallback_pool,
+                    per_sec - len(chosen),
+                    rng,
+                    prev_day_ids,
+                    recent_week_ids,
+                    used_ids | set(chosen),
+                )
+                chosen.extend(extra)
             used_ids.update(chosen)
             sections_payload[sec["key"]] = chosen
 
@@ -690,10 +751,13 @@ def _serialize_session_card(session: LiveExamSession, user, now_utc):
 
 
 def _build_cbt_steps_for_session(session: LiveExamSession, request):
-    """Builds the exact 4-section JFT Mock Test CBT `steps` payload for either JFT-Basic or JLPT."""
+    """
+    Builds the EXACT same `steps` payload shape as `QuizDataAPIView` using
+    `QuestionQuizSerializer` and `QuestionGroupSerializer` so audio_url, image_url,
+    resolved_instruction, translations, and grouped passages work 100% identically!
+    """
     sections_map = (session.question_payload or {}).get("sections", {})
     steps = []
-    global_idx = 0
 
     if session.exam_type == LiveExamSchedule.ExamType.JFT:
         all_ids = [qid for sec in JFT_SECTION_DEFS for qid in sections_map.get(sec["key"], [])]
@@ -703,49 +767,28 @@ def _build_cbt_steps_for_session(session: LiveExamSession, request):
             .select_related("group")
             .prefetch_related("options")
         }
+        ctx = {"request": request}
         for sec in JFT_SECTION_DEFS:
             for qid in sections_map.get(sec["key"], []):
                 q = q_lookup.get(qid)
                 if not q:
                     continue
-                global_idx += 1
-                group_data = None
-                if q.group:
-                    group_data = {
-                        "id": q.group.id,
-                        "title": q.group.title,
-                        "instruction": q.group.instruction,
-                        "image": get_absolute_media_url(request, q.group.image),
-                        "audio": get_absolute_media_url(request, q.group.audio),
-                    }
-                opts = [
-                    {
-                        "id": opt.id,
-                        "label": opt.label,
-                        "image": get_absolute_media_url(request, opt.image),
-                        "order_index": opt.order_index,
-                    }
-                    for opt in q.options.all().order_by("order_index", "id")
-                ]
+                q_data = QuestionQuizSerializer(q, context=ctx).data
+                # Ensure section matches the live exam section bucket
+                q_data["section"] = sec["key"]
+                group_data = (
+                    QuestionGroupSerializer(q.group, context=ctx).data
+                    if q.group
+                    else None
+                )
                 steps.append(
                     {
-                        "step_num": global_idx,
+                        "step_number": len(steps) + 1,
+                        "step_num": len(steps) + 1,
                         "section": sec["key"],
                         "section_label": sec["name"],
                         "group": group_data,
-                        "questions": [
-                            {
-                                "id": q.id,
-                                "type": q.type,
-                                "instruction": q.instruction,
-                                "prompt": q.prompt,
-                                "underline": getattr(q, "underline", "") or "",
-                                "image": get_absolute_media_url(request, q.image),
-                                "audio": get_absolute_media_url(request, q.audio),
-                                "translations": q.translations or {},
-                                "options": opts,
-                            }
-                        ],
+                        "questions": [q_data],
                     }
                 )
     else:
@@ -759,28 +802,32 @@ def _build_cbt_steps_for_session(session: LiveExamSession, request):
                 q = q_lookup.get(qid)
                 if not q:
                     continue
-                global_idx += 1
                 group_data = None
                 if q.passage:
                     group_data = {
                         "id": q.passage.id,
                         "title": f"Reading Passage ({session.jlpt_level})",
                         "instruction": q.passage.body_ja,
-                        "image": None,
-                        "audio": None,
+                        "image_url": None,
+                        "audio_url": None,
+                        "order_index": q.passage.order_index,
                     }
                 opts = [
                     {
                         "id": idx + 1,
                         "label": opt_text,
-                        "image": None,
+                        "image_url": None,
                         "order_index": idx + 1,
                     }
                     for idx, opt_text in enumerate(q.options or [])
                 ]
+                prompt_text = q.question or ""
+                if q.underline and q.underline in prompt_text and "<u>" not in prompt_text:
+                    prompt_text = prompt_text.replace(q.underline, f"<u>{q.underline}</u>", 1)
                 steps.append(
                     {
-                        "step_num": global_idx,
+                        "step_number": len(steps) + 1,
+                        "step_num": len(steps) + 1,
                         "section": sec["key"],
                         "section_label": sec["name"],
                         "group": group_data,
@@ -788,12 +835,15 @@ def _build_cbt_steps_for_session(session: LiveExamSession, request):
                             {
                                 "id": q.id,
                                 "type": "text",
+                                "section": sec["key"],
                                 "instruction": q.instruction or f"JLPT {session.jlpt_level} — {sec['name']}",
-                                "prompt": q.question,
-                                "underline": q.underline or "",
-                                "image": None,
-                                "audio": None,
+                                "resolved_instruction": q.instruction or f"JLPT {session.jlpt_level} — {sec['name']}",
+                                "prompt": prompt_text,
+                                "image_url": None,
+                                "audio_url": None,
                                 "translations": q.hints or {},
+                                "order_index": q.order_index,
+                                "group_id": q.passage_id,
                                 "options": opts,
                             }
                         ],
