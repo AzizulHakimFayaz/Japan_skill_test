@@ -1004,10 +1004,31 @@ class LiveExamSession(models.Model):
         db_index=True,
         help_text="Automatically marked True once post-exam top rankings and next-exam notices are broadcast site-wide.",
     )
+    partner_school = models.ForeignKey(
+        "accounts.PartnerSchool",
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="live_exam_sessions",
+        db_index=True,
+        help_text="If set, this live exam is exclusive to enrolled students of this Partner Academy.",
+    )
+    target_batch = models.CharField(
+        max_length=120,
+        blank=True,
+        default="",
+        help_text="Optional batch label for academy live exams (blank = all enrolled students).",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        unique_together = (("exam_type", "exam_date"),)
+        constraints = [
+            models.UniqueConstraint(
+                fields=("exam_type", "exam_date"),
+                condition=models.Q(partner_school__isnull=True),
+                name="unique_global_daily_live_exam",
+            )
+        ]
         ordering = ["-exam_date", "starts_at"]
         verbose_name = "Live Exam Session"
         verbose_name_plural = "Live Exam Sessions"

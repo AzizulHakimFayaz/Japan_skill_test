@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/components/AuthContext';
 import SenseiCourseStudio from '@/components/SenseiCourseStudio';
 import SenseiProfileSettingsPanel from '@/components/SenseiProfileSettingsPanel';
+import AcademyLiveExamManager from '@/components/AcademyLiveExamManager';
 import ThemeToggle from '@/components/ThemeToggle';
 import {
   getPartnerDashboard,
@@ -211,7 +212,7 @@ export default function PartnerSchoolDashboardPage() {
           if (effectiveKey) {
             setError(
               err?.message ||
-                'Invalid Sensei access key or unauthorized account. Please verify your key or sign in with your linked School Owner account.'
+              'Invalid Sensei access key or unauthorized account. Please verify your key or sign in with your linked School Owner account.'
             );
           }
         }
@@ -418,7 +419,7 @@ export default function PartnerSchoolDashboardPage() {
           action: 'view_note',
           note_id: note.id,
         });
-      } catch {}
+      } catch { }
     }
   };
 
@@ -441,14 +442,14 @@ export default function PartnerSchoolDashboardPage() {
       (type === 'whatsapp'
         ? `*${schoolName} JFT-Basic & SSW CBT Classroom*\n\n1. Click the link below & sign in with your *Full Name*:${pinLine}\n${generatedInviteUrl}\n\n2. Open your classroom to check Assigned Mock Exams, Sensei Study Notes, and Announcements!`
         : type === 'pin'
-        ? joinPin
-        : generatedInviteUrl);
+          ? joinPin
+          : generatedInviteUrl);
     try {
       await navigator.clipboard.writeText(text);
       setCopiedType(type);
       showToast('Copied to clipboard!');
       setTimeout(() => setCopiedType(''), 2200);
-    } catch {}
+    } catch { }
   };
 
   const filteredStudents = useMemo(() => {
@@ -849,6 +850,13 @@ export default function PartnerSchoolDashboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Assigned Exams Column */}
             <div className="lg:col-span-7 space-y-4">
+              {/* Exclusive Academy Live Exams for Classroom Students */}
+              <AcademyLiveExamManager
+                mode="student"
+                schoolSlug={slug}
+                schoolName={cSchool?.name || ''}
+              />
+
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -996,13 +1004,12 @@ export default function PartnerSchoolDashboardPage() {
                     {cNotices.map((n) => (
                       <div
                         key={n.id}
-                        className={`p-4 rounded-2xl border space-y-1.5 ${
-                          n.priority === 'urgent'
+                        className={`p-4 rounded-2xl border space-y-1.5 ${n.priority === 'urgent'
                             ? 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800'
                             : n.priority === 'important'
-                            ? 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800'
-                            : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'
-                        }`}
+                              ? 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800'
+                              : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'
+                          }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
@@ -1323,11 +1330,10 @@ export default function PartnerSchoolDashboardPage() {
 
       {/* LEFT SIDEBAR (Desktop Persistent Sticky + Mobile Slide-Over Drawer) */}
       <aside
-        className={`${
-          mobileMenuOpen
+        className={`${mobileMenuOpen
             ? 'fixed inset-y-0 left-0 z-50 flex w-[285px] max-w-[84vw] h-[100dvh] overflow-y-auto shadow-2xl animate-in slide-in-from-left duration-200'
             : 'hidden lg:flex'
-        } lg:w-64 lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-y-auto bg-white dark:bg-slate-900 border-r border-theme-border dark:border-slate-800 p-4 sm:p-5 flex-col justify-between shrink-0`}
+          } lg:w-64 lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-y-auto bg-white dark:bg-slate-900 border-r border-theme-border dark:border-slate-800 p-4 sm:p-5 flex-col justify-between shrink-0`}
       >
         <div className="space-y-4 lg:space-y-5">
           {/* Top Back-to-Home & Theme / Close Controls */}
@@ -1390,11 +1396,10 @@ export default function PartnerSchoolDashboardPage() {
                     setActiveNav(item.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-[color,background-color,border-color,transform] cursor-pointer whitespace-nowrap ${
-                    isActive
+                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-[color,background-color,border-color,transform] cursor-pointer whitespace-nowrap ${isActive
                       ? 'bg-japan-red text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:bg-theme-surface/60 dark:hover:bg-slate-800/60'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-theme-ink dark:text-slate-400'}`} />
@@ -1665,11 +1670,10 @@ export default function PartnerSchoolDashboardPage() {
                           <div className="space-y-1.5">
                             <div className="flex items-center justify-between">
                               <span
-                                className={`px-2 py-0.5 rounded-lg text-[10px] font-black ${
-                                  isFirst
+                                className={`px-2 py-0.5 rounded-lg text-[10px] font-black ${isFirst
                                     ? 'bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-300'
                                     : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
-                                }`}
+                                  }`}
                               >
                                 {ex.schedule_label || 'Active Routine'}
                               </span>
@@ -1701,11 +1705,10 @@ export default function PartnerSchoolDashboardPage() {
                                 `*${ex.title}* (${school.name})\nSchedule: ${ex.schedule_label || 'Today'}\nRoom Attendance PIN: *${ex.attendance_pin}*\nOpen Classroom: ${origin}/partner/${slug}?mode=classroom`
                               )
                             }
-                            className={`w-full py-2 px-3 rounded-xl text-[11px] font-black text-white cursor-pointer transition-[color,background-color,border-color,transform] ${
-                              isFirst
+                            className={`w-full py-2 px-3 rounded-xl text-[11px] font-black text-white cursor-pointer transition-[color,background-color,border-color,transform] ${isFirst
                                 ? 'bg-slate-900 hover:bg-slate-700 shadow-sm shadow-slate-500/20'
                                 : 'bg-slate-900 dark:bg-slate-700 hover:opacity-90'
-                            }`}
+                              }`}
                           >
                             Copy Exam &amp; PIN
                           </button>
@@ -1886,11 +1889,10 @@ export default function PartnerSchoolDashboardPage() {
                               <td className="py-2.5 pr-2">
                                 <div className="flex items-center gap-2.5">
                                   <span
-                                    className={`w-4 h-4 rounded-md flex items-center justify-center text-[10px] font-black ${
-                                      idx === 0
+                                    className={`w-4 h-4 rounded-md flex items-center justify-center text-[10px] font-black ${idx === 0
                                         ? 'bg-slate-900 text-white'
                                         : 'border border-slate-300 dark:border-slate-700 text-transparent'
-                                    }`}
+                                      }`}
                                   >
                                     <Check className="w-3 h-3" />
                                   </span>
@@ -1948,13 +1950,12 @@ export default function PartnerSchoolDashboardPage() {
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
                               <span
-                                className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${
-                                  n.priority === 'urgent'
+                                className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${n.priority === 'urgent'
                                     ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'
                                     : n.priority === 'important'
-                                    ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
-                                    : 'bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-300'
-                                }`}
+                                      ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+                                      : 'bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-300'
+                                  }`}
                               >
                                 {n.priority}
                               </span>
@@ -2132,11 +2133,10 @@ export default function PartnerSchoolDashboardPage() {
                       key={stKey}
                       type="button"
                       onClick={() => setStudentStatusFilter(stKey)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-extrabold capitalize cursor-pointer ${
-                        studentStatusFilter === stKey
+                      className={`px-3 py-1.5 rounded-xl text-xs font-extrabold capitalize cursor-pointer ${studentStatusFilter === stKey
                           ? 'bg-slate-900 text-white'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                      }`}
+                        }`}
                     >
                       {stKey}
                     </button>
@@ -2275,213 +2275,222 @@ export default function PartnerSchoolDashboardPage() {
         )}
 
         {/* ============================================================ */}
-        {/* TAB 3: EXAM & ROUTINE (Assign Mock Tests & Attendance PINs)  */}
+        {/* TAB 3: EXAM & ROUTINE (Live Exams + Assigned Mock Tests)     */}
         {/* ============================================================ */}
         {activeNav === 'exams' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Assign New Exam Form */}
-            <form
-              onSubmit={handleAssignExamSubmit}
-              className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4 self-start"
-            >
-              <h2 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <Plus className="w-4 h-4 text-slate-700" />
-                <span>Assign Mock Exam to Classroom</span>
-              </h2>
+          <div className="space-y-8">
+            <AcademyLiveExamManager
+              mode="sensei"
+              schoolSlug={slug}
+              schoolName={school?.name || ''}
+              accessKey={accessKey}
+              batches={batches || []}
+            />
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Select Mock Exam *
-                </label>
-                <select
-                  value={assignTestId}
-                  onChange={(e) => setAssignTestId(e.target.value)}
-                  required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-900 dark:text-white"
-                >
-                  <option value="">-- Choose JFT-Basic / SSW Exam --</option>
-                  {available_tests.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.partner_school_id ? '[School Exclusive] ' : ''}
-                      {t.title}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Target Batch
-                  </label>
-                  <input
-                    type="text"
-                    value={assignBatch}
-                    onChange={(e) => setAssignBatch(e.target.value)}
-                    placeholder="All Batches (or Batch-14)"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Schedule / Routine Label
-                  </label>
-                  <input
-                    type="text"
-                    value={assignSchedule}
-                    onChange={(e) => setAssignSchedule(e.target.value)}
-                    placeholder="e.g. Friday 10:00 AM"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Custom Title (Optional)
-                </label>
-                <input
-                  type="text"
-                  value={assignTitle}
-                  onChange={(e) => setAssignTitle(e.target.value)}
-                  placeholder="e.g. Week 4 Final JFT Assessment"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Sensei Instructions
-                </label>
-                <textarea
-                  rows="2"
-                  value={assignInstructions}
-                  onChange={(e) => setAssignInstructions(e.target.value)}
-                  placeholder="e.g. Headphones required. No dictionary allowed."
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
-                />
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800 space-y-2">
-                <label className="flex items-center gap-2 text-xs font-black text-slate-900 dark:text-slate-200 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={assignRequirePin}
-                    onChange={(e) => setAssignRequirePin(e.target.checked)}
-                    className="rounded text-slate-700"
-                  />
-                  <span>Require 4-Digit Live Exam Room Attendance PIN</span>
-                </label>
-                {assignRequirePin && (
-                  <input
-                    type="text"
-                    maxLength={6}
-                    value={assignPin}
-                    onChange={(e) => setAssignPin(e.target.value)}
-                    placeholder="Auto-generate 4-digit PIN (or type e.g. 4821)"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-bold"
-                  />
-                )}
-              </div>
-
-              <button
-                type="submit"
-                disabled={actionBusy}
-                className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-black shadow-md shadow-slate-500/20 cursor-pointer"
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              {/* Assign New Exam Form */}
+              <form
+                onSubmit={handleAssignExamSubmit}
+                className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4 self-start"
               >
-                {actionBusy ? 'Assigning...' : 'Assign Exam to Classroom'}
-              </button>
-            </form>
+                <h2 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                  <Plus className="w-4 h-4 text-slate-700" />
+                  <span>Assign Mock Exam to Classroom</span>
+                </h2>
 
-            {/* Assigned Exams List */}
-            <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
-              <h2 className="text-base font-black text-slate-900 dark:text-white">
-                Assigned Classroom Exams ({assigned_exams.length})
-              </h2>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Select Mock Exam *
+                  </label>
+                  <select
+                    value={assignTestId}
+                    onChange={(e) => setAssignTestId(e.target.value)}
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-900 dark:text-white"
+                  >
+                    <option value="">-- Choose JFT-Basic / SSW Exam --</option>
+                    {available_tests.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.partner_school_id ? '[School Exclusive] ' : ''}
+                        {t.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-              {assigned_exams.length === 0 ? (
-                <p className="text-xs text-slate-400 py-10 text-center">
-                  No mock exams assigned yet. Use the form on the left to assign a test.
-                </p>
-              ) : (
-                <div className="space-y-3">
-                  {assigned_exams.map((ex) => (
-                    <div
-                      key={ex.id}
-                      className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                    >
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                              ex.is_active
-                                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                                : 'bg-slate-200 text-slate-600'
-                            }`}
-                          >
-                            {ex.is_active ? 'ACTIVE' : 'PAUSED'}
-                          </span>
-                          <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
-                            {ex.schedule_label || 'Ongoing'}
-                          </span>
-                          <span className="text-[11px] text-slate-400">
-                            • Batch: {ex.target_batch || 'All'}
-                          </span>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Target Batch
+                    </label>
+                    <input
+                      type="text"
+                      value={assignBatch}
+                      onChange={(e) => setAssignBatch(e.target.value)}
+                      placeholder="All Batches (or Batch-14)"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Schedule / Routine Label
+                    </label>
+                    <input
+                      type="text"
+                      value={assignSchedule}
+                      onChange={(e) => setAssignSchedule(e.target.value)}
+                      placeholder="e.g. Friday 10:00 AM"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Custom Title (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={assignTitle}
+                    onChange={(e) => setAssignTitle(e.target.value)}
+                    placeholder="e.g. Week 4 Final JFT Assessment"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Sensei Instructions
+                  </label>
+                  <textarea
+                    rows="2"
+                    value={assignInstructions}
+                    onChange={(e) => setAssignInstructions(e.target.value)}
+                    placeholder="e.g. Headphones required. No dictionary allowed."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"
+                  />
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800 space-y-2">
+                  <label className="flex items-center gap-2 text-xs font-black text-slate-900 dark:text-slate-200 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={assignRequirePin}
+                      onChange={(e) => setAssignRequirePin(e.target.checked)}
+                      className="rounded text-slate-700"
+                    />
+                    <span>Require 4-Digit Live Exam Room Attendance PIN</span>
+                  </label>
+                  {assignRequirePin && (
+                    <input
+                      type="text"
+                      maxLength={6}
+                      value={assignPin}
+                      onChange={(e) => setAssignPin(e.target.value)}
+                      placeholder="Auto-generate 4-digit PIN (or type e.g. 4821)"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-bold"
+                    />
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={actionBusy}
+                  className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-black shadow-md shadow-slate-500/20 cursor-pointer"
+                >
+                  {actionBusy ? 'Assigning...' : 'Assign Exam to Classroom'}
+                </button>
+              </form>
+
+              {/* Assigned Exams List */}
+              <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+                <h2 className="text-base font-black text-slate-900 dark:text-white">
+                  Assigned Classroom Exams ({assigned_exams.length})
+                </h2>
+
+                {assigned_exams.length === 0 ? (
+                  <p className="text-xs text-slate-400 py-10 text-center">
+                    No mock exams assigned yet. Use the form on the left to assign a test.
+                  </p>
+                ) : (
+                  <div className="space-y-3">
+                    {assigned_exams.map((ex) => (
+                      <div
+                        key={ex.id}
+                        className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-black ${ex.is_active
+                                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                                  : 'bg-slate-200 text-slate-600'
+                                }`}
+                            >
+                              {ex.is_active ? 'ACTIVE' : 'PAUSED'}
+                            </span>
+                            <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
+                              {ex.schedule_label || 'Ongoing'}
+                            </span>
+                            <span className="text-[11px] text-slate-400">
+                              • Batch: {ex.target_batch || 'All'}
+                            </span>
+                          </div>
+                          <h3 className="text-sm font-black text-slate-900 dark:text-white">
+                            {ex.title}
+                          </h3>
+                          <p className="text-xs text-slate-500">
+                            Attendance Checked In: <strong>{ex.attended_count}</strong> • Completed Submissions:{' '}
+                            <strong>{ex.submitted_count}</strong>
+                          </p>
                         </div>
-                        <h3 className="text-sm font-black text-slate-900 dark:text-white">
-                          {ex.title}
-                        </h3>
-                        <p className="text-xs text-slate-500">
-                          Attendance Checked In: <strong>{ex.attended_count}</strong> • Completed Submissions:{' '}
-                          <strong>{ex.submitted_count}</strong>
-                        </p>
-                      </div>
 
-                      <div className="flex flex-wrap items-center gap-2 shrink-0">
-                        {ex.require_pin && (
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          {ex.require_pin && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                runManageAction(
+                                  { action: 'rotate_exam_pin', exam_id: ex.id },
+                                  'New 4-digit Exam PIN generated!'
+                                )
+                              }
+                              className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-mono text-xs font-black cursor-pointer"
+                              title="Click to rotate 4-digit PIN"
+                            >
+                              PIN: {ex.attendance_pin} ↻
+                            </button>
+                          )}
                           <button
                             type="button"
                             onClick={() =>
                               runManageAction(
-                                { action: 'rotate_exam_pin', exam_id: ex.id },
-                                'New 4-digit Exam PIN generated!'
+                                { action: 'toggle_assigned_exam', exam_id: ex.id },
+                                'Exam status updated!'
                               )
                             }
-                            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-mono text-xs font-black cursor-pointer"
-                            title="Click to rotate 4-digit PIN"
+                            className="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold cursor-pointer"
                           >
-                            PIN: {ex.attendance_pin} ↻
+                            {ex.is_active ? 'Pause' : 'Activate'}
                           </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() =>
-                            runManageAction(
-                              { action: 'toggle_assigned_exam', exam_id: ex.id },
-                              'Exam status updated!'
-                            )
-                          }
-                          className="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold cursor-pointer"
-                        >
-                          {ex.is_active ? 'Pause' : 'Activate'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            runManageAction(
-                              { action: 'delete_assigned_exam', exam_id: ex.id },
-                              'Assigned exam removed.'
-                            )
-                          }
-                          className="p-1.5 rounded-xl bg-rose-50 dark:bg-rose-950 text-rose-600 cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              runManageAction(
+                                { action: 'delete_assigned_exam', exam_id: ex.id },
+                                'Assigned exam removed.'
+                              )
+                            }
+                            className="p-1.5 rounded-xl bg-rose-50 dark:bg-rose-950 text-rose-600 cursor-pointer"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}
@@ -2859,11 +2868,10 @@ export default function PartnerSchoolDashboardPage() {
                         </td>
                         <td className="py-3 px-4">
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                              att.passed
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-black ${att.passed
                                 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
                                 : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'
-                            }`}
+                              }`}
                           >
                             {att.passed ? 'PASS' : 'FAIL'}
                           </span>

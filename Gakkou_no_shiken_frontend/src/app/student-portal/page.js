@@ -48,6 +48,8 @@ import {
 import { useAuth } from '@/components/AuthContext';
 import { useTheme, COLOR_THEMES } from '@/components/ThemeContext';
 import ThemeToggle from '@/components/ThemeToggle';
+import AcademyLiveExamManager from '@/components/AcademyLiveExamManager';
+import LiveExamRegistrationStrip from '@/components/LiveExamRegistrationStrip';
 import {
   getStudentPortal,
   getMyResults,
@@ -1027,6 +1029,26 @@ export default function StudentPortalPage() {
                       <span>Streak: <strong className="text-theme-ink dark:text-theme-coral">{student.game_streak || 0}d</strong></span>
                     </div>
                   </div>
+                </div>
+
+                {/* Academy Exclusive Live Exams (if enrolled in a Partner Academy) */}
+                {isEnrolled && (portal.academy_live_exams || []).length > 0 && (
+                  <AcademyLiveExamManager
+                    mode="student"
+                    schoolSlug={school?.slug || ''}
+                    schoolName={school?.name || ''}
+                    initialSessions={portal.academy_live_exams}
+                  />
+                )}
+
+                {/* Daily Global Live Exam Registration */}
+                <div className="rounded-3xl bg-white dark:bg-[#0f1629] border border-theme-border dark:border-slate-800 p-5">
+                  <LiveExamRegistrationStrip
+                    chapterIndex={null}
+                    title="Daily Live Exam Registration"
+                    subtitle="Register for today's synchronized JFT-Basic & JLPT CBT live exams."
+                    compact
+                  />
                 </div>
 
                 {/* Assigned Academy Mock Exams (if Sensei assigned exams) */}

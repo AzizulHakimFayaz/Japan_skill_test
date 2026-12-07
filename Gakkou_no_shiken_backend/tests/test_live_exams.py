@@ -474,3 +474,86 @@ class DailyLiveExamFlowTests(TestCase):
         self.assertEqual(sub_res.status_code, 200)
         self.assertEqual(sub_res.json()["result"]["correct_count"], 2)
         self.assertEqual(sub_res.json()["result"]["total_questions"], 2)
+
+    def test_partner_academy_individual_live_exam_crud_and_access_control(self):
+        """
+        Verifies Partner Academy exclusive live exams:
+          - Sensei can schedule an individual academy live exam (JFT/JLPT)
+          - Approved enrolled student sees it in /api/live-exams/ & /api/student/portal/, can register & preview/take it
+          - Outsider (unenrolled user) receives 403 Forbidden on register/start/results
+          - Sensei can preview with ?preview=1&key=..., regenerate questions, and delete
+        """
+        from accounts.models import PartnerSchool, UserProfile
+
+        sensei = User.objects.create_user(username="sensei_owner", email="sensei@academy.jp", password="StrongPassword123!")
+        outsider = User.objects.create_user(username="outsider_user", email="out@example.com", password="StrongPassword123!")
+        school = PartnerSchool.objects.create(
+            name="Sakura Tokyo Academy",
+            slug="sakura-tokyo-academy",
+            owner=sensei,
+            access_token="sensei-secret-key-999",
+            is_active=True,
+        )
+        # Enroll self.user as an approved student of this school
+        prof, _ = UserProfile.objects.get_or_create(user=self.user)
+        prof.partner_school = school
+        prof.partner_status = UserProfile.PartnerStatus.APPROVED
+        prof.partner_batch = "Batch-A"
+        prof.save()
+
+        # 1. Sensei creates an Academy Live Exam
+        self.client.force_authenticate(user=sensei)
+        now = timezone.now()
+        create_res = self.client.post(
+            f"/api/partners/{school.slug}/live-exams/",
+            {
+                "title": "Sakura Weekly JFT Live #1",
+                "exam_type": "jft",
+                "starts_at": (now + timedelta(hours=2)).isoformat(),
+                "duration_minutes": 45,
+                "questions_per_section": 5,
+                "target_batch": "Batch-A",
+            },
+            format="json",
+        )
+        self.assertEqual(create_res.status_code, 201)
+        acad_sess_id = create_res.json()["session"]["id"]
+        self.assertTrue(create_res.json()["session"]["is_academy_exam"])
+        self.assertEqual(create_res.json()["session"]["duration_minutes"], 45)
+
+        # 2. Sensei can preview CBT UI via ?preview=1
+        prev_res = self.client.post(f"/api/live-exams/{acad_sess_id}/start/?preview=1")
+        self.assertEqual(prev_res.status_code, 200)
+        self.assertTrue(prev_res.json()["is_admin_preview"])
+        self.assertGreater(len(prev_res.json()["steps"]), 0)
+
+        # 3. Outsider is strictly blocked (403)
+        self.client.force_authenticate(user=outsider)
+        self.assertEqual(self.client.post(f"/api/live-exams/{acad_sess_id}/register/").status_code, 403)
+        self.assertEqual(self.client.get(f"/api/live-exams/{acad_sess_id}/results/").status_code, 403)
+
+        # 4. Approved enrolled student sees it in hub & portal and can register
+        self.client.force_authenticate(user=self.user)
+        hub = self.client.get("/api/live-exams/").json()
+        self.assertIn(acad_sess_id, [s["id"] for s in hub["academy_sessions"]])
+        portal = self.client.get("/api/student/portal/").json()
+        self.assertIn(acad_sess_id, [s["id"] for s in portal["academy_live_exams"]])
+        reg_res = self.client.post(f"/api/live-exams/{acad_sess_id}/register/")
+        self.assertEqual(reg_res.status_code, 200)
+        self.assertTrue(reg_res.json()["registered"])
+
+        # 5. Sensei can regenerate questions & delete
+        self.client.force_authenticate(user=sensei)
+        regen_res = self.client.post(
+            f"/api/partners/{school.slug}/live-exams/{acad_sess_id}/action/",
+            {"action": "regenerate"},
+            format="json",
+        )
+        self.assertEqual(regen_res.status_code, 200)
+        del_res = self.client.post(
+            f"/api/partners/{school.slug}/live-exams/{acad_sess_id}/action/",
+            {"action": "delete"},
+            format="json",
+        )
+        self.assertEqual(del_res.status_code, 200)
+        self.assertFalse(LiveExamSession.objects.filter(id=acad_sess_id).exists())

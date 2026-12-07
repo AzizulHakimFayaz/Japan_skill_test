@@ -419,6 +419,39 @@ class StudentPortalOverviewAPIView(APIView):
 
         full_name = f'{user.first_name} {user.last_name}'.strip() or user.username
 
+        # Live Exams (Academy-exclusive + Daily Global JFT/JLPT)
+        academy_live_exams_payload = []
+        global_live_exams_payload = []
+        try:
+            from tests.models import LiveExamSchedule, LiveExamSession
+            from .live_exam_views import (
+                _ensure_default_schedules,
+                _get_active_or_next_session,
+                _serialize_session_card,
+                finalize_ended_live_exams,
+            )
+
+            _ensure_default_schedules()
+            finalize_ended_live_exams()
+            now_utc = timezone.now()
+            for sched in LiveExamSchedule.objects.filter(is_active=True).order_by('exam_type'):
+                primary_sess, _ = _get_active_or_next_session(sched)
+                global_live_exams_payload.append(_serialize_session_card(primary_sess, user, now_utc))
+
+            if is_enrolled and school:
+                acad_qs = (
+                    LiveExamSession.objects.filter(partner_school=school)
+                    .select_related('schedule', 'partner_school')
+                    .order_by('-starts_at')[:12]
+                )
+                for asess in acad_qs:
+                    if asess.target_batch and profile.partner_batch:
+                        if asess.target_batch.strip().lower() != profile.partner_batch.strip().lower():
+                            continue
+                    academy_live_exams_payload.append(_serialize_session_card(asess, user, now_utc))
+        except Exception:
+            pass
+
         return Response(
             {
                 'authenticated': True,
@@ -467,6 +500,8 @@ class StudentPortalOverviewAPIView(APIView):
                 'schedule': schedule_payload,
                 'notices': notices_payload,
                 'assigned_exams': assigned_exams_payload,
+                'academy_live_exams': academy_live_exams_payload,
+                'global_live_exams': global_live_exams_payload,
                 'recent_exams': recent_exams,
             }
         )

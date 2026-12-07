@@ -50,6 +50,7 @@ function LiveExamCbtRoomInner({ params: paramsPromise }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isPreviewParam = ['1', 'true', 'yes'].includes((searchParams?.get('preview') || '').toLowerCase());
+  const senseiKeyParam = (searchParams?.get('key') || '').trim();
   const { user } = useAuth();
 
   const [loading, setLoading] = useState(true);
@@ -66,7 +67,7 @@ function LiveExamCbtRoomInner({ params: paramsPromise }) {
     setLoading(true);
     setGateState(null);
     try {
-      const data = await startLiveExam(sessionId, isPreviewParam);
+      const data = await startLiveExam(sessionId, isPreviewParam, senseiKeyParam);
       if (data?.already_submitted) {
         setResultData({
           result: {

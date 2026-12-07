@@ -142,6 +142,9 @@ urlpatterns = [
     path('live-exams/<int:pk>/submit/', live_exam_views.LiveExamSubmitAPIView.as_view(), name='api_live_exam_submit'),
     path('live-exams/<int:pk>/leaderboard/', live_exam_views.LiveExamLeaderboardAPIView.as_view(), name='api_live_exam_leaderboard'),
     path('live-exams/<int:pk>/results/', live_exam_views.LiveExamResultsAPIView.as_view(), name='api_live_exam_results'),
+    # Partner Academy Exclusive Live Exams (Sensei & Enrolled Students)
+    path('partners/<slug:slug>/live-exams/', live_exam_views.PartnerLiveExamListCreateAPIView.as_view(), name='api_partner_live_exams'),
+    path('partners/<slug:slug>/live-exams/<int:pk>/action/', live_exam_views.PartnerLiveExamActionAPIView.as_view(), name='api_partner_live_exam_action'),
 ]
 
 

@@ -887,8 +887,11 @@ export async function registerLiveExam(sessionId) {
   });
 }
 
-export async function startLiveExam(sessionId, preview = false) {
-  const qs = preview ? '?preview=1' : '';
+export async function startLiveExam(sessionId, preview = false, senseiKey = '') {
+  const sp = new URLSearchParams();
+  if (preview) sp.set('preview', '1');
+  if (senseiKey) sp.set('key', senseiKey);
+  const qs = sp.toString() ? `?${sp.toString()}` : '';
   return apiRequest(`/api/live-exams/${sessionId}/start/${qs}`, {
     method: 'POST',
     body: JSON.stringify({}),
@@ -918,6 +921,30 @@ export async function markLiveExamNotificationsRead(id = null) {
   return apiRequest('/api/live-exams/notifications/read/', {
     method: 'POST',
     body: JSON.stringify(id ? { id } : {}),
+  });
+}
+
+// ─── Partner Academy Exclusive Live Exams (Sensei & Enrolled Students) ───
+export async function getPartnerLiveExams(slug, key = '') {
+  const qs = key ? `?key=${encodeURIComponent(key)}` : '';
+  return apiRequest(`/api/partners/${encodeURIComponent(slug)}/live-exams/${qs}`, {
+    cache: 'no-store',
+  });
+}
+
+export async function createPartnerLiveExam(slug, payload, key = '') {
+  const qs = key ? `?key=${encodeURIComponent(key)}` : '';
+  return apiRequest(`/api/partners/${encodeURIComponent(slug)}/live-exams/${qs}`, {
+    method: 'POST',
+    body: JSON.stringify({ ...payload, ...(key ? { key } : {}) }),
+  });
+}
+
+export async function postPartnerLiveExamAction(slug, sessionId, action, key = '') {
+  const qs = key ? `?key=${encodeURIComponent(key)}` : '';
+  return apiRequest(`/api/partners/${encodeURIComponent(slug)}/live-exams/${sessionId}/action/${qs}`, {
+    method: 'POST',
+    body: JSON.stringify({ action, ...(key ? { key } : {}) }),
   });
 }
 

@@ -1633,6 +1633,7 @@ class LiveExamScheduleAdmin(admin.ModelAdmin):
 class LiveExamSessionAdmin(admin.ModelAdmin):
     list_display = (
         'id',
+        'partner_school',
         'exam_type',
         'exam_date',
         'jlpt_level',
@@ -1646,7 +1647,7 @@ class LiveExamSessionAdmin(admin.ModelAdmin):
         'completed_total',
         'preview_cbt_link',
     )
-    list_filter = ('exam_type', 'exam_date', 'results_announced')
+    list_filter = ('partner_school', 'exam_type', 'exam_date', 'results_announced')
     search_fields = ('title',)
     ordering = ('-exam_date', 'starts_at')
     readonly_fields = ('preview_cbt_link', 'draft_questions_preview', 'created_at')

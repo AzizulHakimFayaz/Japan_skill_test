@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import ScheduledCountdownBadge from '@/components/ScheduledCountdownBadge';
 import InteractiveFeatureShowcase from '@/components/InteractiveFeatureShowcase';
+import LiveExamRegistrationStrip from '@/components/LiveExamRegistrationStrip';
 
 const FACEBOOK_PAGE_URL = 'https://www.facebook.com/Gakkou.No.Shiken';
 
@@ -279,6 +280,9 @@ function AllTestsContent() {
           </div>
         )}
       </div>
+
+      {/* Live Exam Registration Strip (Daily Global + Academy Exclusive Live Exams) */}
+      <LiveExamRegistrationStrip chapterIndex={null} compact />
 
       {/* School-Exclusive Mock Tests Section */}
       {schoolExclusiveTests.length > 0 && (

@@ -36,7 +36,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.emails import get_frontend_base_url
-from accounts.models import UserPointEvent, UserProfile
+from accounts.models import PartnerNotification, PartnerSchool, UserPointEvent, UserProfile
 from tests.models import (
     JLPTQuestion,
     LiveExamAnnouncement,
@@ -128,15 +128,23 @@ def _pick_jlpt_level_for_date(schedule: LiveExamSchedule, exam_date: datetime.da
     return schedule.jlpt_level or "N4"
 
 
-def _get_recent_used_question_ids(exam_type: str, before_date: datetime.date, lookback_sessions: int = 7):
+def _get_recent_used_question_ids(
+    exam_type: str,
+    before_date: datetime.date,
+    lookback_sessions: int = 7,
+    partner_school_id: int | None = None,
+):
     """
     Returns (prev_day_ids, recent_week_ids) from previous LiveExamSessions of the same exam_type
-    so today's automated random draw never repeats exact questions from the previous exam.
+    (scoped to global sessions or the same Partner Academy) so automated random draws never
+    repeat exact questions from the immediately previous exam.
     """
-    past_sessions = list(
-        LiveExamSession.objects.filter(exam_type=exam_type, exam_date__lt=before_date)
-        .order_by("-exam_date")[:lookback_sessions]
-    )
+    qs = LiveExamSession.objects.filter(exam_type=exam_type)
+    if partner_school_id is not None:
+        qs = qs.filter(partner_school_id=partner_school_id, exam_date__lte=before_date).order_by("-starts_at", "-id")
+    else:
+        qs = qs.filter(partner_school__isnull=True, exam_date__lt=before_date).order_by("-exam_date")
+    past_sessions = list(qs[:lookback_sessions])
     prev_day_ids = set()
     recent_week_ids = set()
     for idx, ps in enumerate(past_sessions):
@@ -255,16 +263,20 @@ def _build_random_question_payload(
     exam_date: datetime.date,
     jlpt_level: str,
     salt: str = "",
+    questions_per_section_override: int | None = None,
+    partner_school_id: int | None = None,
 ) -> dict:
     """
     Draws fresh randomized question IDs from all 4 sections using group-aware
     atomic units (complete JFT QuestionGroups & JLPTPassages) with strict
     anti-repeat against previous Live Exam sessions.
     """
-    per_sec = max(1, int(schedule.questions_per_section or 10))
-    seed_str = f"gns-live-{schedule.exam_type}-{exam_date.isoformat()}-{jlpt_level}-{salt}"
+    per_sec = max(1, int(questions_per_section_override or schedule.questions_per_section or 10))
+    seed_str = f"gns-live-{schedule.exam_type}-{exam_date.isoformat()}-{jlpt_level}-{partner_school_id or 'global'}-{salt}"
     rng = random.Random(seed_str)
-    prev_day_ids, recent_week_ids = _get_recent_used_question_ids(schedule.exam_type, exam_date)
+    prev_day_ids, recent_week_ids = _get_recent_used_question_ids(
+        schedule.exam_type, exam_date, partner_school_id=partner_school_id
+    )
     sections_payload = {}
     used_ids = set()
 
@@ -374,6 +386,7 @@ def _get_or_create_session_for_date(schedule: LiveExamSchedule, exam_date: datet
     session = LiveExamSession.objects.filter(
         exam_type=schedule.exam_type,
         exam_date=exam_date,
+        partner_school__isnull=True,
     ).first()
 
     if session:
@@ -409,7 +422,11 @@ def _get_or_create_session_for_date(schedule: LiveExamSchedule, exam_date: datet
             question_payload=payload,
         )
     except IntegrityError:
-        return LiveExamSession.objects.get(exam_type=schedule.exam_type, exam_date=exam_date)
+        return LiveExamSession.objects.get(
+            exam_type=schedule.exam_type,
+            exam_date=exam_date,
+            partner_school__isnull=True,
+        )
 
 
 def _get_active_or_next_session(schedule: LiveExamSchedule):
@@ -625,19 +642,21 @@ def finalize_ended_live_exams() -> int:
                 f"#{w['rank']} {w['full_name']} ({w['correct_count']}/{w['total_questions']} solved, {w['scaled_score']}/{w['max_score']})"
                 for w in top3
             )
-            winner_title = f"Live Exam Results: {sess.title}"
-            winner_msg = (
-                f"{len(standings)} candidate(s) completed {sess.title}! Top finishers: {podium_text}. "
-                "Open full standings to see every participant's live rank & overall rank."
-            )
-            LiveExamAnnouncement.objects.create(
-                kind=LiveExamAnnouncement.Kind.LIVE_WINNERS,
-                session=sess,
-                title=winner_title,
-                message=winner_msg,
-                top_winners=top10,
-                action_url=f"/live-exam/{sess.id}",
-            )
+            # Only broadcast global (non-academy) live exam winners site-wide
+            if sess.partner_school_id is None:
+                winner_title = f"Live Exam Results: {sess.title}"
+                winner_msg = (
+                    f"{len(standings)} candidate(s) completed {sess.title}! Top finishers: {podium_text}. "
+                    "Open full standings to see every participant's live rank & overall rank."
+                )
+                LiveExamAnnouncement.objects.create(
+                    kind=LiveExamAnnouncement.Kind.LIVE_WINNERS,
+                    session=sess,
+                    title=winner_title,
+                    message=winner_msg,
+                    top_winners=top10,
+                    action_url=f"/live-exam/{sess.id}",
+                )
 
             # Notify each participant personally with their live rank, solved count & overall rank
             att_user_map = {
@@ -661,8 +680,8 @@ def finalize_ended_live_exams() -> int:
                     action_url=f"/live-exam/{sess.id}",
                 )
 
-        # Immediately prepare the NEXT randomized Live Exam session & announce to everyone!
-        if sess.schedule.is_active:
+        # Immediately prepare the NEXT randomized global Live Exam session & announce to everyone!
+        if sess.partner_school_id is None and sess.schedule.is_active:
             next_date = sess.exam_date + timedelta(days=1)
             next_sess = _get_or_create_session_for_date(sess.schedule, next_date)
             tz = _resolve_tz(sess.schedule.timezone_name)
@@ -782,6 +801,35 @@ def serialize_global_announcement(ann: LiveExamAnnouncement):
     }
 
 
+def _user_can_access_live_session(user, session: LiveExamSession, sensei_key: str = "") -> tuple[bool, bool]:
+    """
+    Returns `(can_access, is_staff_or_sensei)` for a LiveExamSession.
+    - Global sessions (`partner_school_id is None`) are accessible to everyone.
+    - Academy sessions (`partner_school_id is not None`) are exclusive to that
+      academy's Sensei/owner, staff, or approved enrolled students.
+    """
+    is_staff = bool(user and user.is_authenticated and (user.is_staff or user.is_superuser))
+    if session.partner_school_id is None:
+        return True, is_staff
+
+    school = session.partner_school
+    if is_staff:
+        return True, True
+    if sensei_key and school and school.access_token and sensei_key.strip() == school.access_token:
+        return True, True
+    if user and user.is_authenticated:
+        if school and school.owner_id and school.owner_id == user.id:
+            return True, True
+        profile = UserProfile.objects.filter(user_id=user.id).first()
+        if (
+            profile
+            and profile.partner_school_id == session.partner_school_id
+            and profile.partner_status == UserProfile.PartnerStatus.APPROVED
+        ):
+            return True, False
+    return False, False
+
+
 def _serialize_session_card(session: LiveExamSession, user, now_utc):
     timing = _compute_session_status(session, now_utc)
     payload_sections = (session.question_payload or {}).get("sections", {})
@@ -815,20 +863,30 @@ def _serialize_session_card(session: LiveExamSession, user, now_utc):
         if session.exam_type == LiveExamSchedule.ExamType.JFT
         else JLPT_SECTION_DEFS
     )
+    school = session.partner_school
 
     return {
         "id": session.id,
         "exam_type": session.exam_type,
         "jlpt_level": session.jlpt_level,
         "title": session.title,
-        "description": session.schedule.description,
+        "description": (
+            f"Exclusive Academy Live Exam hosted by {school.name}."
+            if school
+            else session.schedule.description
+        ),
+        "is_academy_exam": bool(school),
+        "partner_school_id": school.id if school else None,
+        "partner_school_name": school.name if school else None,
+        "partner_school_slug": school.slug if school else None,
+        "target_batch": session.target_batch or "",
         "exam_date": session.exam_date.isoformat(),
         "starts_at": session.starts_at.isoformat(),
         "ends_at": session.ends_at.isoformat(),
         "local_start_label": local_start.strftime("%I:%M %p"),
         "local_end_label": local_end.strftime("%I:%M %p"),
         "timezone_name": session.schedule.timezone_name,
-        "duration_minutes": session.schedule.duration_minutes,
+        "duration_minutes": max(1, int((session.duration_seconds or 3600) // 60)),
         "duration_seconds": session.duration_seconds,
         "reminder_minutes_before": session.schedule.reminder_minutes_before,
         "total_questions": total_q,
@@ -1119,10 +1177,10 @@ class LiveExamHubAPIView(APIView):
             if ended_today:
                 recent_completed.append(_serialize_session_card(ended_today, request.user, now_utc))
 
-        # Also include up to 4 most recent completed sessions for public post-exam standings browsing
+        # Also include up to 4 most recent completed global sessions for public post-exam standings browsing
         ended_ids = {s["id"] for s in recent_completed}
         past_qs = (
-            LiveExamSession.objects.filter(ends_at__lte=now_utc)
+            LiveExamSession.objects.filter(ends_at__lte=now_utc, partner_school__isnull=True)
             .select_related("schedule")
             .order_by("-ends_at")[:6]
         )
@@ -1130,6 +1188,32 @@ class LiveExamHubAPIView(APIView):
             if ps.id not in ended_ids:
                 recent_completed.append(_serialize_session_card(ps, request.user, now_utc))
                 ended_ids.add(ps.id)
+
+        # Include exclusive Academy Live Exams if the user is enrolled in (or owns) a Partner Academy
+        academy_sessions = []
+        if request.user and request.user.is_authenticated:
+            profile = UserProfile.objects.filter(user_id=request.user.id).first()
+            school_ids = set()
+            if (
+                profile
+                and profile.partner_school_id
+                and profile.partner_status == UserProfile.PartnerStatus.APPROVED
+            ):
+                school_ids.add(profile.partner_school_id)
+            owned_ids = list(
+                PartnerSchool.objects.filter(owner=request.user).values_list("id", flat=True)
+            )
+            school_ids.update(owned_ids)
+            if school_ids:
+                acad_qs = (
+                    LiveExamSession.objects.filter(partner_school_id__in=school_ids)
+                    .select_related("schedule", "partner_school")
+                    .order_by("-starts_at")[:12]
+                )
+                academy_sessions = [
+                    _serialize_session_card(asess, request.user, now_utc)
+                    for asess in acad_qs
+                ]
 
         recent_announcements = [
             serialize_global_announcement(a)
@@ -1140,6 +1224,7 @@ class LiveExamHubAPIView(APIView):
             {
                 "server_now": now_utc.isoformat(),
                 "sessions": active_sessions,
+                "academy_sessions": academy_sessions,
                 "recent_ended": recent_completed[:6],
                 "announcements": recent_announcements,
             }
@@ -1152,7 +1237,16 @@ class LiveExamRegisterAPIView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request, pk):
-        session = get_object_or_404(LiveExamSession.objects.select_related("schedule"), pk=pk)
+        session = get_object_or_404(
+            LiveExamSession.objects.select_related("schedule", "partner_school"), pk=pk
+        )
+        can_access, _ = _user_can_access_live_session(request.user, session)
+        if not can_access:
+            school_name = session.partner_school.name if session.partner_school else "its Partner Academy"
+            return Response(
+                {"detail": f"This live exam is exclusive to approved students enrolled at {school_name}."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
         now_utc = timezone.now()
         if now_utc >= session.ends_at:
             return Response(
@@ -1228,12 +1322,23 @@ class LiveExamStartAPIView(APIView):
         return self._enter_exam(request, pk)
 
     def _enter_exam(self, request, pk):
-        session = get_object_or_404(LiveExamSession.objects.select_related("schedule"), pk=pk)
+        session = get_object_or_404(
+            LiveExamSession.objects.select_related("schedule", "partner_school"), pk=pk
+        )
+        sensei_key = (request.query_params.get("key") or request.headers.get("X-Sensei-Key") or "").strip()
+        can_access, is_staff_or_sensei = _user_can_access_live_session(request.user, session, sensei_key=sensei_key)
+        if not can_access:
+            school_name = session.partner_school.name if session.partner_school else "its Partner Academy"
+            return Response(
+                {"detail": f"This live exam is exclusive to approved students enrolled at {school_name}."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
         now_utc = timezone.now()
         timing = _compute_session_status(session, now_utc)
         is_preview = (
             str(request.query_params.get("preview", "")).lower() in ("1", "true", "yes")
-            and bool(request.user and request.user.is_staff)
+            and is_staff_or_sensei
         )
 
         if is_preview:
@@ -1354,7 +1459,15 @@ class LiveExamSubmitAPIView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request, pk):
-        session = get_object_or_404(LiveExamSession.objects.select_related("schedule"), pk=pk)
+        session = get_object_or_404(
+            LiveExamSession.objects.select_related("schedule", "partner_school"), pk=pk
+        )
+        can_access, _ = _user_can_access_live_session(request.user, session)
+        if not can_access:
+            return Response(
+                {"detail": "You do not have permission to submit answers for this academy live exam."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
         attempt = LiveExamAttempt.objects.filter(session=session, user=request.user).first()
         if not attempt:
             now_utc = timezone.now()
@@ -1528,16 +1641,39 @@ class LiveExamResultsAPIView(APIView):
 
     def get(self, request, pk):
         finalize_ended_live_exams()
-        session = get_object_or_404(LiveExamSession.objects.select_related("schedule"), pk=pk)
+        session = get_object_or_404(
+            LiveExamSession.objects.select_related("schedule", "partner_school"), pk=pk
+        )
+        sensei_key = (request.query_params.get("key") or request.headers.get("X-Sensei-Key") or "").strip()
+        can_access, _ = _user_can_access_live_session(request.user, session, sensei_key=sensei_key)
+        if not can_access:
+            school_name = session.partner_school.name if session.partner_school else "its Partner Academy"
+            return Response(
+                {"detail": f"Results for this live exam are exclusive to {school_name}."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
         now_utc = timezone.now()
         session_card = _serialize_session_card(session, request.user, now_utc)
         standings = _serialize_leaderboard(session, limit=100)
 
         next_session_card = None
-        if session.schedule.is_active:
+        if session.partner_school_id is None and session.schedule.is_active:
             next_sess, _ = _get_active_or_next_session(session.schedule)
             if next_sess and next_sess.id != session.id:
                 next_session_card = _serialize_session_card(next_sess, request.user, now_utc)
+        elif session.partner_school_id is not None:
+            upcoming_acad = (
+                LiveExamSession.objects.filter(
+                    partner_school_id=session.partner_school_id,
+                    ends_at__gt=now_utc,
+                )
+                .exclude(id=session.id)
+                .select_related("schedule", "partner_school")
+                .order_by("starts_at")
+                .first()
+            )
+            if upcoming_acad:
+                next_session_card = _serialize_session_card(upcoming_acad, request.user, now_utc)
 
         return Response(
             {
@@ -1611,3 +1747,234 @@ class LiveExamSendRemindersAPIView(APIView):
         finalized = finalize_ended_live_exams()
         ensure_weekly_top10_announcement()
         return Response({"reminders_sent": sent, "sessions_finalized": finalized})
+
+
+def _authorize_partner_sensei(request, school: PartnerSchool) -> bool:
+    key = (
+        request.query_params.get("key")
+        or request.headers.get("X-Sensei-Key")
+        or (request.data.get("key") if isinstance(request.data, dict) else "")
+        or ""
+    ).strip()
+    if key and school.access_token and key == school.access_token:
+        return True
+    user = getattr(request, "user", None)
+    if user and user.is_authenticated:
+        if user.is_staff or user.is_superuser:
+            return True
+        if school.owner_id and school.owner_id == user.id:
+            return True
+    return False
+
+
+class PartnerLiveExamListCreateAPIView(APIView):
+    """
+    GET  /api/partners/<slug:slug>/live-exams/ -> List academy-exclusive live exams (Sensei or approved student)
+    POST /api/partners/<slug:slug>/live-exams/ -> Sensei schedules a new individual academy live exam
+    """
+
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request, slug):
+        school = get_object_or_404(PartnerSchool, slug=slug, is_active=True)
+        is_sensei = _authorize_partner_sensei(request, school)
+        is_enrolled_student = False
+        if not is_sensei and request.user and request.user.is_authenticated:
+            profile = UserProfile.objects.filter(user_id=request.user.id).first()
+            if (
+                profile
+                and profile.partner_school_id == school.id
+                and profile.partner_status == UserProfile.PartnerStatus.APPROVED
+            ):
+                is_enrolled_student = True
+
+        if not (is_sensei or is_enrolled_student):
+            return Response(
+                {"detail": "Only the academy Sensei or approved enrolled students can view this academy's live exams."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        finalize_ended_live_exams()
+        now_utc = timezone.now()
+        sessions = (
+            LiveExamSession.objects.filter(partner_school=school)
+            .select_related("schedule", "partner_school")
+            .order_by("-starts_at")[:25]
+        )
+        return Response(
+            {
+                "server_now": now_utc.isoformat(),
+                "is_sensei": is_sensei,
+                "school": {"id": school.id, "name": school.name, "slug": school.slug},
+                "sessions": [_serialize_session_card(s, request.user, now_utc) for s in sessions],
+            }
+        )
+
+    def post(self, request, slug):
+        school = get_object_or_404(PartnerSchool, slug=slug, is_active=True)
+        if not _authorize_partner_sensei(request, school):
+            return Response(
+                {"detail": "Sensei authorization required to create an academy live exam."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        _ensure_default_schedules()
+        exam_type = (request.data.get("exam_type") or LiveExamSchedule.ExamType.JFT).strip().lower()
+        if exam_type not in (LiveExamSchedule.ExamType.JFT, LiveExamSchedule.ExamType.JLPT):
+            exam_type = LiveExamSchedule.ExamType.JFT
+
+        schedule = LiveExamSchedule.objects.filter(exam_type=exam_type).first()
+        if not schedule:
+            _ensure_default_schedules()
+            schedule = LiveExamSchedule.objects.get(exam_type=exam_type)
+
+        jlpt_level = (request.data.get("jlpt_level") or "N4").strip().upper()
+        if exam_type != LiveExamSchedule.ExamType.JLPT:
+            jlpt_level = ""
+        elif jlpt_level not in JLPT_ROTATION_LEVELS:
+            jlpt_level = "N4"
+
+        tz_name = (request.data.get("timezone_name") or schedule.timezone_name or "Asia/Dhaka").strip()
+        tz = _resolve_tz(tz_name)
+
+        # Parse start datetime from either `starts_at` ISO or `exam_date` + `start_time`
+        raw_starts = (request.data.get("starts_at") or "").strip()
+        raw_date = (request.data.get("exam_date") or "").strip()
+        raw_time = (request.data.get("start_time") or "").strip()
+        starts_at_utc = None
+
+        if raw_starts:
+            try:
+                parsed = datetime.datetime.fromisoformat(raw_starts.replace("Z", "+00:00"))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=tz)
+                starts_at_utc = parsed.astimezone(dt_timezone.utc)
+            except ValueError:
+                return Response({"detail": "Invalid starts_at datetime format."}, status=status.HTTP_400_BAD_REQUEST)
+        elif raw_date and raw_time:
+            try:
+                d_obj = datetime.date.fromisoformat(raw_date)
+                t_parts = [int(p) for p in raw_time.split(":")[:2]]
+                t_obj = datetime.time(t_parts[0], t_parts[1] if len(t_parts) > 1 else 0)
+                starts_at_utc = datetime.datetime.combine(d_obj, t_obj, tzinfo=tz).astimezone(dt_timezone.utc)
+            except Exception:
+                return Response({"detail": "Invalid exam_date or start_time."}, status=status.HTTP_400_BAD_REQUEST)
+        else:
+            return Response(
+                {"detail": "Please provide exam_date and start_time (or starts_at)."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            duration_mins = max(10, min(180, int(request.data.get("duration_minutes") or 60)))
+        except (TypeError, ValueError):
+            duration_mins = 60
+        try:
+            per_sec = max(2, min(20, int(request.data.get("questions_per_section") or 10)))
+        except (TypeError, ValueError):
+            per_sec = 10
+
+        local_start = starts_at_utc.astimezone(tz)
+        exam_date = local_start.date()
+        ends_at_utc = starts_at_utc + timedelta(minutes=duration_mins)
+        target_batch = (request.data.get("target_batch") or "").strip()[:120]
+
+        default_title = (
+            f"{school.name} — JLPT {jlpt_level} Live Exam ({exam_date.strftime('%b %d')})"
+            if exam_type == LiveExamSchedule.ExamType.JLPT
+            else f"{school.name} — JFT-Basic Live Exam ({exam_date.strftime('%b %d')})"
+        )
+        title = (request.data.get("title") or "").strip()[:255] or default_title
+
+        import time as _t
+        payload = _build_random_question_payload(
+            schedule,
+            exam_date,
+            jlpt_level,
+            salt=f"school-{school.id}-{int(_t.time())}",
+            questions_per_section_override=per_sec,
+            partner_school_id=school.id,
+        )
+
+        session = LiveExamSession.objects.create(
+            schedule=schedule,
+            partner_school=school,
+            target_batch=target_batch,
+            exam_type=exam_type,
+            exam_date=exam_date,
+            jlpt_level=jlpt_level,
+            title=title,
+            starts_at=starts_at_utc,
+            ends_at=ends_at_utc,
+            duration_seconds=duration_mins * 60,
+            question_payload=payload,
+            custom_time_override=True,
+        )
+
+        # Post an academy notification so enrolled students immediately see the scheduled Live Exam
+        try:
+            PartnerNotification.objects.create(
+                school=school,
+                title=f"New Live Exam Scheduled: {title}",
+                message=(
+                    f"Sensei scheduled an exclusive {exam_type.upper()} Live Exam on "
+                    f"{local_start.strftime('%b %d, %Y at %I:%M %p')} ({tz_name}) — Duration: {duration_mins} min. "
+                    "Open Mock & Live Exams to register!"
+                ),
+                priority=PartnerNotification.Priority.IMPORTANT,
+                target_batch=target_batch,
+            )
+        except Exception:
+            pass
+
+        return Response(
+            {
+                "detail": "Academy Live Exam scheduled successfully!",
+                "session": _serialize_session_card(session, request.user, timezone.now()),
+            },
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class PartnerLiveExamActionAPIView(APIView):
+    """POST /api/partners/<slug:slug>/live-exams/<int:pk>/action/ — Sensei regenerate or delete academy live exam."""
+
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request, slug, pk):
+        school = get_object_or_404(PartnerSchool, slug=slug, is_active=True)
+        if not _authorize_partner_sensei(request, school):
+            return Response({"detail": "Sensei authorization required."}, status=status.HTTP_403_FORBIDDEN)
+
+        session = get_object_or_404(LiveExamSession, pk=pk, partner_school=school)
+        action = (request.data.get("action") or "").strip().lower()
+
+        if action == "delete":
+            session.delete()
+            return Response({"detail": "Academy Live Exam deleted."})
+
+        if action == "regenerate":
+            if session.attempts.exists():
+                return Response(
+                    {"detail": "Cannot regenerate questions after students have already started this exam."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            import time as _t
+            per_sec = int((session.question_payload or {}).get("per_section") or 10)
+            session.question_payload = _build_random_question_payload(
+                session.schedule,
+                session.exam_date,
+                session.jlpt_level,
+                salt=f"regen-{school.id}-{int(_t.time())}",
+                questions_per_section_override=per_sec,
+                partner_school_id=school.id,
+            )
+            session.save(update_fields=["question_payload"])
+            return Response(
+                {
+                    "detail": "Regenerated fresh 4-section grouped questions!",
+                    "session": _serialize_session_card(session, request.user, timezone.now()),
+                }
+            )
+
+        return Response({"detail": f"Unsupported action '{action}'."}, status=status.HTTP_400_BAD_REQUEST)

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getTests } from '@/lib/api';
 import PracticeTestGrid from '@/components/PracticeTestGrid';
+import LiveExamRegistrationStrip from '@/components/LiveExamRegistrationStrip';
 import HeroBannerCarousel from '@/components/HeroBannerCarousel';
 import LeaderboardPodiumShowcase from '@/components/LeaderboardPodiumShowcase';
 import StudentExamGuide from '@/components/StudentExamGuide';
@@ -119,12 +120,20 @@ export default async function HomePage() {
         </section>
 
         <section className="pt-6 sm:pt-10 border-t border-theme-border/80 dark:border-slate-800/80">
+          <LiveExamRegistrationStrip
+            chapterIndex="03"
+            title="Daily Live Exam Registration"
+            subtitle="Synchronized timed JFT-Basic & JLPT CBT live exams with global rankings, 10-minute alerts, and zero repeat questions."
+          />
+        </section>
+
+        <section className="pt-6 sm:pt-10 border-t border-theme-border/80 dark:border-slate-800/80">
           <PracticeTestGrid
             practiceTests={skillTests}
             title="SSW Skill Assessments"
             subtitle="Industry-specific Specified Skilled Worker (Tokutei Ginou) technical and workplace mock exams."
             catKey="skill"
-            chapterIndex="03"
+            chapterIndex="04"
             seeAllHref="/tests?category=skill"
           />
         </section>
