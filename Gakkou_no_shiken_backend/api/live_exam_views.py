@@ -148,32 +148,104 @@ def _get_recent_used_question_ids(exam_type: str, before_date: datetime.date, lo
     return prev_day_ids, recent_week_ids
 
 
-def _draw_anti_repeat(pool_ids: list, count: int, rng: random.Random, prev_day_ids: set, recent_week_ids: set, already_chosen: set) -> list:
+def _build_question_units(rows) -> list[list[int]]:
     """
-    Draws `count` randomized IDs strictly avoiding `prev_day_ids` (exact previous exam)
-    and preferring questions unused in the last 7 live exams (`recent_week_ids`).
+    Partitions ordered `(question_id, group_key)` rows into atomic units:
+      - Grouped questions sharing a non-null `group_key` (`group_id` for JFT,
+        `passage_id` for JLPT) become ONE multi-question unit `[q1, q2, ...]`
+        in `(order_index, id)` order so a group is NEVER split across exams.
+      - Standalone questions (`group_key is None`) become 1-item units `[qid]`.
     """
-    # Tier 1: Completely fresh (not in last 7 sessions, not already chosen)
-    tier1 = [qid for qid in pool_ids if qid not in recent_week_ids and qid not in already_chosen]
+    units: list[list[int]] = []
+    grouped_map: dict[int, list[int]] = {}
+    for qid, group_key in rows:
+        if group_key is not None:
+            if group_key not in grouped_map:
+                bucket: list[int] = []
+                grouped_map[group_key] = bucket
+                units.append(bucket)
+            grouped_map[group_key].append(qid)
+        else:
+            units.append([qid])
+    return units
+
+
+def _draw_anti_repeat_units(
+    units: list[list[int]],
+    count: int,
+    rng: random.Random,
+    prev_day_ids: set,
+    recent_week_ids: set,
+    already_chosen: set,
+) -> list[int]:
+    """
+    Draws randomized atomic question units (standalone questions or complete
+    QuestionGroup / JLPTPassage blocks) totaling at least `count` questions
+    (when available) while:
+      1. NEVER splitting a grouped passage in half.
+      2. Strictly avoiding `prev_day_ids` (exact previous day's live exam).
+      3. Preferring units completely unused in the last 7 live exams (`recent_week_ids`).
+    """
+    available_units = [
+        u for u in units if u and not any(qid in already_chosen for qid in u)
+    ]
+
+    # Tier 1: Completely fresh (zero overlap with last 7 sessions)
+    tier1 = [u for u in available_units if not any(qid in recent_week_ids for qid in u)]
+    # Tier 2: Strict anti-repeat vs yesterday (zero overlap with previous session)
+    tier2 = [
+        u for u in available_units
+        if any(qid in recent_week_ids for qid in u)
+        and not any(qid in prev_day_ids for qid in u)
+    ]
+    # Tier 3: Safety fallback only when the total DB pool itself is smaller than `count`
+    tier3 = [u for u in available_units if any(qid in prev_day_ids for qid in u)]
+
     rng.shuffle(tier1)
-    chosen = tier1[:count]
+    rng.shuffle(tier2)
+    rng.shuffle(tier3)
 
-    # Tier 2: Not in immediately previous exam (strictly prevents yesterday's exact question repeating!)
-    if len(chosen) < count:
-        chosen_set = set(chosen)
-        tier2 = [
-            qid for qid in pool_ids
-            if qid not in prev_day_ids and qid not in already_chosen and qid not in chosen_set
-        ]
-        rng.shuffle(tier2)
-        chosen.extend(tier2[: count - len(chosen)])
+    chosen: list[int] = []
+    used_unit_ids: set[int] = set()
 
-    # Tier 3: Safety fallback only when the total DB pool itself is smaller than count
+    def _take_fitting(tier: list[list[int]]):
+        for idx, u in enumerate(tier):
+            if len(chosen) >= count:
+                break
+            uid = id(u)
+            if uid in used_unit_ids:
+                continue
+            if len(chosen) + len(u) <= count:
+                chosen.extend(u)
+                used_unit_ids.add(uid)
+
+    def _take_smallest_remaining(tier: list[list[int]]):
+        remaining_units = [u for u in tier if id(u) not in used_unit_ids]
+        # Stable sort by unit size (keeps rng shuffle order among equal-sized groups)
+        remaining_units.sort(key=len)
+        for u in remaining_units:
+            if len(chosen) >= count:
+                break
+            chosen.extend(u)
+            used_unit_ids.add(id(u))
+
+    # Pass 1: Fit cleanly within `count` using fresh tiers first (Tier 1 -> Tier 2)
+    _take_fitting(tier1)
     if len(chosen) < count:
-        chosen_set = set(chosen)
-        tier3 = [qid for qid in pool_ids if qid not in already_chosen and qid not in chosen_set]
-        rng.shuffle(tier3)
-        chosen.extend(tier3[: count - len(chosen)])
+        _take_fitting(tier2)
+
+    # Pass 2: If only multi-question groups remain (e.g., Reading has 3-Q passages and count=10),
+    # take the smallest fresh whole group rather than splitting a group or repeating yesterday!
+    if len(chosen) < count:
+        _take_smallest_remaining(tier1)
+    if len(chosen) < count:
+        _take_smallest_remaining(tier2)
+
+    # Pass 3: Safety fallback only when DB pool without yesterday's units is smaller than `count`
+    if len(chosen) < count:
+        _take_fitting(tier3)
+    if len(chosen) < count:
+        _take_smallest_remaining(tier3)
 
     return chosen
 
@@ -185,8 +257,9 @@ def _build_random_question_payload(
     salt: str = "",
 ) -> dict:
     """
-    Draws fresh randomized question IDs from all 4 sections with strict anti-repeat
-    against previous Live Exam sessions, and freezes them for the day's live session.
+    Draws fresh randomized question IDs from all 4 sections using group-aware
+    atomic units (complete JFT QuestionGroups & JLPTPassages) with strict
+    anti-repeat against previous Live Exam sessions.
     """
     per_sec = max(1, int(schedule.questions_per_section or 10))
     seed_str = f"gns-live-{schedule.exam_type}-{exam_date.isoformat()}-{jlpt_level}-{salt}"
@@ -197,54 +270,76 @@ def _build_random_question_payload(
 
     if schedule.exam_type == LiveExamSchedule.ExamType.JFT:
         for sec in JFT_SECTION_DEFS:
-            pool_ids = list(
+            pool_rows = list(
                 Question.objects.filter(
                     test__category=Test.Category.BASIC,
                     test__is_published=True,
                     test__partner_school__isnull=True,
                     section=sec["key"],
-                ).values_list("id", flat=True)
+                )
+                .order_by("order_index", "id")
+                .values_list("id", "group_id")
             )
-            if not pool_ids:
-                pool_ids = list(
+            if not pool_rows:
+                pool_rows = list(
                     Question.objects.filter(
                         test__category=Test.Category.BASIC,
                         test__is_published=True,
-                    ).values_list("id", flat=True)
+                    )
+                    .order_by("order_index", "id")
+                    .values_list("id", "group_id")
                 )
-            chosen = _draw_anti_repeat(pool_ids, per_sec, rng, prev_day_ids, recent_week_ids, used_ids)
+            units = _build_question_units(pool_rows)
+            chosen = _draw_anti_repeat_units(units, per_sec, rng, prev_day_ids, recent_week_ids, used_ids)
             used_ids.update(chosen)
             sections_payload[sec["key"]] = chosen
     else:
         # JLPT 4-section draw: Vocabulary, Kanji, Grammar, Reading
-        fallback_pool = list(
+        fallback_rows = list(
             JLPTQuestion.objects.filter(
                 jlpt_set__level=jlpt_level,
                 jlpt_set__is_published=True,
                 jlpt_set__is_ready=True,
-            ).values_list("id", flat=True)
+            )
+            .order_by("order_index", "id")
+            .values_list("id", "passage_id")
         )
-        if not fallback_pool:
-            fallback_pool = list(
+        if not fallback_rows:
+            fallback_rows = list(
                 JLPTQuestion.objects.filter(
                     jlpt_set__is_published=True,
                     jlpt_set__is_ready=True,
-                ).values_list("id", flat=True)
+                )
+                .order_by("order_index", "id")
+                .values_list("id", "passage_id")
             )
+        fallback_units = _build_question_units(fallback_rows)
+        non_passage_fallback_units = _build_question_units(
+            [row for row in fallback_rows if row[1] is None]
+        )
 
         for sec in JLPT_SECTION_DEFS:
-            cat_ids = list(
+            cat_rows = list(
                 JLPTQuestion.objects.filter(
                     jlpt_set__level=jlpt_level,
                     jlpt_set__is_published=True,
                     jlpt_set__is_ready=True,
                     jlpt_set__category__icontains=sec["category_match"],
-                ).values_list("id", flat=True)
+                )
+                .order_by("order_index", "id")
+                .values_list("id", "passage_id")
             )
-            chosen = _draw_anti_repeat(cat_ids, per_sec, rng, prev_day_ids, recent_week_ids, used_ids)
+            cat_units = _build_question_units(cat_rows)
+            chosen = _draw_anti_repeat_units(cat_units, per_sec, rng, prev_day_ids, recent_week_ids, used_ids)
             if len(chosen) < per_sec:
-                extra = _draw_anti_repeat(
-                    fallback_pool,
+                # Non-reading sections prefer standalone questions first so they don't steal Reading passages
+                primary_fallback = (
+                    non_passage_fallback_units
+                    if sec["key"] != "reading" and non_passage_fallback_units
+                    else fallback_units
+                )
+                extra = _draw_anti_repeat_units(
+                    primary_fallback,
                     per_sec - len(chosen),
                     rng,
                     prev_day_ids,
@@ -750,11 +845,41 @@ def _serialize_session_card(session: LiveExamSession, user, now_utc):
     }
 
 
+def _serialize_jlpt_cbt_question(q: JLPTQuestion, sec: dict, jlpt_level: str) -> dict:
+    opts = [
+        {
+            "id": idx + 1,
+            "label": opt_text,
+            "image_url": None,
+            "order_index": idx + 1,
+        }
+        for idx, opt_text in enumerate(q.options or [])
+    ]
+    prompt_text = q.question or ""
+    if q.underline and q.underline in prompt_text and "<u>" not in prompt_text:
+        prompt_text = prompt_text.replace(q.underline, f"<u>{q.underline}</u>", 1)
+    return {
+        "id": q.id,
+        "type": "text",
+        "section": sec["key"],
+        "instruction": q.instruction or f"JLPT {jlpt_level} — {sec['name']}",
+        "resolved_instruction": q.instruction or f"JLPT {jlpt_level} — {sec['name']}",
+        "prompt": prompt_text,
+        "image_url": None,
+        "audio_url": None,
+        "translations": q.hints or {},
+        "order_index": q.order_index,
+        "group_id": q.passage_id,
+        "options": opts,
+    }
+
+
 def _build_cbt_steps_for_session(session: LiveExamSession, request):
     """
     Builds the EXACT same `steps` payload shape as `QuizDataAPIView` using
-    `QuestionQuizSerializer` and `QuestionGroupSerializer` so audio_url, image_url,
-    resolved_instruction, translations, and grouped passages work 100% identically!
+    `QuestionQuizSerializer` and `QuestionGroupSerializer` AND exact sibling
+    grouping (`visited_group_ids` for JFT QuestionGroup, `visited_passage_ids`
+    for JLPTPassage) so grouped questions always render together on ONE CBT screen!
     """
     sections_map = (session.question_payload or {}).get("sections", {})
     steps = []
@@ -769,28 +894,47 @@ def _build_cbt_steps_for_session(session: LiveExamSession, request):
         }
         ctx = {"request": request}
         for sec in JFT_SECTION_DEFS:
-            for qid in sections_map.get(sec["key"], []):
-                q = q_lookup.get(qid)
-                if not q:
-                    continue
-                q_data = QuestionQuizSerializer(q, context=ctx).data
-                # Ensure section matches the live exam section bucket
-                q_data["section"] = sec["key"]
-                group_data = (
-                    QuestionGroupSerializer(q.group, context=ctx).data
-                    if q.group
-                    else None
-                )
-                steps.append(
-                    {
-                        "step_number": len(steps) + 1,
-                        "step_num": len(steps) + 1,
-                        "section": sec["key"],
-                        "section_label": sec["name"],
-                        "group": group_data,
-                        "questions": [q_data],
-                    }
-                )
+            sec_questions = [
+                q_lookup[qid]
+                for qid in sections_map.get(sec["key"], [])
+                if qid in q_lookup
+            ]
+            visited_group_ids = set()
+            for q in sec_questions:
+                if q.group_id:
+                    if q.group_id in visited_group_ids:
+                        continue
+                    visited_group_ids.add(q.group_id)
+                    group_questions = sorted(
+                        [item for item in sec_questions if item.group_id == q.group_id],
+                        key=lambda item: (item.order_index, item.id),
+                    )
+                    serialized_qs = QuestionQuizSerializer(group_questions, many=True, context=ctx).data
+                    for q_item in serialized_qs:
+                        q_item["section"] = sec["key"]
+                    steps.append(
+                        {
+                            "step_number": len(steps) + 1,
+                            "step_num": len(steps) + 1,
+                            "section": sec["key"],
+                            "section_label": sec["name"],
+                            "group": QuestionGroupSerializer(q.group, context=ctx).data if q.group else None,
+                            "questions": serialized_qs,
+                        }
+                    )
+                else:
+                    q_data = QuestionQuizSerializer(q, context=ctx).data
+                    q_data["section"] = sec["key"]
+                    steps.append(
+                        {
+                            "step_number": len(steps) + 1,
+                            "step_num": len(steps) + 1,
+                            "section": sec["key"],
+                            "section_label": sec["name"],
+                            "group": None,
+                            "questions": [q_data],
+                        }
+                    )
     else:
         all_ids = [qid for sec in JLPT_SECTION_DEFS for qid in sections_map.get(sec["key"], [])]
         q_lookup = {
@@ -798,57 +942,57 @@ def _build_cbt_steps_for_session(session: LiveExamSession, request):
             for q in JLPTQuestion.objects.filter(id__in=all_ids).select_related("passage", "jlpt_set")
         }
         for sec in JLPT_SECTION_DEFS:
-            for qid in sections_map.get(sec["key"], []):
-                q = q_lookup.get(qid)
-                if not q:
-                    continue
-                group_data = None
-                if q.passage:
-                    group_data = {
-                        "id": q.passage.id,
-                        "title": f"Reading Passage ({session.jlpt_level})",
-                        "instruction": q.passage.body_ja,
-                        "image_url": None,
-                        "audio_url": None,
-                        "order_index": q.passage.order_index,
-                    }
-                opts = [
-                    {
-                        "id": idx + 1,
-                        "label": opt_text,
-                        "image_url": None,
-                        "order_index": idx + 1,
-                    }
-                    for idx, opt_text in enumerate(q.options or [])
-                ]
-                prompt_text = q.question or ""
-                if q.underline and q.underline in prompt_text and "<u>" not in prompt_text:
-                    prompt_text = prompt_text.replace(q.underline, f"<u>{q.underline}</u>", 1)
-                steps.append(
-                    {
-                        "step_number": len(steps) + 1,
-                        "step_num": len(steps) + 1,
-                        "section": sec["key"],
-                        "section_label": sec["name"],
-                        "group": group_data,
-                        "questions": [
-                            {
-                                "id": q.id,
-                                "type": "text",
-                                "section": sec["key"],
-                                "instruction": q.instruction or f"JLPT {session.jlpt_level} — {sec['name']}",
-                                "resolved_instruction": q.instruction or f"JLPT {session.jlpt_level} — {sec['name']}",
-                                "prompt": prompt_text,
-                                "image_url": None,
-                                "audio_url": None,
-                                "translations": q.hints or {},
-                                "order_index": q.order_index,
-                                "group_id": q.passage_id,
-                                "options": opts,
-                            }
-                        ],
-                    }
-                )
+            sec_questions = [
+                q_lookup[qid]
+                for qid in sections_map.get(sec["key"], [])
+                if qid in q_lookup
+            ]
+            visited_passage_ids = set()
+            for q in sec_questions:
+                if q.passage_id:
+                    if q.passage_id in visited_passage_ids:
+                        continue
+                    visited_passage_ids.add(q.passage_id)
+                    passage_questions = sorted(
+                        [item for item in sec_questions if item.passage_id == q.passage_id],
+                        key=lambda item: (item.order_index, item.id),
+                    )
+                    group_data = (
+                        {
+                            "id": q.passage.id,
+                            "title": f"Reading Passage ({session.jlpt_level})",
+                            "instruction": q.passage.body_ja,
+                            "image_url": None,
+                            "audio_url": None,
+                            "order_index": q.passage.order_index,
+                        }
+                        if q.passage
+                        else None
+                    )
+                    steps.append(
+                        {
+                            "step_number": len(steps) + 1,
+                            "step_num": len(steps) + 1,
+                            "section": sec["key"],
+                            "section_label": sec["name"],
+                            "group": group_data,
+                            "questions": [
+                                _serialize_jlpt_cbt_question(pq, sec, session.jlpt_level)
+                                for pq in passage_questions
+                            ],
+                        }
+                    )
+                else:
+                    steps.append(
+                        {
+                            "step_number": len(steps) + 1,
+                            "step_num": len(steps) + 1,
+                            "section": sec["key"],
+                            "section_label": sec["name"],
+                            "group": None,
+                            "questions": [_serialize_jlpt_cbt_question(q, sec, session.jlpt_level)],
+                        }
+                    )
 
     section_defs = (
         JFT_SECTION_DEFS

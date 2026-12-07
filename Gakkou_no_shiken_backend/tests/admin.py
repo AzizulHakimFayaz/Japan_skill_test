@@ -1683,36 +1683,92 @@ class LiveExamSessionAdmin(admin.ModelAdmin):
     completed_total.short_description = 'Submitted'
 
     def draft_questions_preview(self, obj):
-        """Shows Admin the exact randomized 4-section draft paper that will appear on the website."""
+        """Shows Admin the exact randomized 4-section draft paper (with grouped passages) that will appear on the website."""
         sections = (obj.question_payload or {}).get('sections', {})
         if not sections:
             return format_html('<em>No questions generated yet.</em>')
         html_parts = []
         if obj.exam_type == LiveExamSchedule.ExamType.JFT:
             all_ids = [qid for ids in sections.values() for qid in ids]
-            q_map = {q.id: q for q in Question.objects.filter(id__in=all_ids)}
+            q_map = {
+                q.id: q
+                for q in Question.objects.filter(id__in=all_ids).select_related('group')
+            }
             for sec_key, qids in sections.items():
-                rows = ''.join(
-                    f'<li><strong>#{qid}</strong>: {escape((q_map[qid].prompt or "")[:110])}</li>'
-                    for qid in qids if qid in q_map
-                )
+                sec_qs = [q_map[qid] for qid in qids if qid in q_map]
+                visited_groups = set()
+                items_html = []
+                step_count = 0
+                for q in sec_qs:
+                    if q.group_id:
+                        if q.group_id in visited_groups:
+                            continue
+                        visited_groups.add(q.group_id)
+                        step_count += 1
+                        grp_qs = sorted(
+                            [item for item in sec_qs if item.group_id == q.group_id],
+                            key=lambda item: (item.order_index, item.id),
+                        )
+                        g_title = (q.group.title if q.group and q.group.title else f'Group #{q.group_id}')
+                        sub_rows = ''.join(
+                            f'<li><strong>#{gq.id}</strong>: {escape((gq.prompt or "")[:110])}</li>'
+                            for gq in grp_qs
+                        )
+                        items_html.append(
+                            f'<li style="margin:4px 0;padding:6px 8px;background:#eef6ec;border:1px solid #bbf7d0;border-radius:6px;">'
+                            f'<div style="font-weight:700;color:#166534;margin-bottom:2px;">📦 Grouped Screen: {escape(g_title)} ({len(grp_qs)} sub-questions)</div>'
+                            f'<ul style="margin:0;padding-left:18px;">{sub_rows}</ul></li>'
+                        )
+                    else:
+                        step_count += 1
+                        items_html.append(
+                            f'<li><strong>#{q.id}</strong>: {escape((q.prompt or "")[:110])}</li>'
+                        )
                 html_parts.append(
                     f'<div style="margin-bottom:12px;">'
-                    f'<div style="font-weight:800;color:#2F5E1E;margin-bottom:4px;">Section: {escape(sec_key)} ({len(qids)} Qs)</div>'
-                    f'<ol style="margin:0;padding-left:20px;font-size:12px;line-height:1.5;">{rows}</ol></div>'
+                    f'<div style="font-weight:800;color:#2F5E1E;margin-bottom:4px;">Section: {escape(sec_key)} ({len(sec_qs)} Qs · {step_count} CBT screens)</div>'
+                    f'<ol style="margin:0;padding-left:20px;font-size:12px;line-height:1.5;">{"".join(items_html)}</ol></div>'
                 )
         else:
             all_ids = [qid for ids in sections.values() for qid in ids]
-            q_map = {q.id: q for q in JLPTQuestion.objects.filter(id__in=all_ids)}
+            q_map = {
+                q.id: q
+                for q in JLPTQuestion.objects.filter(id__in=all_ids).select_related('passage')
+            }
             for sec_key, qids in sections.items():
-                rows = ''.join(
-                    f'<li><strong>#{qid}</strong>: {escape((q_map[qid].question or "")[:110])}</li>'
-                    for qid in qids if qid in q_map
-                )
+                sec_qs = [q_map[qid] for qid in qids if qid in q_map]
+                visited_passages = set()
+                items_html = []
+                step_count = 0
+                for q in sec_qs:
+                    if q.passage_id:
+                        if q.passage_id in visited_passages:
+                            continue
+                        visited_passages.add(q.passage_id)
+                        step_count += 1
+                        p_qs = sorted(
+                            [item for item in sec_qs if item.passage_id == q.passage_id],
+                            key=lambda item: (item.order_index, item.id),
+                        )
+                        p_label = f'Passage #{q.passage.order_index}' if q.passage else f'Passage #{q.passage_id}'
+                        sub_rows = ''.join(
+                            f'<li><strong>#{pq.id}</strong>: {escape((pq.question or "")[:110])}</li>'
+                            for pq in p_qs
+                        )
+                        items_html.append(
+                            f'<li style="margin:4px 0;padding:6px 8px;background:#eef6ec;border:1px solid #bbf7d0;border-radius:6px;">'
+                            f'<div style="font-weight:700;color:#166534;margin-bottom:2px;">📦 Grouped Screen: {escape(p_label)} ({len(p_qs)} sub-questions)</div>'
+                            f'<ul style="margin:0;padding-left:18px;">{sub_rows}</ul></li>'
+                        )
+                    else:
+                        step_count += 1
+                        items_html.append(
+                            f'<li><strong>#{q.id}</strong>: {escape((q.question or "")[:110])}</li>'
+                        )
                 html_parts.append(
                     f'<div style="margin-bottom:12px;">'
-                    f'<div style="font-weight:800;color:#2F5E1E;margin-bottom:4px;">Section: {escape(sec_key)} ({len(qids)} Qs)</div>'
-                    f'<ol style="margin:0;padding-left:20px;font-size:12px;line-height:1.5;">{rows}</ol></div>'
+                    f'<div style="font-weight:800;color:#2F5E1E;margin-bottom:4px;">Section: {escape(sec_key)} ({len(sec_qs)} Qs · {step_count} CBT screens)</div>'
+                    f'<ol style="margin:0;padding-left:20px;font-size:12px;line-height:1.5;">{"".join(items_html)}</ol></div>'
                 )
         return mark_safe(
             '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:14px;max-height:420px;overflow-y:auto;">'

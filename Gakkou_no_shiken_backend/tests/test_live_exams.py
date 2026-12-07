@@ -7,12 +7,15 @@ from rest_framework.test import APIClient
 
 from tests.models import (
     AnswerOption,
+    JLPTPassage,
     JLPTQuestion,
     JLPTSet,
     LiveExamNotification,
     LiveExamRegistration,
+    LiveExamSchedule,
     LiveExamSession,
     Question,
+    QuestionGroup,
     Test,
 )
 
@@ -203,4 +206,196 @@ class DailyLiveExamFlowTests(TestCase):
             today_ids & tomorrow_ids,
             set(),
             "Tomorrow's randomized Live Exam must NOT repeat exact questions from today!",
+        )
+
+    def test_grouped_jft_and_jlpt_passages_stay_intact_and_anti_repeat(self):
+        """
+        Verifies that JFT QuestionGroups (Reading & Listening) and JLPTPassages
+        are always selected as complete atomic units, rendered together inside ONE
+        CBT step in exact order_index order, scored accurately across all siblings,
+        and strictly excluded on the next day's auto-generated live exam.
+        """
+        # Replace seeded reading & listening questions with grouped passages so every
+        # Reading step is a 3-question QuestionGroup and Listening has 2-question audio groups.
+        Question.objects.filter(test=self.jft_test, section__in=["reading", "listening"]).delete()
+
+        # 8 JFT Reading groups x 3 questions = 24 questions (enough for 0% overlap across 2 days!)
+        jft_reading_group_sizes = {}
+        for g_idx in range(1, 9):
+            grp = QuestionGroup.objects.create(
+                test=self.jft_test,
+                title=f"Reading Passage Group {g_idx}",
+                instruction=f"Read passage {g_idx} carefully and answer all 3 questions.",
+                image=f"groups/images/reading_g{g_idx}.png",
+                order_index=g_idx,
+            )
+            jft_reading_group_sizes[grp.id] = 3
+            for sub_idx in range(1, 4):
+                q = Question.objects.create(
+                    test=self.jft_test,
+                    group=grp,
+                    section="reading",
+                    type=Question.QuestionType.TEXT,
+                    prompt=f"Reading G{g_idx} Sub-Q{sub_idx}",
+                    order_index=sub_idx,
+                )
+                AnswerOption.objects.create(question=q, label=f"Correct G{g_idx}-{sub_idx}", is_correct=True, order_index=1)
+                AnswerOption.objects.create(question=q, label=f"Wrong G{g_idx}-{sub_idx}", is_correct=False, order_index=2)
+
+        # 10 JFT Listening groups x 2 questions = 20 questions with shared group audio
+        jft_listening_group_sizes = {}
+        for g_idx in range(1, 11):
+            grp = QuestionGroup.objects.create(
+                test=self.jft_test,
+                title=f"Listening Dialogue Group {g_idx}",
+                instruction=f"Listen to dialogue {g_idx} and answer both questions.",
+                audio=f"groups/audio/dialogue_g{g_idx}.mp3",
+                order_index=g_idx,
+            )
+            jft_listening_group_sizes[grp.id] = 2
+            for sub_idx in range(1, 3):
+                q = Question.objects.create(
+                    test=self.jft_test,
+                    group=grp,
+                    section="listening",
+                    type=Question.QuestionType.AUDIO,
+                    prompt=f"Listening G{g_idx} Sub-Q{sub_idx}",
+                    audio=f"questions/audio/listen_g{g_idx}_q{sub_idx}.mp3",
+                    order_index=sub_idx,
+                )
+                AnswerOption.objects.create(question=q, label="Correct", is_correct=True, order_index=1)
+                AnswerOption.objects.create(question=q, label="Wrong", is_correct=False, order_index=2)
+
+        # Replace JLPT Reading set with 8 multi-question passages (3 Qs each = 24 Qs)
+        jlpt_reading_set = JLPTSet.objects.get(level="N4", category="Reading")
+        JLPTQuestion.objects.filter(jlpt_set=jlpt_reading_set).delete()
+        jlpt_passage_sizes = {}
+        for p_idx in range(1, 9):
+            passage = JLPTPassage.objects.create(
+                jlpt_set=jlpt_reading_set,
+                order_index=p_idx,
+                body_ja=f"これはJLPT読解パッセージ第{p_idx}番です。",
+            )
+            jlpt_passage_sizes[passage.id] = 3
+            for sub_idx in range(1, 4):
+                JLPTQuestion.objects.create(
+                    jlpt_set=jlpt_reading_set,
+                    passage=passage,
+                    external_key=f"read_p{p_idx}_q{sub_idx}",
+                    order_index=sub_idx,
+                    question=f"JLPT Passage {p_idx} Q{sub_idx}",
+                    options=["Opt 1", "Opt 2", "Opt 3", "Opt 4"],
+                    answer_index=2,
+                    answer_text="Opt 2",
+                    explanation={"en": "Opt 2 is correct."},
+                )
+
+        # Trigger creation of today's JFT & JLPT live sessions
+        hub_res = self.client.get("/api/live-exams/")
+        self.assertEqual(hub_res.status_code, 200)
+        sessions = hub_res.json()["sessions"]
+        jft_sess_id = next(s["id"] for s in sessions if s["exam_type"] == "jft")
+        jlpt_sess_id = next(s["id"] for s in sessions if s["exam_type"] == "jlpt")
+
+        now = timezone.now()
+        self.client.force_authenticate(user=self.user)
+
+        # ── Check JFT Live Exam grouped steps ──
+        jft_sess = LiveExamSession.objects.get(id=jft_sess_id)
+        jft_sess.starts_at = now - timedelta(minutes=5)
+        jft_sess.ends_at = now + timedelta(minutes=55)
+        jft_sess.save()
+
+        jft_start = self.client.post(f"/api/live-exams/{jft_sess_id}/start/")
+        self.assertEqual(jft_start.status_code, 200)
+        jft_steps = jft_start.json()["steps"]
+
+        reading_steps = [s for s in jft_steps if s["section"] == "reading"]
+        # 10 target Qs / 3 Qs per group -> 4 complete groups = 4 CBT steps (12 Qs), ZERO split groups!
+        self.assertEqual(len(reading_steps), 4)
+        seen_reading_groups = set()
+        for step in reading_steps:
+            self.assertIsNotNone(step["group"], "Reading grouped step must include serialized group metadata")
+            self.assertTrue(step["group"]["image_url"], "Group image_url must be serialized")
+            gid = step["group"]["id"]
+            self.assertNotIn(gid, seen_reading_groups, "A QuestionGroup must NOT be split across multiple steps!")
+            seen_reading_groups.add(gid)
+            self.assertEqual(len(step["questions"]), jft_reading_group_sizes[gid])
+            self.assertEqual([q["order_index"] for q in step["questions"]], [1, 2, 3])
+
+        listening_steps = [s for s in jft_steps if s["section"] == "listening"]
+        # 10 target Qs / 2 Qs per group -> 5 complete groups = 5 CBT steps (10 Qs), ZERO split groups!
+        self.assertEqual(len(listening_steps), 5)
+        seen_listening_groups = set()
+        for step in listening_steps:
+            self.assertIsNotNone(step["group"])
+            self.assertTrue(step["group"]["audio_url"], "Group audio_url must be serialized for Listening groups!")
+            gid = step["group"]["id"]
+            self.assertNotIn(gid, seen_listening_groups)
+            seen_listening_groups.add(gid)
+            self.assertEqual(len(step["questions"]), jft_listening_group_sizes[gid])
+            self.assertEqual([q["order_index"] for q in step["questions"]], [1, 2])
+            for q in step["questions"]:
+                self.assertTrue(q["audio_url"], "Sub-question audio_url must be present!")
+
+        # Submit correct answers for ALL 3 sub-questions inside the first Reading grouped step
+        grouped_answers = {
+            str(q["id"]): q["options"][0]["id"]
+            for q in reading_steps[0]["questions"]
+        }
+        jft_sub = self.client.post(
+            f"/api/live-exams/{jft_sess_id}/submit/",
+            {"answers": grouped_answers},
+            format="json",
+        )
+        self.assertEqual(jft_sub.status_code, 200)
+        self.assertEqual(jft_sub.json()["result"]["correct_count"], 3)
+
+        # ── Check JLPT Live Exam grouped passages ──
+        jlpt_sess = LiveExamSession.objects.get(id=jlpt_sess_id)
+        jlpt_sess.starts_at = now - timedelta(minutes=5)
+        jlpt_sess.ends_at = now + timedelta(minutes=35)
+        jlpt_sess.save()
+
+        jlpt_start = self.client.post(f"/api/live-exams/{jlpt_sess_id}/start/")
+        self.assertEqual(jlpt_start.status_code, 200)
+        jlpt_reading_steps = [s for s in jlpt_start.json()["steps"] if s["section"] == "reading"]
+        self.assertEqual(len(jlpt_reading_steps), 4)
+        seen_jlpt_passages = set()
+        for step in jlpt_reading_steps:
+            self.assertIsNotNone(step["group"])
+            pid = step["group"]["id"]
+            self.assertNotIn(pid, seen_jlpt_passages, "A JLPTPassage must NOT be split across multiple steps!")
+            seen_jlpt_passages.add(pid)
+            self.assertEqual(len(step["questions"]), jlpt_passage_sizes[pid])
+            self.assertEqual([q["order_index"] for q in step["questions"]], [1, 2, 3])
+            self.assertIn("JLPT読解パッセージ", step["group"]["instruction"])
+
+        # ── Anti-Repeat on Next Day's Grouped Sessions ──
+        from api.live_exam_views import _get_or_create_session_for_date
+
+        tomorrow_jft = _get_or_create_session_for_date(
+            jft_sess.schedule, jft_sess.exam_date + timedelta(days=1)
+        )
+        today_jft_reading_ids = set(jft_sess.question_payload["sections"]["reading"])
+        tomorrow_jft_reading_ids = set(tomorrow_jft.question_payload["sections"]["reading"])
+        self.assertEqual(len(today_jft_reading_ids), 12)
+        self.assertEqual(len(tomorrow_jft_reading_ids), 12)
+        self.assertEqual(
+            today_jft_reading_ids & tomorrow_jft_reading_ids,
+            set(),
+            "Tomorrow's JFT Reading groups must NOT repeat any group from today!",
+        )
+
+        tomorrow_jlpt = _get_or_create_session_for_date(
+            jlpt_sess.schedule, jlpt_sess.exam_date + timedelta(days=1)
+        )
+        today_jlpt_reading_ids = set(jlpt_sess.question_payload["sections"]["reading"])
+        tomorrow_jlpt_reading_ids = set(tomorrow_jlpt.question_payload["sections"]["reading"])
+        self.assertEqual(len(today_jlpt_reading_ids), 12)
+        self.assertEqual(len(tomorrow_jlpt_reading_ids), 12)
+        self.assertEqual(
+            today_jlpt_reading_ids & tomorrow_jlpt_reading_ids,
+            set(),
+            "Tomorrow's JLPT Reading passages must NOT repeat any passage from today!",
         )
