@@ -874,6 +874,101 @@ def _serialize_jlpt_cbt_question(q: JLPTQuestion, sec: dict, jlpt_level: str) ->
     }
 
 
+def _expand_session_section_ids(session: LiveExamSession) -> dict[str, list[int]]:
+    """
+    Returns `{sec_key: [qid, ...]}` for `session`, automatically self-healing
+    any incomplete group (e.g., an older session saved before group-aware
+    randomization that only stored Q(2) of a 2-question QuestionGroup or
+    JLPTPassage) by pulling in all sibling questions of that group in exact
+    `(order_index, id)` order.
+    """
+    raw_sections = (session.question_payload or {}).get("sections", {})
+    expanded: dict[str, list[int]] = {}
+
+    if session.exam_type == LiveExamSchedule.ExamType.JFT:
+        all_ids = [qid for sec in JFT_SECTION_DEFS for qid in raw_sections.get(sec["key"], [])]
+        if not all_ids:
+            return {sec["key"]: [] for sec in JFT_SECTION_DEFS}
+        id_to_group = dict(
+            Question.objects.filter(id__in=all_ids).values_list("id", "group_id")
+        )
+        group_ids = {gid for gid in id_to_group.values() if gid is not None}
+        group_siblings: dict[tuple[int, str], list[int]] = {}
+        if group_ids:
+            for qid, gid, qsec in (
+                Question.objects.filter(group_id__in=group_ids)
+                .order_by("order_index", "id")
+                .values_list("id", "group_id", "section")
+            ):
+                group_siblings.setdefault((gid, qsec), []).append(qid)
+
+        seen_global: set[int] = set()
+        for sec in JFT_SECTION_DEFS:
+            sec_key = sec["key"]
+            out: list[int] = []
+            visited_groups: set[int] = set()
+            for qid in raw_sections.get(sec_key, []):
+                if qid not in id_to_group:
+                    continue
+                gid = id_to_group[qid]
+                if gid is not None:
+                    if gid in visited_groups:
+                        continue
+                    visited_groups.add(gid)
+                    sibs = group_siblings.get((gid, sec_key)) or [qid]
+                    for sid in sibs:
+                        if sid not in seen_global:
+                            out.append(sid)
+                            seen_global.add(sid)
+                else:
+                    if qid not in seen_global:
+                        out.append(qid)
+                        seen_global.add(qid)
+            expanded[sec_key] = out
+    else:
+        all_ids = [qid for sec in JLPT_SECTION_DEFS for qid in raw_sections.get(sec["key"], [])]
+        if not all_ids:
+            return {sec["key"]: [] for sec in JLPT_SECTION_DEFS}
+        id_to_passage = dict(
+            JLPTQuestion.objects.filter(id__in=all_ids).values_list("id", "passage_id")
+        )
+        passage_ids = {pid for pid in id_to_passage.values() if pid is not None}
+        passage_siblings: dict[int, list[int]] = {}
+        if passage_ids:
+            for qid, pid in (
+                JLPTQuestion.objects.filter(passage_id__in=passage_ids)
+                .order_by("order_index", "id")
+                .values_list("id", "passage_id")
+            ):
+                passage_siblings.setdefault(pid, []).append(qid)
+
+        seen_global: set[int] = set()
+        for sec in JLPT_SECTION_DEFS:
+            sec_key = sec["key"]
+            out: list[int] = []
+            visited_passages: set[int] = set()
+            for qid in raw_sections.get(sec_key, []):
+                if qid not in id_to_passage:
+                    continue
+                pid = id_to_passage[qid]
+                if pid is not None:
+                    if pid in visited_passages:
+                        continue
+                    visited_passages.add(pid)
+                    sibs = passage_siblings.get(pid) or [qid]
+                    for sid in sibs:
+                        if sid not in seen_global:
+                            out.append(sid)
+                            seen_global.add(sid)
+                else:
+                    if qid not in seen_global:
+                        out.append(qid)
+                        seen_global.add(qid)
+            expanded[sec_key] = out
+
+    return expanded
+
+
 def _build_cbt_steps_for_session(session: LiveExamSession, request):
     """
     Builds the EXACT same `steps` payload shape as `QuizDataAPIView` using
@@ -881,7 +976,7 @@ def _build_cbt_steps_for_session(session: LiveExamSession, request):
     grouping (`visited_group_ids` for JFT QuestionGroup, `visited_passage_ids`
     for JLPTPassage) so grouped questions always render together on ONE CBT screen!
     """
-    sections_map = (session.question_payload or {}).get("sections", {})
+    sections_map = _expand_session_section_ids(session)
     steps = []
 
     if session.exam_type == LiveExamSchedule.ExamType.JFT:
@@ -1273,7 +1368,7 @@ class LiveExamSubmitAPIView(APIView):
             )
 
         raw_answers = request.data.get("answers") or {}
-        sections_map = (session.question_payload or {}).get("sections", {})
+        sections_map = _expand_session_section_ids(session)
 
         total_correct = 0
         total_questions = 0

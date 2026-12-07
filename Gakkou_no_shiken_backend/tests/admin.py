@@ -1684,8 +1684,9 @@ class LiveExamSessionAdmin(admin.ModelAdmin):
 
     def draft_questions_preview(self, obj):
         """Shows Admin the exact randomized 4-section draft paper (with grouped passages) that will appear on the website."""
-        sections = (obj.question_payload or {}).get('sections', {})
-        if not sections:
+        from api.live_exam_views import _expand_session_section_ids
+        sections = _expand_session_section_ids(obj)
+        if not sections or not any(sections.values()):
             return format_html('<em>No questions generated yet.</em>')
         html_parts = []
         if obj.exam_type == LiveExamSchedule.ExamType.JFT:

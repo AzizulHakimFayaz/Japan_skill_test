@@ -399,3 +399,78 @@ class DailyLiveExamFlowTests(TestCase):
             set(),
             "Tomorrow's JLPT Reading passages must NOT repeat any passage from today!",
         )
+
+    def test_legacy_session_with_only_q2_self_heals_full_group_and_poster_image(self):
+        """
+        Regression test for older sessions saved before group-aware randomization:
+        If a saved LiveExamSession only stored Q(2)'s ID (image=None) while Q(1)
+        of the same QuestionGroup holds the shared poster image, `/start/` and
+        `/submit/` must automatically self-heal and include BOTH Q(1) and Q(2)
+        in exact order inside ONE CBT step!
+        """
+        grp = QuestionGroup.objects.create(
+            test=self.jft_test,
+            title="Missed Delivery Slip",
+            instruction="You found a missed delivery slip in your mailbox. Answer questions (1) and (2).",
+            order_index=99,
+        )
+        q1 = Question.objects.create(
+            test=self.jft_test,
+            group=grp,
+            section="reading",
+            type=Question.QuestionType.IMAGE,
+            prompt="(1) 荷物はいつ届きましたか。",
+            image="questions/images/delivery_slip_poster.png",
+            order_index=1,
+        )
+        q1_ok = AnswerOption.objects.create(question=q1, label="5月15日", is_correct=True, order_index=1)
+        AnswerOption.objects.create(question=q1, label="5月20日", is_correct=False, order_index=2)
+
+        q2 = Question.objects.create(
+            test=self.jft_test,
+            group=grp,
+            section="reading",
+            type=Question.QuestionType.TEXT,
+            prompt="(2) 5月20日を過ぎても荷物を受け取らないと、どうなりますか。",
+            order_index=2,
+        )
+        q2_ok = AnswerOption.objects.create(question=q2, label="送った人に返される", is_correct=True, order_index=1)
+        AnswerOption.objects.create(question=q2, label="料金が2倍になる", is_correct=False, order_index=2)
+
+        # Create a session whose frozen question_payload ONLY contains q2.id (legacy bug!)
+        hub_res = self.client.get("/api/live-exams/")
+        jft_sess_id = next(s["id"] for s in hub_res.json()["sessions"] if s["exam_type"] == "jft")
+        now = timezone.now()
+        sess = LiveExamSession.objects.get(id=jft_sess_id)
+        sess.starts_at = now - timedelta(minutes=5)
+        sess.ends_at = now + timedelta(minutes=55)
+        sess.question_payload = {
+            "sections": {
+                "script_vocab": [],
+                "conversation": [],
+                "listening": [],
+                "reading": [q2.id],
+            },
+            "per_section": 1,
+        }
+        sess.save()
+
+        self.client.force_authenticate(user=self.user)
+        start_res = self.client.post(f"/api/live-exams/{jft_sess_id}/start/")
+        self.assertEqual(start_res.status_code, 200)
+        steps = start_res.json()["steps"]
+        self.assertEqual(len(steps), 1)
+        step = steps[0]
+        self.assertEqual(step["group"]["id"], grp.id)
+        self.assertEqual([q["id"] for q in step["questions"]], [q1.id, q2.id])
+        self.assertTrue(step["questions"][0]["image_url"], "Self-healed Q(1) must include the poster image_url!")
+
+        # Grading must score BOTH self-healed Q(1) and Q(2)!
+        sub_res = self.client.post(
+            f"/api/live-exams/{jft_sess_id}/submit/",
+            {"answers": {str(q1.id): q1_ok.id, str(q2.id): q2_ok.id}},
+            format="json",
+        )
+        self.assertEqual(sub_res.status_code, 200)
+        self.assertEqual(sub_res.json()["result"]["correct_count"], 2)
+        self.assertEqual(sub_res.json()["result"]["total_questions"], 2)
