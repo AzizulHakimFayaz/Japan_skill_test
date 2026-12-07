@@ -50,10 +50,12 @@ export default function Navbar() {
     isActive('/jft-basic') ||
     isActive('/ssw-skill-test') ||
     pathname.startsWith('/jlpt') ||
-    isActive('/leaderboard') ||
+    pathname.startsWith('/live-exam') ||
     pathname.startsWith('/ssw-test') ||
     pathname.startsWith('/test') ||
     pathname.startsWith('/attempt');
+
+  const isLeaderboardActive = pathname.startsWith('/leaderboard');
 
   const isLearningActive =
     pathname.startsWith('/student-portal') ||
@@ -147,7 +149,7 @@ export default function Navbar() {
               <span>{t('home')}</span>
             </Link>
 
-            {/* 2. EXAMS & TESTS DROPDOWN */}
+            {/* 2. MOCK TESTS DROPDOWN (JFT, JLPT, SSW, Live Test) */}
             <div
               className="relative"
               onMouseEnter={() => setActiveDropdown('exams')}
@@ -163,7 +165,7 @@ export default function Navbar() {
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
-                <span>Exams<span className="hidden 2xl:inline"> &amp; Tests</span></span>
+                <span>Mock Tests</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === 'exams' ? 'rotate-180 text-japan-red' : 'text-slate-400'
@@ -174,31 +176,6 @@ export default function Navbar() {
               {activeDropdown === 'exams' && (
                 <div className="absolute top-full left-0 pt-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                   <div className="w-[300px] rounded-2xl bg-white/95 dark:bg-[#0c1222]/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 p-2 shadow-xl shadow-slate-900/10 dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)] space-y-1">
-                    <Link
-                      href="/live-exam"
-                      onClick={() => setActiveDropdown(null)}
-                      className={`flex items-start gap-2.5 p-2 rounded-xl transition-colors ${
-                        pathname.startsWith('/live-exam')
-                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
-                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
-                      }`}
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-japan-red text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <Radio className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-black leading-tight">Daily Live Exams</span>
-                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-japan-red text-white">
-                            LIVE
-                          </span>
-                        </div>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                          Scheduled daily JFT-Basic &amp; JLPT 4-section CBT exams
-                        </p>
-                      </div>
-                    </Link>
-
                     <Link
                       href="/jft-basic"
                       onClick={() => setActiveDropdown(null)}
@@ -275,26 +252,26 @@ export default function Navbar() {
                     </Link>
 
                     <Link
-                      href="/leaderboard"
+                      href="/live-exam"
                       onClick={() => setActiveDropdown(null)}
-                      className={`flex items-start gap-2.5 p-2 rounded-xl transition-[color,background-color,border-color,transform] ${
-                        isActive('/leaderboard')
-                          ? 'bg-amber-50/80 dark:bg-amber-950/40 text-amber-600'
+                      className={`flex items-start gap-2.5 p-2 rounded-xl transition-colors ${
+                        pathname.startsWith('/live-exam')
+                          ? 'bg-theme-surface dark:bg-theme-surface text-japan-red'
                           : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-800 dark:text-slate-200'
                       }`}
                     >
-                      <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
-                        <Trophy className="w-4 h-4" />
+                      <div className="w-8 h-8 rounded-lg bg-japan-red text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <Radio className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-black leading-tight">Global Leaderboard</span>
-                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">
-                            Top Rank
+                          <span className="text-xs font-black leading-tight">Live Test</span>
+                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-japan-red text-white">
+                            LIVE
                           </span>
                         </div>
                         <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                          Live candidate scoreboards &amp; achievements
+                          Scheduled daily JFT-Basic &amp; JLPT 4-section CBT exams
                         </p>
                       </div>
                     </Link>
@@ -303,7 +280,20 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* 3. LEARNING SUITE DROPDOWN */}
+            {/* 3. GLOBAL LEADERBOARD (Center Spotlight Link) */}
+            <Link
+              href="/leaderboard"
+              className={`text-xs xl:text-[13px] 2xl:text-sm font-bold transition-[color,background-color,border-color,transform] duration-200 py-1.5 px-2.5 xl:px-3.5 rounded-xl flex items-center gap-1 xl:gap-1.5 whitespace-nowrap shrink-0 ${
+                isLeaderboardActive
+                  ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 shadow-2xs'
+                  : 'text-slate-700 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50/70 dark:hover:bg-slate-800/60'
+              }`}
+            >
+              <Trophy className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0 text-amber-500" />
+              <span>Leaderboard</span>
+            </Link>
+
+            {/* 4. LESSON HUB DROPDOWN */}
             <div
               className="relative"
               onMouseEnter={() => setActiveDropdown('learning')}
@@ -319,7 +309,7 @@ export default function Navbar() {
                 }`}
               >
                 <GraduationCap className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
-                <span>Learning<span className="hidden 2xl:inline"> Suite</span></span>
+                <span>Lesson Hub</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === 'learning' ? 'rotate-180 text-japan-red' : 'text-slate-400'
@@ -513,7 +503,7 @@ export default function Navbar() {
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
-                <span>Tools<span className="hidden 2xl:inline"> &amp; Guides</span></span>
+                <span>Tools</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === 'tools' ? 'rotate-180 text-japan-red' : 'text-slate-400'
@@ -866,18 +856,22 @@ export default function Navbar() {
                   <Link
                     href="/"
                     onClick={() => setOpen(false)}
-                    className={`p-2.5 rounded-2xl border transition-[color,background-color,border-color,transform] flex items-center gap-2.5 ${
+                    className={`p-2.5 rounded-2xl border transition-colors flex items-center gap-2.5 ${
                       isActive('/')
-                        ? 'bg-theme-surface dark:bg-theme-surface border-theme-border dark:border-theme-border text-japan-red'
-                        : 'bg-slate-50/80 dark:bg-slate-900/60 border-slate-200/70 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                        ? 'bg-japan-red text-white border-japan-red shadow-xs'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
-                    <span className="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center shrink-0">
-                      <Home className="w-4 h-4 text-japan-red" />
+                    <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                      isActive('/')
+                        ? 'bg-white/20 text-white'
+                        : 'bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-japan-red'
+                    }`}>
+                      <Home className="w-4 h-4" />
                     </span>
                     <div className="min-w-0">
                       <div className="text-xs font-extrabold truncate leading-tight">{t('home')}</div>
-                      <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">Overview</div>
+                      <div className={`text-[10px] truncate mt-0.5 ${isActive('/') ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'}`}>Overview</div>
                     </div>
                   </Link>
 
@@ -885,17 +879,17 @@ export default function Navbar() {
                     <Link
                       href={`/partner/${encodeURIComponent(user.owned_partner_school.slug)}`}
                       onClick={() => setOpen(false)}
-                      className={`p-2.5 rounded-2xl border transition-[color,background-color,border-color,transform] flex items-center gap-2.5 ${
+                      className={`p-2.5 rounded-2xl border transition-colors flex items-center gap-2.5 ${
                         pathname.startsWith('/partner/')
                           ? 'bg-japan-red text-white border-japan-red shadow-xs'
-                          : 'bg-theme-surface dark:bg-theme-surface border-theme-border dark:border-theme-border text-japan-red dark:text-japan-red hover:bg-theme-surface/80'
+                          : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                     >
                       <span
                         className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                           pathname.startsWith('/partner/')
                             ? 'bg-white/20 text-white'
-                            : 'bg-white dark:bg-slate-800 border border-theme-border/70 dark:border-theme-border text-japan-red'
+                            : 'bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-japan-red'
                         }`}
                       >
                         <GraduationCap className="w-4 h-4" />
@@ -904,7 +898,7 @@ export default function Navbar() {
                         <div className="text-xs font-extrabold truncate leading-tight">Sensei</div>
                         <div
                           className={`text-[10px] truncate mt-0.5 ${
-                            pathname.startsWith('/partner/') ? 'text-rose-100' : 'text-rose-700/80 dark:text-japan-red/80'
+                            pathname.startsWith('/partner/') ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'
                           }`}
                         >
                           Academy LMS
@@ -915,17 +909,17 @@ export default function Navbar() {
                     <Link
                       href="/student-portal"
                       onClick={() => setOpen(false)}
-                      className={`p-2.5 rounded-2xl border transition-[color,background-color,border-color,transform] flex items-center gap-2.5 ${
+                      className={`p-2.5 rounded-2xl border transition-colors flex items-center gap-2.5 ${
                         pathname.startsWith('/student-portal')
-                          ? 'bg-theme-ink text-white border-theme-ink shadow-xs'
-                          : 'bg-theme-surface/70 dark:bg-slate-900/70 border-theme-border dark:border-slate-800 text-theme-ink dark:text-theme-coral hover:bg-theme-surface'
+                          ? 'bg-japan-red text-white border-japan-red shadow-xs'
+                          : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                     >
                       <span
                         className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                           pathname.startsWith('/student-portal')
                             ? 'bg-white/20 text-white'
-                            : 'bg-white dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-theme-ink dark:text-theme-coral'
+                            : 'bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-japan-red'
                         }`}
                       >
                         <GraduationCap className="w-4 h-4" />
@@ -934,7 +928,7 @@ export default function Navbar() {
                         <div className="text-xs font-extrabold truncate leading-tight">Portal</div>
                         <div
                           className={`text-[10px] truncate mt-0.5 ${
-                            pathname.startsWith('/student-portal') ? 'text-teal-100' : 'text-slate-500 dark:text-slate-400'
+                            pathname.startsWith('/student-portal') ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'
                           }`}
                         >
                           Student LMS
@@ -949,14 +943,14 @@ export default function Navbar() {
                     className={`p-2.5 rounded-2xl border transition-colors flex items-center gap-2.5 ${
                       pathname.startsWith('/live-exam')
                         ? 'bg-japan-red text-white border-japan-red shadow-xs'
-                        : 'bg-theme-wash dark:bg-slate-900 border-theme-border dark:border-slate-800 text-slate-900 dark:text-slate-100 hover:bg-theme-surface'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     <span
                       className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                         pathname.startsWith('/live-exam')
                           ? 'bg-white/20 text-white'
-                          : 'bg-japan-red text-white'
+                          : 'bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-japan-red'
                       }`}
                     >
                       <Radio className="w-4 h-4" />
@@ -965,7 +959,7 @@ export default function Navbar() {
                       <div className="text-xs font-extrabold truncate leading-tight">Live Exam</div>
                       <div
                         className={`text-[10px] font-semibold truncate mt-0.5 ${
-                          pathname.startsWith('/live-exam') ? 'text-white/85' : 'text-japan-red dark:text-theme-coral'
+                          pathname.startsWith('/live-exam') ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         Daily CBT
@@ -978,15 +972,15 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className={`p-2.5 rounded-2xl border transition-colors flex items-center gap-2.5 ${
                       pathname.startsWith('/lessons/path')
-                        ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-xs'
-                        : 'bg-theme-wash dark:bg-slate-900 border-theme-border dark:border-slate-800 text-slate-900 dark:text-slate-100 hover:bg-theme-surface'
+                        ? 'bg-japan-red text-white border-japan-red shadow-xs'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     <span
                       className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                         pathname.startsWith('/lessons/path')
-                          ? 'bg-white/20 text-white dark:text-slate-900'
-                          : 'bg-white dark:bg-slate-800 border border-theme-border dark:border-slate-700 text-japan-red'
+                          ? 'bg-white/20 text-white'
+                          : 'bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-japan-red'
                       }`}
                     >
                       <Compass className="w-4 h-4" />
@@ -995,7 +989,7 @@ export default function Navbar() {
                       <div className="text-xs font-extrabold truncate leading-tight">30-Day Path</div>
                       <div
                         className={`text-[10px] font-semibold truncate mt-0.5 ${
-                          pathname.startsWith('/lessons/path') ? 'text-white/80 dark:text-slate-600' : 'text-slate-500 dark:text-slate-400'
+                          pathname.startsWith('/lessons/path') ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         Day-by-Day
@@ -1006,36 +1000,44 @@ export default function Navbar() {
                   <Link
                     href="/game-zone"
                     onClick={() => setOpen(false)}
-                    className={`p-2.5 rounded-2xl border transition-[color,background-color,border-color,transform] flex items-center gap-2.5 ${
+                    className={`p-2.5 rounded-2xl border transition-colors flex items-center gap-2.5 ${
                       pathname.startsWith('/game-zone')
-                        ? 'bg-theme-surface dark:bg-theme-surface border-theme-border dark:border-theme-border text-japan-red'
-                        : 'bg-theme-wash dark:bg-theme-surface border-theme-border dark:border-rose-950/60 text-slate-800 dark:text-slate-200 hover:bg-theme-surface'
+                        ? 'bg-japan-red text-white border-japan-red shadow-xs'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
-                    <span className="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 border border-theme-border dark:border-theme-border flex items-center justify-center shrink-0">
-                      <Gamepad2 className="w-4 h-4 text-japan-red" />
+                    <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                      pathname.startsWith('/game-zone')
+                        ? 'bg-white/20 text-white'
+                        : 'bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-japan-red'
+                    }`}>
+                      <Gamepad2 className="w-4 h-4" />
                     </span>
                     <div className="min-w-0">
                       <div className="text-xs font-extrabold truncate leading-tight">Game Zone</div>
-                      <div className="text-[10px] text-rose-600/90 dark:text-japan-red font-semibold truncate mt-0.5">8 Games</div>
+                      <div className={`text-[10px] font-semibold truncate mt-0.5 ${pathname.startsWith('/game-zone') ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'}`}>8 Games</div>
                     </div>
                   </Link>
 
                   <Link
                     href="/leaderboard"
                     onClick={() => setOpen(false)}
-                    className={`p-2.5 rounded-2xl border transition-[color,background-color,border-color,transform] flex items-center gap-2.5 ${
-                      isActive('/leaderboard')
-                        ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300'
-                        : 'bg-amber-50/45 dark:bg-amber-950/20 border-amber-100 dark:border-amber-950/60 text-slate-800 dark:text-slate-200 hover:bg-amber-50/80'
+                    className={`p-2.5 rounded-2xl border transition-colors flex items-center gap-2.5 ${
+                      isLeaderboardActive
+                        ? 'bg-japan-red text-white border-japan-red shadow-xs'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
-                    <span className="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 border border-amber-200/70 dark:border-amber-900/60 flex items-center justify-center shrink-0">
-                      <Trophy className="w-4 h-4 text-amber-500" />
+                    <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                      isLeaderboardActive
+                        ? 'bg-white/20 text-white'
+                        : 'bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-amber-500'
+                    }`}>
+                      <Trophy className="w-4 h-4" />
                     </span>
                     <div className="min-w-0">
                       <div className="text-xs font-extrabold truncate leading-tight">{t('leaderboard')}</div>
-                      <div className="text-[10px] text-amber-700/90 dark:text-amber-400 font-semibold truncate mt-0.5">Ranks &amp; Fame</div>
+                      <div className={`text-[10px] font-semibold truncate mt-0.5 ${isLeaderboardActive ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'}`}>Ranks &amp; Fame</div>
                     </div>
                   </Link>
                 </div>
@@ -1196,10 +1198,14 @@ export default function Navbar() {
                   <Link
                     href="/notices"
                     onClick={() => setOpen(false)}
-                    className="px-3 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors flex items-center justify-between"
+                    className={`px-3 py-2.5 text-xs font-bold transition-colors flex items-center justify-between ${
+                      pathname.startsWith('/notices')
+                        ? 'bg-japan-red/10 dark:bg-rose-950/50 text-japan-red border-l-4 border-japan-red'
+                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                    }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <Bell className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
+                      <Bell className={`w-3.5 h-3.5 shrink-0 ${pathname.startsWith('/notices') ? 'text-japan-red' : 'text-slate-500 dark:text-slate-400'}`} />
                       <span>Notices &amp; Materials</span>
                     </span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
@@ -1208,10 +1214,14 @@ export default function Navbar() {
                   <Link
                     href="/partners"
                     onClick={() => setOpen(false)}
-                    className="px-3 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors flex items-center justify-between"
+                    className={`px-3 py-2.5 text-xs font-bold transition-colors flex items-center justify-between ${
+                      pathname.startsWith('/partners')
+                        ? 'bg-japan-red/10 dark:bg-rose-950/50 text-japan-red border-l-4 border-japan-red'
+                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                    }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <GraduationCap className="w-3.5 h-3.5 text-theme-ink dark:text-theme-coral shrink-0" />
+                      <GraduationCap className={`w-3.5 h-3.5 shrink-0 ${pathname.startsWith('/partners') ? 'text-japan-red' : 'text-theme-ink dark:text-theme-coral'}`} />
                       <span>Schools &amp; LPKs</span>
                     </span>
                     <span className="text-[10px] font-bold text-theme-ink dark:text-theme-coral">Partner Free</span>
@@ -1220,10 +1230,14 @@ export default function Navbar() {
                   <Link
                     href="/how-it-works"
                     onClick={() => setOpen(false)}
-                    className="px-3 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors flex items-center justify-between"
+                    className={`px-3 py-2.5 text-xs font-bold transition-colors flex items-center justify-between ${
+                      isActive('/how-it-works')
+                        ? 'bg-japan-red/10 dark:bg-rose-950/50 text-japan-red border-l-4 border-japan-red'
+                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                    }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <HelpCircle className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
+                      <HelpCircle className={`w-3.5 h-3.5 shrink-0 ${isActive('/how-it-works') ? 'text-japan-red' : 'text-slate-500 dark:text-slate-400'}`} />
                       <span>How It Works</span>
                     </span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
@@ -1235,17 +1249,25 @@ export default function Navbar() {
                   <Link
                     href="/about"
                     onClick={() => setOpen(false)}
-                    className="px-3 py-2 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors flex items-center justify-center gap-1.5"
+                    className={`px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center justify-center gap-1.5 ${
+                      isActive('/about')
+                        ? 'bg-japan-red text-white border-japan-red'
+                        : 'border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-slate-600 dark:text-slate-300'
+                    }`}
                   >
-                    <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <Info className={`w-3.5 h-3.5 shrink-0 ${isActive('/about') ? 'text-white' : 'text-slate-400'}`} />
                     <span>About Us</span>
                   </Link>
                   <Link
                     href="/contact"
                     onClick={() => setOpen(false)}
-                    className="px-3 py-2 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors flex items-center justify-center gap-1.5"
+                    className={`px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center justify-center gap-1.5 ${
+                      isActive('/contact')
+                        ? 'bg-japan-red text-white border-japan-red'
+                        : 'border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 text-slate-600 dark:text-slate-300'
+                    }`}
                   >
-                    <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <Mail className={`w-3.5 h-3.5 shrink-0 ${isActive('/contact') ? 'text-white' : 'text-slate-400'}`} />
                     <span>Contact</span>
                   </Link>
                 </div>

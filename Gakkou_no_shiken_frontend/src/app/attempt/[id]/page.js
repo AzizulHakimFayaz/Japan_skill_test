@@ -621,9 +621,6 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
         </div>
       </div>
 
-      {/* Adsterra Native Sponsored Banner (Result Section) */}
-      <AdsterraNativeBanner />
-
       {/* Detailed Question Review */}
       <div className="space-y-6 pt-4">
         <h2 className="text-xl font-bold text-japan-navy dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2">Detailed Question Review</h2>
@@ -793,8 +790,9 @@ export default function AttemptResultsPage({ params: paramsPromise }) {
         ))}
       </div>
 
-      {/* Adsterra 300x250 Box Display Banner (Bottom Result Review) */}
+      {/* Adsterra 300x250 Box Display Banner + Sponsored Resources (Very Bottom of Result Page) */}
       <AdsterraBanner300x250 />
+      <AdsterraNativeBanner />
     </div>
   );
 }
