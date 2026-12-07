@@ -8,6 +8,7 @@ import {
   getJlptPlacementTest,
   submitJlptPlacementTest,
 } from '@/lib/api';
+import LiveExamRegistrationStrip from '@/components/LiveExamRegistrationStrip';
 import {
   Target,
   CheckCircle2,
@@ -601,6 +602,16 @@ export default function JlptHubPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Daily JLPT Live Exam Registration (JLPT-filtered, links to dedicated Live Arena) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+        <LiveExamRegistrationStrip
+          examTypeFilter="jlpt"
+          chapterIndex={null}
+          title="Daily JLPT Live Exam"
+          subtitle="Join today's synchronized 4-section JLPT live CBT exam with instant standings, ten-minute alerts, and fresh questions every day."
+        />
       </section>
 
       {/* =====================================================================

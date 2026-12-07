@@ -1,37 +1,37 @@
 'use client';
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Radio,
-  Clock,
-  Users,
-  CheckCircle2,
   ArrowRight,
   Bell,
-  Trophy,
   Building2,
-  Calendar,
-  Layers,
+  CheckCircle2,
   Loader2,
+  Radio,
+  Trophy,
 } from 'lucide-react';
 import { useAuth } from './AuthContext';
-import ScrollReveal from './ScrollReveal';
 import { getLiveExamsHub, registerLiveExam } from '@/lib/api';
 
-function formatCountdown(totalSec) {
+function splitCountdown(totalSec) {
   const s = Math.max(0, Math.floor(totalSec || 0));
   const hrs = Math.floor(s / 3600);
   const mins = Math.floor((s % 3600) / 60);
   const secs = s % 60;
-  return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  return {
+    hrs: String(hrs).padStart(2, '0'),
+    mins: String(mins).padStart(2, '0'),
+    secs: String(secs).padStart(2, '0'),
+  };
 }
 
 export default function LiveExamRegistrationStrip({
+  examTypeFilter = 'all', // 'all' | 'jft' | 'jlpt'
   chapterIndex = '03',
   title = 'Daily Live Exam Registration',
-  subtitle = 'Synchronized timed JFT-Basic & JLPT CBT live exams with global rankings, 10-minute alerts, and zero repeat questions.',
+  subtitle = 'Synchronized JFT-Basic and JLPT live CBT sessions with global rankings, ten-minute alerts, and zero repeated questions.',
   compact = false,
 }) {
   const router = useRouter();
@@ -51,7 +51,7 @@ export default function LiveExamRegistrationStrip({
         (data?.academy_sessions || []).filter((s) => s.status !== 'ended').slice(0, 4)
       );
     } catch {
-      // ignore transient network errors on home page
+      // ignore transient network errors
     } finally {
       setLoading(false);
     }
@@ -74,77 +74,90 @@ export default function LiveExamRegistrationStrip({
     setBusyId(session.id);
     try {
       const res = await registerLiveExam(session.id);
-      setToast(res?.message || `Registered for ${session.title}!`);
+      setToast(res?.message || `Registered for ${session.title}.`);
       setTimeout(() => setToast(''), 4000);
       await loadHub();
     } catch (err) {
-      setToast(err?.message || 'Could not register right now.');
+      setToast(err?.message || 'Could not complete registration right now.');
       setTimeout(() => setToast(''), 4000);
     } finally {
       setBusyId(null);
     }
   };
 
-  const allCards = [...academySessions, ...sessions];
+  const filteredCards = useMemo(() => {
+    const combined = [...academySessions, ...sessions];
+    if (examTypeFilter === 'jft' || examTypeFilter === 'jlpt') {
+      return combined.filter((s) => s.exam_type === examTypeFilter);
+    }
+    return combined;
+  }, [academySessions, sessions, examTypeFilter]);
 
-  if (!loading && allCards.length === 0) return null;
+  if (!loading && filteredCards.length === 0) return null;
+
+  const isSingleBand = filteredCards.length === 1;
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      {/* Editorial Section Header matching PracticeTestGrid */}
-      <ScrollReveal variant="up" duration={600}>
-        <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800 pb-2.5 sm:pb-4">
-          <div className="flex flex-col min-w-0">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              {chapterIndex && (
-                <span className="font-mono text-xs font-extrabold text-slate-400 dark:text-slate-500">
-                  {chapterIndex}
-                </span>
-              )}
-              <h2 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-                <span>{title}</span>
-              </h2>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/60 text-japan-red dark:text-rose-300 border border-rose-200 dark:border-rose-800/70">
-                <span className="w-1.5 h-1.5 rounded-full bg-japan-red animate-pulse" />
-                Live CBT Arena
+    <div className="space-y-5">
+      {/* Editorial Section Header (Hallmark Floor: sentence case labels, no uppercase tracking, no decorative dots) */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-theme-border/80 dark:border-slate-800 pb-4">
+        <div className="min-w-0 space-y-1">
+          <div className="flex items-baseline gap-3 flex-wrap">
+            {chapterIndex && (
+              <span className="text-sm font-semibold text-slate-400 dark:text-slate-500 tabular-nums">
+                {chapterIndex}
               </span>
-            </div>
-            {subtitle && (
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
-                {subtitle}
-              </p>
             )}
+            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight break-words min-w-0">
+              {title}
+            </h2>
           </div>
-
-          <Link
-            href="/live-exam"
-            className="inline-flex items-center gap-1 text-xs sm:text-sm font-black text-japan-red dark:text-theme-coral hover:underline whitespace-nowrap shrink-0"
-          >
-            <span>Open Live Arena</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          {subtitle && (
+            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+              {subtitle}
+            </p>
+          )}
         </div>
-      </ScrollReveal>
+
+        <Link
+          href="/live-exam"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-japan-red dark:text-theme-coral hover:underline underline-offset-4 shrink-0 self-start sm:self-end focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-japan-red rounded-md"
+        >
+          <span>All live exams</span>
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+        </Link>
+      </div>
 
       {toast && (
-        <div className="px-4 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs font-bold flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
+        <div
+          role="status"
+          className="px-4 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-sm font-semibold flex items-center gap-2.5"
+        >
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           <span>{toast}</span>
         </div>
       )}
 
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[1, 2].map((n) => (
+        <div
+          className={`grid grid-cols-1 ${
+            examTypeFilter === 'all' ? 'lg:grid-cols-2' : ''
+          } gap-5`}
+        >
+          {(examTypeFilter === 'all' ? [1, 2] : [1]).map((n) => (
             <div
               key={n}
-              className="h-48 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 animate-pulse"
+              className="h-52 rounded-2xl bg-theme-surface/60 dark:bg-slate-900/70 border border-theme-border dark:border-slate-800"
             />
           ))}
         </div>
       ) : (
-        <div className={`grid grid-cols-1 ${compact ? 'md:grid-cols-2' : 'md:grid-cols-2'} gap-4 sm:gap-5`}>
-          {allCards.map((s) => {
+        <div
+          className={`grid grid-cols-1 ${
+            isSingleBand ? '' : compact ? 'lg:grid-cols-2' : 'lg:grid-cols-2'
+          } gap-5`}
+        >
+          {filteredCards.map((s) => {
             const startMs = new Date(s.starts_at).getTime();
             const endMs = new Date(s.ends_at).getTime();
             const liveStatus =
@@ -159,165 +172,236 @@ export default function LiveExamRegistrationStrip({
               liveStatus === 'live'
                 ? Math.max(0, Math.floor((endMs - nowMs) / 1000))
                 : Math.max(0, Math.floor((startMs - nowMs) / 1000));
-
+            const clock = splitCountdown(secsLeft);
             const isAcademy = Boolean(s.is_academy_exam);
 
-            return (
-              <div
-                key={s.id}
-                className={`group relative rounded-2xl bg-white dark:bg-[#0f1629] border transition-all duration-200 overflow-hidden shadow-2xs hover:shadow-md ${
-                  liveStatus === 'live'
-                    ? 'border-japan-red/70 dark:border-rose-500/70'
-                    : isAcademy
-                    ? 'border-indigo-200 dark:border-indigo-800/80 hover:border-indigo-400'
-                    : 'border-slate-200/90 dark:border-slate-800 hover:border-theme-coral/70'
-                }`}
-              >
-                {/* Top accent bar */}
-                <div
-                  className={`h-1 w-full ${
-                    liveStatus === 'live'
-                      ? 'bg-japan-red'
-                      : isAcademy
-                      ? 'bg-indigo-600'
-                      : s.exam_type === 'jlpt'
-                      ? 'bg-slate-900 dark:bg-theme-coral'
-                      : 'bg-japan-red'
-                  }`}
-                />
+            const statusLabel =
+              liveStatus === 'live'
+                ? 'Live now'
+                : liveStatus === 'starting_soon'
+                ? 'Starting soon'
+                : liveStatus === 'ended'
+                ? 'Ended'
+                : 'Open for registration';
 
-                <div className="p-4 sm:p-5 flex flex-col justify-between gap-4 h-full">
+            const statusTone =
+              liveStatus === 'live'
+                ? 'text-japan-red dark:text-rose-400 font-bold'
+                : liveStatus === 'starting_soon'
+                ? 'text-amber-700 dark:text-amber-300 font-bold'
+                : liveStatus === 'ended'
+                ? 'text-slate-500 dark:text-slate-400 font-semibold'
+                : 'text-emerald-700 dark:text-emerald-400 font-semibold';
+
+            const typeLabel =
+              s.exam_type === 'jlpt'
+                ? `JLPT ${s.jlpt_level || 'N4'} live CBT`
+                : 'JFT-Basic live CBT';
+
+            return (
+              <article
+                key={s.id}
+                className={`rounded-2xl bg-white dark:bg-slate-900 border transition-colors overflow-hidden ${
+                  liveStatus === 'live'
+                    ? 'border-japan-red dark:border-rose-500'
+                    : 'border-theme-border dark:border-slate-800 hover:border-theme-coral/80 dark:hover:border-slate-700'
+                } ${isSingleBand ? 'grid grid-cols-1 lg:grid-cols-12' : 'flex flex-col justify-between'}`}
+              >
+                {/* Left / Main Timetable Zone */}
+                <div
+                  className={`${
+                    isSingleBand
+                      ? 'lg:col-span-8 p-5 sm:p-7 flex flex-col justify-between gap-5'
+                      : 'p-5 sm:p-6 space-y-5 flex-1'
+                  }`}
+                >
                   <div className="space-y-2.5">
-                    {/* Top badges */}
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <div className="flex items-center gap-1.5 flex-wrap">
+                    {/* Quiet sentence-case metadata row (zero uppercase tracking, zero pulsing dots) */}
+                    <div className="flex items-center justify-between gap-3 flex-wrap">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-theme-surface dark:bg-slate-800 text-theme-ink dark:text-slate-200 border border-theme-border/80 dark:border-slate-700">
+                          {typeLabel}
+                        </span>
                         {isAcademy && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-                            <Building2 className="w-3 h-3" />
-                            {s.partner_school_name || 'Academy Live'}
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                            <Building2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{s.partner_school_name || 'Academy exclusive'}</span>
                           </span>
                         )}
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
-                          {s.exam_type === 'jlpt' ? `JLPT ${s.jlpt_level || 'N4'}` : 'JFT-Basic'}
-                        </span>
                         {s.target_batch && (
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                            Batch: {s.target_batch}
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                            Batch {s.target_batch}
                           </span>
                         )}
                       </div>
 
-                      {liveStatus === 'live' ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-rose-50 dark:bg-rose-950/70 text-japan-red dark:text-rose-300 border border-rose-200 dark:border-rose-800">
-                          <Radio className="w-3 h-3 animate-pulse" />
-                          Live Now
-                        </span>
-                      ) : liveStatus === 'starting_soon' ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                          <Bell className="w-3 h-3" />
-                          Starting Soon
-                        </span>
-                      ) : liveStatus === 'ended' ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                          <Trophy className="w-3 h-3" />
-                          Ended
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                          Open Registration
-                        </span>
-                      )}
+                      <span className={`text-xs ${statusTone}`}>{statusLabel}</span>
                     </div>
 
-                    {/* Title */}
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug group-hover:text-japan-red dark:group-hover:text-theme-coral transition-colors">
-                      {s.title}
+                    {/* Clear editorial title */}
+                    <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug break-words min-w-0">
+                      <Link
+                        href={`/live-exam/${s.id}`}
+                        className="hover:text-japan-red dark:hover:text-theme-coral transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-japan-red rounded-xs"
+                      >
+                        {s.title}
+                      </Link>
                     </h3>
-
-                    {/* Metadata chips */}
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-400">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
-                        <Calendar className="w-3 h-3 text-japan-red" />
-                        {s.local_start_label} ({s.timezone_name})
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
-                        <Clock className="w-3 h-3 text-slate-500" />
-                        {s.duration_minutes} mins
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
-                        <Layers className="w-3 h-3 text-slate-500" />
-                        4 Sections · {s.total_questions} Qs
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
-                        <Users className="w-3 h-3 text-emerald-600" />
-                        {s.registered_count || 0} Registered
-                      </span>
-                    </div>
                   </div>
 
-                  {/* Bottom countdown + action button */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-                    <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                      {liveStatus === 'live' ? (
-                        <span className="text-japan-red dark:text-rose-400 font-black font-mono">
-                          Closes in {formatCountdown(secsLeft)}
-                        </span>
-                      ) : liveStatus === 'ended' ? (
-                        <span>Final standings published</span>
-                      ) : (
-                        <span>
-                          Starts in{' '}
-                          <strong className="font-mono text-slate-900 dark:text-white">
-                            {formatCountdown(secsLeft)}
-                          </strong>
-                        </span>
-                      )}
+                  {/* Structured 4-cell Hairline Timetable (replaces cluttered chip boxes & middle dots) */}
+                  <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-theme-border/70 dark:border-slate-800">
+                    <div>
+                      <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        Start time
+                      </dt>
+                      <dd className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">
+                        {s.local_start_label}
+                      </dd>
+                      <dd className="text-[11px] text-slate-500 dark:text-slate-400">
+                        {s.timezone_name}
+                      </dd>
                     </div>
+                    <div>
+                      <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        Duration
+                      </dt>
+                      <dd className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">
+                        {s.duration_minutes} min
+                      </dd>
+                      <dd className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Synced clock
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        Exam paper
+                      </dt>
+                      <dd className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">
+                        {s.total_questions} questions
+                      </dd>
+                      <dd className="text-[11px] text-slate-500 dark:text-slate-400">
+                        4 CBT sections
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        Candidates
+                      </dt>
+                      <dd className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">
+                        {s.registered_count || 0} registered
+                      </dd>
+                      <dd className="text-[11px] text-slate-500 dark:text-slate-400">
+                        {liveStatus === 'ended'
+                          ? `${s.participants_count || 0} finished`
+                          : '10 min reminder'}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
 
-                    <div className="flex items-center gap-2">
-                      {liveStatus === 'live' ? (
-                        <Link
-                          href={`/live-exam/${s.id}`}
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-xs font-black shadow-xs transition cursor-pointer"
-                        >
-                          <Radio className="w-3.5 h-3.5" />
-                          <span>{s.my_attempt?.is_completed ? 'View My Score' : 'Enter Live Exam →'}</span>
-                        </Link>
-                      ) : liveStatus === 'ended' ? (
-                        <Link
-                          href={`/live-exam/${s.id}`}
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-japan-red text-white text-xs font-black transition"
-                        >
-                          <Trophy className="w-3.5 h-3.5" />
-                          <span>View Standings →</span>
-                        </Link>
-                      ) : s.is_registered ? (
-                        <Link
-                          href={`/live-exam/${s.id}`}
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Registered · Open Hall</span>
-                        </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleRegister(s)}
-                          disabled={busyId === s.id}
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-japan-red hover:bg-japan-redhover disabled:opacity-60 text-white text-xs font-black shadow-xs transition cursor-pointer"
-                        >
-                          {busyId === s.id ? (
-                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          ) : (
-                            <Bell className="w-3.5 h-3.5" />
-                          )}
-                          <span>Register Now →</span>
-                        </button>
-                      )}
+                {/* Right / Bottom Synchronized Clock & Action Rail */}
+                <div
+                  className={`${
+                    isSingleBand
+                      ? 'lg:col-span-4 bg-theme-surface/55 dark:bg-slate-950/70 border-t lg:border-t-0 lg:border-l border-theme-border/80 dark:border-slate-800 p-5 sm:p-7 flex flex-col justify-between gap-5'
+                      : 'bg-theme-surface/55 dark:bg-slate-950/70 border-t border-theme-border/80 dark:border-slate-800 px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4'
+                  }`}
+                >
+                  {/* Signature Tabular Countdown Clock */}
+                  <div>
+                    <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      {liveStatus === 'live'
+                        ? 'Exam window closes in'
+                        : liveStatus === 'ended'
+                        ? 'Session status'
+                        : 'Starts in'}
                     </div>
+                    {liveStatus === 'ended' ? (
+                      <div className="text-base font-extrabold text-slate-900 dark:text-white mt-1">
+                        Standings published
+                      </div>
+                    ) : (
+                      <div
+                        className={`flex items-baseline gap-1.5 mt-1 font-extrabold tabular-nums tracking-tight ${
+                          isSingleBand ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'
+                        } ${
+                          liveStatus === 'live'
+                            ? 'text-japan-red dark:text-rose-400'
+                            : 'text-slate-900 dark:text-white'
+                        }`}
+                      >
+                        <span>{clock.hrs}</span>
+                        <span className="text-xs font-medium text-slate-400">h</span>
+                        <span>{clock.mins}</span>
+                        <span className="text-xs font-medium text-slate-400">m</span>
+                        <span>{clock.secs}</span>
+                        <span className="text-xs font-medium text-slate-400">s</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Primary Action + Secondary Arena Link */}
+                  <div
+                    className={`flex ${
+                      isSingleBand ? 'flex-col gap-2.5' : 'items-center gap-2.5 flex-wrap'
+                    }`}
+                  >
+                    {liveStatus === 'live' ? (
+                      <Link
+                        href={`/live-exam/${s.id}`}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover text-white text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-japan-red"
+                      >
+                        <Radio className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>{s.my_attempt?.is_completed ? 'View my score' : 'Enter live exam'}</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </Link>
+                    ) : liveStatus === 'ended' ? (
+                      <Link
+                        href={`/live-exam/${s.id}`}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-japan-red text-white text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-japan-red"
+                      >
+                        <Trophy className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>View standings</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </Link>
+                    ) : s.is_registered ? (
+                      <Link
+                        href={`/live-exam/${s.id}`}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                      >
+                        <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>Registered — open hall</span>
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleRegister(s)}
+                        disabled={busyId === s.id}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-japan-red hover:bg-japan-redhover disabled:opacity-60 text-white text-sm font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-japan-red"
+                      >
+                        {busyId === s.id ? (
+                          <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
+                        ) : (
+                          <Bell className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        )}
+                        <span>Register now</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </button>
+                    )}
+
+                    {isSingleBand && (
+                      <Link
+                        href="/live-exam"
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-theme-border dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-japan-red text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-japan-red"
+                      >
+                        <span>Open dedicated live exam page</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </Link>
+                    )}
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

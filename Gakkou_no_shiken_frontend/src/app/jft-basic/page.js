@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { getJftInfo, getJftSectionsSummary } from '@/lib/api';
 import PracticeTestGrid from '@/components/PracticeTestGrid';
+import LiveExamRegistrationStrip from '@/components/LiveExamRegistrationStrip';
 import AdsterraNativeBanner from '@/components/AdsterraNativeBanner';
 import {
   Laptop,
@@ -224,6 +225,16 @@ export default function JftBasicPage() {
           title="JFT-Basic Full CBT Mock Exams"
           subtitle="Take realistic full-length JFT-Basic CBT practice tests online to get familiar with the exam interface and instant scoring."
           catKey="basic"
+        />
+      </div>
+
+      {/* Daily JFT-Basic Live Exam Registration (JFT-filtered, links to dedicated Live Arena) */}
+      <div id="jft-live-exam" className="rounded-3xl bg-white dark:bg-slate-950/75 border border-theme-border dark:border-slate-800/90 p-5 sm:p-8 shadow-xs">
+        <LiveExamRegistrationStrip
+          examTypeFilter="jft"
+          chapterIndex={null}
+          title="Daily JFT-Basic Live Exam"
+          subtitle="Compete in today's synchronized 4-section JFT-Basic live CBT test with real-time rankings and fresh non-repeating questions."
         />
       </div>
 
