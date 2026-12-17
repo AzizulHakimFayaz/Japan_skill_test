@@ -337,6 +337,228 @@ function initAdminEnhancements() {
         if (el.dataset.styleColor) el.style.color = el.dataset.styleColor;
     });
 
+    // 6. Collapsible Tree Accordion Sidebar (smooth slide + curved connectors)
+    function initCollapsibleAdminSidebar() {
+        const navList = document.querySelector('#jazzy-sidebar ul.nav-sidebar, aside.main-sidebar ul.nav-sidebar, aside.app-sidebar ul.nav-sidebar');
+        if (!navList || navList.dataset.gnsTreeBuilt === '1') return;
+        navList.dataset.gnsTreeBuilt = '1';
+
+        const GROUPS = [
+            {
+                id: 'exam_mgmt',
+                label: 'Exam Management',
+                icon: 'fas fa-clipboard-check',
+                items: [
+                    { label: 'Exams', url: '/admin/tests/test/' },
+                    { label: 'Question Bank', url: '/admin/tests/question/' },
+                    { label: 'Question Groups', url: '/admin/tests/questiongroup/' },
+                    { label: 'Exam Attempts', url: '/admin/tests/attempt/' },
+                    { label: 'JLPT Mock Tests', url: '/admin/tests/jlptset/' },
+                    { label: 'JLPT Questions', url: '/admin/tests/jlptquestion/' },
+                    { label: 'JLPT Attempts', url: '/admin/tests/jlptattempt/' },
+                    { label: 'Exam Analytics', url: '/admin/statistics/' },
+                ],
+            },
+            {
+                id: 'live_exams',
+                label: 'Live Examinations',
+                icon: 'fas fa-broadcast-tower',
+                items: [
+                    { label: 'Live Exam Schedule', url: '/admin/tests/liveexamschedule/' },
+                    { label: 'Live Exam Sessions', url: '/admin/tests/liveexamsession/' },
+                    { label: 'Live Exam Participants', url: '/admin/tests/liveexamregistration/' },
+                    { label: 'Live Exam Leaderboard', url: '/admin/tests/liveexamattempt/' },
+                    { label: 'Live Announcements', url: '/admin/tests/liveexamannouncement/' },
+                ],
+            },
+            {
+                id: 'learning_content',
+                label: 'Learning Content',
+                icon: 'fas fa-graduation-cap',
+                items: [
+                    { label: 'Japanese Topics', url: '/admin/tests/learntopic/' },
+                    { label: 'Curriculum Lessons', url: '/admin/tests/curriculumlesson/' },
+                    { label: 'Vocabulary', url: '/admin/tests/curriculumvocabulary/' },
+                    { label: 'Kanji Items', url: '/admin/tests/curriculumkanji/' },
+                    { label: 'Exam Books', url: '/admin/tests/exambook/' },
+                    { label: 'Book Topics & Questions', url: '/admin/tests/booktopic/' },
+                ],
+            },
+            {
+                id: 'users_orgs',
+                label: 'Users & Organizations',
+                icon: 'fas fa-users',
+                items: [
+                    { label: 'Candidates', url: '/admin/accounts/userprofile/' },
+                    { label: 'Support Inbox', url: '/admin/accounts/supportthread/' },
+                    { label: 'Partner Schools', url: '/admin/accounts/partnerschool/' },
+                    { label: 'School Applications', url: '/admin/accounts/partnerapplication/' },
+                    { label: 'Academy Courses', url: '/admin/accounts/partnercourse/' },
+                ],
+            },
+            {
+                id: 'school_mgmt',
+                label: 'School Management',
+                icon: 'fas fa-school',
+                items: [
+                    { label: 'Assigned Exams', url: '/admin/accounts/partnerassignedexam/' },
+                    { label: 'Study Notes', url: '/admin/accounts/partnerstudynote/' },
+                    { label: 'School Notifications', url: '/admin/accounts/partnernotification/' },
+                    { label: 'Academy Schedule', url: '/admin/accounts/partnerscheduleevent/' },
+                ],
+            },
+            {
+                id: 'content_engage',
+                label: 'Content & Engagement',
+                icon: 'fas fa-bullhorn',
+                items: [
+                    { label: 'Announcements', url: '/admin/tests/notice/' },
+                    { label: 'Hero Banners', url: '/admin/tests/herobanner/' },
+                    { label: 'Popup Notifications', url: '/admin/accounts/sitepopupnotice/' },
+                    { label: 'Rankings & Broadcasts', url: '/admin/accounts/rankbroadcastnotification/' },
+                    { label: 'Hall of Fame', url: '/admin/accounts/halloffameentry/' },
+                    { label: 'Post-Exam Reports', url: '/admin/accounts/postexamreport/' },
+                ],
+            },
+            {
+                id: 'system_access',
+                label: 'System & Access Control',
+                icon: 'fas fa-shield-alt',
+                items: [
+                    { label: 'Admin Users', url: '/admin/auth/user/' },
+                    { label: 'Roles & Permissions', url: '/admin/auth/group/' },
+                    { label: 'System Activity', url: '/admin/accounts/userloginevent/' },
+                    { label: 'Settings (Password)', url: '/admin/password_change/' },
+                ],
+            },
+        ];
+
+        const currentPath = window.location.pathname || '/admin/';
+        const isDashboard = currentPath === '/admin/' || currentPath === '/admin';
+        const STORAGE_KEY = 'gns_admin_open_group';
+
+        let savedOpenId = null;
+        try {
+            savedOpenId = localStorage.getItem(STORAGE_KEY);
+        } catch (e) {}
+
+        // Find which group contains the active URL
+        let activeGroupId = null;
+        GROUPS.forEach(function (g) {
+            g.items.forEach(function (it) {
+                if (currentPath.startsWith(it.url)) {
+                    activeGroupId = g.id;
+                }
+            });
+        });
+
+        const initialOpenId = activeGroupId || savedOpenId || 'exam_mgmt';
+
+        const container = document.createElement('ul');
+        container.className = 'gns-tree-nav';
+
+        // Top standalone Dashboard link
+        const dashLi = document.createElement('li');
+        dashLi.innerHTML = `
+            <a href="/admin/" class="gns-tree-top-link ${isDashboard ? 'is-active' : ''}">
+                <span class="gns-tree-label-wrap">
+                    <i class="fas fa-home gns-tree-icon"></i>
+                    <span>Dashboard</span>
+                </span>
+            </a>
+        `;
+        container.appendChild(dashLi);
+
+        const groupNodes = [];
+
+        GROUPS.forEach(function (group) {
+            const li = document.createElement('li');
+            li.className = 'gns-tree-group';
+            const shouldOpen = group.id === initialOpenId;
+            if (shouldOpen) li.classList.add('is-open');
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gns-tree-group-btn';
+            btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+            btn.innerHTML = `
+                <span class="gns-tree-label-wrap">
+                    <i class="${group.icon} gns-tree-icon"></i>
+                    <span>${group.label}</span>
+                </span>
+                <span class="gns-tree-right">
+                    <span class="gns-tree-count">${group.items.length}</span>
+                    <i class="fas fa-chevron-down gns-tree-chevron"></i>
+                </span>
+            `;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'gns-tree-children-wrap';
+
+            const ul = document.createElement('ul');
+            ul.className = 'gns-tree-children';
+
+            group.items.forEach(function (item) {
+                const isItemActive = currentPath.startsWith(item.url);
+                const childLi = document.createElement('li');
+                childLi.className = 'gns-tree-child';
+                childLi.innerHTML = `
+                    <a href="${item.url}" class="gns-tree-child-link ${isItemActive ? 'is-active' : ''}">
+                        <span>${item.label}</span>
+                        <i class="fas fa-chevron-right gns-tree-child-arrow"></i>
+                    </a>
+                `;
+                ul.appendChild(childLi);
+            });
+
+            wrap.appendChild(ul);
+            li.appendChild(btn);
+            li.appendChild(wrap);
+            container.appendChild(li);
+
+            groupNodes.push({ id: group.id, li: li, btn: btn, wrap: wrap });
+
+            btn.addEventListener('click', function () {
+                const isOpen = li.classList.contains('is-open');
+                // Accordion slide: close other groups for a super clean, compact sidebar
+                groupNodes.forEach(function (other) {
+                    if (other.li !== li && other.li.classList.contains('is-open')) {
+                        other.li.classList.remove('is-open');
+                        other.btn.setAttribute('aria-expanded', 'false');
+                        other.wrap.style.maxHeight = '0px';
+                    }
+                });
+
+                if (isOpen) {
+                    li.classList.remove('is-open');
+                    btn.setAttribute('aria-expanded', 'false');
+                    wrap.style.maxHeight = '0px';
+                    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+                } else {
+                    li.classList.add('is-open');
+                    btn.setAttribute('aria-expanded', 'true');
+                    wrap.style.maxHeight = wrap.scrollHeight + 16 + 'px';
+                    try { localStorage.setItem(STORAGE_KEY, group.id); } catch (e) {}
+                }
+            });
+        });
+
+        navList.innerHTML = '';
+        navList.replaceWith(container);
+
+        // Set exact max-height on initially opened group after DOM paint
+        requestAnimationFrame(function () {
+            groupNodes.forEach(function (node) {
+                if (node.li.classList.contains('is-open')) {
+                    node.wrap.style.maxHeight = node.wrap.scrollHeight + 16 + 'px';
+                } else {
+                    node.wrap.style.maxHeight = '0px';
+                }
+            });
+        });
+    }
+
+    initCollapsibleAdminSidebar();
     initAdminPasswordToggles();
 }
 

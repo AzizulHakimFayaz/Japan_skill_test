@@ -2407,3 +2407,189 @@ img.logo-dark,
     font-weight: 800;
     color: var(--dropx-text-muted);
 }
+
+/* ============================================================
+   GNS Collapsible Tree Accordion Sidebar (Curved Connectors)
+   ============================================================ */
+.gns-tree-nav {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 10px 10px 28px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.gns-tree-top-link,
+.gns-tree-group-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--dropx-text-muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.gns-tree-top-link:hover,
+.gns-tree-group-btn:hover {
+    background: var(--dropx-hover-bg);
+    color: var(--dropx-text);
+}
+
+.gns-tree-top-link.is-active,
+.gns-tree-group.is-open > .gns-tree-group-btn {
+    background: var(--dropx-card-elev);
+    border-color: var(--dropx-border);
+    color: var(--dropx-text);
+    font-weight: 700;
+}
+
+.gns-tree-label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.gns-tree-icon {
+    width: 18px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--dropx-text-dim);
+    flex-shrink: 0;
+    transition: color 0.16s ease;
+}
+
+.gns-tree-top-link.is-active .gns-tree-icon,
+.gns-tree-group.is-open > .gns-tree-group-btn .gns-tree-icon,
+.gns-tree-group-btn:hover .gns-tree-icon {
+    color: var(--dropx-text);
+}
+
+.gns-tree-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.gns-tree-count {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--dropx-accent-soft);
+    color: var(--dropx-accent-text);
+    line-height: 1.4;
+}
+
+.gns-tree-chevron {
+    font-size: 0.72rem;
+    color: var(--dropx-text-dim);
+    transition: transform 0.22s ease, color 0.16s ease;
+}
+
+.gns-tree-group.is-open > .gns-tree-group-btn .gns-tree-chevron {
+    transform: rotate(180deg);
+    color: var(--dropx-text);
+}
+
+/* Collapsible Slide Drawer */
+.gns-tree-children-wrap {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.26s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+.gns-tree-group.is-open > .gns-tree-children-wrap {
+    opacity: 1;
+}
+
+/* Curved Tree Connector Lines */
+.gns-tree-children {
+    list-style: none !important;
+    margin: 4px 0 6px 20px !important;
+    padding: 0 0 0 14px !important;
+    position: relative;
+}
+
+.gns-tree-children::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 18px;
+    width: 1.5px;
+    background: var(--dropx-border-strong);
+    border-radius: 1px;
+}
+
+.gns-tree-child {
+    position: relative;
+    margin: 2px 0;
+}
+
+/* Curved L-connector from vertical trunk into each child link */
+.gns-tree-child::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 0;
+    width: 13px;
+    height: 18px;
+    border-left: 1.5px solid var(--dropx-border-strong);
+    border-bottom: 1.5px solid var(--dropx-border-strong);
+    border-bottom-left-radius: 9px;
+    pointer-events: none;
+}
+
+.gns-tree-child-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    color: var(--dropx-text-muted) !important;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gns-tree-child-link:hover {
+    background: var(--dropx-hover-bg);
+    color: var(--dropx-text) !important;
+}
+
+.gns-tree-child-link.is-active {
+    background: var(--dropx-card-elev);
+    border: 1px solid var(--dropx-border);
+    color: var(--dropx-text) !important;
+    font-weight: 700;
+}
+
+.gns-tree-child-arrow {
+    font-size: 0.7rem;
+    opacity: 0;
+    transform: translateX(-3px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    color: var(--dropx-text);
+}
+
+.gns-tree-child-link.is-active .gns-tree-child-arrow,
+.gns-tree-child-link:hover .gns-tree-child-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
