@@ -497,8 +497,8 @@ JAZZMIN_SETTINGS = {
     },
 
     # Custom CSS/JS injected into every admin page
-    "custom_css": "css/admin_custom.css?v=2",
-    "custom_js": "js/admin_sticky_save.js?v=2",
+    "custom_css": "css/admin_custom.css",
+    "custom_js": "js/admin_sticky_save.js",
 }
 
 
