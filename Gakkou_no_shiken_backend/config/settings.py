@@ -330,8 +330,8 @@ JAZZMIN_SETTINGS = {
     "welcome_sign": "Gakkou No Shiken — Admin Management",
     "copyright": "Gakkou No Shiken © 2026",
 
-    # Global search — clean quick search
-    "search_model": ["tests.Test", "tests.LiveExamSession", "accounts.PartnerSchool"],
+    # Global search — single clean search bar
+    "search_model": ["tests.Test"],
 
     # Top navigation links
     "topmenu_links": [
@@ -497,8 +497,8 @@ JAZZMIN_SETTINGS = {
     },
 
     # Custom CSS/JS injected into every admin page
-    "custom_css": "css/admin_custom.css",
-    "custom_js": "js/admin_sticky_save.js",
+    "custom_css": "css/admin_custom.css?v=2",
+    "custom_js": "js/admin_sticky_save.js?v=2",
 }
 
 

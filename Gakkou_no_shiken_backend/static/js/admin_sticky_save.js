@@ -339,7 +339,7 @@ function initAdminEnhancements() {
 
     // 6. Collapsible Tree Accordion Sidebar (smooth slide + curved connectors)
     function initCollapsibleAdminSidebar() {
-        const navList = document.querySelector('#jazzy-sidebar ul.nav-sidebar, aside.main-sidebar ul.nav-sidebar, aside.app-sidebar ul.nav-sidebar');
+        const navList = document.querySelector('#jazzy-navigation, #jazzy-sidebar ul.sidebar-menu, #jazzy-sidebar ul.nav, aside.app-sidebar ul.nav');
         if (!navList || navList.dataset.gnsTreeBuilt === '1') return;
         navList.dataset.gnsTreeBuilt = '1';
 
