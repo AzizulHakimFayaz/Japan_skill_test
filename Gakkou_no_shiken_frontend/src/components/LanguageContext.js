@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { getCookie, setCookie } from '@/lib/cookies';
 
 const TRANSLATIONS = {
   en: {
@@ -456,9 +457,12 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     try {
-      const savedLang = localStorage.getItem('gns_language');
+      const savedLang = getCookie('gns_language') || localStorage.getItem('gns_language');
       if (savedLang && ['en', 'bn', 'ja', 'id', 'tl'].includes(savedLang)) {
         setLanguageState(savedLang);
+        setCookie('gns_language', savedLang, 365);
+      } else {
+        setCookie('gns_language', 'en', 365);
       }
     } catch {
       // ignore
@@ -471,6 +475,7 @@ export function LanguageProvider({ children }) {
       setLanguageState(lang);
       try {
         localStorage.setItem('gns_language', lang);
+        setCookie('gns_language', lang, 365);
       } catch {
         // ignore
       }

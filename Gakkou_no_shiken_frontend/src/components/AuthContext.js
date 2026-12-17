@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { getStoredUser, getAuthToken, clearAuthTokens, getMe } from '@/lib/api';
+import { setCookie, deleteCookie } from '@/lib/cookies';
 
 const AuthContext = createContext({
   user: null,
@@ -33,11 +34,13 @@ export function AuthProvider({ children }) {
         if (res?.user) {
           setUser(res.user);
           localStorage.setItem('user_info', JSON.stringify(res.user));
+          setCookie('gns_logged_in', '1', 30);
         }
       })
       .catch(() => {
         // If token invalid, clear
         clearAuthTokens();
+        deleteCookie('gns_logged_in');
         setUser(null);
       })
       .finally(() => {
@@ -47,10 +50,12 @@ export function AuthProvider({ children }) {
 
   const handleLogin = (userData) => {
     setUser(userData);
+    setCookie('gns_logged_in', '1', 30);
   };
 
   const handleLogout = () => {
     clearAuthTokens();
+    deleteCookie('gns_logged_in');
     setUser(null);
   };
 

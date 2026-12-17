@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { getCookie, setCookie } from '@/lib/cookies';
 
 export const COLOR_THEMES = [
   {
@@ -50,22 +51,26 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     try {
-      const savedTheme = localStorage.getItem('gns_theme');
+      const savedTheme = getCookie('gns_theme') || localStorage.getItem('gns_theme');
       if (savedTheme === 'dark' || savedTheme === 'light') {
         setThemeState(savedTheme);
         document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+        setCookie('gns_theme', savedTheme, 365);
       } else {
         setThemeState('light');
         document.documentElement.classList.remove('dark');
+        setCookie('gns_theme', 'light', 365);
       }
 
-      const savedColor = localStorage.getItem('gns_color_theme');
+      const savedColor = getCookie('gns_color_theme') || localStorage.getItem('gns_color_theme');
       if (savedColor && VALID_COLOR_THEMES.has(savedColor)) {
         setColorThemeState(savedColor);
         document.documentElement.setAttribute('data-color-theme', savedColor);
+        setCookie('gns_color_theme', savedColor, 365);
       } else {
         setColorThemeState('torii');
         document.documentElement.setAttribute('data-color-theme', 'torii');
+        setCookie('gns_color_theme', 'torii', 365);
       }
     } catch {
       // fallback
@@ -77,6 +82,7 @@ export function ThemeProvider({ children }) {
     setThemeState(newTheme);
     try {
       localStorage.setItem('gns_theme', newTheme);
+      setCookie('gns_theme', newTheme, 365);
       document.documentElement.classList.toggle('dark', newTheme === 'dark');
     } catch {
       // ignore
@@ -88,6 +94,7 @@ export function ThemeProvider({ children }) {
     setColorThemeState(safeColor);
     try {
       localStorage.setItem('gns_color_theme', safeColor);
+      setCookie('gns_color_theme', safeColor, 365);
       document.documentElement.setAttribute('data-color-theme', safeColor);
     } catch {
       // ignore
